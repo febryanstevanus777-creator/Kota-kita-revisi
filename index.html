@@ -500,7 +500,7 @@ body.pinching #heli,body.pinching #zoom,body.pinching #act,body.pinching #ride,b
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v151</div>
+    <div class="credit">© Febryan Games · v152</div>
   </div>
 </div>
 
@@ -566,7 +566,7 @@ body.pinching #heli,body.pinching #zoom,body.pinching #act,body.pinching #ride,b
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v151</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v152</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Pilih setlist, lalu beli. Kartu yang kamu dapat acak dari setlist itu.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -4615,21 +4615,41 @@ function ulModel(D,noOL){const{J}=D,N=J.nodes,sk=J.skins[0],jset=new Set(sk.join
    if(p.indices!==undefined)g.setIndex(new T.BufferAttribute(ulRead(D,p.indices),1));
    const m=skin?new T.SkinnedMesh(g,mat(p.material,true)):new T.Mesh(g,mat(p.material,false));m.frustumCulled=false;m.castShadow=true;O[i].add(m)}});
  mdl.updateMatrixWorld(true);mdl.traverse(o=>{if(o.isSkinnedMesh)o.bind(skel,new T.Matrix4())});
- const NM={tL:'CC_Base_L_Thigh_04',tR:'CC_Base_R_Thigh_019',cL:'CC_Base_L_Calf_05',cR:'CC_Base_R_Calf_022',aL:'CC_Base_L_Upperarm_041',aR:'CC_Base_R_Upperarm_065',fL:'CC_Base_L_Forearm_042',fR:'CC_Base_R_Forearm_068'},rest={},cur={};
- for(const k in NM){const b=bones.find(x=>x.name===NM[k]),pw=new T.Quaternion();b.parent.getWorldQuaternion(pw);rest[k]={b,q0:b.quaternion.clone(),pw}}
- const X=new T.Vector3(1,0,0),Z=new T.Vector3(0,0,1),qx=new T.Quaternion(),qz=new T.Quaternion();
- const Rq=(ax,az)=>{qx.setFromAxisAngle(X,ax);qz.setFromAxisAngle(Z,az);return qx.clone().multiply(qz)};
- const setR=(k,R,pk)=>{const r=rest[k],P=pk?cur[pk]:r.pw;r.b.quaternion.copy(P).conjugate().multiply(R).multiply(P).multiply(r.q0);cur[k]=P.clone().multiply(r.b.quaternion)};
- const kn=s=>s>0?s*0.9:Math.max(0,-s-0.8)*2.2,el=a=>-(0.3+Math.max(0,-a)*0.7);
- const pose=J=>{const lL=J.legL.rotation.x,lR=J.legR.rotation.x,aL=J.armL.rotation.x,aR=J.armR.rotation.x;
-  setR('tL',Rq(lL,0));setR('tR',Rq(lR,0));setR('cL',Rq(kn(lL),0),'tL');setR('cR',Rq(kn(lR),0),'tR');
-  setR('aL',Rq(aL,-1.25));setR('aR',Rq(aR,1.25));setR('fL',Rq(el(aL),0),'aL');setR('fR',Rq(el(aR),0),'aR')};
+ const f1=p=>bones.find(b=>b.name.startsWith(p)),rest=new Map(),KEY=new Map();
+ bones.forEach(b=>{const q=new T.Quaternion();b.getWorldQuaternion(q);rest.set(b,q);
+  let m,key=null;const n=b.name;
+  if(/^CC_Base_Hip_/.test(n))key='hip';else if(/^CC_Base_Pelvis_/.test(n))key='pelvis';else if(/^CC_Base_Waist_/.test(n))key='waist';else if(/^CC_Base_Spine01_/.test(n))key='sp1';else if(/^CC_Base_Spine02_/.test(n))key='sp2';else if(/^CC_Base_NeckTwist01_/.test(n))key='neck';else if(/^CC_Base_Head_/.test(n))key='head';
+  else if(m=/^CC_Base_([LR])_(Thigh|Calf|Foot|Clavicle|Upperarm|Forearm|Hand)_/.exec(n))key={Thigh:'th',Calf:'ca',Foot:'ft',Clavicle:'cl',Upperarm:'ua',Forearm:'fa',Hand:'hd'}[m[2]]+m[1];
+  else if(m=/^CC_Base_([LR])_(Mid|Index|Ring|Pinky|Thumb)([123])_/.exec(n))key='f'+m[1]+m[2]+m[3];
+  if(key)KEY.set(b,key)});
+ const inh=new Map(),dep=b=>{let d=0;while(b.parent&&b.parent.isBone){d++;b=b.parent}return d};
+ bones.forEach(b=>{let x=b;while(x&&x.isBone){if(KEY.has(x)){inh.set(b,KEY.get(x));break}x=x.parent}});
+ const order=bones.filter(b=>inh.has(b)).sort((p,q)=>dep(p)-dep(q));
+ const pL=new T.Vector3(),pR=new T.Vector3();f1('CC_Base_L_Upperarm_').getWorldPosition(pL);f1('CC_Base_R_Upperarm_').getWorldPosition(pR);
+ const SGN={L:(pL.x-pR.x)>=0?1:-1};SGN.R=-SGN.L;
+ const rX=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a),rY=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a),rZ=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a),qd=(x,z)=>rX(x).multiply(rZ(z));
+ const mq=new T.Quaternion(),pw=new T.Quaternion(),FT={Mid:[1.3,1.5,1.0],Index:[1.3,1.5,1.0],Ring:[1.3,1.5,1.0],Pinky:[1.3,1.5,1.0],Thumb:[0.3,0.4,0.4]};
+ /* v152: pose Ultraman baru: tangan mengepal & dekat badan, kaki agak renggang, badan condong saat jalan/lari; langkah Giant lebih panjang dari Normal */
+ const pose=(J,A)=>{A=A||{};const mv=A.mv||0,k=A.k||0,S={};
+  const swL=J.legL.rotation.x,swR=J.legR.rotation.x,aL=J.armL.rotation.x,aR=J.armR.rotation.x;
+  const m=clamp(mv/0.5,0,1),r=clamp((mv-lerp(0.55,0.8,k))/lerp(0.25,0.35,k),0,1),stride=lerp(0.5,0.62,k),sit=clamp((-swL-0.85)/0.4,0,1);
+  const lean=(0.14*m+0.16*r)*(1-0.15*k)*(1-sit),ab=lerp(0.11,0.05,m);
+  S.hip=rX(lean*0.5);S.pelvis=rX(lean*0.5);S.waist=rX(lean*0.8);S.sp1=rX(lean);S.sp2=rX(lean*1.1);S.neck=rX(lean*0.7);S.head=rX(lean*0.1);
+  const leg=sw=>{const st=clamp((-sw-0.85)/0.4,0,1),th=lerp(sw*stride,sw,st),ex=th>0?th*(1.7+1.1*r):Math.max(-th*(0.6+(0.9-0.5*k)*r),Math.max(0,-th-0.8)*2.2);return{th,ca:Math.min(th+ex,1.7),ft:th>0?th*1.4:th*0.2*(1-st)}};
+  const arm=a=>{const ua=a*lerp(1,0.72,k)+0.05*(1-m);return{ua,fa:ua-(0.35+0.25*m+0.75*r)}};
+  for(const sd of['L','R']){const s=SGN[sd],lg=leg(sd==='L'?swL:swR),am=arm(sd==='L'?aL:aR),az=-s*1.42;
+   S['th'+sd]=qd(lg.th,s*ab);S['ca'+sd]=qd(lg.ca,s*ab);S['ft'+sd]=qd(lg.ft,0);S['cl'+sd]=new T.Quaternion();
+   S['ua'+sd]=qd(am.ua,az);S['fa'+sd]=qd(am.fa,az);S['hd'+sd]=qd(am.fa,az);
+   const hq=qd(am.fa,az);
+   for(const f in FT){let cum=0;for(let i=0;i<3;i++){cum+=FT[f][i];S['f'+sd+f+(i+1)]=f==='Thumb'?hq.clone().multiply(rY(s*0.6)).multiply(rZ(-s*cum)):qd(am.fa,az-s*cum)}}}
+  mdl.getWorldQuaternion(mq);mq.invert();
+  for(const b of order){const dq=S[inh.get(b)];if(!dq)continue;b.parent.getWorldQuaternion(pw);pw.premultiply(mq).invert();b.quaternion.copy(pw).multiply(dq).multiply(rest.get(b))}};
  return{mdl,pose,bones}}
 function ulBuild(){const root=new T.Group(),body=new T.Group();root.add(body);
  const J={legL:new T.Group(),legR:new T.Group(),armL:new T.Group(),armR:new T.Group()},U={body,J,ph:0,t:0,mv:0,rs:0,k:0,ult:1,pose:null};root.userData=U;
  ulFetch().then(D=>{const m=ulModel(D,noOutline);m.mdl.scale.setScalar(ULH);body.add(m.mdl);U.pose=m.pose}).catch(e=>{ulData=null;console.error('ultraman',e);try{toast('Ultraman gagal dimuat: pastikan file ultraman.glb ada di folder game.','bad')}catch(_){}});
  return root}
-ANIM.push(dt=>{try{const q=P.obj&&P.obj.userData.g3;if(q&&q.visible&&q.userData.ult&&q.userData.pose)q.userData.pose(q.userData.J)}catch(e){console.error('ulPose',e)}});
+ANIM.push(dt=>{try{const q=P.obj&&P.obj.userData.g3;if(q&&q.visible&&q.userData.ult&&q.userData.pose)q.userData.pose(q.userData.J,q.userData)}catch(e){console.error('ulPose',e)}});
 }catch(e){console.error('v98 gundam3d',e)}
 
 /* ===== v109: lampu sore & malam (jalan, pantai, taman bermain) ===== */
