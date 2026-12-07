@@ -500,7 +500,7 @@ body.pinching #heli,body.pinching #zoom,body.pinching #act,body.pinching #ride,b
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v152</div>
+    <div class="credit">© Febryan Games · v153</div>
   </div>
 </div>
 
@@ -566,7 +566,7 @@ body.pinching #heli,body.pinching #zoom,body.pinching #act,body.pinching #ride,b
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v152</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v153</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Pilih setlist, lalu beli. Kartu yang kamu dapat acak dari setlist itu.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1216,7 +1216,7 @@ function updCars(dt){for(const c of cars){const L=c.path.L;let seg=c.path.segs.f
  const px=P.pos.x-x,pz=P.pos.z-z,ahead=px*dx+pz*dz,lat=Math.abs(-px*dz+pz*dx);const hiFly=riding&&drive&&drive.kind==='heli'&&((drive.alt||0)+P.y)>3.5;let block=!hiFly&&ahead>0&&ahead<8&&lat<2.6;
  for(const o of cars){if(o===c||o.dx===undefined||o.dx*dx+o.dz*dz<0.7)continue;const ox=o.obj.position.x-x,oz=o.obj.position.z-z,a2=ox*dx+oz*dz;if(a2>0&&a2<7&&Math.abs(-ox*dz+oz*dx)<1.6){block=true;break}}
  c.v=lerp(c.v,block?0:c.max,Math.min(1,dt*(block?8:2)));
- if(!hiFly&&block&&ahead>0&&ahead<8&&lat<2.6&&c.stop<=0&&started){toast('Tin! Tin! Hati-hati di jalan.');sfxHorn();c.stop=6}c.stop-=dt;
+ if(!hiFly&&block&&ahead>0&&ahead<8&&lat<2.6&&c.stop<=0&&started){toast('Tin! Tin! Hati-hati di jalan.');sfxHorn(clamp(1-Math.hypot(px,pz)/12,0.3,1)*(AU.altK==null?1:AU.altK));c.stop=6}c.stop-=dt;
  c.s=(c.s+c.v*dt)%L;c.obj.position.set(x,0.02,z);c.obj.rotation.y=angLerp(c.obj.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*6));c.cx=x;c.cz=z;c.dx=dx;c.dz=dz;if(c.rider){const V=VT[c.kind];c.rider.position.set(x-dx*V.back,0.02+V.seat,z-dz*V.back);c.rider.userData.yaw=Math.atan2(dx,dz);animChar(c.rider,0,dt,true)}
  const pd=Math.hypot(px,pz);if(started&&pd<11&&!c.near&&c.v>3&&c.kind!=='bike'&&c.kind!=='becak'){c.near=true;sfxPass(pd,-px*-Math.cos(camYaw)+-pz*Math.sin(camYaw))}else if(pd>16)c.near=false}}
 
@@ -1278,20 +1278,20 @@ function audioInit(){if(AU.ctx)return;try{const AC=window.AudioContext||window.w
  AU.on=true;c.resume&&c.resume()}catch(e){AU.on=false}}
 function applyVol(){if(!AU.ctx)return;const t=AU.ctx.currentTime,m=VOL.mute?0:1;AU.mus.gain.setTargetAtTime(VOL.mus/100*m,t,0.1);AU.sfx.gain.setTargetAtTime(VOL.sfx/100*m,t,0.1)}
 function beep(f,t0,dur,type,vol,dest){const c=AU.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+0.01);g.gain.setValueAtTime(vol,t0+dur-0.03);g.gain.linearRampToValueAtTime(0,t0+dur);o.connect(g);g.connect(dest||AU.sfx);o.start(t0);o.stop(t0+dur+0.02)}
-function sfxHorn(){if(!AU.on)return;const c=AU.ctx,t=c.currentTime,lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;lp.connect(AU.sfx);for(const [s,d] of [[0,0.13],[0.2,0.22]]){beep(415,t+s,d,'square',0.09,lp);beep(523,t+s,d,'square',0.07,lp)}}
+function sfxHorn(k){if(!AU.on)return;k=k==null?1:k;if(k<0.03)return;const c=AU.ctx,t=c.currentTime,lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;const hg=c.createGain();hg.gain.value=0.4*k;lp.connect(hg);hg.connect(AU.sfx);for(const [s,d] of [[0,0.13],[0.2,0.22]]){beep(415,t+s,d,'square',0.09,lp);beep(523,t+s,d,'square',0.07,lp)}}
 function sfxCoin(){if(!AU.on)return;const t=AU.ctx.currentTime;beep(1319,t,0.09,'sine',0.12);beep(1760,t+0.08,0.22,'sine',0.12)}
 function sfxTick(){if(!AU.on)return;beep(880,AU.ctx.currentTime,0.05,'triangle',0.06)}
-function sfxPass(d,pan){if(!AU.on||!AU.pass)return;const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=AU.pass;s.playbackRate.value=rnd(0.85,1.1);g.gain.value=clamp(1-d/12,0.15,1)*0.8;
+function sfxPass(d,pan){if(!AU.on||!AU.pass)return;const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=AU.pass;s.playbackRate.value=rnd(0.85,1.1);g.gain.value=clamp(1-d/12,0.15,1)*0.5*(AU.altK==null?1:AU.altK);
  if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=clamp(pan/8,-0.9,0.9);s.connect(g);g.connect(p);p.connect(AU.sfx)}else{s.connect(g);g.connect(AU.sfx)}s.start()}
 let curMus='';
 function audioUpd(){if(!AU.on)return;const c=AU.ctx,t=c.currentTime,h=S.t/60,day=1-nightK,px=inRoom?outPos.x:P.pos.x,pz=inRoom?outPos.z:P.pos.z;
- const want={};zoneCalc(px,pz);const mk=h>=5&&h<15?'pagi':'malam';
+ const want={};zoneCalc(px,pz);const alt=inRoom?0:Math.max(0,(riding&&drive?(drive.alt||0):0)+Math.max(0,P.y-0.4)),altK=clamp(1-(alt-2)/20,0.06,1);AU.altK=altK;const mk=h>=5&&h<15?'pagi':'malam';
  if(mk!==curMus){curMus=mk;const a=AU.els[mk]&&AU.els[mk].a;if(a){try{a.currentTime=0}catch(e){}a.play().catch(()=>{})}}
- const clubOn=!!(inRoom&&inRoom.key==='club'),casOn=!!(inRoom&&inRoom.key&&inRoom.key.indexOf('casino')===0);BEAT.on=clubOn||RH.on;CASM.on=casOn&&!RH.on&&!SHOW;for(const k of MUS)want[k]=k===mk&&!clubOn&&!casOn&&!RH.on&&!SHOW?0.55*ZN.duck:0;extraSound();zoneAudio(t);if(AU.sirG){AU.sirG.gain.setTargetAtTime(S.wanted>=3&&copNear<70&&!inRoom?0.05*(1-copNear/70):0,t,0.3);AU.rotG.gain.setTargetAtTime(riding&&drive.kind==='heli'?0.3:0,t,0.3)}
+ const clubOn=!!(inRoom&&inRoom.key==='club'),arcOn=!!(inRoom&&inRoom.key==='arcade'),casOn=!!(inRoom&&inRoom.key&&inRoom.key.indexOf('casino')===0);ARA.room=arcOn&&!SHOW;BEAT.on=clubOn||RH.on;CASM.on=casOn&&!RH.on&&!SHOW;for(const k of MUS)want[k]=k===mk&&!clubOn&&!casOn&&!arcOn&&!RH.on&&!SHOW?0.55*ZN.duck:0;extraSound();zoneAudio(t);if(AU.sirG){AU.sirG.gain.setTargetAtTime(S.wanted>=3&&copNear<70&&!inRoom?0.05*(1-copNear/70):0,t,0.3);AU.rotG.gain.setTargetAtTime(riding&&drive.kind==='heli'?0.3:0,t,0.3)}
  let rd=99;for(const r of ROADS){if(Math.abs(pz)<126)rd=Math.min(rd,Math.abs(px-r));if(Math.abs(px)<126)rd=Math.min(rd,Math.abs(pz-r))}
  const rush=(h>=6.5&&h<9)||(h>=16&&h<19)?1:h>=9&&h<16?0.75:(h>=5&&h<6.5)||(h>=19&&h<22)?0.45:0.15;
  const inside=inRoom?0.28:busy?0.45:1;
- want.siang=0.55*day*inside;want.jalan=clamp(1-rd/16,0,1)*rush*0.7*inside;
+ want.siang=0.2*day*inside*(0.25+0.75*altK);want.jalan=clamp(1-rd/16,0,1)*rush*0.45*inside*altK*altK;
  const dp=Math.hypot(px-PL.pasar.x,pz-(PL.pasar.z-10));want.pasar=clamp(1-dp/42,0,1)*(isOpen(PL.pasar)?0.85:0.12)*inside;
  let pp=0;for(const k of ['warung','warkop','lapangan']){const p=PL[k];if(!isOpen(p))continue;pp=Math.max(pp,clamp(1-Math.hypot(px-p.x,pz-p.z+4)/22,0,1))}
  let cnt=0;for(const n of npcs)if(n.obj.visible&&Math.abs(n.pos.x-px)<9&&Math.abs(n.pos.z-pz)<9)cnt++;want.orang=Math.min(1,pp+cnt*0.12)*0.9*inside;
@@ -1632,6 +1632,62 @@ function beatTick(){if(!AU.on)return;const c=AU.ctx,spb=60/BEAT.bpm/4;if(!BEAT.o
   if(st===6||st===14){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=mf(ch[(st/6|0)%3]+12);g.gain.setValueAtTime(0.04,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.connect(g);g.connect(out);o.start(t);o.stop(t+0.31)}
   BEAT.next+=spb;BEAT.step++}}
 setInterval(beatTick,40);
+
+/* ===== v153: musik & suara arcade (ruang arcade + tiap mesin game punya lagu & efek suara sendiri, pelan) ===== */
+const ARA={room:false,running:false,core:'',next:0,step:0,rn:0,g:null,prof:null};
+const ARSC={mp:[0,3,5,7,10],pp:[0,2,4,7,9],dor:[0,2,3,5,7,9,10],phr:[0,1,3,5,7,8,10],hm:[0,2,3,5,7,8,11],blu:[0,3,5,6,7,10],wt:[0,2,4,6,8,10]};
+// [gelombang lead, bpm, skala, nada dasar, drum(0 tanpa,1 kick,2 kick+snare), seed, sfx A, sfx B]
+// sfx: [tipe, f0, f1, dur]  tipe: s=sine,q=square,t=triangle,w=saw,n=noise
+const ARP={
+claw:['triangle',96,'pp',60,0,3,['t',520,260,.22],['t',300,200,.12]],penalty:['square',112,'mp',57,2,7,['n',200,80,.12],['t',380,200,.1]],
+pong:['square',124,'mp',64,1,11,['q',660,660,.05],['q',440,440,.05]],fighter:['sawtooth',128,'phr',52,2,13,['n',420,120,.1],['n',220,70,.14]],
+shmup:['square',140,'hm',57,2,17,['q',1400,380,.09],['q',700,200,.12]],tank:['sawtooth',104,'dor',48,2,19,['w',140,50,.2],['n',150,60,.18]],
+invaders:['square',120,'mp',55,1,23,['q',1100,500,.08],['q',500,250,.1]],snake:['triangle',108,'pp',62,0,29,['t',900,900,.03],['t',1200,1200,.04]],
+breakout:['square',118,'pp',60,1,31,['q',520,520,.05],['q',780,780,.05]],flappy:['triangle',116,'pp',65,0,37,['s',420,820,.14],['s',420,820,.14]],
+mole:['square',132,'blu',60,2,41,['n',260,90,.09],['n',320,100,.09]],memory:['triangle',90,'wt',64,0,43,['s',880,1320,.07],['s',660,990,.07]],
+tetris:['square',126,'dor',57,1,47,['q',440,520,.04],['q',330,330,.06]],race:['sawtooth',150,'mp',52,1,53,['w',90,130,.14],['w',110,160,.12]],
+runner:['square',136,'pp',60,2,59,['q',330,760,.11],['q',330,760,.11]],frogger:['triangle',122,'blu',62,1,61,['t',500,800,.07],['t',400,700,.07]],
+doodle:['triangle',114,'pp',67,0,67,['s',240,900,.2],['s',240,900,.2]],bball:['triangle',110,'dor',55,2,71,['t',200,90,.14],['s',700,300,.12]],
+rhythm:['square',122,'hm',60,1,73,['s',1040,1040,.1],['s',780,780,.1]],gallery:['square',118,'blu',58,2,79,['n',900,200,.08],['n',700,160,.1]],
+catch:['triangle',112,'mp',64,0,83,['s',700,1100,.08],['s',500,900,.08]],dodge:['sawtooth',138,'phr',50,2,89,['n',600,150,.16],['n',400,120,.18]],
+react:['square',100,'hm',55,0,97,['q',900,900,.04],['q',1200,1200,.06]]};
+const ARREP={shmup:.2,tank:.45,invaders:.35,gallery:.35,race:.0};
+const ARDIR={snake:1,frogger:1,tetris:1,rhythm:1,memory:0,mole:0};
+function arRng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function arTone(f0,f1,dur,type,vol,pan){if(!AU.on)return;const c=AU.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);let d=AU.sfx;if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(d)}else g.connect(d);o.start(t);o.stop(t+dur+0.03)}
+function arSfx(core,k){if(!AU.on)return;const P0=ARP[core];if(!P0)return;const d=P0[k==='b'?7:6],ty=d[0];
+ if(ty==='n'){const c=AU.ctx,t=c.currentTime;cNoise(t,d[3],0.07,'bandpass',d[1],AU.sfx);if(d[2]<d[1]*0.6)arTone(d[1]*0.5,d[2],d[3]*1.3,'sine',0.05)}
+ else arTone(d[1],d[2],d[3],{s:'sine',q:'square',t:'triangle',w:'sawtooth'}[ty],ty==='q'||ty==='w'?0.035:0.06)}
+function arTick(core){if(!AU.on)return;const now=performance.now();if(now-(ARA.tk||0)<90)return;ARA.tk=now;arTone(ARP[core]?ARP[core][1]*5:600,ARP[core]?ARP[core][1]*5:600,0.03,'triangle',0.018)}
+function arJingle(core,win){if(!AU.on)return;const c=AU.ctx,t=c.currentTime,r=ARP[core]?ARP[core][3]:60,sc=ARSC[ARP[core]?ARP[core][2]:'mp'];
+ const seq=win?[0,2,4,7,9]:[7,5,3,0];for(let i=0;i<seq.length;i++){const n=r+12+(win?sc[seq[i]%sc.length]+(seq[i]>=sc.length?12:0):-sc[seq[i]%sc.length]);cNote(mf(n),t+i*(win?0.11:0.17),win?0.22:0.3,win?'square':'triangle',win?0.03:0.05,AU.sfx,0.01)}}
+function arStartSnd(){if(!AU.on)return;const c=AU.ctx,t=c.currentTime;cNote(1175,t,0.08,'sine',0.05,AU.sfx,0.004);cNote(1568,t+0.07,0.18,'sine',0.05,AU.sfx,0.004)}
+function arBgmStart(core){ARA.core=core;ARA.prof=ARP[core]||ARP.pong;ARA.running=true;ARA.step=0;ARA.next=0;ARA.rn=arRng(ARA.prof[5]);const sc=ARSC[ARA.prof[2]];ARA.lead=[];ARA.bass=[];const r=arRng(ARA.prof[5]*7+1);
+ for(let b=0;b<4;b++){const L=[];for(let i=0;i<16;i++)L.push(r()<0.55?sc[Math.floor(r()*sc.length)]+(r()<0.25?12:0):-1);ARA.lead.push(L);ARA.bass.push(sc[Math.floor(r()*Math.min(4,sc.length))])}}
+function arBgmStop(){ARA.running=false}
+function arTickBgm(){if(!AU.on||!ARA.running||AU.paused)return;const c=AU.ctx,P0=ARA.prof,spb=60/P0[1]/4,out=AU.mus,root=P0[3];if(ARA.next<c.currentTime)ARA.next=c.currentTime+0.06;
+ while(ARA.next<c.currentTime+0.15){const t=ARA.next,st=ARA.step%16,bar=Math.floor(ARA.step/16)%4;
+  if(st%4===0)cNote(mf(root-12+ARA.bass[bar]),t,spb*3.2,'triangle',0.05,out,0.01);
+  const ln=ARA.lead[bar][st];if(ln>=0)cNote(mf(root+12+ln),t,spb*1.6,P0[0],0.016,out,0.004);
+  if(P0[4]>=1&&(st===0||st===8||(P0[4]===2&&st===10))){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(45,t+0.1);g.gain.setValueAtTime(0.07,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.16);o.connect(g);g.connect(out);o.start(t);o.stop(t+0.18)}
+  if(P0[4]===2&&(st===4||st===12))cNoise(t,0.09,0.03,'bandpass',1800,out);
+  if(st%2===1)cNoise(t,0.03,0.008,'highpass',7000,out);
+  ARA.next+=spb;ARA.step++}}
+setInterval(arTickBgm,40);
+// lagu ruang arcade (pelan, 118 bpm) + bunyi bleep mesin acak dari kejauhan
+const ARM={next:0,step:0,bl:0};const ARCH=[[57,60,64],[53,57,60],[60,64,67],[55,59,62]],ARML=[0,-1,7,-1,4,-1,7,9,-1,12,-1,9,7,-1,4,-1];
+function arRoomTick(){if(!AU.on||!ARA.room||ARA.running||AU.paused)return;const c=AU.ctx,spb=60/118/4,out=AU.mus;if(ARM.next<c.currentTime)ARM.next=c.currentTime+0.06;
+ while(ARM.next<c.currentTime+0.15){const t=ARM.next,st=ARM.step%16,bar=Math.floor(ARM.step/16)%4,ch=ARCH[bar];
+  if(st===0||st===8)cNote(mf(ch[0]-24),t,spb*3.5,'triangle',0.06,out,0.01);
+  if(st===0||st===8){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(46,t+0.1);g.gain.setValueAtTime(0.06,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.15);o.connect(g);g.connect(out);o.start(t);o.stop(t+0.17)}
+  if(st%4===2)cNoise(t,0.03,0.01,'highpass',7000,out);
+  if(st%2===0){const n=ARML[(st+bar*4)%16];if(n>=0)cNote(mf(ch[0]+12+n),t,spb*1.8,'square',0.014,out,0.004)}
+  if(st===0)for(const n of ch)cNote(mf(n),t,spb*14,'sine',0.012,out,0.3);
+  ARM.next+=spb;ARM.step++}
+ if(c.currentTime>ARM.bl){ARM.bl=c.currentTime+0.9+Math.random()*2.2;const ks=Object.keys(ARP),kk=ks[Math.floor(Math.random()*ks.length)],P0=ARP[kk],pan=Math.random()*1.6-0.8;
+  if(Math.random()<0.5)arTone(P0[6][1],P0[6][2],P0[6][3]*1.2,{s:'sine',q:'sine',t:'triangle',w:'triangle',n:'sine'}[P0[6][0]],0.012,pan);else{const sc=ARSC[P0[2]];for(let i=0;i<3;i++)cNote(mf(P0[3]+24+sc[(i*2)%sc.length]),c.currentTime+i*0.07,0.08,'square',0.008,AU.sfx,0.003)}}}
+setInterval(arRoomTick,40);
 /* ===== v56: musik & suara zona (pantai, taman bermain) + suara tabrakan bom-bom car ===== */
 const ZN={beach:0,park:0,duck:1,wave:0};
 function zoneCalc(px,pz){let b=0,p=0;
@@ -4149,7 +4205,7 @@ mole:['Pukul Tikus','Pukul Kodok','Pukul Zombie','Pukul Hantu'],memory:['Kartu H
 race:['Balap Kota','Balap Gurun','Balap Malam','Balap Salju','Balap Turbo'],runner:['Lari Dino','Lari Ninja','Lari Kucing','Lari Astronot'],frogger:['Seberang Jalan','Kodok Nyebrang','Ayam Nyebrang'],
 doodle:['Lompat Tinggi','Lompat Awan','Lompat Roket'],bball:['Basket Jago','Basket Jalanan','Basket Neon','Basket Final'],rhythm:['Joget Irama','Dance Pop','Dance Dangdut','Dance Neon'],
 gallery:['Tembak Bebek','Tembak Balon','Tembak Zombie','Tembak Piring'],catch:['Tangkap Buah','Tangkap Permen','Tangkap Koin'],dodge:['Hindari Meteor','Lari dari Asteroid','Selamatkan Kapal'],react:['Adu Cepat Koboi','Adu Cepat Ninja']};
-const MACH=[];for(const k in NM)NM[k].forEach((n,v)=>MACH.push({core:k,name:n,v,d:Math.min(1.8,.9+.12*v)}));
+const MACH=[];for(const k in NM)MACH.push({core:k,name:NM[k][0],v:0,d:.9});
 const AR={ov:null,cv:null,g:null,G:null,run:false,I:{},raf:0,last:0,idx:0};
 const COST=5000;
 const PAL=['#4fb3e8','#e63946','#6bbf59','#ffc233','#b15ee0','#ff8c42'];
@@ -4353,33 +4409,34 @@ function arBuild(){if(AR.ov)return;const st=document.createElement('style');st.t
  AR.cv.addEventListener('pointerdown',e=>{if(!AR.run||!AR.G)return;e.preventDefault();const r=AR.cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*AR.G.w,y=(e.clientY-r.top)/r.height*AR.G.h;if(AR.G.tap)AR.G.tap(x,y);else if(AR.G.tapA)I.pa=1});
  const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',Space:'a',KeyZ:'a',KeyX:'b'};
  addEventListener('keydown',e=>{if(!AR.run)return;const k=KM[e.code];if(k){e.preventDefault();e.stopPropagation();if(!I[k])set(k,1)}else if(e.code==='Escape')arClose()},true);addEventListener('keyup',e=>{if(!AR.run)return;const k=KM[e.code];if(k){I[k]=0;e.stopPropagation()}},true);
- ov.querySelector('#arcQ').onclick=()=>{AR.run=false;cancelAnimationFrame(AR.raf);arClose()};ov.querySelector('#arcEx').onclick=arClose;ov.querySelector('#arcAg').onclick=()=>{if(S.money<COST){toast('Uang tidak cukup untuk main lagi.','bad');return}S.money-=COST;hud();arStart()};addEventListener('resize',arFit)}
+ ov.querySelector('#arcQ').onclick=()=>{arBgmStop();AR.run=false;cancelAnimationFrame(AR.raf);arClose()};ov.querySelector('#arcEx').onclick=arClose;ov.querySelector('#arcAg').onclick=()=>{if(S.money<COST){toast('Uang tidak cukup untuk main lagi.','bad');return}S.money-=COST;hud();arStart()};addEventListener('resize',arFit)}
 function arFit(){if(!AR.G||!AR.ov)return;const w=AR.G.w,h=AR.G.h,L=innerWidth>innerHeight,aw=L?innerWidth-390:innerWidth-16,ah=L?innerHeight-80:innerHeight-120-200,s=Math.max(.3,Math.min(aw/w,ah/h));AR.cv.style.width=w*s+'px';AR.cv.style.height=h*s+'px'}
-function arStart(){const m=MACH[AR.idx];AR.G=ARCC[m.core]({end:arEnd},m.d,m.v);AR.cv.width=AR.G.w;AR.cv.height=AR.G.h;arFit();AR.ov.querySelector('#arcT').textContent=m.name;AR.ov.querySelector('#arcHint').textContent=AR.G.hint||'';AR.ov.querySelector('#arcEnd').classList.remove('on');AR.ov.classList.add('on');for(const k in AR.I)AR.I[k]=0;
+function arStart(){const m=MACH[AR.idx];AR.G=ARCC[m.core]({end:arEnd},m.d,m.v);if(AR.G.tap){const _t=AR.G.tap;AR.G.tap=(x,y)=>{arSfx(m.core,'a');return _t(x,y)}}arStartSnd();arBgmStart(m.core);AR.rep=0;AR.cv.width=AR.G.w;AR.cv.height=AR.G.h;arFit();AR.ov.querySelector('#arcT').textContent=m.name;AR.ov.querySelector('#arcHint').textContent=AR.G.hint||'';AR.ov.querySelector('#arcEnd').classList.remove('on');AR.ov.classList.add('on');for(const k in AR.I)AR.I[k]=0;
  {const js=AR.js;js.id=null;js.x=js.y=0;AR.jOn=0;AR.K2.style.transform='';AR.J2.style.left=AR.J2.style.top=AR.J2.style.bottom='';AR.J2.classList.remove('fl');
   const src=ARCC[m.core].toString(),uD=/I\.(l|r|u|d|ax|ay)\b/.test(src),uA=/I\.(a|pa)\b/.test(src)||!!AR.G.tapA,uB=/I\.(b|pb)\b/.test(src);AR.dom=['snake','frogger','tetris'].includes(m.core);
   AR.J2.style.display=AR.Z2.style.display=uD?'':'none';const ab=AR.ov.querySelector('#arAB');ab.style.display=(uA||uB)?'':'none';ab.querySelector('[data-k=a]').style.display=uA?'':'none';ab.querySelector('[data-k=b]').style.display=uB?'':'none'}
  busy=true;AR.run=true;AR.last=performance.now();cancelAnimationFrame(AR.raf);AR.raf=requestAnimationFrame(arLoop)}
 function arLoop(now){if(!AR.run)return;AR.raf=requestAnimationFrame(arLoop);const dt=Math.min(.033,(now-AR.last)/1000);AR.last=now;{const I=AR.I,js=AR.js;if(js.id!==null){const f=v=>{const a=Math.abs(v);return a<.12?0:Math.sign(v)*(a-.12)/.88};I.ax=f(js.x);I.ay=f(js.y);let L=I.ax<-.35,R=I.ax>.35,U=I.ay<-.35,D=I.ay>.35;if(AR.dom){if(Math.abs(I.ax)>=Math.abs(I.ay)){U=D=false}else{L=R=false}}if(L&&!I.l)I.pl=1;if(R&&!I.r)I.pr=1;if(U&&!I.u)I.pu=1;if(D&&!I.d)I.pd=1;I.l=L;I.r=R;I.u=U;I.d=D;AR.jOn=1}else{if(AR.jOn){AR.jOn=0;I.l=I.r=I.u=I.d=0}I.ax=(I.r?1:0)-(I.l?1:0);I.ay=(I.d?1:0)-(I.u?1:0)}}
+ try{const _k=MACH[AR.idx].core,_I=AR.I;if(_I.pa){arSfx(_k,'a');AR.rep=ARREP[_k]||0}else if(ARREP[_k]&&_I.a){AR.rep-=dt;if(AR.rep<=0){AR.rep=ARREP[_k];arSfx(_k,'a')}}else if(!_I.a)AR.rep=0;if(_I.pb)arSfx(_k,'b');if(ARDIR[_k]&&(_I.pl||_I.pr||_I.pu||_I.pd))arTick(_k)}catch(e){}
  try{AR.G.step(dt,AR.I);if(AR.run)AR.G.draw(AR.g)}catch(e){console.error('arc',e);arEnd(false,0,'Mesin error. Coba lagi.')}for(const k of['pl','pr','pu','pd','pa','pb'])AR.I[k]=0}
-function arEnd(win,score,msg){if(!AR.run)return;AR.run=false;cancelAnimationFrame(AR.raf);let rew=0;if(win){rew=15000+Math.min(15000,Math.round(score*50));S.money+=rew;sfxCoin()}addN('senang',win?10:3);ev('arcade');hud();save();
+function arEnd(win,score,msg){if(!AR.run)return;AR.run=false;cancelAnimationFrame(AR.raf);arBgmStop();arJingle(MACH[AR.idx].core,win);let rew=0;if(win){rew=15000+Math.min(15000,Math.round(score*50));S.money+=rew;sfxCoin()}addN('senang',win?10:3);ev('arcade');hud();save();
  const q=s=>AR.ov.querySelector(s);q('#arcH').textContent=win?'Menang! 🎉':'Belum berhasil';q('#arcP').textContent=msg+(win?' Hadiah '+rp(rew)+'.':' Coba lagi!');q('#arcAg').textContent='Main lagi ('+rp(COST)+')';q('#arcEnd').classList.add('on')}
-function arClose(){if(AR.ov)AR.ov.classList.remove('on');AR.run=false;cancelAnimationFrame(AR.raf);busy=false;hud()}
+function arClose(){arBgmStop();if(AR.ov)AR.ov.classList.remove('on');AR.run=false;cancelAnimationFrame(AR.raf);busy=false;hud()}
 function arPlay(k){if(S.money<COST){toast('Uang tidak cukup. Main arcade '+rp(COST)+' per ronde.','bad');return}arBuild();S.money-=COST;hud();AR.idx=k;arStart()}
 // ---- gedung & isi ----
 const nolMat=c=>noOutline(toon({color:c,emissive:c}));
-function buildArcade(){const R=mkRoom('arcade',68,46,0x1c1236,0x2b1b4d,'Arcade 100 Game',8);R.big=46;
+function buildArcade(){const R=mkRoom('arcade',36,26,0x1c1236,0x2b1b4d,'Arcade Kota',7);R.big=36;
  const CC=[0x4fb3e8,0xe63946,0x6bbf59,0xffc233,0xb15ee0,0xff8c42],glow=CC.map(nolMat);
- sign('ARCADE 100 GAME','#5e60ce',R.ox,7,R.oz-22.8,16,{p:R.g,fg:'#fff'});
- for(const x of[-22,-8,8,22])B(.3,.02,44,CC[Math.abs(x)%6],R.ox+x,.07,R.oz,{flat:true,p:R.g});
- MACH.forEach((m,k)=>{const row=Math.floor(k/20),col=k%20,x=-28.5+col*3,z=-17+row*6.5,ci=(col+row)%6;
+ sign('ARCADE KOTA','#5e60ce',R.ox,6,R.oz-R.d/2+0.17,12,{p:R.g,fg:'#fff'});
+ for(const x of[-13,0,13])B(.3,.02,24,CC[Math.abs(x)%6],R.ox+x,.07,R.oz,{flat:true,p:R.g});
+ MACH.forEach((m,k)=>{const row=k<9?0:k<17?1:2,col=row===0?k:row===1?k-9:k-17,x=(row===0?-10.8:-9.45)+col*2.7,z=-9+row*5.5,ci=(col+row)%6;
   F(R,2.2,2.6,1.2,0x2a2a3a,x,z);F(R,2.3,.2,1.3,CC[ci],x,z,2.6,false);GL(R,1.7,1,CC[ci],x,1.9,z+.62,glow[ci]);F(R,2,.12,.5,CC[ci],x,z+.55,1.1,false);
   const cv=document.createElement('canvas');cv.width=256;cv.height=64;const g=cv.getContext('2d');g.fillStyle='#1b1230';g.fillRect(0,0,256,64);g.strokeStyle='#'+CC[ci].toString(16).padStart(6,'0');g.lineWidth=5;g.strokeRect(3,3,250,58);let s=26;g.font='800 '+s+'px "Baloo 2",system-ui,sans-serif';while(g.measureText(m.name).width>234&&s>11){s--;g.font='800 '+s+'px "Baloo 2",system-ui,sans-serif'}g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(m.name,128,34);
   const lb=new T.Mesh(new T.PlaneGeometry(2.3,.575),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv)}));lb.position.set(R.ox+x,3.2,R.oz+z+.2);R.g.add(lb);
   spot(R,x,z+1.8,m.name,'Main · '+rp(COST),null,()=>arPlay(k))});
- for(const [x,z,s] of[[-31,-2,11],[31,4,12],[-31,8,13],[31,-8,14],[0,16,15],[-12,18,16]])staff(R,randLook(s),x,z);R.g.visible=false}
-function arcadeWorld(){const x=-95,z=-252;const d=bld({x,z,w:26,d:16,h:9,wall:0x5e60ce,roof:0xff6b9d,flat:true,sign:'ARCADE 100 GAME',signBg:'#ff6b9d',signW:14,signY:6.5,nopath:true,trim:0x3a2a7a});B(4,.03,8,0xd9cdb4,x,.035,-238,{flat:true});
- addPlace('arcade','Arcade 100 Game',d,[x-13,z-8,x+13,z+8],'#5e60ce',{open:[9,24],desc:'100 mesin game yang benar-benar bisa dimainkan: capit boneka, sepak bola, street fighter, perang-perangan, balap, dan lainnya. '+rp(COST)+' per ronde.'});ROOMKEYS.push('arcade');SHORT.arcade='Arcade'}
+ for(const [x,z,s] of[[-14.5,-6,11],[14.5,-6,12],[-14.5,6,13],[14.5,6,14],[-4,9.5,15],[5,9.5,16]])staff(R,randLook(s),x,z);R.g.visible=false}
+function arcadeWorld(){const x=-95,z=-252;const d=bld({x,z,w:26,d:16,h:9,wall:0x5e60ce,roof:0xff6b9d,flat:true,sign:'ARCADE KOTA',signBg:'#ff6b9d',signW:14,signY:6.5,nopath:true,trim:0x3a2a7a});B(4,.03,8,0xd9cdb4,x,.035,-238,{flat:true});
+ addPlace('arcade','Arcade Kota',d,[x-13,z-8,x+13,z+8],'#5e60ce',{open:[9,24],desc:'23 mesin game berbeda yang benar-benar bisa dimainkan: capit boneka, sepak bola, street fighter, perang-perangan, balap, dan lainnya. '+rp(COST)+' per ronde.'});ROOMKEYS.push('arcade');SHORT.arcade='Arcade'}
 const _bc4=buildCasino;buildCasino=function(){_bc4.apply(this,arguments);try{arcadeWorld();buildArcade()}catch(e){console.error('arcade',e)}};
 }catch(e){console.error('v37',e)}
 /* ===== v38: usaha baru + salon & spa + distrik baru (20 lahan) ===== */
