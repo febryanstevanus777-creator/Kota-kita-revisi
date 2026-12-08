@@ -492,7 +492,7 @@ body.pinching #heli,body.pinching #zoom,body.pinching #act,body.pinching #ride,b
 <style id="v169css">
 #clothBtn{position:absolute;display:none;align-items:center;justify-content:center;width:48px;height:48px;border:0;border-radius:50%;padding:0;z-index:3;touch-action:manipulation;right:calc(var(--sr) + 313px);bottom:calc(var(--sb) + 120px);background:linear-gradient(135deg,#b07cff,#6a3fd6);box-shadow:0 2px 8px rgba(0,0,0,.3),inset 0 0 0 2px rgba(255,255,255,.55)}
 #clothBtn.on{display:flex}
-#clothBtn svg{width:28px;height:28px;pointer-events:none}
+#clothBtn svg{width:32px;height:32px;pointer-events:none}
 #clothBtn:active{transform:translateY(3px)}
 @media (orientation:landscape){body:has(#swimBox.on) #clothBtn{bottom:calc(var(--sb) + 180px)}}
 @media (orientation:portrait){#clothBtn{right:calc(var(--sr) + 10px);bottom:calc(var(--sb) + 290px)}}
@@ -514,7 +514,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v170</div>
+    <div class="credit">© Febryan Games · v171</div>
   </div>
 </div>
 
@@ -558,7 +558,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
   <div id="heli"><button id="hUp" class="p">Naik</button><button id="hDown" class="p">Turun</button></div>
   <button id="jetBtn" class="p" type="button">✈️ Mode Pesawat</button>
   <button id="gmBtn" class="p" type="button"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 14 4 3l2 9z" fill="#ffd54a"/><path d="M17 14 28 3l-2 9z" fill="#ffd54a"/><path d="M8 12q8-6 16 0v10q0 5-8 7-8-2-8-7z" fill="#fff" stroke="#1f2f5c" stroke-width="1.4"/><path d="M10 16h12v4H10z" fill="#1f2f5c"/><path d="M12 17.2h3v1.6h-3zM17 17.2h3v1.6h-3z" fill="#ffe45a"/><path d="M13 24h6" stroke="#1f2f5c" stroke-width="1.4"/><circle cx="16" cy="12.2" r="1.4" fill="#e0392f"/></svg> Mode Giant</button>
-  <button id="clothBtn" class="p" type="button" aria-label="Pakaian"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4 4 8l3 6 3-1.5V28h12V12.5l3 1.5 3-6-7-4q-1.5 3-5 3t-5-3z" fill="#fff" stroke="#4b2a99" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
+  <button id="clothBtn" class="p" type="button" aria-label="Pakaian"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4 4 8l3 6 3-1.5V28h12V12.5l3 1.5 3-6-7-4q-1.5 3-5 3t-5-3z" fill="#fff" stroke="#4b2a99" stroke-width="1.2" stroke-linejoin="round"/><path d="M17.5 11l-4 6.5h3l-1 5.5 5-7.5h-3.2z" fill="#ffc400" stroke="#b07a00" stroke-width="0.6" stroke-linejoin="round"/></svg></button>
   <div id="zoom"><button id="zIn" class="p" aria-label="Zoom in">+</button><button id="zOut" class="p" aria-label="Zoom out">−</button></div>
   <button id="ride" class="p">Naik motor</button>
   <div id="swimBox"><button id="bSoak" class="p">Berendam</button><button id="bOut" class="p">Keluar dari air</button></div>
@@ -581,7 +581,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v170</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v171</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1537,7 +1537,7 @@ function buildClub(){const R=mkRoom('club',16,11,0x1b1530,0x2b2238,'Club House')
 /* v96: ikon item */
 const ITEM_ICONS=[[/ultraman/i,'🦸'],[/gundam/i,'🤖'],[/idol/i,'🎤'],[/ninja/i,'🥷'],[/penyihir|jubah awan/i,'🧙'],[/pelaut/i,'⚓'],[/seragam/i,'🎒'],[/yukata|kimono|haori|samurai|bela diri/i,'👘'],[/maid|pelayan/i,'🍰'],[/panda/i,'🐼'],[/kelinci/i,'🐰'],[/kucing/i,'🐱'],[/astronot/i,'🧑‍🚀'],[/detektif/i,'🕵️'],[/pahlawan/i,'🦸'],[/armor|pendekar|petualang/i,'⚔️'],[/hijab/i,'🧕'],[/topi/i,'🧢'],[/kacamata/i,'👓'],[/jam tangan/i,'⌚'],[/anting/i,'💎'],[/bando|pita/i,'🎀'],[/celana pendek/i,'🩳'],[/rok/i,'👗'],[/celana|jeans/i,'👖'],[/blus|blouse/i,'👚'],[/kemeja|batik|polo/i,'👔'],[/jaket|hoodie|sweater|kardigan/i,'🧥'],[/kaos/i,'👕']];
 function itemIcon(f){const n=f.n||'';for(const [re,ic] of ITEM_ICONS)if(re.test(n))return ic;const d={atas:'👕',bawah:'👖',kepala:'🧢',aks:'✨',jepang:'🎎'};return d[f.c]||'🛍️'}
-function itemRing(f,el){const st=f.set||{};const col=st.shirt||st.pants||st.cap||st.hijab||st.ear||st.watch||'#cfd5de';let bg='radial-gradient(circle,#fff 0 58%,'+col+' 61%)';if(st.batik)bg='radial-gradient(circle,#fff 0 58%,transparent 61%),repeating-linear-gradient(45deg,#6b3a1a 0 3px,#d9b48a 3px 7px)';el.style.background=bg;el.textContent=itemIcon(f)}
+function itemRing(f,el){const st=f.set||{};const col=st.shirt||st.pants||st.cap||st.hijab||st.ear||st.watch||'#cfd5de';let bg='radial-gradient(circle,#fff 0 58%,'+col+' 61%)';if(st.batik)bg='radial-gradient(circle,#fff 0 58%,transparent 61%),repeating-linear-gradient(45deg,#6b3a1a 0 3px,#d9b48a 3px 7px)';const lg=window.costLogo&&window.costLogo(f);if(lg){el.style.background='url("data:image/svg+xml,'+lg+'") center/cover no-repeat';el.textContent=''}else{el.style.background=bg;el.textContent=itemIcon(f)}}
 function optIcon(f,b){const i=document.createElement('i');itemRing(f,i);b.classList.add('wi');b.prepend(i);return b}
 function openShopList(cat,wardrobe){busy=true;menuOpen='shop';sfxTick();$('#mTitle').textContent=wardrobe?'Lemari baju':'Mal Fashion · '+CATN[cat];$('#mSub').textContent=wardrobe?'Pakai baju yang sudah kamu beli, gratis.':'Barang yang sudah kamu beli bisa dipakai lagi gratis, juga dari lemari di rumah.';const el=$('#mOpts');el.innerHTML='';
  for(const f of FASH){if(cat&&f.c!==cat)continue;const own=S.owned.includes(f.n);if(wardrobe&&!own)continue;
@@ -2683,7 +2683,7 @@ $('#scQuit').onclick=()=>{if(!SC.on||SC.end)return;confirmBox('Menyerah?','Perta
 /* ---------- cermin fashion ---------- */
 const MIR={cat:'atas',ward:false,sel:null,view:0};const VIEWS=[['front','Depan'],['side','Samping'],['back','Belakang'],['sideR','Samping']];
 function openShop(cat,ward){openMirror(cat||'atas',!!ward)}
-function openMirror(cat,ward,cats){busy=true;MIR.cat=cat;MIR.ward=ward;MIR.view=0;MIR.cats=cats||(ward?Object.keys(CATN):['atas','bawah','kepala','aks']);const L=FASH.filter(f=>f.c===cat&&(!ward||S.owned.includes(f.n)));MIR.sel=null;
+function openMirror(cat,ward,cats){busy=true;MIR.cat=cat;MIR.ward=ward;MIR.view=0;MIR.cats=cats||(ward?['jepang'].concat(Object.keys(CATN).filter(k=>k!=='jepang')):['atas','bawah','kepala','aks']);if(ward&&!cats)MIR.cat=FASH.some(f=>f.c==='jepang'&&S.owned.includes(f.n))?'jepang':(cat==='jepang'?'atas':cat);const L=FASH.filter(f=>f.c===cat&&(!ward||S.owned.includes(f.n)));MIR.sel=null;
  $('#mirT').textContent=ward?'Lemari & cermin':(cat==='jepang'||cat==='aks')?'Toko Jepang':'Ruang pas · Mal Fashion';$('#mirSub').textContent=ward?'Coba baju yang sudah kamu punya di depan cermin, gratis.':'Pilih baju, lihat dulu di cermin, putar untuk melihat dari samping dan belakang. Beli kalau cocok.';
  renderMirror();$('#mirror').classList.add('on');sfxTick();tabsPeek()}
 function mirLook(){const o=S.outfit;S.outfit=Object.assign({},o,MIR.sel?MIR.sel.set:{});const l=playerLook();S.outfit=o;return l}
@@ -5056,11 +5056,16 @@ ANIM.push(dt=>{try{
 }catch(e){console.error('v167 heli',e)}});
 }catch(e){console.error('v167',e)}
 
-/* ===== v170: tombol Pakaian bulat di atas Mode Normal, tampil juga di dalam ruangan ===== */
+/* ===== v171: tombol Pakaian (ikon kaos kilat, ketuk aman dari cubit/geser), Kostum paling depan, logo Gundam & Ultraman ===== */
 try{(()=>{
 const cb=$('#clothBtn'),gm=$('#gmBtn'),jt=$('#jetBtn');
-cb.onclick=()=>{if(busy)return;try{openMirror('atas',true)}catch(e){console.error('v169 lemari',e)}};
+tapOnce(cb,()=>{if(busy)return;try{openMirror('jepang',true)}catch(e){console.error('v171 lemari',e)}});
 const land=window.matchMedia('(orientation:landscape)');
+const SVG_G='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f58c8"/><stop offset="1" stop-color="#0a1a4a"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#gb)" stroke="#fff" stroke-width="1.5"/><path d="M32 33 L12 9 L22 31 Z" fill="#ffc83a" stroke="#8a5d00" stroke-width="0.8" stroke-linejoin="round"/><path d="M32 33 L52 9 L42 31 Z" fill="#ffc83a" stroke="#8a5d00" stroke-width="0.8" stroke-linejoin="round"/><path d="M19 30q0-11 13-11t13 11v14q0 6-6 8h-14q-6-2-6-8z" fill="#f4f6fa" stroke="#1b2433" stroke-width="1.4" stroke-linejoin="round"/><path d="M27 21q5-3 10 0l-1.5 5h-7z" fill="#2f62d6"/><path d="M22.5 33l7 1.6-.4 3.6-6.4-1.2zM41.5 33l-7 1.6.4 3.6 6.4-1.2z" fill="#35e6ff" stroke="#0a6f86" stroke-width="0.8"/><path d="M25 45h14v5q-1 3-4 3h-6q-3 0-4-3z" fill="#4a5366"/><path d="M28 46v6M32 46v6.5M36 46v6" stroke="#cfd5e2" stroke-width="1"/><rect x="21" y="42" width="4" height="3.5" rx="0.8" fill="#d62839"/><rect x="39" y="42" width="4" height="3.5" rx="0.8" fill="#d62839"/></svg>';
+const SVG_U='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="ub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4a8c"/><stop offset="1" stop-color="#0c1230"/></linearGradient><linearGradient id="us" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9c2d0"/><stop offset=".5" stop-color="#eef1f6"/><stop offset="1" stop-color="#b9c2d0"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#ub)" stroke="#fff" stroke-width="1.5"/><path d="M32 7q-4 7-4 14l4 4 4-4q0-7-4-14z" fill="#d62839" stroke="#7a1420" stroke-width="0.8" stroke-linejoin="round"/><path d="M18 33q0-10 8-14l6 6 6-6q8 4 8 14 0 12-9 17-2 1.2-5 1.2t-5-1.2q-9-5-9-17z" fill="url(#us)" stroke="#2b3248" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 30q1-6 5-9M44 30q-1-6-5-9" fill="none" stroke="#d62839" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="25.5" cy="33" rx="5" ry="3.4" transform="rotate(14 25.5 33)" fill="#fff6b0" stroke="#e59a00" stroke-width="1.2"/><ellipse cx="38.5" cy="33" rx="5" ry="3.4" transform="rotate(-14 38.5 33)" fill="#fff6b0" stroke="#e59a00" stroke-width="1.2"/><path d="M32 36v6M28.5 46.5h7" stroke="#6a7388" stroke-width="1.3" stroke-linecap="round"/><circle cx="32" cy="55.5" r="2.2" fill="#35a4ff" stroke="#fff" stroke-width="0.6"/></svg>';
+const LG_G=encodeURIComponent(SVG_G),LG_U=encodeURIComponent(SVG_U);
+window.costLogo=f=>{const n=(f&&f.n)||'';return /ultraman/i.test(n)?LG_U:/gundam/i.test(n)?LG_G:null};
+
 setInterval(()=>{try{
  const show=started&&!RIDE&&!VIEW&&!SHOW&&!SC.on&&!busy&&!FALL.on&&!riding&&!PLACE&&!SOAK;
  cb.classList.toggle('on',!!show);
