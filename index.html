@@ -489,6 +489,15 @@ body.mapon canvas:not(#bigmap){pointer-events:none}
 body.pinching #heli,body.pinching #zoom,body.pinching #act,body.pinching #ride,body.pinching #jetBtn,body.pinching #gmBtn{opacity:.35;transition:opacity .12s}
 @media (max-height:420px){#heli button{width:62px;height:62px}#zoom{right:calc(var(--sr) + 108px);width:auto}#zoom button{width:50px;height:50px}}
 </style>
+<style id="v169css">
+#clothBtn{position:absolute;display:none;align-items:center;justify-content:center;width:48px;height:48px;border:0;border-radius:50%;padding:0;z-index:3;touch-action:manipulation;right:calc(var(--sr) + 313px);bottom:calc(var(--sb) + 120px);background:linear-gradient(135deg,#b07cff,#6a3fd6);box-shadow:0 2px 8px rgba(0,0,0,.3),inset 0 0 0 2px rgba(255,255,255,.55)}
+#clothBtn.on{display:flex}
+#clothBtn svg{width:28px;height:28px;pointer-events:none}
+#clothBtn:active{transform:translateY(3px)}
+@media (orientation:landscape){body:has(#swimBox.on) #clothBtn{bottom:calc(var(--sb) + 180px)}}
+@media (orientation:portrait){#clothBtn{right:calc(var(--sr) + 10px);bottom:calc(var(--sb) + 290px)}}
+body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
+</style>
 </head>
 <body>
 <div id="splash"><div><span>mempersembahkan</span><b>FEBRYAN GAMES</b></div></div>
@@ -505,7 +514,7 @@ body.pinching #heli,body.pinching #zoom,body.pinching #act,body.pinching #ride,b
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v168</div>
+    <div class="credit">© Febryan Games · v170</div>
   </div>
 </div>
 
@@ -549,6 +558,7 @@ body.pinching #heli,body.pinching #zoom,body.pinching #act,body.pinching #ride,b
   <div id="heli"><button id="hUp" class="p">Naik</button><button id="hDown" class="p">Turun</button></div>
   <button id="jetBtn" class="p" type="button">✈️ Mode Pesawat</button>
   <button id="gmBtn" class="p" type="button"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 14 4 3l2 9z" fill="#ffd54a"/><path d="M17 14 28 3l-2 9z" fill="#ffd54a"/><path d="M8 12q8-6 16 0v10q0 5-8 7-8-2-8-7z" fill="#fff" stroke="#1f2f5c" stroke-width="1.4"/><path d="M10 16h12v4H10z" fill="#1f2f5c"/><path d="M12 17.2h3v1.6h-3zM17 17.2h3v1.6h-3z" fill="#ffe45a"/><path d="M13 24h6" stroke="#1f2f5c" stroke-width="1.4"/><circle cx="16" cy="12.2" r="1.4" fill="#e0392f"/></svg> Mode Giant</button>
+  <button id="clothBtn" class="p" type="button" aria-label="Pakaian"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4 4 8l3 6 3-1.5V28h12V12.5l3 1.5 3-6-7-4q-1.5 3-5 3t-5-3z" fill="#fff" stroke="#4b2a99" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
   <div id="zoom"><button id="zIn" class="p" aria-label="Zoom in">+</button><button id="zOut" class="p" aria-label="Zoom out">−</button></div>
   <button id="ride" class="p">Naik motor</button>
   <div id="swimBox"><button id="bSoak" class="p">Berendam</button><button id="bOut" class="p">Keluar dari air</button></div>
@@ -571,7 +581,7 @@ body.pinching #heli,body.pinching #zoom,body.pinching #act,body.pinching #ride,b
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v168</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v170</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -2345,7 +2355,7 @@ cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return
 const ptrEnd=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=0};cv.addEventListener('pointerup',ptrEnd);cv.addEventListener('pointercancel',ptrEnd);
 cv.addEventListener('wheel',e=>{zoomT=clamp(zoomT*(1+e.deltaY*0.0012),ZMIN,ZMAX)},{passive:true});
 /* v107: saat cubit, tombol kanan terkunci; jari kedua yang mendarat di tombol ikut jadi cubit, bukan menekan tombol */
-{const GUARD='#heli,#zoom,#act,#ride,#jetBtn,#gmBtn',upd=()=>document.body.classList.toggle('pinching',ptrs.size>=2);
+{const GUARD='#heli,#zoom,#act,#ride,#jetBtn,#gmBtn,#clothBtn',upd=()=>document.body.classList.toggle('pinching',ptrs.size>=2);
  window.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const t=e.target&&e.target.closest?e.target.closest(GUARD):null;
   if(!t||ptrs.size<1||ptrs.has(e.pointerId))return;
   e.preventDefault();e.stopImmediatePropagation();
@@ -5045,6 +5055,18 @@ ANIM.push(dt=>{try{
  if(room){for(const h of H){h.b1.visible=h.b2.visible=false;h.m.visible=false}for(const v of gzH.value)v.w=0}
 }catch(e){console.error('v167 heli',e)}});
 }catch(e){console.error('v167',e)}
+
+/* ===== v170: tombol Pakaian bulat di atas Mode Normal, tampil juga di dalam ruangan ===== */
+try{(()=>{
+const cb=$('#clothBtn'),gm=$('#gmBtn'),jt=$('#jetBtn');
+cb.onclick=()=>{if(busy)return;try{openMirror('atas',true)}catch(e){console.error('v169 lemari',e)}};
+const land=window.matchMedia('(orientation:landscape)');
+setInterval(()=>{try{
+ const show=started&&!RIDE&&!VIEW&&!SHOW&&!SC.on&&!busy&&!FALL.on&&!riding&&!PLACE&&!SOAK;
+ cb.classList.toggle('on',!!show);
+ if(land.matches){const ref=gm.classList.contains('on')?gm:(jt.classList.contains('on')?jt:null),w=ref?ref.offsetWidth:150;cb.style.right='calc(var(--sr) + '+(262+(w-48)/2)+'px)'}else cb.style.right=''
+}catch(e){}},200);
+})()}catch(e){console.error('v169',e)}
 
 /* ===== v129: indikator jam HP + baterai (kapsul gelap di sebelah uang) ===== */
 try{
