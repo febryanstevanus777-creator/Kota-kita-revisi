@@ -514,7 +514,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v174</div>
+    <div class="credit">© Febryan Games · v175</div>
   </div>
 </div>
 
@@ -581,7 +581,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v174</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v175</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1498,7 +1498,7 @@ const ACTS={
  rumah:[{l:'Tidur malam',sub:'Sampai jam 06.00 · Energi penuh',when:()=>S.t>=1140||S.t<300,whenMsg:'Belum malam. Tidur malam bisa mulai jam 19.00. Coba tidur siang.',run:sleepNight},
   {l:'Tidur siang',t:120,eff:{energi:28}},{l:'Mandi',t:30,eff:{bersih:100,senang:4},ev:'mandi'},
   {l:'Masak & makan',t:45,eff:{kenyang:50,senang:6},ev:['masak','makan'],need:()=>S.bahan>0,needMsg:'Bahan masak habis. Beli dulu di Pasar Pagi.',pre:()=>S.bahan--,extra:()=>'Bahan: '+S.bahan},
-  {l:'Nonton TV',t:60,eff:{senang:12,energi:4}}],
+  {l:'Nonton TV',sub:'Berita live, petualangan, mini game',run:()=>openTV()}],
  warung:[{l:'Nasi goreng',cost:15000,t:25,eff:{kenyang:45,senang:4},ev:'makan'},{l:'Nasi uduk + teh',cost:12000,t:20,eff:{kenyang:38,energi:5},ev:'makan'},
   {l:'Gorengan 3 biji',cost:5000,t:10,eff:{kenyang:12,senang:3}},{l:'Es teh manis',cost:4000,t:10,eff:{senang:6,energi:4}}],
  warkop:[{l:'Kopi tubruk',cost:5000,t:15,eff:{energi:16}},{l:'Mi rebus telur',cost:10000,t:20,eff:{kenyang:32},ev:'makan'},{l:'Nongkrong & main catur',cost:8000,t:60,eff:{senang:20,energi:-3},ev:'nongkrong'}],
@@ -2573,7 +2573,7 @@ function perfCheck(dt){if(!started||LQ||busy||window.KK_NOPERF)return;perfAcc+=d
 
 /* ---------------- loop ---------------- */
 let copNear=99,last=performance.now(),orbit=0,hudT=0,mapT=0,nearT=0,audT=0;const tagEl=$('#tag');
-function frame(now){requestAnimationFrame(frame);if(FPSL&&now-last<FPSL-4)return;const dt=Math.min(0.05,(now-last)/1000);last=now;
+function frame(now){requestAnimationFrame(frame);if(window.TVON)return;if(FPSL&&now-last<FPSL-4)return;const dt=Math.min(0.05,(now-last)/1000);last=now;
  if(SC.on){updSoccer(dt);return}
  if(started){
   if(!busy){passTime(dt*MPS,false);if(RIDE)updRide(dt);else if(!VIEW)movePlayer(dt);if(needFaint)faint();if(autosave){autosave=false;save()}}
@@ -5521,6 +5521,7 @@ ANIM.push(dt=>{
 }
 }
 </script>
+<script src="tv.js"></script>
 <script>if('serviceWorker' in navigator){let reloaded=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded||!had)return;reloaded=true;try{if(typeof save==='function')save()}catch(e){}location.reload()});addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{r.update();setInterval(()=>r.update(),30*60*1000)}).catch(()=>{}))}</script>
 <script>(function(){var tl=document.getElementById('tl'),tg=document.getElementById('tlTg');if(!tl||!tg)return;
 function set(m){tl.classList.toggle('min',m);tg.setAttribute('aria-expanded',!m);try{localStorage.setItem('kk-hudmin',m?'1':'0')}catch(e){}}
