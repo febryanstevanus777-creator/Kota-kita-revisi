@@ -514,7 +514,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v184</div>
+    <div class="credit">© Febryan Games · v186</div>
   </div>
 </div>
 
@@ -582,7 +582,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v184</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v186</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1262,7 +1262,7 @@ function drawChar(o){const c=document.createElement('canvas');c.width=FW*4;c.hei
 const cardGeo=new T.PlaneGeometry(1.78,2.67);cardGeo.translate(0,1.335,0);
 const blobGeo=new T.CircleGeometry(0.62,18).rotateX(-Math.PI/2),blobMat=new T.MeshBasicMaterial({color:0x1b1530,transparent:true,opacity:0.28,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});blobMat.userData.outlineParameters=NOL;
 const sprites=[];
-/* ===== v184: NPC & pemain 3D chibi blok (mirip Roblox, tampilan karakter tetap) ===== */
+/* ===== v186: NPC & pemain 3D chibi blok (mirip Roblox, tampilan karakter tetap) ===== */
 const P3=(()=>{
 const S0=0.66;
 const CC={},C=h=>CC[h]||(CC[h]=new T.Color(h)),GC={};
@@ -5913,10 +5913,13 @@ window.__pukul=PU;
 /* ===== v173/v177: Mode Bersih + kamera orang pertama (jalan, kendaraan, wahana, pesawat Gundam, giant) + tombol Keluar ===== */
 try{(()=>{
 const st=document.createElement('style');
-st.textContent='body.clean #hud>*:not(#joy):not(#joyZone){visibility:hidden!important;pointer-events:none!important}body.clean #toasts,body.clean #tag{display:none!important}'
+st.textContent='body.clean #hud>*:not(#joy):not(#joyZone){visibility:hidden!important;pointer-events:none!important}body.clean #toasts,body.clean #tag{display:none!important}body.clean #hud>#heli.on:not(#joy):not(#joyZone),body.clean #hud>#heli.on:not(#joy):not(#joyZone) button{visibility:visible!important;pointer-events:auto!important}'
 +'#cleanX,#exitB,#fpBtn,#cleanBtn,#fsBtn{touch-action:none;-webkit-user-select:none;user-select:none}'
-+'#cleanX{position:fixed;top:calc(var(--st) + 8px);right:calc(var(--sr) + 8px);width:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid rgba(255,90,90,.9);background:rgba(220,30,30,.28);color:#ff6666;font:700 15px/1 sans-serif;opacity:.6;z-index:60;display:none}body.clean #cleanX{display:block}#cleanX:active{opacity:1}'
-+'body.clean #exitB{left:auto!important;top:calc(var(--st) + 8px)!important;right:calc(var(--sr) + 50px);width:34px!important;max-width:34px!important;height:34px;min-width:0!important;padding:0!important;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);background:rgba(0,0,0,.22);color:#fff;box-shadow:none;opacity:.6;font-size:15px;line-height:1;z-index:60}body.clean #exitB:active{opacity:1}';
++'#fpBtn,#cleanBtn{background:rgba(20,22,32,.38)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 2px 10px rgba(0,0,0,.25)!important;text-shadow:0 1px 2px rgba(0,0,0,.4);border-radius:14px!important;font-size:13px!important;padding:0 12px!important;height:34px;display:none}#fpBtn b{color:#7fe3d6!important}body.clean #fpBtn,body.clean #cleanBtn{display:none!important}'
++'#exitB{background:#d62020!important;color:#fff!important;border:2px solid #fff!important;border-radius:20px!important;box-shadow:0 2px 8px rgba(0,0,0,.35)!important;font-size:13px!important;height:36px;padding:0 14px!important;text-shadow:none}#exitB:active{filter:brightness(.85)}'
++'#cleanX{position:fixed;z-index:60;right:10px;top:70px;height:36px;padding:0 14px;border-radius:20px;border:2px solid #fff;background:#1f6fe0;color:#fff;font:800 13px/1 sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35);display:none}body.clean #cleanX{display:block}#cleanX:active{filter:brightness(.85)}'
++'body.clean #hud>#ride.on:not(#joy):not(#joyZone),body.clean #hud>#punchBtn.on:not(#joy):not(#joyZone){visibility:visible!important;pointer-events:auto!important}'
++'body.clean #ride,body.clean #punchBtn,body.clean #hUp,body.clean #hDown{background:rgba(20,22,32,.38)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:0 2px 10px rgba(0,0,0,.25)!important;text-shadow:0 1px 2px rgba(0,0,0,.4)}';
 document.head.appendChild(st);
 const css='position:fixed;z-index:3;display:none;min-width:44px;padding:8px 12px;font-weight:800;font-size:14px;white-space:nowrap;';
 const hud=document.getElementById('hud');
@@ -5931,18 +5934,22 @@ const mkb=(id,fn,par)=>{const b=document.createElement('button');b.id=id;b.type=
 let fpPref=false;try{fpPref=localStorage.getItem('kk-fp')==='1'}catch(e){}
 const fpB=mkb('fpBtn',()=>setFP(!FPV.on)),clB=mkb('cleanBtn',()=>setClean(true)),exB=mkb('exitB',()=>{if(!started)return;confirmBox('Keluar dari game?','Progresmu disimpan otomatis. Kamu bisa lanjut lagi kapan saja.','Ya, keluar',exitGame)},document.body);
 clB.textContent='\u{1F9FC} Mode Bersih';
-const updEx=()=>{exB.textContent=document.body.classList.contains('clean')?'\u{1F6AA}':'\u{1F6AA} Keluar'};updEx();
-const X=document.createElement('button');X.id='cleanX';X.type='button';X.textContent='✕';X.setAttribute('aria-label','Keluar dari mode bersih');press(X,()=>setClean(false));document.body.appendChild(X);
-const updFp=()=>{fpB.innerHTML='\u{1F441} Kamera: <b style="color:'+(FPV.on?'#2a9d8f':'#444')+'">'+(FPV.on?'Orang Pertama':'Orang Ketiga')+'</b>'};
+const updEx=()=>{exB.textContent='\u{1F6AA} Exit'};updEx();
+const X=document.createElement('button');X.id='cleanX';X.type='button';X.textContent='✕ Kembali ke mode game';X.setAttribute('aria-label','Kembali ke mode game');press(X,()=>setClean(false));document.body.appendChild(X);
+const updFp=()=>{fpB.innerHTML='\u{1F441} <b>'+(FPV.on?'Orang Pertama':'Orang Ketiga')+'</b>'};
 function setFP(on,quiet){FPV.on=!!on;FPV.pit=0;FPV.ry=0;try{localStorage.setItem('kk-fp',on?'1':'0')}catch(e){}updFp();if(!quiet)toast(on?'Kamera orang pertama. Geser layar untuk melihat sekitar.':'Kamera orang ketiga.')}
-function setClean(on){document.body.classList.toggle('clean',!!on);updEx();if(on){try{closePanels()}catch(e){}try{if(menuOpen)closeMenu()}catch(e){}
+function setClean(on){document.body.classList.toggle('clean',!!on);updEx();setTimeout(place,50);if(on){try{closePanels()}catch(e){}try{if(menuOpen)closeMenu()}catch(e){}
   try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}}
 window.KKview={setFP,setClean,FPV,get yaw(){return camYaw},set yaw(v){camYaw=v},get pitch(){return camPitch},set pitch(v){camPitch=v}};
 setFP(fpPref,true);
 const fs=document.getElementById('fsBtn');
 if(fs&&fs.onclick){const h=fs.onclick;fs.onclick=null;press(fs,()=>h.call(fs))}
-const place=()=>{try{const on=!!fs&&fs.style.display!=='none';fpB.style.display=clB.style.display=exB.style.display=on?'':'none';if(!on)return;const r=fs.getBoundingClientRect();fpB.style.left=clB.style.left=exB.style.left=Math.round(r.left)+'px';fpB.style.top=Math.round(r.bottom+6)+'px';clB.style.top=Math.round(fpB.getBoundingClientRect().bottom+6)+'px';exB.style.top=Math.round(clB.getBoundingClientRect().bottom+6)+'px'}catch(e){}};
-setInterval(place,500);addEventListener('resize',place);
+const place=()=>{try{const on=!!fs&&fs.style.display!=='none',cl=document.body.classList.contains('clean');fpB.style.display=clB.style.display=on&&!cl?'flex':'none';exB.style.display=on||cl?'flex':'none';if(!on&&!cl)return;
+ if(on){const r=fs.getBoundingClientRect();fpB.style.left=Math.round(r.left)+'px';fpB.style.top=clB.style.top=Math.round(r.bottom+6)+'px';fpB.style.alignItems=clB.style.alignItems=exB.style.alignItems='center';clB.style.left=Math.round(fpB.getBoundingClientRect().right+6)+'px'}
+ const mi=document.getElementById('mini'),m=mi?mi.getBoundingClientRect():null,ok=m&&m.width>0,rt=Math.round(ok?innerWidth-m.right:10),tp=ok?m.top:70;
+ exB.style.left='auto';exB.style.right=rt+'px';X.style.right=rt+'px';
+ if(cl){X.style.top=Math.round(tp)+'px';exB.style.top=Math.round(tp+44)+'px'}else exB.style.top=Math.round(ok?m.bottom+8:tp+8)+'px'}catch(e){}};
+setInterval(place,500);setTimeout(place,300);addEventListener('resize',place);
 /* kamera mata: jalan kaki, ruangan, kendaraan, wahana, pesawat Gundam, giant */
 const E=new T.Vector3(),LKp=new T.Vector3();let warned=false,ap=0;
 ANIM.push(dt=>{
@@ -5951,11 +5958,11 @@ ANIM.push(dt=>{
  if(SHOW||VIEW||SC.on)return;
  if(riding&&drive&&drive.kind==='heli'&&!drive.jet){if(!warned){warned=true;toast('Helikopter tetap memakai kamera orang ketiga.')}return}
  warned=false;FPV.was=true;
- const fov=innerWidth<innerHeight?82:70;if(cam.fov!==fov||cam.near!==0.2){cam.fov=fov;cam.near=0.2;cam.updateProjectionMatrix()}
+ const jf=!!(riding&&drive&&drive.jet),fov=jf?(innerWidth<innerHeight?60:50):(innerWidth<innerHeight?82:70);if(cam.fov!==fov||cam.near!==0.2){cam.fov=fov;cam.near=0.2;cam.updateProjectionMatrix()}
  const o=P.obj;let apT=0;
  if(RIDE){const yy=(o.userData.yaw||0)+FPV.ry;E.set(o.position.x,o.position.y+(RIDE.type==='bumper'?0.85:RIDE.type==='wheel'?1.4:RIDE.type==='carousel'?1.7:RIDE.type==='coaster'?1.9:1.15),o.position.z+(RIDE.type==='wheel'?1.2:0));if(RIDE.type==='coaster'){E.x+=Math.sin(yy)*0.5;E.z+=Math.cos(yy)*0.5}camYaw=yy;RIDE.ly=yy}
  else if(riding&&drive){const m=drive.mesh;
-  if(drive.jet){const t=(m.userData&&m.userData.tilt)||m;m.updateMatrixWorld(true);E.set(0,1.45,1.0);t.localToWorld(E);apT=-(t.rotation.x||0)}
+  if(drive.jet){const t=(m.userData&&m.userData.tilt)||m;m.updateMatrixWorld(true);E.set(0,1.95,1.9);t.localToWorld(E);apT=-(t.rotation.x||0)}
   else if(!vxEye(m,E)){const V=VT[drive.kind];E.set(P.pos.x-Math.sin(P.yaw)*(V.back||0),m.position.y+(V.seat||0.6)+1.0,P.pos.z-Math.cos(P.yaw)*(V.back||0))}
   if(performance.now()-lastDrag>700&&playerSpeed>0.5&&!(keys.KeyS||keys.ArrowDown)&&joy.y<0.35)camYaw=angLerp(camYaw,P.yaw,Math.min(1,dt*3))}
  else{const g=o.userData.g3;
