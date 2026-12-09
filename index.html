@@ -514,7 +514,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v189</div>
+    <div class="credit">© Febryan Games · v190</div>
   </div>
 </div>
 
@@ -582,7 +582,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v189</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v190</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -5779,11 +5779,11 @@ function txt(x,y,z,s,cls){try{const v=PV.set(x,y,z).project(cam);if(v.z>=1)retur
 /* suara: semua nada bersih (tanpa noise) */
 function tone(f0,f1,dur,vol,type){try{if(!AU||!AU.on||!AU.ctx)return;const c=AU.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*0.7);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(AU.sfx);o.start(t);o.stop(t+dur+0.03)}catch(e){}}
 /* v189: suara pukulan, kena pukul, dan teriakan warga dari file rekaman (cadangan: suara sintetis lama) */
-const SFXN=['pukul-1','pukul-2','pukul-3','kena-1','kena-2','kena-3','pria-1','pria-2','pria-3','wanita-1','wanita-2','wanita-3','kesal-pria-1','kesal-pria-2','kesal-pria-3'],SFXB={};let sfxLd=0;
+const SFXN=['pukul-1','pukul-2','pukul-3','kena-1','kena-2','kena-3','pria-1','pria-2','pria-3','wanita-1','wanita-2','wanita-3','kesal-pria-1','kesal-pria-2','kesal-pria-3','kesal-pria-4','kesal-pria-5','kesal-pria-6','kesal-pria-7','kesal-wanita-1','kesal-wanita-2','pria-4','wanita-4'],SFXB={};let sfxLd=0;
 function sfxLoad(){if(sfxLd||!AU||!AU.ctx)return;sfxLd=1;for(const n of SFXN)fetch(n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>{const p=AU.ctx.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no)})).then(b=>{SFXB[n]=b}).catch(()=>{})}
 {const _t=setInterval(()=>{sfxLoad();if(sfxLd)clearInterval(_t)},2000)}
-function sfxPlay(pre,vol,rate){try{if(!AU||!AU.on||!AU.ctx)return false;const L=[];for(let i=1;i<=3;i++)if(SFXB[pre+'-'+i])L.push(pre+'-'+i);if(!L.length)return false;const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=SFXB[L[Math.floor(Math.random()*L.length)]];s.playbackRate.value=rate||1;g.gain.value=vol;s.connect(g);g.connect(AU.sfx);s.start();return true}catch(e){return false}}
-function sfxVoice(fem,kind,dist){const v=clamp(1-(dist||0)/30,0.25,1);if(fem)return sfxPlay('wanita',0.9*v,rnd(0.96,1.05));if(kind!=='tolong'&&Math.random()<0.4&&sfxPlay('kesal-pria',0.9*v,1))return true;return sfxPlay('pria',0.9*v,rnd(0.96,1.05))}
+function sfxPlay(pre,vol,rate){try{if(!AU||!AU.on||!AU.ctx)return false;const L=[];for(let i=1;i<=8;i++)if(SFXB[pre+'-'+i])L.push(pre+'-'+i);if(!L.length)return false;const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=SFXB[L[Math.floor(Math.random()*L.length)]];s.playbackRate.value=rate||1;g.gain.value=vol;s.connect(g);g.connect(AU.sfx);s.start();return true}catch(e){return false}}
+function sfxVoice(fem,kind,dist){const v=clamp(1-(dist||0)/30,0.25,1);if(fem){if(kind!=='tolong'&&Math.random()<0.4&&sfxPlay('kesal-wanita',0.9*v,1))return true;return sfxPlay('wanita',0.9*v,rnd(0.96,1.05))}if(kind!=='tolong'&&Math.random()<0.4&&sfxPlay('kesal-pria',0.9*v,1))return true;return sfxPlay('pria',0.9*v,rnd(0.96,1.05))}
 const snd=(heavy,ko)=>{if(SFXB['kena-1']||SFXB['kena-2']||SFXB['kena-3']){setTimeout(()=>sfxPlay('kena',heavy?1:0.8,rnd(0.94,1.06)),60);if(ko)tone(520,780,0.14,0.05,'triangle');return}tone(heavy?430:540,heavy?120:150,0.1,heavy?0.36:0.28,'triangle');tone(heavy?170:210,heavy?46:60,heavy?0.22:0.15,heavy?0.32:0.24);tone(1100,350,0.035,0.09,'square');nz(0.05,heavy?0.2:0.14,'bandpass',heavy?700:950);if(ko)tone(520,780,0.14,0.05,'triangle')};
 const sndSwing=kick=>{if(!sfxPlay('pukul',kick?0.7:0.55,rnd(0.95,1.08)))tone(kick?420:520,kick?200:260,0.1,0.05)};
 const sndBoom=()=>{tone(100,28,0.7,0.42);tone(260,70,0.35,0.2,'triangle');nz(0.4,0.28,'lowpass',800)};
