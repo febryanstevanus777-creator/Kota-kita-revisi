@@ -514,7 +514,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v180</div>
+    <div class="credit">© Febryan Games · v181</div>
   </div>
 </div>
 
@@ -582,7 +582,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v180</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v181</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -822,6 +822,81 @@ function bld(o){const base=0.33,fz=o.z+o.d/2,par=o.p||scene,rec=o.rec,K=m=>{if(r
  const ab={x0:o.x-o.w/2,x1:o.x+o.w/2,z0:o.z-o.d/2,z1:o.z+o.d/2,h:base+o.h+(o.flat?0.5:(o.roofH||Math.min(o.w,o.d)*0.3)),flat:!!o.flat};AABB.push(ab);if(rec)rec.ab=ab;
  return [o.x,fz+2.2]}
 
+/* ===== v181: Mal Fashion bergaya pusat belanja Jepang; billboard & poster anime berganti setiap hari ===== */
+function mallStyle181(d){
+ const R=s=>{let a=s>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}};
+ const dk=()=>{const n=new Date();return n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate()};
+ const HAIR=['#ff8fc8','#3f6fe0','#ffd24a','#7a4bd6','#2a2236','#ff7a1a','#35c9a6','#e8e8ff','#e0507a'],IRIS=['#7a4bd6','#3b7be0','#2f9e6a','#e0507a','#e0a020','#d92b2b'];
+ const BGS=[['#7a4bd6','#3b7be0'],['#8fd0ff','#ffd9e6'],['#ff5c2b','#ffd24a'],['#2b1b5e','#e0507a'],['#35c9a6','#3b7be0'],['#ffe27a','#ff8fb1'],['#1a2a6c','#b21f1f'],['#a1ffce','#faffd1']];
+ const TIT=['MAGIC STAR','BLUE ROSE','SAKURA DAYS','NEO HERO','STAR KNIGHT','MOON ANGEL','DRAGON ACE','IDOL SPARK','CYBER GIRL','SKY ACADEMY','LOVE PRISM','NINJA RUSH'];
+ const HN=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+ const pk=(r,a)=>a[Math.floor(r()*a.length)];
+ const fp=(x,s,c)=>{x.fillStyle=c;x.fill(new Path2D(s))};
+ const el=(x,cx,cy,rx,ry,c,rot)=>{x.fillStyle=c;x.beginPath();x.ellipse(cx,cy,rx,ry,rot||0,0,6.2832);x.fill()};
+ const star=(x,cx,cy,r,c)=>fp(x,'M'+cx+' '+(cy-r)+'L'+(cx+r*.3)+' '+(cy-r*.3)+'L'+(cx+r)+' '+cy+'L'+(cx+r*.3)+' '+(cy+r*.3)+'L'+cx+' '+(cy+r)+'L'+(cx-r*.3)+' '+(cy+r*.3)+'L'+(cx-r)+' '+cy+'L'+(cx-r*.3)+' '+(cy-r*.3)+'Z',c);
+ const eye=(x,px,ir)=>{x.save();x.translate(px,1);el(x,0,0,3.8,4.8,'#fff');el(x,0,.4,2.9,4,ir);el(x,0,.6,1.4,2.2,'#2a1a2a');el(x,-1.1,-1.6,1.1,1.1,'#fff');el(x,1,1.8,.5,.5,'#fff');x.strokeStyle='#2a1a2a';x.lineWidth=1.2;x.lineCap='round';x.stroke(new Path2D('M-4 -3.2Q0 -6 4 -3.2'));x.restore()};
+ const head=(x,o)=>{
+  if(o.tails){el(x,-15,12,5,15,o.hair,0.21);el(x,15,12,5,15,o.hair,-0.21)}
+  if(o.long)fp(x,'M-13 -4Q-15 24 -11 34H11Q15 24 13 -4Z',o.hair);
+  el(x,0,-2,13.5,14.5,o.hair);el(x,0,3,10,11.5,'#ffe3d3');eye(x,-4.6,o.iris);eye(x,4.6,o.iris);
+  x.globalAlpha=.55;el(x,-7.4,6.4,2.2,1.2,'#ff8fa3');el(x,7.4,6.4,2.2,1.2,'#ff8fa3');x.globalAlpha=1;
+  x.strokeStyle='#c0556a';x.lineWidth=.9;x.stroke(new Path2D('M-2 8.4Q0 10 2 8.4'));
+  fp(x,'M-10.5 3Q-12 -10 0 -13Q12 -10 10.5 3Q9 -5 4 -8Q0 -4 -4 -8Q-9 -5 -10.5 3Z',o.hair);
+  if(o.spiky)fp(x,'M-12 -4L-10 -17L-5 -9L-1 -20L3 -9L8 -18L10 -8L14 -14L12 -2Z',o.hair);
+  if(o.bow){fp(x,'M-3 -14L-12 -19L-12 -9ZM3 -14L12 -19L12 -9Z',o.bow);el(x,0,-14,2,2,o.bow)}
+  if(o.band){x.fillStyle=o.band;x.fillRect(-11,-7,22,3)}};
+ const BODY={
+  magic:x=>{fp(x,'M-3 12H3V16H-3Z','#ffe3d3');fp(x,'M-9 13H9L17 46H-17Z','#ff5c8a');fp(x,'M-9 13Q0 22 9 13L12 18Q0 28-12 18Z','#fff');star(x,0,25,4,'#ffd24a')},
+  sailor:x=>{fp(x,'M-3 12H3V16H-3Z','#ffe3d3');fp(x,'M-9 13H9L18 46H-18Z','#fff');fp(x,'M-9 13L0 24L9 13L14 15L0 32L-14 15Z','#2b3a8c');fp(x,'M0 24L-3 29L0 37L3 29Z','#d92b2b')},
+  hero:x=>{fp(x,'M-3 12H3V16H-3Z','#ffe3d3');fp(x,'M-10 13H10L19 46H-19Z','#d92b2b');fp(x,'M-3 14H3V46H-3Z','#fff');fp(x,'M-10 13Q0 20 10 13L10 19Q0 25-10 19Z','#ffd24a')}};
+ const chara=(x,r,cx,cy,s)=>{const kind=pk(r,['magic','sailor','hero','magic','sailor']),o={hair:pk(r,HAIR),iris:pk(r,IRIS)};
+  if(kind==='hero'){o.spiky=1;o.band=r()<.5?'#fff':'#d92b2b'}else{if(r()<.5)o.tails=1;else o.long=1;if(r()<.6)o.bow=pk(r,['#ffd24a','#d92b2b','#fff'])}
+  x.save();x.translate(cx,cy);x.scale(s,s);head(x,o);BODY[kind](x);x.restore()};
+ const bgfill=(x,w,h,r)=>{const b=pk(r,BGS),g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,b[0]);g.addColorStop(1,b[1]);x.fillStyle=g;x.fillRect(0,0,w,h);for(let i=0;i<16;i++)star(x,r()*w,r()*h*.85,w*(.008+r()*.02),i%2?'#fff':'#ffe27a')};
+ const poster=(c,r)=>{const x=c.getContext('2d'),w=c.width,h=c.height;bgfill(x,w,h,r);chara(x,r,w/2,h*.36,w/42);
+  x.fillStyle='rgba(255,255,255,.94)';x.fillRect(0,h*.9,w,h*.1);x.fillStyle='#d92b2b';x.font='800 '+Math.round(h*.05)+'px sans-serif';x.textAlign='center';x.fillText(pk(r,TIT),w/2,h*.965);
+  x.strokeStyle='#fff';x.lineWidth=8;x.strokeRect(4,4,w-8,h-8)};
+ const led=(c,r)=>{const x=c.getContext('2d'),w=c.width,h=c.height;bgfill(x,w,h,r);chara(x,r,w*.2,h*.42,h/46);chara(x,r,w*.8,h*.42,h/46);
+  x.fillStyle='rgba(0,0,0,.45)';x.fillRect(w*.34,h*.18,w*.32,h*.64);x.fillStyle='#fff';x.textAlign='center';x.font='800 '+Math.round(h*.16)+'px sans-serif';x.fillText('NEW',w/2,h*.4);x.fillStyle='#ffe27a';x.font='800 '+Math.round(h*.13)+'px sans-serif';x.fillText(pk(r,['ANIME','SEASON','MOVIE','FIGURE']),w/2,h*.62);x.fillStyle='#fff';x.font='700 '+Math.round(h*.08)+'px sans-serif';x.fillText(pk(r,TIT),w/2,h*.76);
+  x.strokeStyle='#fff';x.lineWidth=6;x.strokeRect(3,3,w-6,h-6)};
+ const bill=(c,r)=>{const x=c.getContext('2d'),w=c.width,h=c.height,n=new Date(),pct=10+Math.floor(r()*8)*5,g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#e83a3a');g.addColorStop(1,'#a81818');x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.fillStyle='#ffe27a';for(let i=0;i<30;i++){x.beginPath();x.arc(24+i*33,16,4,0,6.28);x.fill()}
+  [w-260,w-136].forEach(px=>{x.save();x.beginPath();x.rect(px,34,116,172);x.clip();bgfill(x,w,h,r);chara(x,r,px+58,92,3.6);x.restore();x.strokeStyle='#fff';x.lineWidth=4;x.strokeRect(px,34,116,172)});
+  x.fillStyle='#fff';x.textAlign='left';x.font='800 84px sans-serif';x.fillText('FASHION',34,106);x.fillRect(34,124,640,66);x.fillStyle='#d92b2b';x.font='800 44px sans-serif';x.fillText('HARI INI · DISKON '+pct+'%',46,172);
+  x.fillStyle='#1a1a1a';x.fillRect(0,h-46,w,46);x.fillStyle='#ffe27a';x.font='700 28px sans-serif';x.fillText(HN[n.getDay()]+', '+n.getDate()+' '+MN[n.getMonth()]+' '+n.getFullYear()+'  ·  PROMO BARU SETIAP HARI',20,h-14);
+  x.strokeStyle='#fff';x.lineWidth=8;x.strokeRect(4,4,w-8,h-8)};
+ const vsign=(c,r)=>{const x=c.getContext('2d'),w=c.width,h=c.height,t=Math.floor(r()*4),bg=['#1a1a1a','#ffffff','#ffd24a','#3b2a8a'][t],bar=['#fff','#d92b2b','#7a1b1b','#ffe27a'][t],cap=pk(r,['#d92b2b','#ff5ca8','#3fc1c9','#ffb02e']);
+  x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=cap;x.fillRect(0,0,w,54);x.fillStyle='#fff';x.fillRect(w*.25,16,w*.5,22);
+  for(let y=76;y<h-60;y+=34){x.fillStyle=(t===1&&r()<.4)?'#1a1a1a':bar;const bw=w*(.28+r()*.3);x.fillRect((w-bw)/2,y,bw,20)}
+  x.fillStyle=cap;x.beginPath();x.arc(w/2,h-30,16,0,6.28);x.fill();x.strokeStyle='#fff';x.lineWidth=6;x.strokeRect(3,3,w-6,h-6)};
+ const shop=(c,r)=>{const x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#2a2f3a';x.fillRect(0,0,w,h);x.fillStyle='#fff4c4';x.fillRect(0,0,w,8);
+  for(let row=0;row<3;row++)for(let i=0;i<18;i++){x.fillStyle=pk(r,['#ff6b9a','#5ec8ff','#ffd24a','#7ad65c','#b07cff','#fff']);const bw=12+r()*12,bh=18+r()*10;x.fillRect(8+i*28,12+row*27+(26-bh),bw,bh)}
+  x.strokeStyle='#fff';x.lineWidth=4;x.strokeRect(2,2,w-4,h-4)};
+ const cur={k:dk()};
+ const base=0.33,fz=d[1]-2.2,cx=d[0],H=13,rt=base+H+0.5,items=[];
+ const add=(w,h,dp,x,y,z,cw,ch,paint,rotX)=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;const t=new T.CanvasTexture(c);t.anisotropy=4;const m=B(w,h,dp,0xffffff,x,y,z,{p:scene,cast:false});m.material=new T.MeshBasicMaterial({map:t});if(rotX)m.rotation.x=rotX;items.push({c,t,paint});return m};
+ // poster besar di fasad
+ [-15.3,15.4].forEach(o=>add(4.4,6.6,0.08,cx+o,base+7.6,fz+0.22,256,384,poster));
+ // papan vertikal
+ [-19,-11.6,11.6,19.3].forEach(o=>add(1.1,8.4,0.5,cx+o,base+6.6,fz+0.4,128,512,vsign));
+ // layar LED di atas papan nama
+ add(9,3.6,0.1,cx,base+11,fz+0.22,512,205,led);
+ // billboard raksasa di atap
+ for(const o of[-10,10])B(0.35,1.8,0.35,0x555a64,cx+o,rt+0.9,fz-2,{p:scene,cast:false});
+ B(26.6,6.6,0.3,0x22252c,cx,rt+4.8,fz-2.05,{p:scene,cast:false});
+ add(26,6,0.2,cx,rt+4.8,fz-1.85,1024,236,bill);
+ // pita neon
+ [[4.66,0xff4fa8],[9.0,0x3fe0e8],[13.0,0xffe27a]].forEach(a=>{const m=B(39.6,0.16,0.12,a[1],cx,base+a[0],fz+0.3,{p:scene,cast:false});m.material=new T.MeshBasicMaterial({color:a[1]})});
+ // kanopi merah dan etalase
+ {const c=document.createElement('canvas');c.width=512;c.height=64;const x=c.getContext('2d');for(let i=0;i<16;i++){x.fillStyle=i%2?'#fff':'#d92b2b';x.fillRect(i*32,0,32,64)}const t=new T.CanvasTexture(c);t.anisotropy=4;
+  const m=B(40.4,0.18,2.4,0xffffff,cx,base+3.25,fz+1.15,{p:scene,cast:false});m.material=new T.MeshBasicMaterial({map:t});m.rotation.x=0.28}
+ [-10.5,10.5].forEach(o=>add(14,2.4,0.08,cx+o,base+1.65,fz+0.2,512,96,shop));
+ const paint=()=>{const k=dk();items.forEach((it,i)=>{it.paint(it.c,R(k*13+i*7919));it.t.needsUpdate=true});cur.k=k};
+ paint();
+ setInterval(()=>{if(dk()!==cur.k)paint()},60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==cur.k)paint()});
+ window.__mal181={repaint:paint,items}}
+
 /* ---------------- dunia ---------------- */
 const PL={},LOTS=[],HOUSES=[],treeList=[];
 function addPlace(key,name,door,fp,col,o){PL[key]=Object.assign({key,name,x:door[0],z:door[1],fp,col},o)}
@@ -960,8 +1035,8 @@ function expand(house){
   const d=bld({x:cx,z:163,w:10,d:6,h:3.6,wall:0xbfe6f0,roof:0x2a9d8f,sign:'KOLAM RENANG',signBg:'#2a9d8f',signW:7});
   addPlace('kolam','Kolam Renang',d,[cx-16,134,cx+16,166],'#4fd1ff',{desc:'Jalan saja masuk ke air untuk berenang.'})}
  // mal fashion
- {const d=bld({x:-30,z:152,w:40,d:14,h:9,floors:2,wall:0xf9c6d6,roof:0xb5838d,flat:true,sideWin:true,sign:'MAL FASHION',signBg:'#e63946',signW:12,signY:6.6});
-  addPlace('mal','Mal Fashion',d,[-50,145,-10,159],'#f9c6d6',{open:[9,22],desc:'Baju, celana, rok, topi, dan hijab.'})}
+ {const d=bld({x:-30,z:152,w:40,d:14,h:13,floors:3,wall:0xf9c6d6,roof:0xb5838d,flat:true,sideWin:true,sign:'MAL FASHION',signBg:'#e63946',signW:12,signY:7.4});
+  addPlace('mal','Mal Fashion',d,[-50,145,-10,159],'#f9c6d6',{open:[9,22],desc:'Baju, celana, rok, topi, dan hijab.'});try{mallStyle181(d)}catch(e){console.error('v181 mal',e)}}
  // club house
  {const d=bld({x:30,z:152,w:30,d:14,h:7,wall:0x2b2238,roof:0x1b1b22,trim:0x5e60ce,flat:true,sign:'CLUB HOUSE',signBg:'#5e60ce',signW:10,signY:5.2});
   for(const [c,y] of [[0xff4fa3,6.9],[0x4fe3ff,1.2]]){const n=new T.Mesh(box,noOutline(toon({color:c,emissive:c})));n.scale.set(30.2,0.25,0.1);n.position.set(30,y,159.1);scene.add(n)}
