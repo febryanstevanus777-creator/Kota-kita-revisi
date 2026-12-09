@@ -514,7 +514,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v193</div>
+    <div class="credit">© Febryan Games · v195</div>
   </div>
 </div>
 
@@ -582,7 +582,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v193</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v195</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -745,10 +745,10 @@ const hemi=new T.HemisphereLight(0xffffff,0x8aa070,0.6);scene.add(hemi);
 /* ===== v193: efek kena sorot lampu (lampu jalan/taman, lampu mobil & motor) untuk semua benda: NPC, pemain, rumah, gedung, kendaraan ===== */
 const KKL=window.KKL={K:{value:0},P:{value:Array.from({length:8},()=>new T.Vector4())},S:{value:Array.from({length:5},()=>new T.Vector4())},D:{value:Array.from({length:5},()=>new T.Vector4(0,0,1,0.8))}};
 const KKFM=new Map();
-window.kkFill=root=>{root.traverse(o=>{const m0=o.material;if(!o.isMesh||!m0||Array.isArray(m0)||!(m0.isMeshToonMaterial||m0.isMeshPhongMaterial||m0.isMeshLambertMaterial||m0.isMeshStandardMaterial))return;if(m0.userData&&m0.userData.kkFill)return;let m=KKFM.get(m0);if(!m){m=m0.clone();m.userData.kkFill=1;KKFM.set(m0,m)}o.material=m})};
+window.kkFill=(root,lv)=>{root.traverse(o=>{const m0=o.material;if(!o.isMesh||!m0||Array.isArray(m0)||!(m0.isMeshToonMaterial||m0.isMeshPhongMaterial||m0.isMeshLambertMaterial||m0.isMeshStandardMaterial))return;if(m0.userData&&m0.userData.kkFill)return;let m=KKFM.get(m0);if(!m){m=m0.clone();m.userData.kkFill=lv||1;KKFM.set(m0,m)}o.material=m})};
 const KK_FS=`
-if(kkF>0.5){vec3 fN=normalize(vKkN);vec3 fV=normalize(cameraPosition-vKkW);float fF=max(dot(fN,fV),0.0);
- gl_FragColor.rgb=gl_FragColor.rgb*(1.0+0.75*fF)+vec3(1.0,0.95,0.88)*0.08*fF;}
+if(kkF>0.5){vec3 fN=normalize(vKkN);vec3 fV=normalize(cameraPosition-vKkW);float fF=max(dot(fN,fV),0.0);float fS=kkF>1.5?mix(0.12,1.0,clamp(kkK,0.0,1.0)):1.0;
+ gl_FragColor.rgb=gl_FragColor.rgb*(1.0+0.75*fS*fF)+vec3(1.0,0.95,0.88)*0.08*fS*fF;}
 if(kkK>0.01){
  vec3 kN=normalize(vKkN);vec3 kV=normalize(cameraPosition-vKkW);float kA=0.0;float kR=0.0;
  for(int i=0;i<8;i++){vec4 kp=kkP[i];if(kp.w>0.0){vec3 kd=vKkW-kp.xyz;float kl=length(kd);vec3 kn=kd/max(kl,0.001);
@@ -766,7 +766,7 @@ if(kkK>0.01){
 T.Material.prototype.onBeforeCompile=function(sh){
  try{const vs=sh.vertexShader,fs=sh.fragmentShader;
   if(!vs||!fs||fs.indexOf('lights_fragment_begin')<0||vs.indexOf('#include <project_vertex>')<0||vs.indexOf('#include <beginnormal_vertex>')<0||fs.indexOf('#include <dithering_fragment>')<0||fs.indexOf('vKkW')>=0)return;
-  sh.uniforms.kkF={value:(this&&this.userData&&this.userData.kkFill)?1:0};sh.uniforms.kkK=KKL.K;sh.uniforms.kkP=KKL.P;sh.uniforms.kkS=KKL.S;sh.uniforms.kkD=KKL.D;
+  sh.uniforms.kkF={value:(this&&this.userData&&+this.userData.kkFill)||0};sh.uniforms.kkK=KKL.K;sh.uniforms.kkP=KKL.P;sh.uniforms.kkS=KKL.S;sh.uniforms.kkD=KKL.D;
   sh.vertexShader=vs.replace('void main() {','varying vec3 vKkW;varying vec3 vKkN;\nvoid main() {').replace('#include <project_vertex>','#include <project_vertex>\n{vec4 kw=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\nkw=instanceMatrix*kw;\n#endif\nvKkW=(modelMatrix*kw).xyz;vKkN=normalize(mat3(modelMatrix)*objectNormal);}');
   sh.fragmentShader=fs.replace('void main() {','uniform float kkF;uniform float kkK;uniform vec4 kkP[8];uniform vec4 kkS[5];uniform vec4 kkD[5];varying vec3 vKkW;varying vec3 vKkN;\nvoid main() {').replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+KK_FS);
  }catch(e){console.error('v193 lampu shader',e)}};
@@ -1462,7 +1462,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v193 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v195 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -2900,12 +2900,12 @@ const CLOUDC=new T.Color(0xf3f7fc);const cT=new T.Color(),cB=new T.Color();let n
 function updLight(tt){const h=tt/60,el=Math.sin((h-6)/12*Math.PI),day=clamp((el+0.12)/0.45,0,1),dusk=clamp(1-Math.abs(el-0.05)/0.22,0,1),rk=raining()&&started?1:0;nightK=1-day;
  cT.copy(SKY.nightT).lerp(SKY.dayT,day).lerp(SKY.duskT,dusk*0.6);cB.copy(SKY.nightB).lerp(SKY.dayB,day).lerp(SKY.duskB,dusk*0.7);if(rk){cT.lerp(SKY.rainT,0.6*day+0.2);cB.lerp(SKY.rainB,0.6*day+0.2)}
  skyMat.uniforms.top.value.copy(cT);scene.fog.color.copy(cB).lerp(CLOUDC,0.4*day);skyMat.uniforms.bot.value.copy(scene.fog.color);skyDome.position.copy(cam.position);stars.position.copy(cam.position);
- sun.intensity=lerp(0.12,rk?0.4:0.78,day);sun.color.setHex(dusk>0.4?0xffc08a:day>0.2?0xfff3dd:0x9fb4ff);
- hemi.intensity=lerp(0.3,rk?0.5:0.52,day);hemi.color.setHex(day>0.2?0xffffff:0x8496d6);
+ sun.intensity=lerp(0.28,rk?0.4:0.78,day);sun.color.setHex(dusk>0.4?0xffc08a:day>0.2?0xfff3dd:0x9fb4ff);
+ hemi.intensity=lerp(0.56,rk?0.5:0.52,day);hemi.color.setHex(day>0.2?0xffffff:0xa6b6ee);
  const az=(h-6)/12*Math.PI;sun.position.set(P.pos.x+Math.cos(az)*110,Math.max(Math.abs(el),0.35)*140,P.pos.z+45);sun.target.position.copy(P.pos);
  const glow=clamp((nightK-0.35)*2,0,1);winLit.emissive.setRGB(1*glow,0.78*glow,0.42*glow);winDim.emissive.setRGB(0.25*glow,0.2*glow,0.12*glow);
  lampMat.emissive.setRGB(glow,0.92*glow,0.6*glow);headMat.emissive.setRGB(glow,glow*0.95,glow*0.8);stars.material.opacity=clamp(nightK*1.2-0.2,0,1)*(rk?0.2:1);
- lightK=lerp(0.5,1,day)*(rk?0.85:1);let tint=lightK;const IR=inRoom&&!VIEW;skyDome.visible=!IR;stars.visible=!IR;
+ lightK=lerp(0.7,1,day)*(rk?0.85:1);let tint=lightK;const IR=inRoom&&!VIEW;skyDome.visible=!IR;stars.visible=!IR;
  if(IR){scene.background=ROOMBG;hemi.intensity=0.7;hemi.color.setHex(0xfff4e6);sun.intensity=0.55;sun.color.setHex(0xfff1dd);sun.position.set(P.pos.x+25,70,P.pos.z+40);sun.target.position.copy(P.pos);tint=1;
   roomWin.color.setHex(day>0.3?0xbfe6ff:0x1d2b5c);roomWin.emissive.setHex(day>0.3?0x6fa8d0:0x0b1230)}else scene.background=null;for(const s of sprites)if(!s.userData.p3)s.userData.mat.color.setRGB(tint,tint,Math.min(1,tint*1.08))}
 
@@ -5138,7 +5138,7 @@ function jetMesh(){
   mk(box,RD,[0.5,0.18,1.6],[s*4.5,-0.1,-2.4],t);
  }
  mk(box,RD,[0.22,2.6,1.7],[0,1.5,-2.6],t,true);mk(box,W,[0.24,1.5,1.0],[0,1.1,-2.3],t);mk(box,BD,[0.3,0.3,2.2],[0,2.7,-3.0],t);
- g.userData.flames=flames;g.scale.setScalar(1.1);try{kkFill(g)}catch(e){}scene.add(g);
+ g.userData.flames=flames;g.scale.setScalar(1.1);try{kkFill(g,2)}catch(e){}scene.add(g);
  const sd=new T.Mesh(new T.CircleGeometry(3.2,16),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.3,depthWrite:false}));sd.rotation.x=-Math.PI/2;sd.scale.set(1.2,1.6,1);scene.add(sd);g.userData.shadow=sd;
  return g}
 /* suara */
@@ -5211,7 +5211,7 @@ function g3Part(list,sc){let n=0;const dec=list.map(([h,b])=>{const s=atob(b),u=
  const pos=new Float32Array(n),col=new Float32Array(n);let o=0;
  for(const[h,a]of dec){const c=new T.Color(parseInt(h,16));for(let i=0;i<a.length;i+=3){pos[o]=a[i]*sc;pos[o+1]=a[i+1]*sc;pos[o+2]=a[i+2]*sc;col[o]=c.r;col[o+1]=c.g;col[o+2]=c.b;o+=3}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(col,3));g.computeVertexNormals();
- const m=new T.Mesh(g,(()=>{const q=toon({color:0xffffff,vertexColors:true,side:T.DoubleSide});q.userData.kkFill=1;return q})());m.castShadow=true;return m}
+ const m=new T.Mesh(g,(()=>{const q=toon({color:0xffffff,vertexColors:true,side:T.DoubleSide});q.userData.kkFill=2;return q})());m.castShadow=true;return m}
 function g3Build(){if(g3Ult())return ulBuild();const sc=G3.s,root=new T.Group(),body=new T.Group(),J={};root.add(body);
  for(const k of['wing','skirt','torso','head'])body.add(g3Part(G3.parts[k],sc));
  for(const k of['legL','legR','armL','armR']){const p=G3.piv[k],pv=new T.Group(),inn=new T.Group();pv.position.set(p[0]*sc,p[1]*sc,p[2]*sc);inn.position.set(-p[0]*sc,-p[1]*sc,-p[2]*sc);inn.add(g3Part(G3.parts[k],sc));pv.add(inn);body.add(pv);J[k]=pv}
