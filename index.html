@@ -514,7 +514,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v194</div>
+    <div class="credit">© Febryan Games · v192</div>
   </div>
 </div>
 
@@ -582,7 +582,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v194</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v192</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -742,34 +742,6 @@ let useOutline=!!outline&&!LQ;
 const scene=new T.Scene();scene.fog=new T.Fog(0xbfe6ff,70,260);
 const cam=new T.PerspectiveCamera(58,innerWidth/innerHeight,0.4,900);
 const hemi=new T.HemisphereLight(0xffffff,0x8aa070,0.6);scene.add(hemi);
-/* ===== v193: efek kena sorot lampu (lampu jalan/taman, lampu mobil & motor) untuk semua benda: NPC, pemain, rumah, gedung, kendaraan ===== */
-const KKL=window.KKL={K:{value:0},P:{value:Array.from({length:8},()=>new T.Vector4())},S:{value:Array.from({length:5},()=>new T.Vector4())},D:{value:Array.from({length:5},()=>new T.Vector4(0,0,1,0.8))}};
-const KKFM=new Map();
-window.kkFill=(root,lv)=>{root.traverse(o=>{const m0=o.material;if(!o.isMesh||!m0||Array.isArray(m0)||!(m0.isMeshToonMaterial||m0.isMeshPhongMaterial||m0.isMeshLambertMaterial||m0.isMeshStandardMaterial))return;if(m0.userData&&m0.userData.kkFill)return;let m=KKFM.get(m0);if(!m){m=m0.clone();m.userData.kkFill=lv||1;KKFM.set(m0,m)}o.material=m})};
-const KK_FS=`
-if(kkF>0.5){vec3 fN=normalize(vKkN);vec3 fV=normalize(cameraPosition-vKkW);float fF=max(dot(fN,fV),0.0);float fS=kkF>1.5?mix(0.12,1.0,clamp(kkK,0.0,1.0)):1.0;
- gl_FragColor.rgb=gl_FragColor.rgb*(1.0+0.75*fS*fF)+vec3(1.0,0.95,0.88)*0.08*fS*fF;}
-if(kkK>0.01){
- vec3 kN=normalize(vKkN);vec3 kV=normalize(cameraPosition-vKkW);float kA=0.0;float kR=0.0;
- for(int i=0;i<8;i++){vec4 kp=kkP[i];if(kp.w>0.0){vec3 kd=vKkW-kp.xyz;float kl=length(kd);vec3 kn=kd/max(kl,0.001);
-  float ka=pow(1.0-smoothstep(1.0,16.0,kl),2.0)*smoothstep(0.1,0.55,-kn.y)*kp.w;
-  float kf=dot(kN,-kn);kA+=ka*(0.35+0.65*max(kf,0.0));kR+=ka*pow(1.0-max(dot(kN,kV),0.0),2.5)*smoothstep(-0.2,0.4,kf);}}
- for(int j=0;j<5;j++){vec4 ks=kkS[j];if(ks.w>0.0){vec3 kd=vKkW-ks.xyz;float kl=length(kd);vec3 kn=kd/max(kl,0.001);
-  float kg=dot(kn,kkD[j].xyz);
-  float ka=pow(1.0-smoothstep(2.0,28.0,kl),1.5)*smoothstep(kkD[j].w,kkD[j].w+0.1,kg)*ks.w;
-  float kf=dot(kN,-kn);kA+=ka*(0.35+0.65*max(kf,0.0));kR+=ka*pow(1.0-max(dot(kN,kV),0.0),2.5)*smoothstep(-0.2,0.4,kf);}}
- kA*=kkK;kR*=kkK;
- vec3 kW=vec3(1.0,0.84,0.5);
- gl_FragColor.rgb=gl_FragColor.rgb*(1.0+kA*1.4*kW)+kW*(kA*0.12+kR*0.55);
-}
-`;
-T.Material.prototype.onBeforeCompile=function(sh){
- try{const vs=sh.vertexShader,fs=sh.fragmentShader;
-  if(!vs||!fs||fs.indexOf('lights_fragment_begin')<0||vs.indexOf('#include <project_vertex>')<0||vs.indexOf('#include <beginnormal_vertex>')<0||fs.indexOf('#include <dithering_fragment>')<0||fs.indexOf('vKkW')>=0)return;
-  sh.uniforms.kkF={value:(this&&this.userData&&+this.userData.kkFill)||0};sh.uniforms.kkK=KKL.K;sh.uniforms.kkP=KKL.P;sh.uniforms.kkS=KKL.S;sh.uniforms.kkD=KKL.D;
-  sh.vertexShader=vs.replace('void main() {','varying vec3 vKkW;varying vec3 vKkN;\nvoid main() {').replace('#include <project_vertex>','#include <project_vertex>\n{vec4 kw=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\nkw=instanceMatrix*kw;\n#endif\nvKkW=(modelMatrix*kw).xyz;vKkN=normalize(mat3(modelMatrix)*objectNormal);}');
-  sh.fragmentShader=fs.replace('void main() {','uniform float kkF;uniform float kkK;uniform vec4 kkP[8];uniform vec4 kkS[5];uniform vec4 kkD[5];varying vec3 vKkW;varying vec3 vKkN;\nvoid main() {').replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+KK_FS);
- }catch(e){console.error('v193 lampu shader',e)}};
 const sun=new T.DirectionalLight(0xfff3dd,0.85);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:1,far:340});sun.shadow.bias=-0.0006;scene.add(sun,sun.target);
 
@@ -943,7 +915,7 @@ const KK109=window.KK109=(()=>{
  K.mats.push([beamMat,0.5],[hMat,0.6],[tMat,0.7]);
  const sphG=new T.SphereGeometry(1,8,6),boxG=new T.BoxGeometry(1,1,1),bg={};
  const beamGeo=(w,l)=>bg[w+'_'+l]||(bg[w+'_'+l]=new T.PlaneGeometry(w,l).rotateX(-Math.PI/2));
- K.veh=(g,o)=>{(K.V||(K.V=[])).push({g,hy:o.hy,fz:o.fz,hx:o.hx.reduce((a,b)=>a+b,0)/o.hx.length});if(K.V.length>320)K.V.splice(0,100);const bm=new T.Mesh(beamGeo(o.bw,o.bl),beamMat);bm.position.set(0,0.18,o.fz+o.bl/2);bm.renderOrder=3;bm.frustumCulled=false;g.add(bm);
+ K.veh=(g,o)=>{const bm=new T.Mesh(beamGeo(o.bw,o.bl),beamMat);bm.position.set(0,0.18,o.fz+o.bl/2);bm.renderOrder=3;bm.frustumCulled=false;g.add(bm);
   for(const x of o.hx){const h=new T.Mesh(sphG,hMat);h.scale.setScalar(o.hr);h.position.set(x,o.hy,o.fz+0.1);g.add(h)}
   for(const x of o.tx){const t=new T.Mesh(sphG,tMat);t.scale.setScalar(o.tr);t.position.set(x,o.ty,o.rz-0.1);g.add(t)}};
  const eyeMat=noOutline(new T.MeshBasicMaterial({color:0x7dffd0})),eyeHalo=AD({color:0x7dffd0});K.mats.push([eyeHalo,0.4]);eyeMat.visible=false;
@@ -1303,7 +1275,7 @@ function shade(h,a){const c=new T.Color(h),o={};c.getHSL(o);c.setHSL(o.h,o.s,Mat
 function skirtG(rt,rb,h,pl){const k='sk'+[rt,rb,h,pl].join();if(GC[k])return GC[k];const g=new T.CylinderGeometry(rt,rb,h,26,1),p=g.attributes.position;
  if(pl)for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(y<0){const a=Math.atan2(z,x),k2=1+pl*Math.sin(a*14);p.setXYZ(i,x*k2,y,z*k2)}}
  g.computeVertexNormals();return GC[k]=g}
-const BM=new T.MeshPhongMaterial({vertexColors:true,shininess:28,specular:0x333333});BM.userData.outlineParameters={visible:false};BM.userData.kkFill=1;
+const BM=new T.MeshPhongMaterial({vertexColors:true,shininess:28,specular:0x333333});BM.userData.outlineParameters={visible:false};
 function bake(group){group.updateMatrixWorld(true);const inv=new T.Matrix4().copy(group.matrixWorld).invert(),list=[];
  (function col(o){for(const ch of o.children){if(ch.isMesh&&ch.userData.col)list.push(ch);col(ch)}})(group);
  const pos=[],nor=[],cl=[],idx=[],v=new T.Vector3(),w=new T.Vector3(),mat=new T.Matrix4(),nm=new T.Matrix3();let off=0;
@@ -1322,7 +1294,7 @@ function faceTex(eye,girl){const k=eye+(girl?'g':'b');if(FT[k])return FT[k];cons
   g.lineWidth=4;g.beginPath();g.moveTo(-22,-46);g.quadraticCurveTo(0,-56,22,-46);g.stroke();g.restore()}
  g.fillStyle='rgba(255,120,150,.5)';for(const x of [40,216]){g.beginPath();g.ellipse(x,140,18,10,0,0,7);g.fill()}
  g.strokeStyle=ink;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(112,152);g.quadraticCurveTo(128,170,144,152);g.stroke();
- const t=new T.CanvasTexture(c);t.anisotropy=4;const m=new T.MeshPhongMaterial({map:t,transparent:true,alphaTest:.25,shininess:0,specular:0x000000,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});m.userData.kkFill=1;m.userData.outlineParameters={visible:false};return FT[k]=m}
+ const t=new T.CanvasTexture(c);t.anisotropy=4;const m=new T.MeshPhongMaterial({map:t,transparent:true,alphaTest:.25,shininess:0,specular:0x000000,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});m.userData.outlineParameters={visible:false};return FT[k]=m}
 /* ---- data tampilan ---- */
 const SKIN0='#e8b892';
 function resolve(o){const cs=o.cos&&typeof COS!=='undefined'&&COS[o.cos]||null;
@@ -1462,7 +1434,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v194 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v192 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -4346,7 +4318,7 @@ bc.rotation.y+=dt*2});
  const updFs=()=>{const on=!!(document.fullscreenElement||document.webkitFullscreenElement);fs.innerHTML='\u26F6 Layar Penuh: <b style="color:'+(on?'#2a9d8f':'#e63946')+'">'+(on?'HIDUP':'MATI')+'</b>'};updFs();document.addEventListener('fullscreenchange',updFs);document.addEventListener('webkitfullscreenchange',updFs)}
 /* kabut tebal untuk distrik jauh (bandara, mal, perumahan): dari jauh tertutup seperti awan */
 const SFM=new Map();
-const SF=window.__strongFog=(root,keep,cx,cz,rad)=>{const mats=[];root.traverse(o=>{if(!o.isMesh||!o.material||(keep&&!keep(o)))return;const m0=o.material;let m=SFM.get(m0);if(!m){m=m0.clone();const kp0=m.onBeforeCompile;m.onBeforeCompile=sh=>{try{kp0.call(m,sh)}catch(e){}sh.fragmentShader=sh.fragmentShader.replace('#include <fog_fragment>','#ifdef USE_FOG\nfloat fogFactor=smoothstep(fogNear,fogFar,fogDepth);\ngl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,fogFactor);\n#endif');};m.customProgramCacheKey=()=>'sfog1';m.fog=true;SFM.set(m0,m);mats.push(m)}o.material=m});
+const SF=window.__strongFog=(root,keep,cx,cz,rad)=>{const mats=[];root.traverse(o=>{if(!o.isMesh||!o.material||(keep&&!keep(o)))return;const m0=o.material;let m=SFM.get(m0);if(!m){m=m0.clone();m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <fog_fragment>','#ifdef USE_FOG\nfloat fogFactor=smoothstep(fogNear,fogFar,fogDepth);\ngl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,fogFactor);\n#endif');};m.customProgramCacheKey=()=>'sfog1';m.fog=true;SFM.set(m0,m);mats.push(m)}o.material=m});
  if(cx!==undefined&&mats.length)ANIM.push(()=>{const far=Math.hypot(cam.position.x-cx,cam.position.z-cz)-rad>scene.fog.far*0.45;for(const m of mats){if(far!==m.__far){m.__far=far;m.userData.outlineParameters=far?NOL:undefined}}})};
 SF(A);
 {const bm=new T.Mesh(new T.CylinderGeometry(1.2,1.2,70,12,1,true),new T.MeshBasicMaterial({color:0x6fe0ff,transparent:true,opacity:.35,depthWrite:false}));bm.position.set(-300,35,-226);scene.add(bm);
@@ -5138,7 +5110,7 @@ function jetMesh(){
   mk(box,RD,[0.5,0.18,1.6],[s*4.5,-0.1,-2.4],t);
  }
  mk(box,RD,[0.22,2.6,1.7],[0,1.5,-2.6],t,true);mk(box,W,[0.24,1.5,1.0],[0,1.1,-2.3],t);mk(box,BD,[0.3,0.3,2.2],[0,2.7,-3.0],t);
- g.userData.flames=flames;g.scale.setScalar(1.1);try{kkFill(g,2)}catch(e){}scene.add(g);
+ g.userData.flames=flames;g.scale.setScalar(1.1);scene.add(g);
  const sd=new T.Mesh(new T.CircleGeometry(3.2,16),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.3,depthWrite:false}));sd.rotation.x=-Math.PI/2;sd.scale.set(1.2,1.6,1);scene.add(sd);g.userData.shadow=sd;
  return g}
 /* suara */
@@ -5211,7 +5183,7 @@ function g3Part(list,sc){let n=0;const dec=list.map(([h,b])=>{const s=atob(b),u=
  const pos=new Float32Array(n),col=new Float32Array(n);let o=0;
  for(const[h,a]of dec){const c=new T.Color(parseInt(h,16));for(let i=0;i<a.length;i+=3){pos[o]=a[i]*sc;pos[o+1]=a[i+1]*sc;pos[o+2]=a[i+2]*sc;col[o]=c.r;col[o+1]=c.g;col[o+2]=c.b;o+=3}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(col,3));g.computeVertexNormals();
- const m=new T.Mesh(g,(()=>{const q=toon({color:0xffffff,vertexColors:true,side:T.DoubleSide});q.userData.kkFill=2;return q})());m.castShadow=true;return m}
+ const m=new T.Mesh(g,toon({color:0xffffff,vertexColors:true,side:T.DoubleSide}));m.castShadow=true;return m}
 function g3Build(){if(g3Ult())return ulBuild();const sc=G3.s,root=new T.Group(),body=new T.Group(),J={};root.add(body);
  for(const k of['wing','skirt','torso','head'])body.add(g3Part(G3.parts[k],sc));
  for(const k of['legL','legR','armL','armR']){const p=G3.piv[k],pv=new T.Group(),inn=new T.Group();pv.position.set(p[0]*sc,p[1]*sc,p[2]*sc);inn.position.set(-p[0]*sc,-p[1]*sc,-p[2]*sc);inn.add(g3Part(G3.parts[k],sc));pv.add(inn);body.add(pv);J[k]=pv}
@@ -5284,7 +5256,7 @@ function ulModel(D,noOL){const{J}=D,N=J.nodes,sk=J.skins[0],jset=new Set(sk.join
  const mdl=new T.Group();J.scenes[J.scene||0].nodes.forEach(r=>mdl.add(O[r]));mdl.updateMatrixWorld(true);
  const bones=sk.joints.map(i=>O[i]),ibm=ulRead(D,sk.inverseBindMatrices),skel=new T.Skeleton(bones,bones.map((b,k)=>new T.Matrix4().fromArray(ibm,k*16)));
  const tx=D.tex,MC={},mat=(i,s)=>{const k=i+'_'+s;if(MC[k])return MC[k];let m;
-  if(i===0){m=new T.MeshLambertMaterial({map:tx[0],skinning:s,side:T.DoubleSide,emissive:0x0c0e12});m.userData.kkFill=1}
+  if(i===0)m=new T.MeshLambertMaterial({map:tx[0],skinning:s,side:T.DoubleSide,emissive:0x0c0e12});
   else if(i===1)m=new T.MeshBasicMaterial({map:tx[0],color:0xbfe6ff,skinning:s});
   else m=new T.MeshBasicMaterial({color:0xfff6b0,skinning:s});
   return MC[k]=noOL(m)};
@@ -5424,25 +5396,6 @@ function beam(x,y,z,c,tilt,sp,ph){const g=new T.Group();g.position.set(x,y,z);co
  beam(136,16,153,0xffd166,0.4,0.5,0);beam(164,16,153,0xfff0b8,-0.4,-0.55,1.5);
  if(!LOW){const pm=K.AD({color:0xffd166,map:K.glowTex}),m=new T.Mesh(disc,pm);m.position.set(150,0.38,166);m.scale.setScalar(14);m.renderOrder=2;m.frustumCulled=false;scene.add(m);K.mats.push([pm,0.3])}}
 ANIM.push(dt=>{if(K.LK<0.01)return;const t=performance.now()/1000;for(const b of BEAMS)b.g.rotation.y=b.ph+t*b.sp});
-/* v193: pilih lampu jalan/taman & lampu kendaraan terdekat, kirim ke shader */
-{const U=window.KKL,cand=[],sc=[],tp=new T.Vector3(),dr=new T.Vector3();
- const PARK=[];for(let i=0;i<9;i++)PARK.push([200+i*25,-344,4.2]);
- ANIM.push(dt=>{
-  const k=(inRoom&&!VIEW)?0:K.LK;U.K.value=k;if(k<0.01)return;
-  const lq=typeof LQ!=='undefined'&&LQ,NL=lq?5:8,NS=lq?3:5,fx=look.x,fz=look.z,R2=72*72;
-  cand.length=0;const L=window.KK_LAMPS||[];
-  for(let i=0;i<L.length;i++){const l=L[i],dx=l[0]-fx,dz=l[1]-fz,d2=dx*dx+dz*dz;if(d2<R2)cand.push([d2,l[0],(l[2]===undefined?0.3:l[2])+5.45,l[1]])}
-  for(const l of PARK){const dx=l[0]-fx,dz=l[1]-fz,d2=dx*dx+dz*dz;if(d2<R2)cand.push([d2,l[0],l[2],l[1]])}
-  cand.sort((a,b)=>a[0]-b[0]);
-  for(let i=0;i<8;i++){const v=U.P.value[i],c=i<NL?cand[i]:null;if(c)v.set(c[1],c[2],c[3],1);else v.set(0,0,0,0)}
-  sc.length=0;const V=K.V||[];
-  for(let i=0;i<V.length;i++){const e=V[i],g=e.g;let o=g,top=g,vis=true;while(o){if(!o.visible)vis=false;top=o;o=o.parent}
-   if(!vis||top!==scene)continue;tp.set(e.hx,e.hy,e.fz+0.15).applyMatrix4(g.matrixWorld);
-   const dx=tp.x-fx,dz=tp.z-fz,d2=dx*dx+dz*dz;if(d2>=R2)continue;
-   dr.set(0,-0.07,1).transformDirection(g.matrixWorld);sc.push([d2,tp.x,tp.y,tp.z,dr.x,dr.y,dr.z])}
-  sc.sort((a,b)=>a[0]-b[0]);
-  for(let i=0;i<5;i++){const v=U.S.value[i],d=U.D.value[i],c=i<NS?sc[i]:null;if(c){v.set(c[1],c[2],c[3],1);d.set(c[4],c[5],c[6],0.8)}else v.set(0,0,0,0)}
- })}
 /* hubungkan ke siklus siang-malam: mulai menyala saat sore */
 const _ul=updLight;updLight=function(tt){_ul.apply(this,arguments);try{const g=clamp((nightK-0.1)*2.5,0,1);lampMat.emissive.setRGB(g,0.92*g,0.6*g);headMat.emissive.setRGB(g,0.95*g,0.8*g);K.upd(g);if(!(inRoom&&!VIEW))hemi.intensity+=0.1*nightK}catch(e){console.error('v109',e)}};
 })()}catch(e){console.error('v109 lampu',e)}
@@ -5503,7 +5456,7 @@ async function gzLoad(){
  const dv=new DataView(buf),jl=dv.getUint32(12,true),J=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl))),BS=20+jl+8,bv=J.bufferViews[J.images[0].bufferView];
  const img=new Image();img.src=URL.createObjectURL(new Blob([new Uint8Array(buf,BS+(bv.byteOffset||0),bv.byteLength)],{type:'image/png'}));await img.decode();
  const tex=new T.Texture(img);tex.flipY=false;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.needsUpdate=true;
- const r=gzBuild(buf,tex,noOutline);gz.g=r.group;try{kkFill(r.group)}catch(e){}gz.fin=r.fin;gz.g.scale.setScalar(GZS);gz.g.visible=false;scene.add(gz.g);
+ const r=gzBuild(buf,tex,noOutline);gz.g=r.group;gz.fin=r.fin;gz.g.scale.setScalar(GZS);gz.g.visible=false;scene.add(gz.g);
  gz.mx=new T.AnimationMixer(gz.g);
  const mk=(n,k)=>{const a=gz.mx.clipAction(r.clips[n]);if(k)a.setLoop(T.LoopOnce,1),a.clampWhenFinished=true;return a};
  gz.A={idle:mk('Idle'),walk:mk('Walk'),roar:mk('Roar',1)};gz.A.walk.setEffectiveTimeScale(0.72);gz.wd=r.clips.Walk.duration/0.72;
