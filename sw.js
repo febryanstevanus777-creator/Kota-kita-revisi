@@ -1,4 +1,4 @@
-const CACHE='kotakita-v192';
+const CACHE='kotakita-v195';
 const FILES=['./','index.html','tv.js','berita.json','manifest.webmanifest','three.min.js','OutlineEffect.js','icon-192.png','icon-512.png','kota-kita-show.mp3','maskable-512.png','apple-touch-icon.png',
 'musik-pagi.mp3','musik-malam.mp3','kota-siang.mp3','jalan-raya.mp3','pasar.mp3','jalan-malam.mp3','jangkrik.mp3','orang-ngobrol.mp3','motor-lewat.wav','mobil-lewat.wav','mesin-motor.wav','mesin-mobil.wav','godzilla.glb','ultraman.glb','godzilla-roar.mp3','godzilla-tegang.mp3','pukul-1.mp3','pukul-2.mp3','pukul-3.mp3','kena-1.mp3','kena-2.mp3','kena-3.mp3','pria-1.mp3','pria-2.mp3','pria-3.mp3','wanita-1.mp3','wanita-2.mp3','wanita-3.mp3','kesal-pria-1.mp3','kesal-pria-2.mp3','kesal-pria-3.mp3','kesal-pria-4.mp3','kesal-pria-5.mp3','kesal-pria-6.mp3','kesal-pria-7.mp3','kesal-wanita-1.mp3','kesal-wanita-2.mp3','pria-4.mp3','wanita-4.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()))});
