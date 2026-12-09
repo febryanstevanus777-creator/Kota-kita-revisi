@@ -514,7 +514,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v191</div>
+    <div class="credit">© Febryan Games · v192</div>
   </div>
 </div>
 
@@ -582,7 +582,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v191</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v192</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1427,19 +1427,20 @@ function act(u,kick,d){const p=u.card&&u.card.userData.p3;if(!p)return;p.act={t0
 function dispose(card){if(!card)return;}
 return{build,pose,act,dispose,resolve,S0}})();
 
-function person(look){let body=null;try{body=P3.build(look)}catch(e){console.error('P3 build',e)}
+function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window.__p3n||0)+1}catch(e){console.error('P3 build',e);window.__p3e=String(e&&e.message||e).slice(0,70)}
  if(!body)return personSprite(look);
  const m=new T.MeshBasicMaterial({color:0xffffff});m.userData.outlineParameters=NOL;
  const g=new T.Group();g.add(body);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v192 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
  g.userData={card,tex,mat:m,yaw:0,ph:Math.random()*6,canvas:cv,fr:-1,sh,look};sprites.push(g);scene.add(g);setFrame(g,0,0);return g}
 function setFrame(g,row,col){const u=g.userData,k=row*4+col;if(u.fr===k)return;u.fr=k;u.tex.offset.set(col*0.25,1-(row+1)*0.25)}
-function animChar(g,speed,dt,sit){const u=g.userData;if(u.p3){P3.pose(g,speed,dt,sit);return}if(u.idol3){IDL.pose(g,speed>0.3?'dance':'idle',dt,performance.now()/1000);g.rotation.y=u.yaw||0;return}let col=0;if(sit)col=3;else if(speed>0.3){u.ph+=dt*(2+speed*1.5);col=[1,0,2,0][Math.floor(u.ph)%4]}else u.ph=0;
+function animChar(g,speed,dt,sit){const u=g.userData;if(u.p3){try{P3.pose(g,speed,dt,sit)}catch(e){window.__p3e='pose: '+String(e&&e.message||e).slice(0,60)}return}if(u.idol3){IDL.pose(g,speed>0.3?'dance':'idle',dt,performance.now()/1000);g.rotation.y=u.yaw||0;return}let col=0;if(sit)col=3;else if(speed>0.3){u.ph+=dt*(2+speed*1.5);col=[1,0,2,0][Math.floor(u.ph)%4]}else u.ph=0;
  const fx=Math.sin(camYaw),fz=Math.cos(camYaw),cx=Math.sin(u.yaw),cz=Math.cos(u.yaw),d=cx*fx+cz*fz,r=-cx*Math.cos(camYaw)+cz*Math.sin(camYaw);
  setFrame(g,d>0.72?1:d<-0.72?0:(r>0?2:3),col)}
 
