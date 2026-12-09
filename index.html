@@ -514,7 +514,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v177</div>
+    <div class="credit">© Febryan Games · v178</div>
   </div>
 </div>
 
@@ -532,6 +532,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
   <div id="snd" class="card p panel"><h3>Pengaturan</h3>
     <label class="sl">Musik <input type="range" id="vMus" min="0" max="100"><output id="oMus"></output></label>
     <label class="sl">Suasana kota <input type="range" id="vSfx" min="0" max="100"><output id="oSfx"></output></label>
+    <label class="sl">Kendaraan <input type="range" id="vVeh" min="0" max="100"><output id="oVeh"></output></label>
     <label class="chk"><input type="checkbox" id="lq2"> Mode hemat (kualitas grafis lebih ringan)</label>
     <label class="chk"><input type="checkbox" id="fps30"> Batasi 30 FPS (HP lebih adem, baterai awet)</label>
     <div class="hr">Tulisan nama tempat</div>
@@ -581,7 +582,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v177</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v178</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -726,7 +727,7 @@ try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.day&&j.n)saved
 let LBLM=0;try{LBLM=+(localStorage.getItem(KEY+'-lbl')||0)||0}catch(e){}
 let LQ=false;try{LQ=localStorage.getItem(KEY+'-lq')==='1'}catch(e){}
 let FPSL=0;try{FPSL=localStorage.getItem(KEY+'-fps30')==='1'?1000/30:0}catch(e){}
-let VOL={mus:60,sfx:80,mute:false};try{Object.assign(VOL,JSON.parse(localStorage.getItem(KEY+'-vol')||'{}'))}catch(e){}
+let VOL={mus:60,sfx:80,veh:40,mute:false};try{Object.assign(VOL,JSON.parse(localStorage.getItem(KEY+'-vol')||'{}'))}catch(e){}
 $('#lq').checked=LQ;$('#lq2').checked=LQ;
 let started=false,busy=false,exertion=0,riding=false,needFaint=false,walkAcc=0,playerSpeed=0;
 
@@ -1384,7 +1385,7 @@ function updCars(dt){for(const c of cars){const L=c.path.L;let seg=c.path.segs.f
  c.v=lerp(c.v,block?0:c.max,Math.min(1,dt*(block?8:2)));
  if(!hiFly&&block&&ahead>0&&ahead<8&&lat<2.6&&c.stop<=0&&started){toast('Tin! Tin! Hati-hati di jalan.');sfxHorn(clamp(1-Math.hypot(px,pz)/12,0.3,1)*(AU.altK==null?1:AU.altK));c.stop=6}c.stop-=dt;
  c.s=(c.s+c.v*dt)%L;c.obj.position.set(x,0.02,z);c.obj.rotation.y=angLerp(c.obj.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*6));c.cx=x;c.cz=z;c.dx=dx;c.dz=dz;if(c.rider){const V=VT[c.kind];if(!(V.cab&&vxDrv(c.obj,c.rider)))c.rider.position.set(x-dx*V.back,0.02+V.seat,z-dz*V.back);c.rider.userData.yaw=Math.atan2(dx,dz);animChar(c.rider,0,dt,true)}
- const pd=Math.hypot(px,pz);if(started&&pd<11&&!c.near&&c.v>3&&c.kind!=='bike'&&c.kind!=='becak'){c.near=true;sfxPass(pd,-px*-Math.cos(camYaw)+-pz*Math.sin(camYaw))}else if(pd>16)c.near=false}}
+ const pd=Math.hypot(px,pz);if(started&&pd<11&&!c.near&&c.v>3&&c.kind!=='bike'&&c.kind!=='becak'){c.near=true;sfxPass(pd,-px*-Math.cos(camYaw)+-pz*Math.sin(camYaw),c.kind)}else if(pd>16)c.near=false}}
 
 /* ---------------- tabrakan ---------------- */
 function collide(p,r,foot){const gw=!!(foot&&window.__g3wade&&window.__g3wade());for(const b of AABB){if(b.water&&foot)continue;if(b.pier&&gw)continue;const cx=clamp(p.x,b.x0,b.x1),cz=clamp(p.z,b.z0,b.z1),dx=p.x-cx,dz=p.z-cz,d2=dx*dx+dz*dz;
@@ -1435,22 +1436,22 @@ const AF={pagi:'musik-pagi.mp3',malam:'musik-malam.mp3',siang:'kota-siang.mp3',j
 const MUS=['pagi','malam'];
 const AU={ctx:null,on:false,els:{}};
 function audioInit(){if(AU.ctx)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;let c;try{c=new AC({latencyHint:'playback'})}catch(e){c=new AC()}AU.ctx=c;
- AU.master=c.createGain();{const lim=c.createDynamicsCompressor();lim.threshold.value=-14;lim.knee.value=10;lim.ratio.value=12;lim.attack.value=0.003;lim.release.value=0.25;const pg=c.createGain();pg.gain.value=0.85;AU.master.connect(lim);lim.connect(pg);pg.connect(c.destination)}AU.mus=c.createGain();AU.sfx=c.createGain();AU.mus.connect(AU.master);AU.sfx.connect(AU.master);applyVol();
+ AU.master=c.createGain();{const lim=c.createDynamicsCompressor();lim.threshold.value=-14;lim.knee.value=10;lim.ratio.value=12;lim.attack.value=0.003;lim.release.value=0.25;const pg=c.createGain();pg.gain.value=0.85;AU.master.connect(lim);lim.connect(pg);pg.connect(c.destination)}AU.mus=c.createGain();AU.sfx=c.createGain();AU.mus.connect(AU.master);AU.sfx.connect(AU.master);AU.veh=c.createGain();AU.veh.connect(AU.master);applyVol();
  for(const k in AF){const a=new Audio();a.crossOrigin='anonymous';a.src=AF[k];a.loop=true;a.preload='auto';const s=c.createMediaElementSource(a),g=c.createGain();g.gain.value=0;s.connect(g);g.connect(MUS.includes(k)||k==='tegang'?AU.mus:AU.sfx);AU.els[k]={a,g};a.play().catch(()=>{})}
- fetch('motor-lewat.mp3').then(r=>r.arrayBuffer()).then(b=>c.decodeAudioData(b,buf=>{AU.pass=buf},()=>{})).catch(()=>{});
+ for(const [k,f] of [['pass','motor-lewat.wav'],['passCar','mobil-lewat.wav'],['engMotor','mesin-motor.wav'],['engCar','mesin-mobil.wav']])fetch(f).then(r=>r.arrayBuffer()).then(b=>c.decodeAudioData(b,buf=>{AU[k]=buf},()=>{})).catch(()=>{});
  const nb=seamNoise(c,2,0.6);
  const ns=c.createBufferSource();ns.buffer=nb;ns.loop=true;const nf=c.createBiquadFilter();nf.type='lowpass';nf.frequency.value=1200;AU.rainG=c.createGain();AU.rainG.gain.value=0;ns.connect(nf);nf.connect(AU.rainG);AU.rainG.connect(AU.sfx);ns.start();
  const o1=c.createOscillator(),o2=c.createOscillator(),ef=c.createBiquadFilter();o1.type='sawtooth';o2.type='sine';o1.frequency.value=48;o2.frequency.value=24;ef.type='lowpass';ef.frequency.value=420;AU.engG=c.createGain();AU.engG.gain.value=0;o1.connect(ef);o2.connect(ef);ef.connect(AU.engG);AU.engG.connect(AU.sfx);o1.start();o2.start();AU.o1=o1;AU.o2=o2;
  AU.on=true;c.resume&&c.resume()}catch(e){AU.on=false}}
 function tenseDuck(sec,k){try{if(!AU.ctx)return;const n=AU.ctx.currentTime;if((AU.tdUntil||0)<n){AU.tdK=k;AU.tdUntil=n+sec}else{AU.tdK=Math.min(AU.tdK||1,k);AU.tdUntil=Math.max(AU.tdUntil,n+sec)}}catch(e){}}
 function seamNoise(c,sec,pole){const n=Math.floor(c.sampleRate*sec),sn=Math.floor(c.sampleRate*0.12),x=new Float32Array(n+sn);let l=0;for(let i=0;i<x.length;i++){l=l*pole+(Math.random()*2-1)*(1-pole);x[i]=l}const b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=x[i];for(let i=0;i<sn;i++){const k=i/sn;d[i]=x[i]*Math.sqrt(k)+x[n+i]*Math.sqrt(1-k)}return b}
-function applyVol(){if(!AU.ctx)return;const t=AU.ctx.currentTime,m=VOL.mute?0:1;AU.mus.gain.setTargetAtTime(VOL.mus/100*m,t,0.1);AU.sfx.gain.setTargetAtTime(VOL.sfx/100*m,t,0.1)}
+function applyVol(){if(!AU.ctx)return;const t=AU.ctx.currentTime,m=VOL.mute?0:1;AU.mus.gain.setTargetAtTime(VOL.mus/100*m,t,0.1);AU.sfx.gain.setTargetAtTime(VOL.sfx/100*m,t,0.1);if(AU.veh)AU.veh.gain.setTargetAtTime(VOL.veh/100*1.5*m,t,0.1)}
 function beep(f,t0,dur,type,vol,dest){const c=AU.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+0.01);g.gain.setValueAtTime(vol,t0+dur-0.03);g.gain.linearRampToValueAtTime(0,t0+dur);o.connect(g);g.connect(dest||AU.sfx);o.start(t0);o.stop(t0+dur+0.02)}
 function sfxHorn(k){if(!AU.on)return;k=k==null?1:k;if(k<0.03)return;const c=AU.ctx,t=c.currentTime,lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;const hg=c.createGain();hg.gain.value=0.4*k;lp.connect(hg);hg.connect(AU.sfx);for(const [s,d] of [[0,0.13],[0.2,0.22]]){beep(415,t+s,d,'square',0.09,lp);beep(523,t+s,d,'square',0.07,lp)}}
 function sfxCoin(k){if(!AU.on)return;k=k==null?1:k;const t=AU.ctx.currentTime;beep(1319,t,0.09,'sine',0.12*k);beep(1760,t+0.08,0.22,'sine',0.12*k)}
 function sfxTick(){if(!AU.on)return;beep(880,AU.ctx.currentTime,0.05,'triangle',0.06)}
-function sfxPass(d,pan){if(!AU.on||!AU.pass)return;const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=AU.pass;s.playbackRate.value=rnd(0.85,1.1);g.gain.value=clamp(1-d/12,0.15,1)*0.5*(AU.altK==null?1:AU.altK);
- if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=clamp(pan/8,-0.9,0.9);s.connect(g);g.connect(p);p.connect(AU.sfx)}else{s.connect(g);g.connect(AU.sfx)}s.start()}
+function sfxPass(d,pan,kind){const pb=kind&&kind!=='motor'?(AU.passCar||AU.pass):AU.pass;if(!AU.on||!pb)return;const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=pb;s.playbackRate.value=rnd(0.85,1.1);g.gain.value=clamp(1-d/12,0.15,1)*0.5*(AU.altK==null?1:AU.altK);
+ if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=clamp(pan/8,-0.9,0.9);s.connect(g);g.connect(p);p.connect(AU.veh)}else{s.connect(g);g.connect(AU.veh)}s.start()}
 let curMus='';
 function audioUpd(){if(!AU.on)return;const c=AU.ctx,t=c.currentTime,h=S.t/60,day=1-nightK,px=inRoom?outPos.x:P.pos.x,pz=inRoom?outPos.z:P.pos.z;
  const want={};zoneCalc(px,pz);const alt=inRoom?0:Math.max(0,(riding&&drive?(drive.alt||0):0)+Math.max(0,P.y-0.4)),altK=clamp(1-(alt-2)/20,0.06,1);AU.altK=altK;const mk=h>=5&&h<15?'pagi':'malam';
@@ -1470,12 +1471,13 @@ function audioUpd(){if(!AU.on)return;const c=AU.ctx,t=c.currentTime,h=S.t/60,day
  for(const k in AU.els){const e=AU.els[k],w=want[k]||0;e.g.gain.setTargetAtTime(w,t,k==='tegang'?(AU.tTc||1):MUS.includes(k)?1.2:0.5);
   if(w>0.01){e.idle=0;if(e.a.paused&&!AU.paused)e.a.play().catch(()=>{})}else{e.idle=(e.idle||0)+0.15;if(e.idle>8&&!e.a.paused)e.a.pause()}}
  AU.rainG.gain.setTargetAtTime(started&&raining()&&!SHOW?0.1*inside*(1-0.4*(AU.engK||0)):0,t,SHOW?0.3:0.8);
- AU.engG.gain.setTargetAtTime(riding&&!busy&&!AU.engOn&&!['heli','bike','becak'].includes(drive.kind)?0.16:0,t,0.15);AU.o1.frequency.setTargetAtTime(42+playerSpeed*4.5,t,0.15);AU.o2.frequency.setTargetAtTime(21+playerSpeed*2.2,t,0.15)}
+ AU.engG.gain.setTargetAtTime(riding&&!busy&&drive&&drive.jet?0.16:0,t,0.15);AU.o1.frequency.setTargetAtTime(42+playerSpeed*4.5,t,0.15);AU.o2.frequency.setTargetAtTime(21+playerSpeed*2.2,t,0.15)}
 function audioPause(p){if(!AU.ctx)return;AU.paused=!!p;for(const k in AU.els){const a=AU.els[k].a;if(p)a.pause();else a.play().catch(()=>{})}if(p)AU.ctx.suspend&&AU.ctx.suspend();else AU.ctx.resume&&AU.ctx.resume()}
-function volUI(){$('#vMus').value=VOL.mus;$('#vSfx').value=VOL.sfx;$('#oMus').textContent=VOL.mus;$('#oSfx').textContent=VOL.sfx;$('#sndOff').textContent=VOL.mute?'Nyalakan suara':'Bisukan semua';$('#sndBtn').textContent=VOL.mute?'Pengaturan (bisu)':'Pengaturan'}
+function volUI(){$('#vMus').value=VOL.mus;$('#vSfx').value=VOL.sfx;$('#vVeh').value=VOL.veh;$('#oMus').textContent=VOL.mus;$('#oSfx').textContent=VOL.sfx;$('#oVeh').textContent=VOL.veh;$('#sndOff').textContent=VOL.mute?'Nyalakan suara':'Bisukan semua';$('#sndBtn').textContent=VOL.mute?'Pengaturan (bisu)':'Pengaturan'}
 const saveVol=()=>{try{localStorage.setItem(KEY+'-vol',JSON.stringify(VOL))}catch(e){}};
 $('#vMus').oninput=e=>{VOL.mus=+e.target.value;VOL.mute=false;applyVol();volUI();saveVol()};
 $('#vSfx').oninput=e=>{VOL.sfx=+e.target.value;VOL.mute=false;applyVol();volUI();saveVol()};
+$('#vVeh').oninput=e=>{VOL.veh=+e.target.value;VOL.mute=false;applyVol();volUI();saveVol()};
 $('#sndOff').onclick=()=>{VOL.mute=!VOL.mute;audioInit();applyVol();volUI();saveVol()};
 $('#sndBtn').onclick=()=>{audioInit();openPanel('snd')};
 function openPanel(id){for(const x of ['mis','snd'])$('#'+x).classList.toggle('on',x===id);busy=true;sfxTick()}
@@ -5552,52 +5554,35 @@ ANIM.push(dt=>{
  o.visible=false;marker.visible=false;
  const pt=clamp(FPV.pit+ap,-1.4,1.4),cp=Math.cos(pt);cam.position.copy(E);LKp.set(E.x+Math.sin(camYaw)*cp,E.y+Math.sin(pt),E.z+Math.cos(camYaw)*cp);cam.lookAt(LKp)});
 })()}catch(e){console.error('v177 fp',e)}
-/* ===== v177: suara mesin motor (gaya MotoGP) dan mobil (gaya balap), hanya saat kamera orang pertama ===== */
+/* ===== v178: suara mesin mobil dan motor dari rekaman (Aston Martin V12 dan motor balap), halus, volume sendiri (slider Kendaraan) ===== */
 try{(()=>{
-let G=null,lastT=0,thrS=0,gearP=0,rpm=0.14,cutT=0,gasP=0,pops=0,nextPop=0,mode='';
+let G=null,lastT=0,thrS=0,gearP=0,rpm=0.14,cutT=0,mode='';
 const build=()=>{const c=AU.ctx,g={};
- g.oA=c.createOscillator();g.oB=c.createOscillator();g.oC=c.createOscillator();g.oA.type='sawtooth';g.oB.type='sawtooth';g.oC.type='square';
- g.gA=c.createGain();g.gB=c.createGain();g.gC=c.createGain();g.gA.gain.value=0.5;g.gB.gain.value=0.3;g.gC.gain.value=0.1;
- g.oA.connect(g.gA);g.oB.connect(g.gB);g.oC.connect(g.gC);
- const mix=c.createGain();g.gA.connect(mix);g.gB.connect(mix);g.gC.connect(mix);
- g.nb=seamNoise(c,2,0.3);g.ns=c.createBufferSource();g.ns.buffer=g.nb;g.ns.loop=true;g.nf=c.createBiquadFilter();g.nf.type='bandpass';g.nf.frequency.value=2600;g.nf.Q.value=0.9;g.gN=c.createGain();g.gN.gain.value=0;g.ns.connect(g.nf);g.nf.connect(g.gN);g.gN.connect(mix);
- const sh=c.createWaveShaper(),cu=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;cu[i]=Math.tanh(x*1.6)/Math.tanh(1.6)}sh.curve=cu;sh.oversample='2x';
- const pre=c.createGain();pre.gain.value=0.85;mix.connect(pre);pre.connect(sh);
- g.lp=c.createBiquadFilter();g.lp.type='lowpass';g.lp.frequency.value=1500;g.lp.Q.value=2;sh.connect(g.lp);
- g.comp=c.createDynamicsCompressor();g.comp.threshold.value=-18;g.comp.knee.value=12;g.comp.ratio.value=6;g.comp.attack.value=0.004;g.comp.release.value=0.18;
- g.out=c.createGain();g.out.gain.value=0;g.lp.connect(g.comp);g.comp.connect(g.out);g.out.connect(AU.sfx);
- g.an=c.createAnalyser();g.an.fftSize=1024;g.out.connect(g.an);
- g.oA.start();g.oB.start();g.oC.start();g.ns.start();return g};
-const pop=car=>{const c=AU.ctx,t=c.currentTime,s=c.createBufferSource();s.buffer=G.nb;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=car?3200:1100;f.Q.value=car?0.7:1.4;
- const g2=c.createGain();g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(car?0.2:0.45,t+0.008);g2.gain.exponentialRampToValueAtTime(0.0005,t+(car?0.4:0.08));
- s.connect(f);f.connect(g2);g2.connect(G.out);s.start(t,Math.random()*1.4,car?0.45:0.1);
- if(car){const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(2300,t);o.frequency.exponentialRampToValueAtTime(1300,t+0.4);og.gain.setValueAtTime(0.0001,t);og.gain.exponentialRampToValueAtTime(0.07,t+0.05);og.gain.exponentialRampToValueAtTime(0.0005,t+0.42);o.connect(og);og.connect(G.out);o.start(t);o.stop(t+0.45)}};
+ g.lp=c.createBiquadFilter();g.lp.type='lowpass';g.lp.frequency.value=1800;g.lp.Q.value=0.4;
+ g.out=c.createGain();g.out.gain.value=0;g.lp.connect(g.out);g.out.connect(AU.veh);
+ const mk=buf=>{const s=c.createBufferSource(),gn=c.createGain();s.buffer=buf;s.loop=true;gn.gain.value=0;s.connect(gn);gn.connect(g.lp);s.start();return {s,gn}};
+ g.m=mk(AU.engMotor);g.c=mk(AU.engCar);return g};
 ANIM.push(dt=>{
- const on=!!(AU.on&&started&&FPV.on&&riding&&drive&&!drive.jet&&!['heli','bike','becak'].includes(drive.kind)&&!busy&&!SHOW&&!RIDE&&!SC.on);
+ const on=!!(AU.on&&AU.engMotor&&AU.engCar&&started&&riding&&drive&&!drive.jet&&!['heli','bike','becak'].includes(drive.kind)&&!busy&&!SHOW&&!RIDE&&!SC.on);
  AU.engOn=on&&!!G;
  const now=performance.now();if(now-lastT<50)return;const h=Math.min(0.2,(now-lastT)/1000);lastT=now;
- if(!on){if(G)G.out.gain.setTargetAtTime(0,AU.ctx.currentTime,0.12);AU.engK=(AU.engK||0)*0.85;return}
+ if(!on){if(G)G.out.gain.setTargetAtTime(0,AU.ctx.currentTime,0.2);AU.engK=(AU.engK||0)*0.85;return}
  if(!G)G=build();AU.engOn=true;
  const c=AU.ctx,t=c.currentTime,motor=drive.kind==='motor',sport=drive.kind==='sport';
- if(mode!==drive.kind){mode=drive.kind;gearP=0;G.gB.gain.setTargetAtTime(motor?0.38:0.26,t,0.05);G.gC.gain.setTargetAtTime(motor?0.06:0.2,t,0.05)}
+ if(mode!==drive.kind){mode=drive.kind;gearP=0;G.m.gn.gain.setTargetAtTime(motor?1:0,t,0.12);G.c.gn.gain.setTargetAtTime(motor?0:1,t,0.12)}
  const mag=Math.hypot(joy.x,joy.y),kd=!!(keys.KeyW||keys.KeyA||keys.KeyD||keys.KeyS||keys.ArrowUp||keys.ArrowLeft||keys.ArrowRight||keys.ArrowDown),gas=Math.min(1,Math.max(mag,kd?1:0));
- thrS=lerp(thrS,gas,Math.min(1,h*9));
+ thrS=lerp(thrS,gas,Math.min(1,h*6));
  const sp=playerSpeed,Vs=VT[drive.kind].sp,ng=motor||sport?6:5,sN=clamp(sp/Vs,0,1),gf=sN*ng,g=Math.min(ng-1,Math.floor(gf)),fr=gf-g;
  let rT=sp<0.4?0.14+0.1*thrS:0.30+0.62*fr+0.08*thrS;
- if(g!==gearP){if(g>gearP&&sp>1)cutT=0.15;gearP=g}
- if(sN>0.97&&thrS>0.5&&Math.sin(now/38)>0)rT-=0.05;
- rpm=lerp(rpm,rT,Math.min(1,h*(rT>rpm?10:6)));
- const f=motor?80+rpm*480:sport?44+rpm*230:36+rpm*175;
- G.oA.frequency.setTargetAtTime(f,t,0.04);G.oB.frequency.setTargetAtTime(motor?f*2.003:f*1.004,t,0.04);G.oC.frequency.setTargetAtTime(f*0.5,t,0.04);
- G.lp.frequency.setTargetAtTime(motor?1400+rpm*3600:380+rpm*1700,t,0.05);
- G.gN.gain.setTargetAtTime(motor?0.02+0.1*rpm*thrS:0.03+0.05*rpm,t,0.05);
- let lvl=(0.16+0.34*rpm*(0.5+0.5*thrS))*(motor?1:0.9);if(cutT>0){lvl*=0.35;cutT-=h}
- G.out.gain.setTargetAtTime(lvl,t,0.05);AU.engK=clamp(lvl/0.5,0,1);
- if(gasP>0.5&&gas<0.15&&sp>4){pops=motor?3+Math.floor(Math.random()*3):1;nextPop=now}
- if(pops>0&&now>=nextPop){pop(!motor);pops--;nextPop=now+60+Math.random()*90}
- gasP=gas});
-window.KKeng={state:()=>{if(!G)return null;const d=new Float32Array(G.an.fftSize);G.an.getFloatTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v));return {rpm,gear:gearP,f:G.oA.frequency.value,out:G.out.gain.value,peak:m,thr:thrS,sp:playerSpeed,engK:AU.engK||0,hum:AU.engG.gain.value}}};
-})()}catch(e){console.error('v177 eng',e)}
+ if(g!==gearP){if(g>gearP&&sp>1)cutT=0.12;gearP=g}
+ rpm=lerp(rpm,rT,Math.min(1,h*(rT>rpm?6:4)));
+ const rate=0.74+rpm*0.6;
+ G.m.s.playbackRate.setTargetAtTime(rate,t,0.08);G.c.s.playbackRate.setTargetAtTime(rate,t,0.08);
+ G.lp.frequency.setTargetAtTime(1500+rpm*1500,t,0.1);
+ let lvl=(0.3+0.3*rpm*(0.5+0.5*thrS))*(FPV.on?1:0.6);if(cutT>0){lvl*=0.7;cutT-=h}
+ G.out.gain.setTargetAtTime(lvl,t,0.12);AU.engK=clamp(lvl/0.6,0,1)*0.5});
+window.KKeng={state:()=>G?{rpm,gear:gearP,out:G.out.gain.value,thr:thrS,sp:playerSpeed,engK:AU.engK||0}:null};
+})()}catch(e){console.error('v178 eng',e)}
 
 }
 }
