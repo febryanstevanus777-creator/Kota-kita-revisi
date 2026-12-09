@@ -514,7 +514,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v190</div>
+    <div class="credit">© Febryan Games · v191</div>
   </div>
 </div>
 
@@ -582,7 +582,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v190</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v191</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -5834,6 +5834,11 @@ function respawnVeh(r){const o=r.obj;undent(o);o.visible=true;burst(o.position.x
 function fleeStart(e){const c=e.c;if(!c||c._fl)return;c._fl=1;c._mx=c.max;PU.flee.push({c,at:performance.now()+6000});c.stop=0;if(c.rider)txt(e.hx,3.2,e.hz,pick2(['Tolong!!','Ampun!','Kabur!!']),'s');else try{sfxHorn(0.5)}catch(_){}}
 /* warga: KO, terkapar, hilang, muncul lagi */
 function recoverChar(k){const u=k.g.userData;u.card.scale.set(1,1,1);if(u.sh)u.sh.scale.setScalar(1);u.mat.color.setRGB(1,1,1);k.g.visible=true;if(k.n&&!busy)k.n.hold=false;const h=PU.hp.get(k.key);if(h)PU.hp.delete(k.key)}
+/* v191: roh putih keluar dari warga yang KO, terbang ke atas lalu menghilang */
+const SPR=[];let sprTex=null;
+function sprMakeTex(){const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');g.fillStyle='#fff';g.beginPath();g.moveTo(24,84);g.bezierCurveTo(24,34,42,12,64,12);g.bezierCurveTo(86,12,104,34,104,84);g.lineTo(104,112);g.lineTo(90,98);g.lineTo(77,114);g.lineTo(64,98);g.lineTo(51,114);g.lineTo(38,98);g.lineTo(24,112);g.closePath();g.fill();g.fillStyle='#34415f';g.beginPath();g.arc(50,52,6,0,6.283);g.fill();g.beginPath();g.arc(78,52,6,0,6.283);g.fill();g.beginPath();g.ellipse(64,74,5,8,0,0,6.283);g.fill();return new T.CanvasTexture(cv)}
+function spawnSpirit(x,y,z){try{if(!sprTex)sprTex=sprMakeTex();for(let k=0;k<2;k++){const m=new T.Sprite(noOutline(new T.SpriteMaterial({map:sprTex,transparent:true,depthWrite:false,fog:false,opacity:0})));m.scale.set(0.01,0.01,1);m.renderOrder=999;m.position.set(x,y,z);scene.add(m);SPR.push({m,x,z,y0:y,t:-k*0.3,k,ph:Math.random()*6.283})}while(SPR.length>12){const o=SPR.shift();scene.remove(o.m);o.m.material.dispose()}}catch(e){console.error('v191 roh',e)}}
+ANIM.push(dt=>{try{for(let i=SPR.length-1;i>=0;i--){const s=SPR[i];s.t+=Math.min(dt,0.05);if(s.t<0)continue;const p=s.t/4;if(p>=1){scene.remove(s.m);s.m.material.dispose();SPR.splice(i,1);continue}const e=1-Math.pow(1-p,2),sc=0.9+p*0.9;s.m.position.set(s.x+Math.sin(s.t*2.6+s.ph)*0.28,s.y0+e*3.8,s.z+Math.cos(s.t*2.1+s.ph)*0.12);s.m.scale.set(sc*0.8,sc,1);s.m.material.opacity=(s.k?0.28:0.92)*(p<0.12?p/0.12:p>0.7?(1-p)/0.3:1)}}catch(e){console.error('v191 roh tick',e)}});
 function doHit(e,dmg,heavy,crit){
  let h=PU.hp.get(e.key);if(!h){h={hp:e.max,max:e.max,t:0,ko:0,keep:e.t==='veh'?1:0};PU.hp.set(e.key,h)}
  h.hp=Math.max(0,h.hp-dmg);h.t=performance.now();PU.hitN++;
@@ -5855,7 +5860,7 @@ function doHit(e,dmg,heavy,crit){
   if(e.t==='ride'){breakRide(e.d);PU.hp.delete(e.key);return}
   if(e.t==='veh'){destroyVeh(e,hx,hz);PU.hp.delete(e.key);return}
   const k={t:e.t,key:e.key,g:e.g,n:e.n,x:hx,z:hz,y:e.y,ph:0,at:performance.now()+(e.t==='char'?6500:e.t==='gz'?2000:12000),pf:0};
-  if(e.t==='char'){const u=e.g.userData;u.card.scale.set(1.15,0.32,1);u.mat.color.setRGB(0.75,0.75,0.88);if(e.n)e.n.hold=true;txt(hx,hy+1.6,hz,'KO! 💫','k');emo(e.g,'😵',3,2.9);spawnDrops(e,hx,hz);S.wanted=Math.min(5,(S.wanted||0)+(e.cop?2:1));toast(e.cop?'Kamu menyerang polisi!':'Kamu dilaporkan memukul warga!','bad')}
+  if(e.t==='char'){const u=e.g.userData;u.card.scale.set(1.15,0.32,1);u.mat.color.setRGB(0.75,0.75,0.88);if(e.n)e.n.hold=true;txt(hx,hy+1.6,hz,'KO! 💫','k');spawnSpirit(hx,hy+0.3,hz);emo(e.g,'😵',3,2.9);spawnDrops(e,hx,hz);S.wanted=Math.min(5,(S.wanted||0)+(e.cop?2:1));toast(e.cop?'Kamu menyerang polisi!':'Kamu dilaporkan memukul warga!','bad')}
   else if(e.t==='gz'){txt(hx,hy+1.4,hz,'Godzilla mengamuk! 🦖','k');const G=window.__gz;if(G&&G.st==='roam'&&typeof gzPlay==='function'){G.st='roar';G.roarT=0;G.snd=false;gzPlay('roar',0.4)}}
   else txt(hx,hy+1.4,hz,'Hancur! 💥','k');
   burst(hx,hy+0.4,hz,cols,22,4.2,true);PU.kos.push(k)}}
