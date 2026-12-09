@@ -514,7 +514,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v182</div>
+    <div class="credit">© Febryan Games · v183</div>
   </div>
 </div>
 
@@ -582,7 +582,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v182</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><div id="kpkVer">v183</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -822,7 +822,7 @@ function bld(o){const base=0.33,fz=o.z+o.d/2,par=o.p||scene,rec=o.rec,K=m=>{if(r
  const ab={x0:o.x-o.w/2,x1:o.x+o.w/2,z0:o.z-o.d/2,z1:o.z+o.d/2,h:base+o.h+(o.flat?0.5:(o.roofH||Math.min(o.w,o.d)*0.3)),flat:!!o.flat};AABB.push(ab);if(rec)rec.ab=ab;
  return [o.x,fz+2.2]}
 
-/* ===== v182: Mal Fashion bergaya pusat belanja Jepang; billboard & poster anime berganti setiap hari ===== */
+/* ===== v183: Mal Fashion bergaya pusat belanja Jepang; billboard & poster anime berganti setiap hari ===== */
 function mallStyle181(d){
  const R=s=>{let a=s>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}};
  const dk=()=>{const n=new Date();return n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate()};
@@ -1036,7 +1036,7 @@ function expand(house){
   addPlace('kolam','Kolam Renang',d,[cx-16,134,cx+16,166],'#4fd1ff',{desc:'Jalan saja masuk ke air untuk berenang.'})}
  // mal fashion
  {const d=bld({x:-30,z:152,w:40,d:14,h:13,floors:3,wall:0xf9c6d6,roof:0xb5838d,flat:true,sideWin:true,sign:'MAL FASHION',signBg:'#e63946',signW:12,signY:7.4});
-  addPlace('mal','Mal Fashion',d,[-50,145,-10,159],'#f9c6d6',{open:[9,22],desc:'Baju, celana, rok, topi, dan hijab.'});try{mallStyle181(d)}catch(e){console.error('v182 mal',e)}}
+  addPlace('mal','Mal Fashion',d,[-50,145,-10,159],'#f9c6d6',{open:[9,22],desc:'Baju, celana, rok, topi, dan hijab.'});try{mallStyle181(d)}catch(e){console.error('v183 mal',e)}}
  // club house
  {const d=bld({x:30,z:152,w:30,d:14,h:7,wall:0x2b2238,roof:0x1b1b22,trim:0x5e60ce,flat:true,sign:'CLUB HOUSE',signBg:'#5e60ce',signW:10,signY:5.2});
   for(const [c,y] of [[0xff4fa3,6.9],[0x4fe3ff,1.2]]){const n=new T.Mesh(box,noOutline(toon({color:c,emissive:c})));n.scale.set(30.2,0.25,0.1);n.position.set(30,y,159.1);scene.add(n)}
@@ -3140,7 +3140,7 @@ let SHOW=null;
 const IDOLN=['Arin','Belva','Cinta','Dara','Elok','Fanya','Gendis','Hanum','Ines','Jelita','Kinan','Lintang','Mentari','Nala','Ochi','Rindu','Salsa','Tiara','Uli','Vania'];
 /* ===== v176: member KK48 3D bergaya Roblox (badan kotak, rambut beda tiap member, baju seragam berganti tiap hari) ===== */
 const IDL=(()=>{
-const SKT=['#f3cfae','#ecbf98','#e2ab80','#d49a6c','#c28559'];
+const SKT=['#fde3d0','#fbdbc4','#f8d2b8','#f5c9ac','#f1c0a0'];
 const OUT=[
 {n:'Pink Idol',top:'#ff9fc8',acc:'#ff5fa8',sk:'#ff8cc0',sk2:'#ffd1e6',boot:'#ffffff',ba:'#ff6fb0',sock:'#ffffff',ac:['bowH:#ff7fba']},
 {n:'Sailor Idol',top:'#ffffff',acc:'#2747b8',sk:'#25459f',sk2:'#ffffff',boot:'#2747b8',ba:'#ffffff',sock:'#ffffff',ac:['ribbonH:#4a78e0','sailor']},
