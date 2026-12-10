@@ -524,7 +524,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (tanpa bayangan dan garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v203</div>
+    <div class="credit">© Febryan Games · v206</div>
   </div>
 </div>
 
@@ -592,7 +592,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v203</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v206</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1479,7 +1479,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v203 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v206 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -6747,11 +6747,15 @@ function updBars(){const cand=[];for(const m of MONS){if(m.dead||!m.g.visible)co
 const RARD=['#6b7686','#3a9a2a','#2a7fd8','#8e44d6','#e07a10'];
 const UI={tab:'bag',sel:-1,ssel:-1,esel:'',pg:0,at:0,open:'',npc:null,stab:'buy'},EL={},MODS=[];
 const WTABS=[['bag','🎒','Tas'],['st','🧍','Status'],['sk','⚔️','Skill'],['q','📜','Misi'],['cos','👕','Kostum']],PER=24;
+const HWX='<div class="hwxw"><button class="hwx" data-a="close" aria-label="Tutup">\u2715</button></div>';
 const SLOTOF=['weapon','armor','helm','boots','acc'];
 const CSS=`
 #hw{position:fixed;inset:0;pointer-events:none;z-index:6;display:none;font-family:'Baloo 2',system-ui,sans-serif}
 body.hw #hw{display:block}
-body.hw #tl,body.hw #lrow,body.hw #clothBtn,body.hw #rt,body.hw #money,body.hw #minfo,body.hw #ride,body.hw #jetBtn,body.hw #gmBtn,body.hw #heli,body.hw #fpBtn,body.hw #cleanBtn,body.hw #punchBtn,body.hw #exitB{display:none!important}
+body.hw #tl,body.hw #lrow,body.hw #clothBtn,body.hw #money,body.hw #minfo,body.hw #ride,body.hw #jetBtn,body.hw #gmBtn,body.hw #heli,body.hw #fpBtn,body.hw #cleanBtn,body.hw #punchBtn,body.hw #exitB{display:none!important}
+body.hw #rt{display:flex!important;left:50%!important;top:calc(var(--st) + 2px)!important;transform:translateX(-50%);z-index:7;font-size:11px;font-weight:700;gap:5px;padding:3px 9px;background:rgba(27,36,51,.82);border-width:1px;box-shadow:none}
+body.hw #rt>svg{width:12px;height:12px}body.hw #rtBat{gap:4px}body.hw #rtBat svg{width:23px;height:11px}body.hw #rt .rtsep{height:11px}
+#hw,.hwb,#hwRow button{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #hwFloat,#hwBars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .hwd{position:absolute;left:0;top:0;font-weight:800;font-size:19px;color:#fff;text-shadow:0 2px 0 #1b2433,0 0 5px #1b2433;white-space:nowrap;will-change:transform}
 .hwd.crit{color:#ffd54a;font-size:25px}.hwd.hurt{color:#ff6b6b}.hwd.heal{color:#7dffa0}.hwd.spg{color:#7ec3ff}.hwd.miss{color:#cfd6df;font-size:14px}.hwd.exp{color:#8be9ff;font-size:14px}.hwd.gold{color:#ffd54a;font-size:14px}.hwd.skill{color:#ffb36b;font-size:23px}.hwd.lvl{color:#ffe27a;font-size:36px}.hwd.pois{color:#b6ff5a}.hwd.big{font-size:30px}
@@ -6796,6 +6800,8 @@ body.hw #zoom{right:auto;left:calc(var(--sl) + 6px);bottom:calc(var(--sb) + 150p
 .shrow{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #eee;font-size:13px}.shrow b{font-size:22px}.shrow span{flex:1}.shrow small{display:block;color:#666}.shrow button{padding:5px 11px;border-radius:10px;background:#2a9d8f;color:#fff;font-weight:800}.shrow button:disabled{background:#c4c4c4}
 .hwsec{font-weight:800;font-size:13px;margin:6px 0 3px;color:#555}
 .hwmod .close{margin-top:10px;width:100%}
+.hwxw{position:sticky;top:0;height:0;z-index:6}.hwx{position:absolute;top:-6px;right:-8px;width:34px;height:30px;padding:0;border-radius:9px;background:linear-gradient(180deg,#ef5350,#c62828);color:#fff;font-weight:800;font-size:16px;line-height:1;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.75);box-shadow:0 2px 0 #8e1b1b}
+.hwbt.big{margin-top:12px}.hwbt.big button{width:100%;height:46px;border-radius:14px;font-size:16px}
 #hwMapC{width:min(70vh,92vw);height:min(70vh,92vw);border-radius:12px;display:block;margin:0 auto}
 @media (max-height:430px){#hwStat{top:var(--st);width:170px;padding:5px 9px}#hwQ{top:calc(var(--st) + 108px)}body.hw #fsBtn{top:calc(var(--st) + 72px)!important}.hwb.sk{width:50px;height:50px}#hwAtk{width:82px;height:82px}.hwgrid{max-height:30vh}}
 
@@ -6832,7 +6838,9 @@ function buildHud(){const st=document.createElement('style');st.textContent=CSS;
  const press=(el,fn)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn()});el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()})};
  press(EL.hwAtk,atkBtn);EL.sk.forEach((b,i)=>press(b,()=>castSkill(i)));press($('#hwP1'),()=>usePotion('hp'));press($('#hwP2'),()=>usePotion('sp'));
  const row=document.createElement('div');row.id='hwRow';row.innerHTML='<button data-t="bag" aria-label="Tas">🎒</button><button data-t="st" aria-label="Status">🧍</button><button data-t="q" aria-label="Misi">📜</button><button data-t="map" aria-label="Peta">🗺️</button><button data-t="set" aria-label="Pengaturan">⚙️</button>';
- $('#tr').append(row);for(const b of row.children)b.addEventListener('click',e=>{e.stopPropagation();const t=b.dataset.t;if(busy)return;if(t==='map')openHwMap();else if(t==='set')$('#sndBtn').click();else hwMenu(t)});
+ $('#tr').append(row);for(const b of row.children){const go=()=>{const t=b.dataset.t;if(busy)return;if(t==='map')openHwMap();else if(t==='set')$('#sndBtn').click();else hwMenu(t)};let t0=0;
+ b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;e.preventDefault();e.stopPropagation();t0=Date.now();go()});
+ b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(Date.now()-t0<900)return;go()})}
  MM=mkMod('hwMenu');SH=mkMod('hwShop');SG=mkMod('hwSto');NP=mkMod('hwNpc');MP=mkMod('hwMap')}
 let MM,SH,SG,NP,MP,WIN,CF;
 function mkMod(id){const el=document.createElement('div');el.id=id;el.className='modal hwmod';el.innerHTML='<div class="sheet card"></div>';document.body.append(el);MODS.push(el);
@@ -6912,20 +6920,20 @@ function hwMenu(tab,keep){if(!HW.on||!H)return;tab=tab||'bag';if(!keep&&UI.open=
  if(UI.tab!==tab){UI.pg=0;UI.sel=-1;UI.esel=''}UI.tab=tab;UI.open='win';renderWin();WIN.classList.add('on');sfxTick()}
 function renderShop(){let h='<h2>Pedagang Rimba</h2><div class="hwtabs"><button data-a="stab" data-t="buy"'+(UI.stab==='buy'?' class="on"':'')+'>Beli</button><button data-a="stab" data-t="sell"'+(UI.stab==='sell'?' class="on"':'')+'>Jual</button></div><div class="hwhead"><span>💰 '+H.gold+' Gold</span><span>Tas '+H.inv.length+'/'+BAG+'</span></div>';
  if(UI.stab==='buy'){h+='<div class="shg">';for(const [id,pr] of SHOP){const it=ITEMS[id];h+='<div class="shrow"><b>'+it.ic+'</b><span><span style="color:'+RARD[it.r]+';font-weight:800">'+esc(it.n)+'</span><small>'+(itemStats(it)||it.d)+(it.lv>1?' · butuh Lv '+it.lv:'')+'</small>'+shopTag(id)+'</span><button data-a="buy" data-id="'+id+'" data-p="'+pr+'"'+(H.gold<pr?' disabled':'')+'>'+pr+' G</button></div>'}h+='</div>'}
- else{h+='<div class="hwbt"><button data-a="sellmat">Jual semua bahan</button></div>'+bagHtml('shop')}SH.firstChild.innerHTML=h+'<button class="close big alt" data-a="close">Tutup</button>'}
+ else{h+='<div class="hwbt"><button data-a="sellmat">Jual semua bahan</button></div>'+bagHtml('shop')}SH.firstChild.innerHTML=HWX+h}
 function hwShop(){UI.sel=-1;renderShop();showMod(SH,'shop')}
-function renderSto(){SG.firstChild.innerHTML='<h2>Gudang</h2><div class="hwsec">Barang di gudang aman dan tidak hilang.</div>'+bagHtml('sto')+bagHtml('sto2')+'<button class="close big alt" data-a="close">Tutup</button>'}
+function renderSto(){SG.firstChild.innerHTML=HWX+'<h2>Gudang</h2><div class="hwsec">Barang di gudang aman dan tidak hilang.</div>'+bagHtml('sto')+bagHtml('sto2')}
 function hwSto(){UI.sel=-1;UI.ssel=-1;renderSto();showMod(SG,'sto')}
 function kaptenLine(){const done=QUESTS.filter(q=>qs(q.id).s===2).length;if(!H.intro||done===0&&!qActive().length)return 'Selamat datang di Eldoria, petualang! Dunia ini penuh monster, tapi juga penuh harta. Ambil misi pertamamu di bawah, lalu keluar kamp lewat jalan tanah ke utara.';
  if(done===QUESTS.length)return 'Kamu sudah menuntaskan semua misiku. Eldoria berutang budi padamu!';return 'Pertempuran memang berat. Bawa ramuan, pakai perlengkapan terbaikmu, dan jangan lupa pulang ke kamp untuk beristirahat di api unggun.'}
 function renderNpc(){const n=UI.npc;let h='<h2>'+esc(n.name)+'</h2>';
  if(n.id==='kapten'){h+='<p class="npcl">'+kaptenLine()+'</p>';const ls=QUESTS.filter(q=>q.giver==='kapten'||q.turn==='kapten').filter(q=>qs(q.id).s===1||(qs(q.id).s===0&&qAvail(q)));h+=ls.length?ls.map(q=>qCard(q,'kapten')).join(''):'<div class="hwsec">Belum ada misi baru.</div>'}
- else if(n.id==='dagang'){h+='<p class="npcl">Ramuan, senjata, zirah, semua ada. Bahan hasil buruan juga kubeli!</p><div class="hwbt"><button data-a="openshop">Buka Toko</button></div>'}
- else if(n.id==='gudang'){h+='<p class="npcl">Titipkan barang yang belum kamu butuhkan. Muat '+STO+' slot.</p><div class="hwbt"><button data-a="opensto">Buka Gudang</button></div>'}
+ else if(n.id==='dagang'){h+='<p class="npcl">Ramuan, senjata, zirah, semua ada. Bahan hasil buruan juga kubeli!</p><div class="hwbt big"><button data-a="openshop">Buka Toko</button></div>'}
+ else if(n.id==='gudang'){h+='<p class="npcl">Titipkan barang yang belum kamu butuhkan. Muat '+STO+' slot.</p><div class="hwbt big"><button data-a="opensto">Buka Gudang</button></div>'}
  else if(n.id==='pos'){const ls=QUESTS.filter(q=>q.turn==='pos'&&qs(q.id).s===1);h+='<p class="npcl">'+(ls.length?'Ah, akhirnya ada kiriman dari kamp!':'Pos ini sepi, tapi aku tetap berjaga. Kalau Kapten Eldor menitipkan paket, bawa ke sini.')+'</p>'+ls.map(q=>qCard(q,'pos')).join('')}
- NP.firstChild.innerHTML=h+'<button class="close big alt" data-a="close">Tutup</button>'}
+ NP.firstChild.innerHTML=HWX+h}
 function openNpc(id){UI.npc=NPCS.find(x=>x.id===id);if(!UI.npc)return;renderNpc();showMod(NP,'npc')}
-function openHwMap(){let c=$('#hwMapC');if(!c){MP.firstChild.innerHTML='<h2>Peta Eldoria</h2><canvas id="hwMapC" width="640" height="640"></canvas><div class="hwsec">Ketuk peta untuk berjalan ke sana · 🟣 portal · 🔵 NPC · 🔴 monster mengejar · 🟠 monster · 🟪 bos · 🟢 tujuan</div><button class="close big alt" data-a="close">Tutup</button>';$('#hwMapC').addEventListener('click',mapTap)}
+function openHwMap(){let c=$('#hwMapC');if(!c){MP.firstChild.innerHTML=HWX+'<h2>Peta Eldoria</h2><canvas id="hwMapC" width="640" height="640"></canvas><div class="hwsec">Ketuk peta untuk berjalan ke sana · 🟣 portal · 🔵 NPC · 🔴 monster mengejar · 🟠 monster · 🟪 bos · 🟢 tujuan</div>';$('#hwMapC').addEventListener('click',mapTap)}
  showMod(MP,'map');hwMapDraw($('#hwMapC'),true)}
 function mapTap(e){if(performance.now()-UI.at<550)return;const c=e.currentTarget,r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*c.width,py=(e.clientY-r.top)/r.height*c.height,sc=Math.min(c.width,c.height)/236;closeMods();setDest(HX+(px-c.width/2)/sc,HZ+(py-c.height/2)/sc);toast('Berjalan ke titik yang kamu pilih…')}
 function rerender(){if(UI.open==='win')renderWin();else if(UI.open==='shop')renderShop();else if(UI.open==='sto')renderSto();else if(UI.open==='npc')renderNpc()}
@@ -7029,6 +7037,8 @@ const _tick=tick;tick=function(d,sl){return _tick(HW.on&&!sl?d*0.25:d,sl)};
  cv2.addEventListener('pointerdown',e=>{if(!HW.on||busy)return;tp=tp?null:{id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}},true);
  cv2.addEventListener('pointerup',e=>{if(!tp||e.pointerId!==tp.id)return;const d=Math.hypot(e.clientX-tp.x,e.clientY-tp.y),dt=performance.now()-tp.t;tp=null;if(d<14&&dt<450&&HW.on&&!busy)tapWorld(e.clientX,e.clientY)},true);
  cv2.addEventListener('pointercancel',()=>{tp=null},true)}
+/* v205: jendela tas/status/misi menutup otomatis saat menyentuh area lain; sentuhannya tetap berjalan (analog, skill, serang, layar) */
+window.addEventListener('pointerdown',e=>{if(!HW.on||!WIN||!WIN.classList.contains('on'))return;const t=e.target;if(!t||!t.closest)return;if(t.closest('#hwWin,#hwRow,.modal,#confirm'))return;hideWin()},true);
 function tapWorld(sx,sy){let best=null,bd=1e9;for(const m of MONS){if(m.dead||m.inv||!m.g.visible)continue;const p=scr(m.x,hy(m)*0.5,m.z);if(!p)continue;const d=Math.hypot(p[0]-sx,p[1]-sy),lim=m.d.boss?110:62;if(d<lim&&d<bd){bd=d;best=m}}
  if(best){C.tgt=best;C.auto=true;sfxTick();return}
  for(const n of NPCS){const p=scr(n.gx,1.6,n.gz);if(p&&Math.hypot(p[0]-sx,p[1]-sy)<64){if(Math.hypot(n.gx-P.pos.x,n.gz-P.pos.z)<7)openNpc(n.id);else toast('Dekati '+n.name+' dulu.');return}}
