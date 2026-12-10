@@ -524,7 +524,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (bayangan tipis tanpa garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v207</div>
+    <div class="credit">© Febryan Games · v208</div>
   </div>
 </div>
 
@@ -592,7 +592,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v207</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v208</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1489,7 +1489,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v207 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v208 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -6413,7 +6413,7 @@ function campfire(par,x,z,sc,red){const g=new T.Group();g.position.set(x,0,z);g.
 function tickFires(dt){for(const f of FIRES){f.t+=dt;const k=1+Math.sin(f.t*11)*0.12+Math.sin(f.t*17)*0.08;f.a.scale.set(0.62*(2-k),1.5*k,0.62*(2-k));f.b.scale.set(0.36*k,1.0*(2-k),0.36*k)}}
 
 function buildWorld(){
- WG=new T.Group();WG.position.set(HX,0,HZ);WG.visible=false;scene.add(WG);DY=new T.Group();DY.visible=false;scene.add(DY);
+ WG=new T.Group();WG.position.set(HX,0,HZ);WG.visible=false;scene.add(WG);window.__wg=WG;DY=new T.Group();DY.visible=false;scene.add(DY);
  const rs=(s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296)(90210),rr=(a,b)=>a+rs()*(b-a),rp=a=>a[Math.floor(rs()*a.length)];
  const F=(w,h,d,c,x,y,z)=>B(w,h,d,c,x,y,z,{p:WG,flat:true}),Bx=(w,h,d,c,x,y,z,ry)=>B(w,h,d,c,x,y,z,{p:WG,ry});
  const disc=(r,h,c,x,y,z)=>{const m=new T.Mesh(CY,fmat(c));m.scale.set(r,h,r);m.position.set(x,y,z);m.receiveShadow=true;WG.add(m);return m};
@@ -7010,7 +7010,7 @@ function canEnter(){if(busy||HW.on)return false;if(riding){toast('Turun dari ken
  if(inRoom||P.roof||FALL.on||swim||RIDE||SHOW||VIEW||PLACE||W||(SC&&SC.on)){toast('Selesaikan dulu yang sedang kamu lakukan.','bad');return false}
  if(S.wanted){toast('Polisi sedang mencarimu. Portal menolak buronan!','bad');return false}if(FPV.on){toast('Matikan mode orang pertama dulu.','bad');return false}return true}
 function enter(){if(!canEnter())return;
- if(!HW.ready){try{buildWorld();spawnNpcs();spawnMonsters();HW.ready=true}catch(e){console.error('Eldoria gagal dibangun',e);toast('Dunia Eldoria gagal dimuat.','bad');return}}
+ if(!HW.ready){try{buildWorld();try{window.kkEldMask&&window.kkEldMask()}catch(e2){console.error('v208 mask',e2)}spawnNpcs();spawnMonsters();HW.ready=true}catch(e){console.error('Eldoria gagal dibangun',e);toast('Dunia Eldoria gagal dimuat.','bad');return}}
  loadHunt();save();
  fade('Memasuki Portal Eldoria…',()=>{HW.ret={x:P.pos.x,z:P.pos.z,yaw:P.yaw,cy:camYaw};HW.on=true;WG.visible=DY.visible=true;for(const n of NPCS){n.g.visible=true;n.el.style.display='none'}
   document.body.classList.add('hw');const tl=$('#tl');HW.tlMin=tl.classList.contains('min');tl.classList.add('min');startFacing();
@@ -7125,7 +7125,7 @@ try{(()=>{
  ANIM.push(dt=>{
   if(!built){if(!started){bl.visible=false;return}try{buildMask()}catch(e){console.error('v196 mask',e)}built=true}
   const out=!(inRoom&&!(typeof VIEW!=='undefined'&&VIEW));
-  bl.visible=out&&camDist<80;if(!bl.visible)return;
+  bl.visible=out&&!(window.__hw&&window.__hw.on)&&camDist<80;if(!bl.visible)return;
   const cx=inRoom?outPos.x:P.pos.x,cz=inRoom?outPos.z:P.pos.z;
   U.uCenter.value.set(cx,cz);U.uTime.value=performance.now()/1000;
   let rk=0;try{rk=raining()?1:0}catch(e){}U.uWind.value=1+0.5*rk});
@@ -7142,6 +7142,65 @@ try{(()=>{
   bm.color.setRGB(r,g,b)
  }catch(e){console.error('v196 cahaya',e)}};
 })()}catch(e){console.error('v196',e)}
+
+/* v208: rumput bergoyang di dunia portal (Eldoria), warna per zona */
+try{(()=>{
+ const HZ=-3400,NC=LQ?52:80,CS=LQ?1.05:0.85,RAD=LQ?26:32,MS=0.5,MOX=-104,MOZ=HZ-110,MW=416,MH=360,Y0=0.04;
+ const maskArr=new Uint8Array(MW*MH),maskTex=new T.DataTexture(maskArr,MW,MH,T.LuminanceFormat,T.UnsignedByteType);maskTex.minFilter=maskTex.magFilter=T.NearestFilter;maskTex.generateMipmaps=false;maskTex.flipY=false;maskTex.needsUpdate=true;
+ const bg=new T.InstancedBufferGeometry();
+ bg.setAttribute('position',new T.BufferAttribute(new Float32Array([-0.5,0,0,0.5,0,0,-0.32,0.5,0,0.32,0.5,0,0,1,0,-0.5,0,0,0.5,0,0,-0.32,0.5,0,0.32,0.5,0,0,1,0]),3));
+ bg.setAttribute('normal',new T.BufferAttribute(new Float32Array(30).map((v,i)=>i%3===1?1:0),3));
+ bg.setAttribute('color',new T.BufferAttribute(new Float32Array([0.6,0.78,0.4,0.6,0.78,0.4,0.78,0.92,0.48,0.78,0.92,0.48,0.95,1,0.6,0.6,0.78,0.4,0.6,0.78,0.4,0.78,0.92,0.48,0.78,0.92,0.48,0.95,1,0.6]),3));
+ bg.setIndex([0,1,3,0,3,2,2,3,4,5,8,6,5,7,8,7,9,8]);
+ const cells=new Float32Array(NC*NC*2);for(let i=0;i<NC;i++)for(let j=0;j<NC;j++){cells[(i*NC+j)*2]=i;cells[(i*NC+j)*2+1]=j}
+ bg.setAttribute('aCell',new T.InstancedBufferAttribute(cells,2));bg.instanceCount=NC*NC;
+ const U={uCenter:{value:new T.Vector2()},uTime:{value:0},uMask:{value:maskTex},uDens:{value:LQ?0.7:1},uWind:{value:1}};
+ const bm=new T.MeshLambertMaterial({vertexColors:true,side:T.FrontSide});bm.userData.outlineParameters=NOL;
+ const f3=n=>n.toFixed(3);
+ bm.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform vec2 uCenter;uniform float uTime;uniform float uDens;uniform float uWind;uniform sampler2D uMask;attribute vec2 aCell;')
+  .replace('#include <begin_vertex>',`
+  float CSV=${f3(CS)};float NCV=${f3(NC)};float RADV=${f3(RAD)};
+  vec2 cc=floor(uCenter/CSV);
+  vec2 cell=aCell+NCV*floor((cc-aCell)/NCV+0.5);
+  float h1=fract(sin(dot(cell,vec2(127.1,311.7)))*43758.5453);
+  float h2=fract(sin(dot(cell,vec2(269.5,183.3)))*43758.5453);
+  float h3=fract(sin(dot(cell,vec2(419.2,371.9)))*43758.5453);
+  vec2 wp=(cell+vec2(h1,h2))*CSV;
+  vec2 muv=(wp-vec2(${f3(MOX)},${f3(MOZ)}))/vec2(${f3(MW*MS)},${f3(MH*MS)});
+  float okm=0.0;
+  if(muv.x>0.0&&muv.y>0.0&&muv.x<1.0&&muv.y<1.0)okm=texture2D(uMask,muv).r;
+  float dd=length(wp-uCenter);
+  float vis=step(0.5,okm)*step(h3,uDens)*smoothstep(RADV,RADV*0.72,dd);
+  float lz=wp.y-(${f3(HZ)});
+  float hh=(0.2+0.26*h2+0.1*h1)*vis*(lz<-62.0?0.8:1.0);
+  float ww=(0.14+0.08*h1)*vis;
+  float ang=h3*6.2831;
+  float tq=position.y;
+  vec2 lp=vec2(position.x*ww*cos(ang),position.x*ww*sin(ang));
+  vec2 wd=vec2(0.8,0.6);
+  float wave=sin(dot(wp,wd)*0.10-uTime*1.1)*0.5+0.5;
+  float flut=sin(uTime*1.7+h1*6.2831)*0.5+0.5;
+  float bend=(0.10+0.16*wave+0.04*flut)*uWind*tq*tq*hh*1.4;
+  vec3 transformed=vec3(wp.x+lp.x+wd.x*bend,${f3(Y0)}+tq*hh-(1.0-vis)*200.0,wp.y+lp.y+wd.y*bend);
+  vec3 zt=lz>10.0?vec3(1.0,1.1,0.9):(lz>-62.0?vec3(0.5,0.88,0.72):vec3(0.88,0.74,0.52));
+  vColor*=(0.8+0.4*h1)*zt;
+  `)};
+ const bl=new T.Mesh(bg,bm);bl.frustumCulled=false;bl.receiveShadow=true;bl.castShadow=false;bl.visible=false;bl.raycast=()=>{};scene.add(bl);
+ let built=false;
+ window.kkEldMask=()=>{const WG=window.__wg;if(!WG)return;const d=new Uint8Array(MW*MH);
+  const fill=(x0,x1,z0,z1,v)=>{const a=Math.max(0,Math.floor((x0-MOX)/MS)),b=Math.min(MW-1,Math.ceil((x1-MOX)/MS)),c=Math.max(0,Math.floor((z0-MOZ)/MS)),e=Math.min(MH-1,Math.ceil((z1-MOZ)/MS));for(let z=c;z<=e;z++){const r=z*MW;for(let x=a;x<=b;x++)d[r+x]=v}};
+  fill(-102,102,HZ-108,HZ+66,255);
+  WG.updateMatrixWorld(true);const bx=new T.Box3();
+  WG.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||!o.geometry)return;bx.setFromObject(o);if(bx.isEmpty())return;const mx=bx.max,mn=bx.min;if(mx.y<=0.05||mn.y>1.2)return;const w=mx.x-mn.x,dp=mx.z-mn.z;if(w>200||dp>200||Math.max(w,dp)<1.0)return;fill(mn.x-0.5,mx.x+0.5,mn.z-0.5,mx.z+0.5,0)});
+  maskArr.set(d);maskTex.needsUpdate=true;built=true};
+ const _gp=window.kkGrassPerf;window.kkGrassPerf=l=>{if(_gp)_gp(l);U.uDens.value=(LQ?0.7:1)*[1,0.6,0.35][l]};
+ ANIM.push(dt=>{
+  const on=!!(window.__hw&&window.__hw.on)&&built;
+  bl.visible=on&&camDist<80;if(!bl.visible)return;
+  U.uCenter.value.set(P.pos.x,P.pos.z);U.uTime.value=performance.now()/1000;
+  let rk=0;try{rk=raining()?1:0}catch(e){}U.uWind.value=1+0.5*rk});
+})()}catch(e){console.error('v208',e)}
 
 }
 }
