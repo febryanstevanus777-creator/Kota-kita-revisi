@@ -540,7 +540,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (bayangan tipis tanpa garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v215</div>
+    <div class="credit">© Febryan Games · v216</div>
   </div>
 </div>
 
@@ -608,7 +608,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v215</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v216</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1505,7 +1505,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v215 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v216 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -6953,6 +6953,7 @@ function updBars(){const cand=[];for(const m of MONS){if(m.dead||!m.g.visible)co
 const RARD=['#6b7686','#3a9a2a','#2a7fd8','#8e44d6','#e07a10'];
 const UI={tab:'bag',sel:-1,ssel:-1,esel:'',pg:0,at:0,open:'',npc:null,stab:'buy'},EL={},MODS=[];
 const WTABS=[['bag','🎒','Tas'],['st','🧍','Status'],['sk','⚔️','Skill'],['q','📜','Misi'],['cos','👕','Kostum']],PER=24;
+const HWB={};
 const HWX='<div class="hwxw"><button class="hwx" data-a="close" aria-label="Tutup">\u2715</button></div>';
 const SLOTOF=['weapon','armor','helm','boots','acc'];
 const CSS=`
@@ -7035,6 +7036,36 @@ body.hw #zoom{right:auto;left:calc(var(--sl) + 6px);bottom:calc(var(--sb) + 150p
 .shtag{display:block;font-size:11.5px;font-weight:700;margin-top:1px}.shtag span{margin-right:6px;white-space:nowrap}
 .shg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 @media (max-width:700px) and (orientation:portrait){.wcols{flex-direction:column}.wl{width:auto}}
+/* v216 */
+#hwWin{width:var(--ww,min(640px,calc(100vw - 2*var(--sl) - 20px)));max-height:var(--wh,calc(100vh - var(--st) - 8px))}
+#hwWin .wb{max-height:calc(var(--wh,calc(100vh - var(--st) - 8px)) - 46px)}
+#hwWin .hwdet{position:sticky;bottom:0;z-index:3;margin:6px -10px -10px;padding:6px 10px 9px;border-radius:0 0 13px 13px;box-shadow:0 -4px 8px rgba(27,36,51,.14)}
+.hwmod{background:transparent!important;pointer-events:none;place-items:start center;padding-top:calc(var(--st) + 2px)}
+.hwmod .sheet{pointer-events:auto;width:var(--ww,min(620px,96vw))!important;max-height:var(--wh,92vh)!important;box-shadow:0 5px 0 rgba(27,36,51,.35),0 0 0 3px #1b2433}
+#hwCf{background:transparent!important}
+body.hwn .tl{display:none}
+body.hwn #hwWin .wh{padding:5px 4px 0;gap:2px}
+body.hwn #hwWin .wh button{padding:5px 6px;font-size:16px}
+body.hwn #hwWin .wh .wx{padding:3px 9px;font-size:14px}
+body.hwn #hwWin .wb{padding:6px 8px 8px}
+body.hwn #hwWin .hwdet{margin:6px -8px -8px;padding:5px 8px 8px}
+body.hwn .wcols{flex-direction:column;gap:6px}
+body.hwn .wl{width:auto;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+body.hwn .wl>.hwsec:first-child{display:none}
+body.hwn .wl>.hwsec:last-child{flex:0 0 100%;margin:2px 0 0;font-size:12px}
+body.hwn .eqs{flex:1 1 0;min-width:0;height:36px;margin:0;padding:0;justify-content:center;gap:0}
+body.hwn .eqs i{font-size:20px}
+body.hwn .eqs b,body.hwn .eqs em{display:none}
+body.hwn .btabs button{font-size:15px;padding:5px 2px}
+body.hwn .wgrid{grid-template-columns:repeat(var(--gc,5),1fr);gap:4px}
+body.hwn .wpg{font-size:11px}
+body.hwn #hwWin .ids,body.hwn #hwWin .cmp{display:none}
+body.hwn #hwWin .hwbt button{flex:1 1 40%;min-height:34px;font-size:14px}
+body.hwn #hwWin .srow{grid-template-columns:34px 1fr 54px}
+body.hwn #hwWin .srow i{display:none}
+body.hwn .w2{grid-template-columns:1fr}
+body.hwn .shg{grid-template-columns:1fr}
+body.hwn #hwMapC{width:calc(var(--ww) - 44px);height:calc(var(--ww) - 44px)}
 `;
 function buildHud(){const st=document.createElement('style');st.textContent=CSS;document.head.append(st);
  const root=document.createElement('div');root.id='hw';
@@ -7055,8 +7086,8 @@ function buildHud(){const st=document.createElement('style');st.textContent=CSS;
 let MM,SH,SG,NP,MP,WIN,CF;
 function mkMod(id){const el=document.createElement('div');el.id=id;el.className='modal hwmod';el.innerHTML='<div class="sheet card"></div>';document.body.append(el);MODS.push(el);
  el.addEventListener('click',e=>{if(e.target===el){if(performance.now()-(UI.at||0)<550)return;closeMods();return}const b=e.target.closest('[data-a]');if(b&&!b.disabled)onAct(b.dataset.a,b)});return el}
-function showMod(el,name){hideWin();UI.at=performance.now();for(const m of MODS)m.classList.remove('on');el.classList.add('on');UI.open=name;busy=true;sfxTick()}
-function closeMods(){hideWin();for(const m of MODS)m.classList.remove('on');UI.open='';busy=false;UI.sel=-1;UI.ssel=-1}
+function showMod(el,name){hideWin();placeWin();UI.at=performance.now();for(const m of MODS)m.classList.remove('on');el.classList.add('on');syncJz();UI.open=name;busy=true;sfxTick()}
+function closeMods(){hideWin();for(const m of MODS)m.classList.remove('on');UI.open='';busy=false;UI.sel=-1;UI.ssel=-1;syncJz()}
 const atkBtn=()=>{if(busy||C.dead||!HW.on)return;if(!C.tgt){const n=nearestMon(14);if(!n){toast('Tidak ada monster di dekat sini. Dekati lalu ketuk lagi.');return}C.tgt=n}C.auto=true;sfxTick()};
 
 function hudUpdate(){if(!H)return;const D=Dv();EL.hwLv.textContent='Lv '+H.lv+' · Job '+H.jlv;EL.hwGd.textContent='💰 '+H.gold;
@@ -7107,12 +7138,12 @@ function hwConfirm(t,html,yes,fn){if(!CF){CF=document.createElement('div');CF.id
  CF.querySelector('h2').textContent=t;CF.querySelector('.sub').innerHTML=html;CF.querySelector('[data-y]').textContent=yes||'Ya';CF._fn=fn;CF._t=performance.now();CF.classList.add('on');sfxTick()}
 
 /* ---- jendela menu gaya Ragnarok (tidak memblokir permainan) ---- */
-function hideWin(){if(WIN&&WIN.classList.contains('on')){WIN.classList.remove('on');if(UI.open==='win')UI.open=''}}
+function hideWin(){if(WIN&&WIN.classList.contains('on')){WIN.classList.remove('on');if(UI.open==='win')UI.open=''}syncJz()}
 const BCAT=t=>t==='potion'?0:(t==='weapon'||t==='armor'||t==='helm'||t==='boots'||t==='acc')?1:t==='mat'?2:3;const BTABS=[['🧪','Potion'],['⚔️','Equip'],['🪨','Bahan'],['📦','Item']];
-function winBag(){const arr=H.inv;UI.bt=UI.bt||0;const idx=[];arr.forEach((s,k)=>{if(BCAT(ITEMS[s.id].t)===UI.bt)idx.push(k)});const pages=Math.max(1,Math.ceil(idx.length/PER));UI.pg=clamp(UI.pg,0,pages-1);
- const eqs=SLOTS.map(([sl,l,ic])=>{const id=H.eq[sl],it=id&&ITEMS[id];return '<div class="eqs'+(UI.esel===sl?' sel':'')+'" data-a="esel" data-k="'+sl+'"><i>'+ic+'</i>'+(it?'<b style="color:'+RARD[it.r]+'">'+esc(it.n)+'</b>':'<em>'+l+' kosong</em>')+'</div>'}).join('');
+function winBag(){const PER=document.body.classList.contains('hwn')?(HWB.cols||5)*3:24;const arr=H.inv;UI.bt=UI.bt||0;const idx=[];arr.forEach((s,k)=>{if(BCAT(ITEMS[s.id].t)===UI.bt)idx.push(k)});const pages=Math.max(1,Math.ceil(idx.length/PER));UI.pg=clamp(UI.pg,0,pages-1);
+ const eqs=SLOTS.map(([sl,l,ic])=>{const id=H.eq[sl],it=id&&ITEMS[id];return '<div class="eqs'+(UI.esel===sl?' sel':'')+'" data-a="esel" data-k="'+sl+'"><i>'+(it?it.ic:ic)+'</i>'+(it?'<b style="color:'+RARD[it.r]+'">'+esc(it.n)+'</b>':'<em>'+l+' kosong</em>')+'</div>'}).join('');
  let cells='';for(let k=UI.pg*PER;k<(UI.pg+1)*PER;k++){const ri=idx[k],s=ri!==undefined?arr[ri]:null;cells+=s?cell(s,ri,ri===UI.sel,'sel'):'<div class="it em"></div>'}
- const ovb=arr.length>BAG,btabs='<div class="btabs">'+BTABS.map((t,i)=>'<button data-a="btab" data-t="'+i+'"'+(UI.bt===i?' class="on"':'')+'>'+t[0]+' '+t[1]+'</button>').join('')+'</div>';
+ const ovb=arr.length>BAG,btabs='<div class="btabs">'+BTABS.map((t,i)=>'<button data-a="btab" data-t="'+i+'"'+(UI.bt===i?' class="on"':'')+'>'+t[0]+'<span class="tl"> '+t[1]+'</span></button>').join('')+'</div>';
  let det;if(UI.esel&&H.eq[UI.esel]){const id=H.eq[UI.esel],it=ITEMS[id];det=info(it)+'<div class="hwbt">'+btn('unequip',UI.esel,'Lepas')+'</div>'}
  else if(arr[UI.sel]){const s=arr[UI.sel],it=ITEMS[s.id];det=info(it)+cmpHtml(it,s.id)+'<div class="hwbt">'+bagBtns(s,UI.sel,'bag')+'</div>'}
  else det='<small>Ketuk item di tas atau perlengkapan untuk melihat detail.</small>';
@@ -7125,11 +7156,11 @@ function winSk(){return '<div class="w2">'+SK.map(s=>'<div class="qc'+(H.lv<s.lv
 function winQ(){const per=4,pages=Math.ceil(QUESTS.length/per);UI.pg=clamp(UI.pg,0,pages-1);const l=QUESTS.slice(UI.pg*per,UI.pg*per+per);
  return '<div class="wpg"><span>Misi</span><span><button data-a="pg" data-d="-1">◀</button> '+(UI.pg+1)+'/'+pages+' <button data-a="pg" data-d="1">▶</button></span></div><div class="w2">'+l.map(q=>qCard(q,null)).join('')+'</div>'}
 function winCos(){return '<div class="npcl">Ganti penampilan karaktermu dari lemari baju. Baju yang sudah kamu beli di kota bisa dipakai gratis di sini.</div><div class="hwbt"><button data-a="wardrobe" data-c="atas">👕 Atasan</button><button data-a="wardrobe" data-c="bawah">👖 Bawahan</button><button data-a="wardrobe" data-c="kepala">🧢 Topi &amp; hijab</button></div>'}
-function renderWin(){if(!WIN||!H)return;const tabs=WTABS.map(t=>'<button data-a="tab" data-t="'+t[0]+'"'+(UI.tab===t[0]?' class="on"':'')+'>'+t[1]+' '+t[2]+'</button>').join('');
+function renderWin(){if(!WIN||!H)return;placeWin();const tabs=WTABS.map(t=>'<button data-a="tab" data-t="'+t[0]+'"'+(UI.tab===t[0]?' class="on"':'')+'>'+t[1]+'<span class="tl"> '+t[2]+'</span></button>').join('');
  const body=UI.tab==='bag'?winBag():UI.tab==='st'?winSt():UI.tab==='sk'?winSk():UI.tab==='q'?winQ():winCos();
  const sc=WIN.querySelector('.wb'),st=sc?sc.scrollTop:0;WIN.innerHTML='<div class="wh">'+tabs+'<button class="wx" data-a="wclose">✕</button></div><div class="wb">'+body+'</div>';const nb=WIN.querySelector('.wb');if(nb&&st)nb.scrollTop=st}
 function hwMenu(tab,keep){if(!HW.on||!H)return;tab=tab||'bag';if(!keep&&UI.open==='win'&&UI.tab===tab){hideWin();return}if(busy&&UI.open!=='win')return;
- if(UI.tab!==tab){UI.pg=0;UI.sel=-1;UI.esel=''}UI.tab=tab;UI.open='win';renderWin();WIN.classList.add('on');sfxTick()}
+ if(UI.tab!==tab){UI.pg=0;UI.sel=-1;UI.esel=''}UI.tab=tab;UI.open='win';renderWin();WIN.classList.add('on');syncJz();sfxTick()}
 function renderShop(){let h='<h2>Pedagang Rimba</h2><div class="hwtabs"><button data-a="stab" data-t="buy"'+(UI.stab==='buy'?' class="on"':'')+'>Beli</button><button data-a="stab" data-t="sell"'+(UI.stab==='sell'?' class="on"':'')+'>Jual</button></div><div class="hwhead"><span>💰 '+H.gold+' Gold</span><span>Tas '+H.inv.length+'/'+BAG+'</span></div>';
  if(UI.stab==='buy'){h+='<div class="shg">';for(const [id,pr] of SHOP){const it=ITEMS[id];h+='<div class="shrow"><b>'+it.ic+'</b><span><span style="color:'+RARD[it.r]+';font-weight:800">'+esc(it.n)+'</span><small>'+(itemStats(it)||it.d)+(it.lv>1?' · butuh Lv '+it.lv:'')+'</small>'+shopTag(id)+'</span><button data-a="buy" data-id="'+id+'" data-p="'+pr+'"'+(H.gold<pr?' disabled':'')+'>'+pr+' G</button></div>'}h+='</div>'}
  else{h+='<div class="hwbt"><button data-a="sellmat">Jual semua bahan</button></div>'+bagHtml('shop')}SH.firstChild.innerHTML=HWX+h}
@@ -7253,8 +7284,26 @@ const _tick=tick;tick=function(d,sl){return _tick(HW.on&&!sl?d*0.25:d,sl)};
  cv2.addEventListener('pointerdown',e=>{if(!HW.on||busy)return;tp=tp?null:{id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}},true);
  cv2.addEventListener('pointerup',e=>{if(!tp||e.pointerId!==tp.id)return;const d=Math.hypot(e.clientX-tp.x,e.clientY-tp.y),dt=performance.now()-tp.t;tp=null;if(d<14&&dt<450&&HW.on&&!busy)tapWorld(e.clientX,e.clientY)},true);
  cv2.addEventListener('pointercancel',()=>{tp=null},true)}
-/* v205: jendela tas/status/misi menutup otomatis saat menyentuh area lain; sentuhannya tetap berjalan (analog, skill, serang, layar) */
-window.addEventListener('pointerdown',e=>{if(!HW.on||!WIN||!WIN.classList.contains('on'))return;const t=e.target;if(!t||!t.closest)return;if(t.closest('#hwWin,#hwRow,.modal,#confirm'))return;hideWin()},true);
+/* v216: jendela & dialog tepat di tengah (tak menutupi analog dan tombol kanan bawah), tutup otomatis, ketukan jari kedua */
+const CTRL_SEL='#hwWin,#hwRow,.hwmod .sheet,#hwCf,.hwb,#hwAtk,#joyZone,#joy,#zoom,#act,#confirm';
+function ctrlRects(){const out=[],J=document.getElementById('joy');
+ if(J&&!J.classList.contains('fl')){const r=J.getBoundingClientRect();if(r.width>20)HWB.j={left:r.left,right:r.right,top:r.top,bottom:r.bottom}}
+ out.push(HWB.j||{left:0,right:150,top:innerHeight-150,bottom:innerHeight});
+ for(const el of document.querySelectorAll('.hwb,#zoom,#act')){const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')continue;const r=el.getBoundingClientRect();if(r.width<4||r.height<4)continue;out.push({left:r.left,right:r.right,top:r.top,bottom:r.bottom})}
+ return out}
+function placeWin(){if(!WIN)return;const vw=innerWidth,vh=innerHeight,cx=vw/2,gap=8,tp=parseFloat(getComputedStyle(WIN).top)||10,R=ctrlRects(),hmin=Math.min(270,(vh-tp-8)*.8);
+ let best={w:200,h:-1e9};
+ for(let w=Math.min(640,vw-24);w>=200;w-=20){const x0=cx-w/2-gap,x1=cx+w/2+gap;let bot=vh-6;for(const r of R)if(r.right>x0&&r.left<x1)bot=Math.min(bot,r.top-gap);const h=bot-tp;if(h>=hmin){best={w,h};break}if(h>best.h)best={w,h}}
+ const rs=document.documentElement.style;rs.setProperty('--ww',Math.round(best.w)+'px');rs.setProperty('--wh',Math.max(160,Math.floor(best.h))+'px');
+ document.body.classList.toggle('hwn',best.w<560);HWB.cols=Math.max(5,Math.min(8,Math.floor((best.w-24)/46)));rs.setProperty('--gc',HWB.cols);HWB.x0=Math.max(60,Math.round(cx-best.w/2-gap))}
+function syncJz(){const JZ=document.getElementById('joyZone');if(!JZ)return;const open=(WIN&&WIN.classList.contains('on'))||MODS.some(m=>m.classList.contains('on'));JZ.style.width=open&&HWB.x0?HWB.x0+'px':''}
+window.addEventListener('resize',()=>{if(HW.on&&((WIN&&WIN.classList.contains('on'))||MODS.some(m=>m.classList.contains('on')))){placeWin();syncJz()}});
+window.addEventListener('pointerdown',e=>{if(!HW.on||!WIN)return;const win=WIN.classList.contains('on'),dlg=!!UI.open&&UI.open!=='win'&&MODS.some(m=>m.classList.contains('on'));if(!win&&!dlg)return;if(CF&&CF.classList.contains('on'))return;const t=e.target;if(!t||!t.closest||t.closest(CTRL_SEL))return;if(dlg){if(performance.now()-(UI.at||0)<400)return;closeMods()}else hideWin()},true);
+const SYN={t:0,el:null},DN=new Map();
+window.addEventListener('pointerdown',e=>{if(e.isPrimary||e.pointerType==='mouse')return;DN.set(e.pointerId,{x:e.clientX,y:e.clientY,t:performance.now()})},true);
+window.addEventListener('pointercancel',e=>{DN.delete(e.pointerId)},true);
+window.addEventListener('pointerup',e=>{const d=DN.get(e.pointerId);if(!d)return;DN.delete(e.pointerId);if(!HW.on)return;if(performance.now()-d.t>700||Math.hypot(e.clientX-d.x,e.clientY-d.y)>16)return;const el=document.elementFromPoint(e.clientX,e.clientY);if(!el||!el.closest||!el.closest('#hwWin,.hwmod .sheet,#hwCf'))return;SYN.t=performance.now();SYN.el=el;el.click()},true);
+window.addEventListener('click',e=>{if(e.isTrusted&&SYN.el&&performance.now()-SYN.t<500&&(e.target===SYN.el||SYN.el.contains(e.target)||e.target.contains(SYN.el))){e.stopImmediatePropagation();e.preventDefault()}},true);
 function tapWorld(sx,sy){let best=null,bd=1e9;for(const m of MONS){if(m.dead||m.inv||!m.g.visible)continue;const p=scr(m.x,hy(m)*0.5,m.z);if(!p)continue;const d=Math.hypot(p[0]-sx,p[1]-sy),lim=m.d.boss?110:62;if(d<lim&&d<bd){bd=d;best=m}}
  if(best){C.tgt=best;C.auto=true;sfxTick();return}
  for(const n of NPCS){const p=scr(n.gx,1.6,n.gz);if(p&&Math.hypot(p[0]-sx,p[1]-sy)<64){if(Math.hypot(n.gx-P.pos.x,n.gz-P.pos.z)<7)openNpc(n.id);else toast('Dekati '+n.name+' dulu.');return}}
