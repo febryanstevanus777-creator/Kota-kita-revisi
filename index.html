@@ -195,7 +195,7 @@ body:has(#showUI.on) #toasts{top:auto;bottom:calc(var(--sb) + 18px)}
 .mapside h2{font-size:22px}
 .mzbar{display:flex;gap:6px;margin:4px 0 6px}.mzbar button{flex:1;min-height:44px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:800 20px "Baloo 2",system-ui,sans-serif;cursor:pointer}.mzbar #mzMe{flex:2.4;font-size:15px;background:#ffc233;color:#1b2433}#legend i.big{padding:0;box-sizing:border-box;font-weight:400;width:26px;min-width:26px;max-width:26px;flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;box-shadow:0 0 0 2px #fff,0 0 0 3px #1b2433}#bigmap{cursor:grab}
 #legend{list-style:none;margin:6px 0 0;padding:0;flex:1;overflow:auto;font-size:14px;font-weight:600}
-#legend li{break-inside:avoid;display:flex;align-items:center;gap:8px;padding:2px 0}#legend li.lgTap{cursor:pointer;background:#fff;border:1px solid #e6dcc7;border-radius:10px;padding:5px 8px;margin:3px 0;min-height:34px}#legend li.lgTap:active{background:#ffe08a}#legend .lgGo{margin-left:auto;color:#1e88e5;font-size:15px}
+#legend li{break-inside:avoid;display:flex;align-items:center;gap:8px;padding:2px 0}#legend li.lgTap{cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}#legend li.lgTap.hit{background:#ffe08a}
 #legend i{flex:none;width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(27,36,51,.3)}
 #legend i.num{width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:none}
 @media (orientation:portrait){.mapbox{flex-direction:column}.mapside{width:auto}#legend{columns:2}}
@@ -524,7 +524,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (bayangan tipis tanpa garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v209</div>
+    <div class="credit">© Febryan Games · v210</div>
   </div>
 </div>
 
@@ -592,7 +592,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v209</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v210</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -628,7 +628,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="mapm" class="modal"><div class="sheet card mapbox">
   <canvas id="bigmap" width="600" height="600"></canvas>
-  <div class="mapside"><h2>Peta Kota Kita</h2><div class="mapHint">Ketuk titik mana saja di peta atau nomor tempat, kamu jalan/terbang otomatis ke sana</div><div class="mzbar"><button id="mzIn">＋</button><button id="mzOut">－</button><button id="mzMe">📍 Ke posisiku</button></div><div class="mzbar" id="mzMisBar"><button id="mzMis">🎯 Ke tujuan misi</button></div><div class="mzbar" id="mzWpBar" style="display:none"><button id="mzWp">✖ Hapus tujuan pilihanmu</button></div><ul id="legend"></ul><button class="close" id="mapClose">Tutup peta</button></div>
+  <div class="mapside"><h2>Peta Kota Kita</h2><div class="mapHint">Sentuh tempat di peta, pemain berjalan otomatis ke sana</div><div class="mzbar"><button id="mzIn">＋</button><button id="mzOut">－</button><button id="mzMe">📍 Ke posisiku</button></div><div class="mzbar" id="mzMisBar"><button id="mzMis">🎯 Ke tujuan misi</button></div><div class="mzbar" id="mzWpBar" style="display:none"><button id="mzWp">✖ Hapus tujuan pilihanmu</button></div><ul id="legend"></ul><button class="close" id="mapClose">Tutup peta</button></div>
 </div></div>
 
 <div id="creator" class="modal" style="z-index:45"><div class="sheet card">
@@ -1489,7 +1489,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v209 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v210 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -2821,7 +2821,7 @@ $('#mzWp').onclick=()=>{S.wp=null;wpUi();sfxTick();save()};
 function openMap(){fixEnterNames();wpUi();sfxTick();const c=$('#bigmap'),port=innerWidth<innerHeight,sz=Math.floor(port?Math.min(innerWidth-44,innerHeight-300):Math.min(innerHeight-44,innerWidth-270,720));
  const lg=$('#legend');lg.innerHTML='';const li=(col,t,gl)=>{const e=document.createElement('li'),i=document.createElement('i');i.style.background=col;if(gl){i.className='big';i.textContent=gl}e.append(i,document.createTextNode(t));lg.append(e)};
  li('#ffc233','KAMU (panah kuning berdenyut)','▲');li('#e63946','MOTOR milikmu','🛵');li('#2b6cff','MOBIL milikmu','🚗');
- let n=1;for(const k in PL){const e=document.createElement('li'),i=document.createElement('i'),p=PL[k],go=document.createElement('b');i.textContent=n++;i.className='num';go.textContent='➤';go.className='lgGo';e.className='lgTap';e.append(i,document.createTextNode(p.name),go);e.onclick=()=>{S.wp={x:p.x,z:p.z,n:p.name};sfxCoin();wpUi();save();$('#mapm').classList.remove('on');autoStart()};lg.append(e)}
+ let n=1;for(const k in PL){const e=document.createElement('li'),i=document.createElement('i'),p=PL[k];i.textContent=n++;i.className='num';e.className='lgTap';e.append(i,document.createTextNode(p.name));e.onclick=()=>{e.classList.add('hit');S.wp={x:p.x,z:p.z,n:p.name};sfxCoin();wpUi();save();setTimeout(()=>{e.classList.remove('hit');$('#mapm').classList.remove('on');autoStart()},180)};lg.append(e)}
  li('#9b5de5','Tujuan misi (nama pemilik rumah tertulis)','!');li('#1e88e5','Tujuan yang kamu sentuh di peta','📍');li('#b59a6e','Tanah dijual');for(const id in S.lots)li('#'+BIZ[S.lots[id]].c.toString(16).padStart(6,'0'),BIZ[S.lots[id]].n+' milikmu');li('#e8a98f','Rumah warga (zoom untuk lihat nama pemilik)');$('#mzMisBar').style.display=misTargets().length?'':'none';
  c.style.width=sz+'px';c.style.height=sz+'px';c.width=c.height=Math.round(sz*Math.min(2,devicePixelRatio||1));MV.z=4.6;centerMe();$('#mapm').classList.add('on');if(!MV.raf)mapLoop()}
 $('#mini').onclick=openMap;$('#mapClose').onclick=()=>{$('#mapm').classList.remove('on')};$('#mClose').onclick=closeMenu;
