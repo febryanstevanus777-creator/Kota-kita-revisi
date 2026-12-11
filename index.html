@@ -540,7 +540,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (bayangan tipis tanpa garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v213</div>
+    <div class="credit">© Febryan Games · v215</div>
   </div>
 </div>
 
@@ -608,7 +608,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v213</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v215</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1505,7 +1505,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v213 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v215 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -2922,7 +2922,7 @@ function movePlayer(dt){let jx=SOAK||PLACE&&false?0:joy.x,jy=SOAK?0:joy.y;
  if(fly){const J=drive.jet;if(hUp||keys.KeyQ)drive.alt=Math.min(J?140:80,drive.alt+dt*(J?22:12));if(hDown||keys.KeyZ)drive.alt=Math.max(J?5:0,drive.alt-dt*(J?22:12))}
  const mag=Math.min(1,Math.hypot(jx,jy)),run=!riding&&!swim&&(keys.ShiftLeft||keys.ShiftRight||(joy.id!==null&&mag>0.93));exertion=run?1:swim&&!SOAK?1.3:0;
  let sp=0;if(mag>0.08&&!(fly&&drive.alt<0.4)){const fx=Math.sin(camYaw),fz=Math.cos(camYaw),rx=-Math.cos(camYaw),rz=Math.sin(camYaw);let dx=fx*-jy+rx*jx,dz=fz*-jy+rz*jx;const l=Math.hypot(dx,dz);dx/=l;dz/=l;
-  sp=riding?V.sp*mag:swim?2.8:run?7.4:AUTO.on&&mag>0.9?5.6:4.3*Math.min(1,mag*1.4);if(!riding&&!swim&&window.__g3spd)sp*=window.__g3spd();P.yaw=angLerp(P.yaw,Math.atan2(dx,dz),Math.min(1,dt*(riding?V.turn:12)));
+  sp=riding?V.sp*mag:swim?2.8:run?7.4:(window.__hw&&window.__hw.on&&window.__hwC&&window.__hwC.steer&&joy.id===null)?7.4:(AUTO.on&&mag>0.9)?5.6:4.3*Math.min(1,mag*1.4);if(!riding&&!swim&&window.__g3spd)sp*=window.__g3spd();P.yaw=angLerp(P.yaw,Math.atan2(dx,dz),Math.min(1,dt*(riding?V.turn:12)));
   const mvx=riding?Math.sin(P.yaw):dx,mvz=riding?Math.cos(P.yaw):dz,ox=P.pos.x,oz=P.pos.z;P.pos.x+=mvx*sp*dt;P.pos.z+=mvz*sp*dt;
   if(inRoom)(inRoom.home?collideHome:collideRoom)(P.pos,0.5);else if(fly){const bx=P.pos.x,bz=P.pos.z;flyCollide(V.r);if(Math.hypot(P.pos.x-bx,P.pos.z-bz)>0.001){const nx=P.pos.x,nz=P.pos.z;P.pos.x=ox;P.pos.z=oz;flyCollide(V.r);if(Math.hypot(P.pos.x-ox,P.pos.z-oz)>0.001){/* sudah terlanjur di dalam: biarkan terdorong keluar */}else{sp=0}}}else if(P.roof&&!riding)roofWalk();else collide(P.pos,riding?V.r:0.55,!riding);
   const moved=Math.hypot(P.pos.x-ox,P.pos.z-oz);if(!riding&&!inRoom){walkAcc+=moved;if(walkAcc>=10){ev('jalan',walkAcc);walkAcc=0}}
@@ -6444,9 +6444,9 @@ const QUESTS=[
  {id:'q9',n:'Raja Yeti',type:'kill',tgt:'rajayeti',need:1,req:'q8',giver:'kapten',turn:'kapten',lv:27,d:'Di puncak salju bersemayam Raja Yeti, musuh terkuat Eldoria. Kalahkan dia dan jadilah legenda.',rw:{exp:30000,gold:15000,items:[['a_es',1],['r_kristal',3]]}}];
 
 /* ---------- STATE ---------- */
-const MAXLV=30,MAXJ=10,BAG=40,STO=60,STK=99;
+const MAXLV=1000,MAXJ=1000,BAG=60,STO=60,STK=99;
 let H=null,DC=null;
-const need=lv=>Math.round(18*Math.pow(lv,1.75)),jneed=j=>Math.round(14*Math.pow(j,1.9)+10);
+const need=lv=>Math.round(18*Math.pow(Math.min(lv,30),1.75)*(1+Math.max(0,lv-30)*0.04)),jneed=j=>Math.round((14*Math.pow(Math.min(j,10),1.9)+10)*(1+Math.max(0,j-10)*0.05));
 const dirty=()=>{DC=null};
 function newHunt(){return{v:1,lv:1,exp:0,jlv:1,jexp:0,st:{str:5,agi:5,vit:5,int:5,dex:5,luk:5},pts:0,hp:0,sp:0,gold:100,
  inv:[{id:'p_merah',q:5},{id:'p_apel',q:3},{id:'p_roti',q:2},{id:'w_kayu',q:1}],sto:[],eq:{weapon:'w_latih',armor:'a_kain',helm:'h_kain'},q:{},kills:{},intro:0}}
@@ -6461,7 +6461,7 @@ function Dv(){if(DC)return DC;const lv=H.lv,j=H.jlv,str=bs('str'),agi=bs('agi'),
 const statCost=v=>1+Math.floor(v/10);
 
 /* ---------- INVENTORY ---------- */
-function addItem(id,q,to){q=q||1;const arr=H[to||'inv'],cap=to==='sto'?STO:BAG,it=ITEMS[id];let left=q;
+function addItem(id,q,to,over){q=q||1;const arr=H[to||'inv'],cap=to==='sto'?STO:(over?1e9:BAG),it=ITEMS[id];let left=q;
  if(it.stack)for(const s of arr)if(s.id===id&&s.q<STK){const a=Math.min(STK-s.q,left);s.q+=a;left-=a;if(!left)return 0}
  while(left>0){if(arr.length>=cap)return left;const a=it.stack?Math.min(STK,left):1;arr.push({id,q:a});left-=a}return 0}
 const countItem=id=>H.inv.reduce((n,s)=>n+(s.id===id?s.q:0),0);
@@ -6754,16 +6754,16 @@ function snd(k){if(!AU.on)return;try{const t=AU.ctx.currentTime;
  else if(k==='heal'){beep(880,t,0.1,'sine',0.05);beep(1175,t+0.08,0.16,'sine',0.05)}else if(k==='kill')beep(240,t,0.09,'triangle',0.05);else if(k==='pick')sfxCoin(0.5);else if(k==='slam')beep(70,t,0.3,'sawtooth',0.08);else if(k==='alarm'){beep(196,t,0.2,'sawtooth',0.03);beep(147,t+0.26,0.2,'sawtooth',0.03);beep(196,t+0.52,0.34,'sawtooth',0.03)}}catch(e){}}
 
 /* ---------- COMBAT: pemain ---------- */
-const C={tgt:null,auto:false,atkT:0,cd:{bash:0,heal:0,bolt:0,quake:0},cdm:{},hurt:99,dead:false,lunge:0,pois:0,pt:0,regen:0,spr:0,steer:false,potT:0,full:0};
+const C={tgt:null,auto:false,atkT:0,cd:{bash:0,heal:0,bolt:0,quake:0},cdm:{},hurt:99,dead:false,lunge:0,pois:0,pt:0,regen:0,spr:0,steer:false,potT:0,full:0};window.__hwC=C;
 const inSafe=(x,z)=>{for(const c of CPT)if(Math.hypot(x-(c.x+HX),z-(c.z+HZ))<c.r)return true;return false};
 const cpIdx=(x,z)=>{for(let i=0;i<CPT.length;i++){const c=CPT[i];if(Math.hypot(x-(c.x+HX),z-(c.z+HZ))<c.r)return i}return -1};
 const hy=m=>m.d.boss?2.78*(m.d.bs||2.3):({slime:1.9,rabbit:2.3,beetle:1.8,goblin:2.7,wolf:2.5,spider:2.4,katak:2.4,jamur:2.1,buaya:2.3,hyena:2.5,kalajengking:2.4,golem:4.0,serigalaes:2.6,yeti:4.4,rohes:3.6})[m.type]||2.5;
 function nearestMon(rng){let best=null,bd=1e9;for(const m of MONS){if(m.dead||m.inv||!m.g.visible)continue;const d=Math.hypot(m.x-P.pos.x,m.z-P.pos.z)-(m.aggro?3:0);if(d<rng&&d<bd){bd=d;best=m}}return best}
 function gainExp(e,je){let up=false;
- if(H.lv<MAXLV){H.exp+=e;while(H.lv<MAXLV&&H.exp>=need(H.lv)){H.exp-=need(H.lv);H.lv++;H.pts+=4+Math.floor(H.lv/8);up=true}if(H.lv>=MAXLV)H.exp=0}
+ if(H.lv<MAXLV){H.exp+=e;while(H.lv<MAXLV&&H.exp>=need(H.lv)){H.exp-=need(H.lv);H.lv++;H.pts+=Math.min(10,4+Math.floor(H.lv/8));up=true}if(H.lv>=MAXLV)H.exp=0}
  if(H.jlv<MAXJ){H.jexp+=je;let ju=false;while(H.jlv<MAXJ&&H.jexp>=jneed(H.jlv)){H.jexp-=jneed(H.jlv);H.jlv++;ju=true}if(H.jlv>=MAXJ)H.jexp=0;if(ju){dirty();toast('Job Level naik! Job Lv '+H.jlv+' (ATK, MATK, SP bertambah)','gold');snd('lvl')}}
  if(up){dirty();const d=Dv();H.hp=d.maxhp;H.sp=d.maxsp;fxPillar(P.pos.x,P.pos.z,0xffd54a,9,1.2);fxRing(P.pos.x,P.pos.z,0xffe27a,0.6,6,0.9);fxRing(P.pos.x,P.pos.z,0xffffff,0.3,4,0.7);ftxt('LEVEL UP!',P.pos.x,3.6,P.pos.z,'big lvl');snd('lvl');
-  toast('Naik level! Lv '+H.lv+' · +'+(4+Math.floor(H.lv/8))+' poin status','gold');const ns=SK.find(s=>s.lv===H.lv);if(ns)setTimeout(()=>toast('Skill baru: '+ns.n+'!','gold'),1200);save()}
+  toast('Naik level! Lv '+H.lv+' · +'+Math.min(10,4+Math.floor(H.lv/8))+' poin status','gold');const ns=SK.find(s=>s.lv===H.lv);if(ns)setTimeout(()=>toast('Skill baru: '+ns.n+'!','gold'),1200);save()}
  dirty()}
 function dealDamage(m,kind,mult,o){o=o||{};if(m.dead||m.inv)return false;const D=Dv();let dmg,crit=false;
  if(kind==='mag')dmg=D.matk*mult*rnd(0.92,1.08)*100/(100+m.d.def*2)+rnd(0,5);
@@ -6774,6 +6774,7 @@ function dealDamage(m,kind,mult,o){o=o||{};if(m.dead||m.inv)return false;const D
  if(!m.d.boss&&m.st!=='dead'){const a=Math.atan2(m.x-P.pos.x,m.z-P.pos.z);m.knx=Math.sin(a);m.knz=Math.cos(a);m.kb=0.12}
  if(m.st==='idle'||m.st==='return'){m.st='chase';m.aggro=true}if(m.hp<=0)killMon(m);return true}
 function basicAttack(m){C.atkT=Dv().aspd;C.lunge=1;const a=Math.atan2(m.x-P.pos.x,m.z-P.pos.z);P.yaw=a;snd('swing');
+ const J=JOBS[H.job];if(J&&J.r){fxProj({x:P.pos.x,z:P.pos.z},{m,x:m.x,z:m.z},J.c,30,()=>{if(!m.dead)dealDamage(m,J.mag?'mag':'phys',1)});return}
  fxSlash(P.pos.x+Math.sin(a)*1.1,1.3,P.pos.z+Math.cos(a)*1.1,a,0xffffff,1.5);dealDamage(m,'phys',1)}
 function castSkill(i){const s=SK[i];if(!s||busy||C.dead||!HW.on)return;
  if(H.lv<s.lv){toast(s.n+' terbuka di Level '+s.lv,'bad');return}if(C.cd[s.id]>0)return;if(H.sp<s.sp){toast('SP tidak cukup.','bad');return}
@@ -6820,14 +6821,15 @@ function updDrops(dt){for(let i=DROPS.length-1;i>=0;i--){const d=DROPS[i];d.t+=d
   d.g.position.set(d.sx+(d.x-d.sx)*k,0.3+Math.sin(k*3.14)*1.4+(k>=1?0.35+Math.sin(d.t*3)*0.12:0),d.sz+(d.z-d.sz)*k);d.m.rotation.y+=dt*2.2;
   let dist=Math.hypot(d.x-P.pos.x,d.z-P.pos.z);
   if(!C.dead&&d.t>0.55&&dist>0.6&&canFit(d.id,d.q)){d.mag=(d.mag||0)+dt;const k2=Math.min(1,dt*(5+d.mag*14));d.x+=(P.pos.x-d.x)*k2;d.z+=(P.pos.z-d.z)*k2;dist=Math.hypot(d.x-P.pos.x,d.z-P.pos.z)}
-  if(!C.dead&&d.t>0.55&&dist<2.1){if(canFit(d.id,d.q)){addItem(d.id,d.q);const it=ITEMS[d.id];toast('+ '+it.n+(d.q>1?' x'+d.q:''),it.r>=2?'gold':'');snd('pick');if(d.rt>=2)fxRing(d.x,d.z,parseInt(RAR[d.rt].slice(1),16),0.3,2,0.5);d.life=-1}else if(fullT<=0){fullT=4;toast('Tas penuh! Jual atau simpan barangmu.','bad')}}
+  if(!C.dead&&d.t>0.55&&dist<2.1){{addItem(d.id,d.q,null,true);const it=ITEMS[d.id];toast('+ '+it.n+(d.q>1?' x'+d.q:''),it.r>=2?'gold':'');snd('pick');if(d.rt>=2)fxRing(d.x,d.z,parseInt(RAR[d.rt].slice(1),16),0.3,2,0.5);d.life=-1;if(H.inv.length>BAG&&fullT<=0){fullT=8;toast('Tas penuh! HP dan SP berhenti pulih.','bad')}}}
   if(d.life<=0||d.life<6&&Math.sin(d.t*14)>0.7&&false){DY.remove(d.g);d.el.remove();DROPS.splice(i,1);continue}
   const p=dist<10?scr(d.x,1.5,d.z):null;if(p){d.el.style.display='block';d.el.style.transform='translate('+p[0]+'px,'+p[1]+'px) translate(-50%,-100%)'}else d.el.style.display='none'}
  fullT-=dt}
 function killMon(m){m.dead=true;m.dieT=0;m.st='dead';m.resp=m.d.resp;m.aggro=false;m.inv=false;m.swing=false;m.slam=0;if(m.ring){DY.remove(m.ring);m.ring=null}if(C.tgt===m)C.tgt=null;const d=m.d;
  const g=rint(d.gold[0],d.gold[1]);H.gold+=g;ftxt('+'+d.exp+' EXP',m.x,hy(m)+0.6,m.z,'exp');ftxt('+'+g+' Gold',m.x,hy(m)+1.5,m.z,'gold');snd('kill');
  fxBurst(m.x,1,m.z,m.type==='slime'?0x6fdc6f:0xffe27a,12,5);H.kills[m.type]=(H.kills[m.type]||0)+1;rollDrops(m);gainExp(d.exp,d.jexp);questKill(m.type);
- if(d.boss){toast(d.n+' tumbang! Ambil hartamu.','gold');fxPillar(m.x,m.z,0xffd54a,12,1.6)}}
+ if(d.boss){toast(d.n+' tumbang! Ambil hartamu.','gold');fxPillar(m.x,m.z,0xffd54a,12,1.6);showMvp(d)}}
+let MVPX=null;function showMvp(d){const be=Math.round(d.exp*0.2),bj=Math.round(d.jexp*0.2);gainExp(be,bj);if(FL){if(MVPX)MVPX.el.remove();const el=document.createElement('div');el.className='hwmvp';el.textContent='MVP';FL.append(el);MVPX={el,t:0}}const cv=ren.domElement;cv.classList.remove('hwshk');void cv.offsetWidth;cv.classList.add('hwshk');setTimeout(()=>cv.classList.remove('hwshk'),500);toast('Kamu MVP! Bonus +'+be+' EXP','gold')}
 
 /* ---------- QUEST ---------- */
 const qs=id=>H.q[id]||(H.q[id]={s:0,p:0});
@@ -6911,14 +6913,14 @@ function setDest(x,z){x=clamp(x,HX-LX+1.5,HX+LX-1.5);z=clamp(z,HZ-ZN+1.5,HZ+ZS-1
 function clearDest(){C.dest=null;if(C.steer&&!C.tgt){joy.x=joy.y=0;C.steer=false}}
 function updPlayer(dt){const D=Dv(),pp=P.pos;C.hurt+=dt;C.atkT-=dt;C.potT-=dt;for(const k in C.cd)if(C.cd[k]>0)C.cd[k]=Math.max(0,C.cd[k]-dt);
  const safe=inSafe(pp.x,pp.z);C.regen+=dt;
- if(C.regen>=1.5&&!C.dead){C.regen=0;if(C.hurt>5&&C.pois<=0&&H.hp<D.maxhp)H.hp=Math.min(D.maxhp,H.hp+Math.max(1,Math.round(D.maxhp*(safe?0.03:0.008)+D.vit*0.05)));if(H.sp<D.maxsp&&(C.hurt>3||safe))H.sp=Math.min(D.maxsp,H.sp+1+Math.floor(D.int/18)+(safe?3:0))}
+ if(C.regen>=1.5&&!C.dead){C.regen=0;if(H.inv.length<=BAG){if(C.hurt>5&&C.pois<=0&&H.hp<D.maxhp)H.hp=Math.min(D.maxhp,H.hp+Math.max(1,Math.round(D.maxhp*(safe?0.03:0.008)+D.vit*0.05)));if(H.sp<D.maxsp&&(C.hurt>3||safe))H.sp=Math.min(D.maxsp,H.sp+1+Math.floor(D.int/18)+(safe?3:0))}}
  if(C.pois>0){C.pois-=dt;C.pt+=dt;if(C.pt>=1){C.pt=0;const n=Math.max(2,Math.round(D.maxhp*0.012));H.hp=Math.max(1,H.hp-n);ftxt('-'+n,pp.x,3,pp.z,'pois')}}
  if(C.tgt&&(C.tgt.dead||C.tgt.inv))C.tgt=null;
  const manual=joy.id!==null||keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight;
  if(C.dest){if(manual||C.dead||C.tgt)clearDest();else{const dx=C.dest.x-pp.x,dz=C.dest.z-pp.z;if(Math.hypot(dx,dz)<1.2)clearDest();else{steer(dx,dz);C.steer=true;C.dest.pt+=dt;if(C.dest.pt>1.5){if(Math.hypot(pp.x-C.dest.px,pp.z-C.dest.pz)<0.6){clearDest();toast('Jalan terhalang. Coba lewat jalur lain.')}else{C.dest.px=pp.x;C.dest.pz=pp.z;C.dest.pt=0}}}}}
  if(manual){C.auto=false;if(C.steer){C.steer=false}}
  else if(C.steer&&!C.tgt&&!C.dest){joy.x=joy.y=0;C.steer=false}
- if(C.tgt&&!C.dead){const m=C.tgt,dx=m.x-pp.x,dz=m.z-pp.z,dist=Math.hypot(dx,dz),reach=m.d.r+1.55;
+ if(C.tgt&&!C.dead){const m=C.tgt,dx=m.x-pp.x,dz=m.z-pp.z,dist=Math.hypot(dx,dz),reach=m.d.r+1.55+(window.__jr||0);
   if(dist>reach+0.15){if(C.auto&&!manual){steer(dx,dz);C.steer=true}else if(C.steer){joy.x=joy.y=0;C.steer=false}}
   else{if(C.steer){joy.x=joy.y=0;C.steer=false}if(!manual){P.yaw=Math.atan2(dx,dz);if(C.atkT<=0)basicAttack(m)}}}
  else if(!C.tgt&&C.auto&&!manual){const n=nearestMon(9);if(n)C.tgt=n;else{C.auto=false;if(C.steer){joy.x=joy.y=0;C.steer=false}}}
@@ -6934,6 +6936,7 @@ function hwFrame(dt){
  if(!busy){for(const m of MONS)updMon(m,dt);updPlayer(dt);updDrops(dt)}
  for(const n of NPCS){const dx=P.pos.x-n.gx,dz=P.pos.z-n.gz;if(Math.hypot(dx,dz)<9)n.g.userData.yaw=angLerp(n.g.userData.yaw,Math.atan2(dx,dz),Math.min(1,dt*5));animChar(n.g,0,dt,false);
   const p=Math.hypot(dx,dz)<30?scr(n.gx,3.6,n.gz):null;if(p){n.el.style.display='block';n.el.style.transform='translate('+p[0]+'px,'+p[1]+'px) translate(-50%,-100%)'}else n.el.style.display='none'}
+ if(MVPX){MVPX.t+=dt;const k=MVPX.t/3.2;if(k>=1){MVPX.el.remove();MVPX=null}else{const p=scr(P.pos.x,3.9,P.pos.z);if(!p)MVPX.el.style.display='none';else{MVPX.el.style.display='block';MVPX.el.style.opacity=k<0.8?1:1-(k-0.8)/0.2;const sc=MVPX.t<0.18?0.5+MVPX.t/0.18*0.75:MVPX.t<0.35?1.25-(MVPX.t-0.18)/0.17*0.25:1;MVPX.el.style.transform='translate('+p[0]+'px,'+p[1]+'px) translate(-50%,-100%) scale('+sc+')'}}}
  for(let i=DT.length-1;i>=0;i--){const d=DT[i];d.t+=dt;if(d.t>=d.dur){d.el.remove();DT.splice(i,1);continue}const p=scr(d.x,d.y,d.z);if(!p){d.el.style.display='none';continue}d.el.style.display='block';const k=d.t/d.dur;d.el.style.opacity=k<0.6?1:1-(k-0.6)/0.4;d.el.style.transform='translate('+p[0]+'px,'+(p[1]-k*52)+'px) translate(-50%,-100%) scale('+(k<0.12?0.6+k*3.3:1)+')'}
  updBars();hudT-=dt;if(hudT<=0){hudT=0.1;hudUpdate()}
  zoneT-=dt;if(zoneT<=0){zoneT=0.5;const z=zoneAt(P.pos.x-HX,P.pos.z-HZ);if(z[0]!==curZone){curZone=z[0];toast(z[0]+' · '+z[1],/BAHAYA/.test(z[1])?'bad':'gold')}
@@ -6961,7 +6964,9 @@ body.hw #rt>svg{width:12px;height:12px}body.hw #rtBat{gap:4px}body.hw #rtBat svg
 #hw,.hwb,#hwRow button{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #hwFloat,#hwBars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .hwd{position:absolute;left:0;top:0;font-weight:800;font-size:19px;color:#fff;text-shadow:0 2px 0 #1b2433,0 0 5px #1b2433;white-space:nowrap;will-change:transform}
-.hwd.crit{color:#ffd54a;font-size:25px}.hwd.hurt{color:#ff6b6b}.hwd.heal{color:#7dffa0}.hwd.spg{color:#7ec3ff}.hwd.miss{color:#cfd6df;font-size:14px}.hwd.exp{color:#8be9ff;font-size:14px}.hwd.gold{color:#ffd54a;font-size:14px}.hwd.skill{color:#ffb36b;font-size:23px}.hwd.lvl{color:#ffe27a;font-size:36px}.hwd.pois{color:#b6ff5a}.hwd.big{font-size:30px}
+.hwd.crit{color:#ffd54a;font-size:25px}.hwd.hurt{color:#ff6b6b}.hwd.heal{color:#7dffa0}.hwd.spg{color:#7ec3ff}.hwd.miss{color:#cfd6df;font-size:14px}.hwd.exp{color:#8be9ff;font-size:14px}.hwd.gold{color:#ffd54a;font-size:14px}
+.hwmvp{position:absolute;left:0;top:0;font:900 34px Georgia,'Times New Roman',serif;letter-spacing:3px;color:#ffd23f;-webkit-text-stroke:1.5px #7a3b00;text-shadow:0 3px 0 #7a3b00,0 0 10px rgba(255,200,60,.8);white-space:nowrap;pointer-events:none;will-change:transform}
+@keyframes hwshk{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(3px,2px)}}.hwshk{animation:hwshk .45s ease-out}.hwd.skill{color:#ffb36b;font-size:23px}.hwd.lvl{color:#ffe27a;font-size:36px}.hwd.pois{color:#b6ff5a}.hwd.big{font-size:30px}
 .hwNm{position:absolute;left:0;top:0;font-weight:800;font-size:13px;color:#fff;background:rgba(12,18,30,.62);padding:0 9px;border-radius:9px;white-space:nowrap;display:none}
 .hwi{position:absolute;left:0;top:0;font-weight:800;font-size:12px;text-shadow:0 1px 3px #000,0 0 3px #000;white-space:nowrap;display:none}
 .mb{position:absolute;left:0;top:0;width:96px;display:none;text-align:center;font-weight:800;font-size:11px;color:#fff;text-shadow:0 1px 2px #000;line-height:1.1}
@@ -6971,7 +6976,7 @@ body.hw #rt>svg{width:12px;height:12px}body.hw #rtBat{gap:4px}body.hw #rtBat svg
 #hwStat .r1{display:flex;justify-content:space-between;font-weight:800;font-size:13px;line-height:1.1}
 .hb{height:12px;border-radius:7px;background:rgba(255,255,255,.18);overflow:hidden;position:relative;margin-top:3px}.hb i{display:block;height:100%;width:0;transition:width .15s}.hb span{position:absolute;inset:0;text-align:center;font-weight:800;font-size:10px;line-height:12px;text-shadow:0 1px 2px #000}
 .hb.h i{background:linear-gradient(#ff7a7a,#e03a3a)}.hb.s i{background:linear-gradient(#7ec3ff,#2f7fe0)}.hb.e i{background:linear-gradient(#ffe27a,#f0b429)}.hb.e{height:8px}
-#hwPois{font-size:11px;font-weight:800;color:#b6ff5a;display:none}
+#hwPois{font-size:11px;font-weight:800;color:#b6ff5a;display:none}#hwFull{font-size:11px;font-weight:800;color:#ff6b6b;display:none}#hwFullP{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(214,40,57,.82);color:#fff;font-size:12px;font-weight:800;padding:3px 12px;border-radius:999px;pointer-events:none;display:none;white-space:nowrap;z-index:2}
 body.hw #fsBtn{top:calc(var(--st) + 80px)!important;left:var(--sl)!important;transform:scale(.82);transform-origin:left top}
 #hwQ{position:absolute;left:var(--sl);top:calc(var(--st) + 118px);max-width:188px;font-size:12px;font-weight:700;color:#fff;background:rgba(12,18,30,.5);border-radius:10px;padding:3px 9px;display:none}
 #hwTgt{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 10px);width:min(210px,28vw);text-align:center;color:#fff;font-weight:800;font-size:13px;text-shadow:0 1px 3px #000;display:none}
@@ -7004,6 +7009,8 @@ body.hw #zoom{right:auto;left:calc(var(--sl) + 6px);bottom:calc(var(--sb) + 150p
 .hwsec{font-weight:800;font-size:13px;margin:6px 0 3px;color:#555}
 .hwmod .close{margin-top:10px;width:100%}
 .hwxw{position:sticky;top:0;height:0;z-index:6}.hwx{position:absolute;top:-6px;right:-8px;width:34px;height:30px;padding:0;border-radius:9px;background:linear-gradient(180deg,#ef5350,#c62828);color:#fff;font-weight:800;font-size:16px;line-height:1;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.75);box-shadow:0 2px 0 #8e1b1b}
+.btabs{display:flex;gap:4px;margin-bottom:6px}.btabs button{flex:1;min-width:0;padding:5px 2px;border-radius:10px;background:#e8e3d4;font-weight:800;font-size:12px;color:#1b2433;white-space:nowrap;overflow:hidden}.btabs button.on{background:#1b2433;color:#fff}
+.hwbt.big{background:none!important;box-shadow:none!important;height:auto!important;padding:0!important;border-radius:0!important}#hwNpc .sheet{width:min(460px,92vw);background:#f7f4ec}
 .hwbt.big{margin-top:12px}.hwbt.big button{width:100%;height:46px;border-radius:14px;font-size:16px}
 #hwMapC{width:min(70vh,92vw);height:min(70vh,92vw);border-radius:12px;display:block;margin:0 auto}
 @media (max-height:430px){#hwStat{top:var(--st);width:170px;padding:5px 9px}#hwQ{top:calc(var(--st) + 108px)}body.hw #fsBtn{top:calc(var(--st) + 72px)!important}.hwb.sk{width:50px;height:50px}#hwAtk{width:82px;height:82px}.hwgrid{max-height:30vh}}
@@ -7032,12 +7039,12 @@ body.hw #zoom{right:auto;left:calc(var(--sl) + 6px);bottom:calc(var(--sb) + 150p
 function buildHud(){const st=document.createElement('style');st.textContent=CSS;document.head.append(st);
  const root=document.createElement('div');root.id='hw';
  root.innerHTML='<div id="hwFloat"></div><div id="hwBars"></div><div id="hwFlash"></div>'+
- '<div id="hwStat"><div class="r1"><span id="hwLv"></span><span id="hwGd"></span></div><div class="hb h"><i id="hwHpB"></i><span id="hwHpT"></span></div><div class="hb s"><i id="hwSpB"></i><span id="hwSpT"></span></div><div class="hb e"><i id="hwExB"></i></div><div id="hwPois">☠ Terkena racun</div></div>'+
+ '<div id="hwStat"><div class="r1"><span id="hwLv"></span><span id="hwGd"></span></div><div class="hb h"><i id="hwHpB"></i><span id="hwHpT"></span></div><div class="hb s"><i id="hwSpB"></i><span id="hwSpT"></span></div><div class="hb e"><i id="hwExB"></i></div><div id="hwPois">☠ Terkena racun</div><div id="hwFull"></div></div><div id="hwFullP">🎒 Tas penuh · HP dan SP berhenti pulih</div>'+
  '<div id="hwQ"></div><div id="hwTgt"><span id="hwTn"></span><div class="hb"><i id="hwTb"></i></div></div>'+
  '<button id="hwAtk" class="hwb">⚔️<small>SERANG</small></button>'+SK.map((s,i)=>'<button class="hwb sk" data-k="'+i+'">'+s.ic+'<small>'+(i+1)+'</small></button>').join('')+
  '<button id="hwP1" class="hwb pt">🧪<small id="hwP1n"></small></button><button id="hwP2" class="hwb pt sp">💧<small id="hwP2n"></small></button>';
  document.body.append(root);WIN=document.createElement('div');WIN.id='hwWin';document.body.append(WIN);WIN.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)onAct(b.dataset.a,b)});WIN.addEventListener('pointerdown',e=>e.stopPropagation());FL=$('#hwFloat');BARS=$('#hwBars');FLASH=$('#hwFlash');
- for(const id of ['hwLv','hwGd','hwHpB','hwHpT','hwSpB','hwSpT','hwExB','hwPois','hwQ','hwTgt','hwTn','hwTb','hwAtk','hwP1n','hwP2n'])EL[id]=document.getElementById(id);EL.sk=[...root.querySelectorAll('.sk')];
+ for(const id of ['hwFull','hwFullP','hwLv','hwGd','hwHpB','hwHpT','hwSpB','hwSpT','hwExB','hwPois','hwQ','hwTgt','hwTn','hwTb','hwAtk','hwP1n','hwP2n'])EL[id]=document.getElementById(id);EL.sk=[...root.querySelectorAll('.sk')];
  const press=(el,fn)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn()});el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()})};
  press(EL.hwAtk,atkBtn);EL.sk.forEach((b,i)=>press(b,()=>castSkill(i)));press($('#hwP1'),()=>usePotion('hp'));press($('#hwP2'),()=>usePotion('sp'));
  const row=document.createElement('div');row.id='hwRow';row.innerHTML='<button data-t="bag" aria-label="Tas">🎒</button><button data-t="st" aria-label="Status">🧍</button><button data-t="q" aria-label="Misi">📜</button><button data-t="map" aria-label="Peta">🗺️</button><button data-t="set" aria-label="Pengaturan">⚙️</button>';
@@ -7054,9 +7061,9 @@ const atkBtn=()=>{if(busy||C.dead||!HW.on)return;if(!C.tgt){const n=nearestMon(1
 
 function hudUpdate(){if(!H)return;const D=Dv();EL.hwLv.textContent='Lv '+H.lv+' · Job '+H.jlv;EL.hwGd.textContent='💰 '+H.gold;
  EL.hwHpB.style.width=clamp(H.hp/D.maxhp*100,0,100)+'%';EL.hwHpT.textContent=Math.ceil(H.hp)+' / '+D.maxhp;EL.hwSpB.style.width=clamp(H.sp/D.maxsp*100,0,100)+'%';EL.hwSpT.textContent=Math.floor(H.sp)+' / '+D.maxsp;
- EL.hwExB.style.width=(H.lv>=MAXLV?100:clamp(H.exp/need(H.lv)*100,0,100))+'%';EL.hwPois.style.display=C.pois>0?'block':'none';
+ EL.hwExB.style.width=(H.lv>=MAXLV?100:clamp(H.exp/need(H.lv)*100,0,100))+'%';EL.hwPois.style.display=C.pois>0?'block':'none';{const ov=H.inv.length>BAG;EL.hwFull.style.display=ov?'block':'none';if(ov)EL.hwFull.textContent='🎒 Tas '+H.inv.length+'/'+BAG;EL.hwFullP.style.display=ov?'block':'none'}
  EL.hwAtk.classList.toggle('auto',!!(C.auto&&C.tgt));
- SK.forEach((s,i)=>{const b=EL.sk[i],lock=H.lv<s.lv;b.classList.toggle('lock',lock);b.classList.toggle('nosp',!lock&&H.sp<s.sp);b.style.setProperty('--cd',C.cd[s.id]>0?(C.cd[s.id]/s.cd).toFixed(2):0);b.lastChild.textContent=lock?'Lv'+s.lv:(i+1)});
+ SK.forEach((s,i)=>{const b=EL.sk[i],lock=H.lv<s.lv;b.classList.toggle('lock',lock);b.classList.toggle('nosp',!lock&&H.sp<s.sp);b.style.setProperty('--cd',C.cd[s.id]>0?(C.cd[s.id]/s.cd).toFixed(2):0);b.lastChild.textContent=lock?s.req?'Job '+s.req:'Lv'+s.lv:(i+1)});
  const hp=['p_merah','p_apel','p_besar','p_roti'].reduce((n,k)=>n+countItem(k),0),sp=countItem('p_biru');EL.hwP1n.textContent=hp;EL.hwP2n.textContent=sp;
  const aq=qActive()[0];if(aq){EL.hwQ.style.display='block';const t=qProg(aq),n=qNeed(aq);EL.hwQ.textContent='📜 '+aq.n+(qReady(aq)?' · siap diserahkan':' · '+t+'/'+n)}else EL.hwQ.style.display='none';
  if(C.tgt&&!C.tgt.dead){EL.hwTgt.style.display='block';EL.hwTn.textContent='Lv'+C.tgt.d.lv+' '+C.tgt.d.n;EL.hwTb.style.width=Math.max(0,C.tgt.hp/C.tgt.d.hp*100)+'%'}else EL.hwTgt.style.display='none'}
@@ -7080,7 +7087,7 @@ function statHtml(){const D=Dv();let h='<div class="hwpts">Poin status tersedia:
  h+='<div class="hwsec">EXP '+(H.lv>=MAXLV?'MAKS':H.exp+' / '+need(H.lv))+' · Job EXP '+(H.jlv>=MAXJ?'MAKS':H.jexp+' / '+jneed(H.jlv))+'</div><div class="hwsec">Bonus Job Lv '+H.jlv+': +'+H.jlv*2+' ATK, +'+H.jlv*2+' MATK, +'+H.jlv*4+' SP'+(H.jlv>=MAXJ?' · Job Novice sudah maksimal (perubahan job menyusul)':'')+'</div>';return h}
 function eqHtml(){let h='';for(const [sl,l,ic] of SLOTS){const id=H.eq[sl],it=id&&ITEMS[id];h+='<div class="eqr"><b>'+ic+' '+l+'</b><span>'+(it?'<b style="color:'+RARD[it.r]+';width:auto">'+esc(it.n)+'</b> <small>'+itemStats(it)+'</small>':'<small>kosong</small>')+'</span>'+(it?btn('unequip',sl,'Lepas'):'')+'</div>'}
  return h+'<div class="hwsec">Pasang dari tab Tas. Peralatan menambah ATK, DEF, HP, dan status lain.</div>'}
-function skHtml(){return SK.map(s=>'<div class="qc'+(H.lv<s.lv?' done':'')+'"><b>'+s.ic+' '+s.n+'</b><span class="lv">'+(H.lv<s.lv?'Terbuka di Lv '+s.lv:'SP '+s.sp+' · jeda '+s.cd+'s')+'</span><p>'+s.d+'</p></div>').join('')+'<div class="hwsec">Ketuk tombol skill di layar (atau tombol 1–4 di keyboard).</div>'}
+function skHtml(){return SK.map(s=>'<div class="qc'+(H.lv<s.lv?' done':'')+'"><b>'+s.ic+' '+s.n+'</b><span class="lv">'+(H.lv<s.lv?'Terbuka di '+(s.req?'Job '+s.req:'Lv '+s.lv):'SP '+s.sp+' · jeda '+s.cd+'s')+'</span><p>'+s.d+'</p></div>').join('')+'<div class="hwsec">Ketuk tombol skill di layar (atau tombol 1–4 di keyboard).</div>'}
 const rwTxt=q=>q.rw.exp+' EXP · '+q.rw.gold+' Gold'+(q.rw.items||[]).map(([id,n])=>' · '+ITEMS[id].n+(n>1?' x'+n:'')).join('');
 function qCard(q,at){const s=qs(q.id);let h='<div class="qc'+(s.s===2?' done':'')+'"><b>'+esc(q.n)+'</b><span class="lv">Lv '+q.lv+'+</span><p>'+esc(q.d)+'</p><div class="rw">Hadiah: '+rwTxt(q)+'</div>';
  if(s.s===2)h+='<div class="pg">Selesai ✔</div>';else if(s.s===1){h+='<div class="pg">Progres '+qProg(q)+'/'+qNeed(q)+'</div>';if(at&&q.turn===at&&qReady(q))h+='<div class="hwbt">'+btn('qt',q.id,'Serahkan Misi')+'</div>';else if(at&&q.turn!==at)h+='<div class="rw">Serahkan di '+(q.turn==='pos'?'Penjaga Pos Timur':'Kapten Eldor')+'.</div>'}
@@ -7101,18 +7108,20 @@ function hwConfirm(t,html,yes,fn){if(!CF){CF=document.createElement('div');CF.id
 
 /* ---- jendela menu gaya Ragnarok (tidak memblokir permainan) ---- */
 function hideWin(){if(WIN&&WIN.classList.contains('on')){WIN.classList.remove('on');if(UI.open==='win')UI.open=''}}
-function winBag(){const arr=H.inv,pages=Math.ceil(BAG/PER);UI.pg=clamp(UI.pg,0,pages-1);
+const BCAT=t=>t==='potion'?0:(t==='weapon'||t==='armor'||t==='helm'||t==='boots'||t==='acc')?1:t==='mat'?2:3;const BTABS=[['🧪','Potion'],['⚔️','Equip'],['🪨','Bahan'],['📦','Item']];
+function winBag(){const arr=H.inv;UI.bt=UI.bt||0;const idx=[];arr.forEach((s,k)=>{if(BCAT(ITEMS[s.id].t)===UI.bt)idx.push(k)});const pages=Math.max(1,Math.ceil(idx.length/PER));UI.pg=clamp(UI.pg,0,pages-1);
  const eqs=SLOTS.map(([sl,l,ic])=>{const id=H.eq[sl],it=id&&ITEMS[id];return '<div class="eqs'+(UI.esel===sl?' sel':'')+'" data-a="esel" data-k="'+sl+'"><i>'+ic+'</i>'+(it?'<b style="color:'+RARD[it.r]+'">'+esc(it.n)+'</b>':'<em>'+l+' kosong</em>')+'</div>'}).join('');
- let cells='';for(let k=UI.pg*PER;k<Math.min(BAG,(UI.pg+1)*PER);k++){const s=arr[k];cells+=s?cell(s,k,k===UI.sel,'sel'):'<div class="it em"></div>'}
+ let cells='';for(let k=UI.pg*PER;k<(UI.pg+1)*PER;k++){const ri=idx[k],s=ri!==undefined?arr[ri]:null;cells+=s?cell(s,ri,ri===UI.sel,'sel'):'<div class="it em"></div>'}
+ const ovb=arr.length>BAG,btabs='<div class="btabs">'+BTABS.map((t,i)=>'<button data-a="btab" data-t="'+i+'"'+(UI.bt===i?' class="on"':'')+'>'+t[0]+' '+t[1]+'</button>').join('')+'</div>';
  let det;if(UI.esel&&H.eq[UI.esel]){const id=H.eq[UI.esel],it=ITEMS[id];det=info(it)+'<div class="hwbt">'+btn('unequip',UI.esel,'Lepas')+'</div>'}
  else if(arr[UI.sel]){const s=arr[UI.sel],it=ITEMS[s.id];det=info(it)+cmpHtml(it,s.id)+'<div class="hwbt">'+bagBtns(s,UI.sel,'bag')+'</div>'}
  else det='<small>Ketuk item di tas atau perlengkapan untuk melihat detail.</small>';
- return '<div class="wcols"><div class="wl"><div class="hwsec" style="margin-top:0">Perlengkapan</div>'+eqs+'<div class="hwsec">💰 '+H.gold+' Gold · Lv '+H.lv+'</div></div><div class="wr"><div class="wpg"><span>Tas '+arr.length+'/'+BAG+'</span><span><button data-a="pg" data-d="-1">◀</button> '+(UI.pg+1)+'/'+pages+' <button data-a="pg" data-d="1">▶</button></span></div><div class="wgrid">'+cells+'</div></div></div><div class="hwdet">'+det+'</div>'}
+ return '<div class="wcols"><div class="wl"><div class="hwsec" style="margin-top:0">Perlengkapan</div>'+eqs+'<div class="hwsec">💰 '+H.gold+' Gold · Lv '+H.lv+'</div></div><div class="wr">'+btabs+'<div class="wpg"><span>'+BTABS[UI.bt][1]+(UI.bt===2?' tempa':'')+' · Tas <b'+(ovb?' style="color:#d62839"':'')+'>'+arr.length+'/'+BAG+'</b></span><span><button data-a="pg" data-d="-1">◀</button> '+(UI.pg+1)+'/'+pages+' <button data-a="pg" data-d="1">▶</button></span></div><div class="wgrid">'+cells+'</div></div></div><div class="hwdet">'+det+'</div>'}
 function winSt(){const D=Dv();let l='<div class="hwpts">Poin status: <b>'+H.pts+'</b></div>';
  for(const [k,lb,d] of STD){const base=H.st[k],bo=eqS(k),c=statCost(base);l+='<div class="srow"><b>'+lb+'</b><span>'+base+(bo?' <em>+'+bo+'</em>':'')+'</span><i>'+d.split(',')[0]+'</i><button data-a="stat" data-k="'+k+'"'+(H.pts>=c&&base<99?'':' disabled')+'>+ ('+c+')</button></div>'}
  const r='<div class="hwder" style="margin-top:0"><span>ATK '+D.atk+'</span><span>MATK '+D.matk+'</span><span>DEF '+D.def+'</span><span>HP '+D.maxhp+'</span><span>SP '+D.maxsp+'</span><span>HIT '+D.hit+'</span><span>FLEE '+D.flee+'</span><span>Kritis '+D.crit.toFixed(1)+'%</span></div><div class="hwsec">Lv '+H.lv+' · EXP '+(H.lv>=MAXLV?'MAKS':H.exp+' / '+need(H.lv))+'</div><div class="hwsec">Job '+H.jlv+' · EXP '+(H.jlv>=MAXJ?'MAKS':H.jexp+' / '+jneed(H.jlv))+'</div><div class="hwsec">Bonus Job: +'+H.jlv*2+' ATK, +'+H.jlv*2+' MATK, +'+H.jlv*4+' SP</div>';
  return '<div class="wcols"><div class="wr" style="flex:1.2">'+l+'</div><div class="wr">'+r+'</div></div>'}
-function winSk(){return '<div class="w2">'+SK.map(s=>'<div class="qc'+(H.lv<s.lv?' done':'')+'"><b>'+s.ic+' '+s.n+'</b><span class="lv">'+(H.lv<s.lv?'Lv '+s.lv:'SP '+s.sp)+'</span><p>'+s.d+'</p><div class="rw">Jeda '+s.cd+'s</div></div>').join('')+'</div><div class="hwsec">Ketuk tombol skill di layar atau tekan 1–4.</div>'}
+function winSk(){return '<div class="w2">'+SK.map(s=>'<div class="qc'+(H.lv<s.lv?' done':'')+'"><b>'+s.ic+' '+s.n+'</b><span class="lv">'+(H.lv<s.lv?(s.req?'Job '+s.req:'Lv '+s.lv):'SP '+s.sp)+'</span><p>'+s.d+'</p><div class="rw">Jeda '+s.cd+'s</div></div>').join('')+'</div><div class="hwsec">Ketuk tombol skill di layar atau tekan 1–4.</div>'}
 function winQ(){const per=4,pages=Math.ceil(QUESTS.length/per);UI.pg=clamp(UI.pg,0,pages-1);const l=QUESTS.slice(UI.pg*per,UI.pg*per+per);
  return '<div class="wpg"><span>Misi</span><span><button data-a="pg" data-d="-1">◀</button> '+(UI.pg+1)+'/'+pages+' <button data-a="pg" data-d="1">▶</button></span></div><div class="w2">'+l.map(q=>qCard(q,null)).join('')+'</div>'}
 function winCos(){return '<div class="npcl">Ganti penampilan karaktermu dari lemari baju. Baju yang sudah kamu beli di kota bisa dipakai gratis di sini.</div><div class="hwbt"><button data-a="wardrobe" data-c="atas">👕 Atasan</button><button data-a="wardrobe" data-c="bawah">👖 Bawahan</button><button data-a="wardrobe" data-c="kepala">🧢 Topi &amp; hijab</button></div>'}
@@ -7147,6 +7156,7 @@ function onAct(a,b){const i=+b.dataset.i;
  case 'tab':hwMenu(b.dataset.t,true);return;
  case 'wclose':hideWin();return;
  case 'pg':UI.pg+=+b.dataset.d;break;
+ case 'btab':UI.bt=+b.dataset.t;UI.pg=0;UI.sel=-1;UI.esel='';break;
  case 'esel':UI.esel=UI.esel===b.dataset.k?'':b.dataset.k;UI.sel=-1;break;
  case 'wardrobe':{hideWin();try{openMirror(b.dataset.c,true)}catch(e){console.error(e);toast('Lemari baju belum bisa dibuka.')}return}
  case 'stab':UI.stab=b.dataset.t;UI.sel=-1;break;
@@ -7265,6 +7275,79 @@ try{const bar=document.createElement('div');bar.className='mzbar';bar.id='mzEld'
 try{const ref=$('#lblRow'),sm=ref.nextElementSibling,box=document.createElement('div');box.innerHTML='<div class="hr">Tampilan monster (Eldoria)</div><div class="prow" id="mfxRow"><button class="pbtn" data-m="2">Lengkap</button><button class="pbtn" data-m="1">Ringan</button><button class="pbtn" data-m="0">Polos</button></div><small>Lengkap: tekstur + bayangan. Ringan: hanya bayangan bulat di tanah. Polos: seperti semula, paling hemat untuk HP lama.</small>';
  sm.parentNode.insertBefore(box,sm.nextSibling);const row=$('#mfxRow'),upd=()=>[...row.children].forEach(b=>b.classList.toggle('on',+b.dataset.m===HW.monfx()));upd();
  row.onclick=e=>{const b=e.target.closest('button');if(!b)return;HW.dressAll(+b.dataset.m);upd();sfxTick();toast(['Monster tampil polos.','Monster: bayangan bulat saja.','Monster: tekstur + bayangan lengkap.'][+b.dataset.m])}}catch(e){console.error('setelan monster',e)}
+/* v215: job, skill level, Tingkat Dunia, perlengkapan & gerakan job */
+const SK0=SK.map(s=>Object.assign({},s));
+const S4=(n,ic,k,m,sp,cd,x)=>Object.assign({n,ic,k,m,sp,cd},x);
+const JOBS={
+ sword:{n:['Swordman','Knight','Rune Knight'],c:0x7f9cc4,w:'sword',sk:[S4('Bash','💥','one',2.4,8,2),S4('Magnum Break','🔥','area',1.8,18,5),S4('Bowling Bash','🎳','aim',3,30,6),S4('Two-Hand Quicken','⚡','buff',0,40,30)]},
+ mage:{n:['Mage','Wizard','Warlock'],c:0x7b56c9,w:'staff',r:9,mag:1,sk:[S4('Fire Bolt','🔥','one',2.4,12,1.6),S4('Frost Diver','🧊','one',3,18,3,{stun:3}),S4('Storm Gust','🌨️','aim',3.4,40,7,{stun:2}),S4('Meteor Storm','☄️','aim',6,70,12)]},
+ archer:{n:['Archer','Hunter','Ranger'],c:0x4a9a55,w:'bow',r:9,sk:[S4('Double Strafe','🏹','one',2.6,10,1.6),S4('Arrow Shower','🎯','aim',1.9,18,4),S4('Ankle Snare','🪤','one',2,20,6,{stun:5}),S4('Blitz Beat','🦅','aim',4.5,36,7)]},
+ thief:{n:['Thief','Assassin','Guillotine Cross'],c:0x4d4763,w:'dagger',sk:[S4('Double Attack','🗡️','one',2.2,7,1.2),S4('Envenom','☠️','one',3,14,3),S4('Sonic Blow','💢','one',5.5,30,5,{stun:2}),S4('Meteor Assault','🌀','area',4.5,45,9)]},
+ acolyte:{n:['Acolyte','Priest','Arch Bishop'],c:0xf2e6c4,w:'cross',sk:[S4('Heal','✨','heal',1,14,4),S4('Holy Light','🌟','one',2.6,14,2,{mag:1}),S4('Blessing','🙏','buff',0,35,30),S4('Magnus Exorcismus','✝️','area',4.5,60,10,{mag:1})]},
+ merchant:{n:['Merchant','Blacksmith','Mechanic'],c:0xc47a35,w:'hammer',sk:[S4('Mammonite','💰','one',3.2,6,2,{gold:20}),S4('Hammer Fall','🔨','area',1.8,22,6,{stun:3}),S4('Adrenaline Rush','💪','buff',0,35,30),S4('Cart Termination','🛒','one',6.5,40,8,{gold:100})]}};
+const REQ=[10,10,100,400];
+const jobName=()=>{const J=JOBS[H.job];return J?J.n[H.jlv>=400?2:H.jlv>=100?1:0]:'Novice'};
+function applyJob(){const J=JOBS[H.job];window.__jr=J&&J.r||0;H.jobs=H.jobs||{};
+ const list=J?J.sk.map((s,i)=>{const id=H.job+i,L=(H.jobs[H.job].sk||[1,1,0,0])[i],ok=H.jlv>=REQ[i];return Object.assign({},s,{id,i,slv:L,req:REQ[i],lv:ok?1:9999,d:(s.k==='heal'?'Memulihkan HP':s.k==='buff'?'ATK naik dan serang lebih cepat':s.k==='one'?'Serang satu musuh':'Serangan area')+' · Skill Lv '+L+'/10'})}):SK0.map(s=>Object.assign({},s));
+ SK.splice(0,SK.length,...list);for(const s of SK)if(C.cd[s.id]===undefined)C.cd[s.id]=0;
+ if(EL.sk)EL.sk.forEach((b,i)=>{if(b.firstChild)b.firstChild.nodeValue=SK[i].ic});dirty();buildGear()}
+function setJob(k){if(k===H.job)return;if(!H.job&&H.jlv<10){toast('Ganti job butuh Job Lv 10.','bad');return}
+ H.jobs=H.jobs||{};H.jobs[H.job||'novice']=Object.assign(H.jobs[H.job||'novice']||{},{jlv:H.jlv,jexp:H.jexp});
+ const n=H.jobs[k]=H.jobs[k]||{jlv:k==='novice'?10:1,jexp:0,sk:[1,1,0,0]};
+ if(k!=='novice'&&n.jlv<10)n.jlv=10;H.job=k==='novice'?'':k;H.jlv=n.jlv;H.jexp=n.jexp;C.buff=0;applyJob();save();toast('Sekarang kamu '+jobName()+'!','gold')}
+const spent=()=>H.jobs[H.job].sk.reduce((a,b)=>a+b,0);
+function upSkill(i){const a=H.jobs[H.job].sk;if(H.jlv<REQ[i]||a[i]>=10||spent()>=H.jlv)return;a[i]++;applyJob();save()}
+const _cast=castSkill;castSkill=function(i){const s=SK[i];if(!H.job)return _cast(i);if(!s||busy||C.dead||!HW.on)return;
+ if(s.lv>1){toast(s.n+' terbuka di Job '+s.req,'bad');return}if(!s.slv){toast('Naikkan dulu skill ini di menu Skill.','bad');return}
+ if(C.cd[s.id]>0)return;if(H.sp<s.sp){toast('SP tidak cukup.','bad');return}if(s.gold&&H.gold<s.gold){toast('Butuh '+s.gold+' koin.','bad');return}
+ const J=JOBS[H.job],D=Dv(),x=P.pos.x,z=P.pos.z,mult=s.m*(1+0.15*(s.slv-1)),kind=J.mag||s.mag?'mag':'phys';
+ const pay=()=>{H.sp-=s.sp;H.gold-=s.gold||0;C.cd[s.id]=C.cdm[s.id]=s.cd;C.lunge=1};
+ if(s.k==='heal'){pay();const n=Math.round((40+D.int*3+H.lv*5)*(1+0.2*(s.slv-1)));H.hp=Math.min(D.maxhp,H.hp+n);C.pois=0;ftxt('+'+n,x,3.2,z,'heal');fxPillar(x,z,0x9dffb8,5,0.7);snd('heal');return}
+ if(s.k==='buff'){pay();C.buff=10+s.slv;C.buffM=1+0.04*s.slv;dirty();fxPillar(x,z,0xffd54a,5,0.8);snd('cast');toast(s.n+' aktif '+C.buff+' detik','gold');return}
+ const hit=(m,p)=>{if(m.dead||m.inv)return;fxBurst(m.x,1.4,m.z,J.c,10,6);dealDamage(m,p||kind,mult,{skill:1,sure:true});if(s.stun&&!m.dead&&!m.d.boss)m.stun=s.stun};
+ const around=(cx,cz,r)=>{fxRing(cx,cz,J.c,0.6,r,0.6);fxPillar(cx,cz,J.c,6,0.5);for(const m of MONS)if(Math.hypot(m.x-cx,m.z-cz)<r+m.d.r)hit(m)};
+ if(s.k==='area'){pay();snd('slam');around(x,z,7);return}
+ const m=C.tgt&&!C.tgt.dead?C.tgt:nearestMon(16);if(!m){toast('Pilih target dulu.');return}
+ const reach=J.r?13:m.d.r+(s.k==='aim'?5:2.4);C.tgt=m;if(Math.hypot(m.x-x,m.z-z)>reach){C.auto=true;toast('Mendekati target…');return}
+ pay();P.yaw=Math.atan2(m.x-x,m.z-z);snd(J.r?'cast':'swing');const go=()=>{s.k==='aim'?around(m.x,m.z,5.5):hit(m)};
+ if(J.r)fxProj({x,z},{m,x:m.x,z:m.z},J.c,26,go);else{fxSlash(x+Math.sin(P.yaw)*1.2,1.4,z+Math.cos(P.yaw)*1.2,P.yaw,J.c,2.6);go()}};
+const _dv=Dv;Dv=function(){const had=DC,D=_dv();if(!had&&C.buff>0){D.atk=Math.round(D.atk*C.buffM);D.matk=Math.round(D.matk*C.buffM);D.aspd*=0.65}return D};
+/* Tingkat Dunia: monster ikut menguat setiap 30 level */
+const MB={};let TIER=0;for(const k in MON)MB[k]=Object.assign({},MON[k]);
+function setTier(){const t=1+Math.floor(Math.max(0,H.lv-30)/30);if(t===TIER)return;const old=TIER;TIER=t;const f=1+(t-1)*0.4,e=1+(t-1)*0.9,r=v=>Math.round(v*f);
+ for(const k in MB){const b=MB[k];Object.assign(MON[k],{lv:b.lv+(t-1)*30,hp:r(b.hp),atk:b.atk.map(r),def:r(b.def),hit:b.hit+(t-1)*30,flee:b.flee+(t-1)*30,exp:Math.round(b.exp*e),jexp:Math.round(b.jexp*e),gold:b.gold.map(r)})}
+ for(const m of MONS)if(!m.dead)m.hp=m.d.hp;if(old&&t>old)toast('Tingkat Dunia '+t+': monster makin kuat, EXP makin besar!','gold')}
+/* perlengkapan & gerakan serang tiap job */
+let GEAR=null,ARM=null;
+function buildGear(){if(GEAR){DY.remove(GEAR);GEAR=null}const J=JOBS[H.job];if(!J)return;GEAR=new T.Group();DY.add(GEAR);
+ const mk=(p,geo,col,x,y,z)=>{const m=new T.Mesh(geo,new T.MeshLambertMaterial({color:col}));m.position.set(x,y,z);p.add(m);return m},B=(a,b,c)=>new T.BoxGeometry(a,b,c);
+ ARM=new T.Group();ARM.position.set(-0.75,1.15,0.2);GEAR.add(ARM);const w=J.w;
+ if(w==='bow'){mk(ARM,new T.TorusGeometry(0.7,0.07,6,16,Math.PI),0x8a5a2b,0,0.2,0).rotation.set(0,-Math.PI/2,-Math.PI/2)}
+ else{const long=w==='sword'?1.3:w==='dagger'?0.6:1.5;mk(ARM,B(0.12,long,0.12),w==='sword'||w==='dagger'?0xdce8f5:w==='cross'?0xe6b422:0x8a5a2b,0,long/2,0);
+  if(w==='staff')mk(ARM,new T.SphereGeometry(0.24,10,8),0xff8a2a,0,1.65,0);if(w==='hammer')mk(ARM,B(0.4,0.4,0.75),0x8d93a3,0,1.5,0);if(w==='cross')mk(ARM,B(0.6,0.14,0.14),0xe6b422,0,1.2,0);if(w==='sword'||w==='dagger')mk(ARM,B(0.45,0.1,0.16),0xe6b422,0,0.15,0)}
+ if(w==='dagger'){const a=ARM.clone();a.position.x=0.75;GEAR.add(a);GEAR.userData.a2=a}
+ if(H.look!=='own'){const t=H.jlv>=400?2:H.jlv>=100?1:0;
+  mk(GEAR,new T.ConeGeometry(0.55,w==='staff'?1:0.45,12),J.c,0,w==='staff'?3.05:2.75,0);
+  mk(GEAR,B(0.95,1.35,0.08),J.c,0,1.15,-0.42).rotation.x=0.12;
+  if(t>0)for(const sx of[-0.55,0.55])mk(GEAR,new T.SphereGeometry(0.2,8,6),0xe6b422,sx,1.75,0);
+  if(t>1){const a=mk(GEAR,new T.TorusGeometry(0.9,0.06,6,24),0x7fd8f5,0,0.15,0);a.rotation.x=Math.PI/2}}}
+let JT=0;ANIM.push(dt=>{if(!started||!HW.on||!H)return;
+ JT-=dt;if(JT<0){JT=0.5;setTier()}if(C.buff>0){C.buff-=dt;if(C.buff<=0)dirty()}
+ for(const m of MONS)if(m.stun>0){m.stun-=dt;m.atk=0;m.swing=false;if(m.sx===undefined){m.sx=m.x;m.sz=m.z}m.x=m.sx;m.z=m.sz;if(m.stun<=0)m.sx=undefined}
+ if(!GEAR)return;GEAR.visible=!C.dead&&!FPV.on;GEAR.position.set(P.pos.x,0.13,P.pos.z);GEAR.rotation.y=P.yaw;
+ const s=Math.sin(Math.PI*clamp(1-C.lunge,0,1))*(C.lunge>0?1:0),w=JOBS[H.job].w;
+ ARM.rotation.x=w==='bow'?0:w==='cross'?-0.5*s:2*s;ARM.position.z=0.2+(w==='bow'?-0.3*s:w==='staff'?0.5*s:0);const a2=GEAR.userData.a2;if(a2)a2.rotation.x=2.4*Math.sin(Math.PI*2*s)});
+function jobHtml(){const cur=H.job||'novice';let h='<div class="hwsec">Job: <b>'+jobName()+'</b> · Job Lv '+H.jlv+' · Tingkat Dunia '+TIER+'</div><div>';
+ for(const k of['novice',...Object.keys(JOBS)])h+='<button class="jbtn" data-job="'+k+'"'+(k===cur?' disabled':'')+'>'+(JOBS[k]?JOBS[k].n[0]:'Novice')+'</button>';
+ h+='</div><div><button class="jbtn" data-look="1">Tampilan: '+(H.look==='own'?'Kostum sendiri':'Seragam job')+'</button></div>';
+ if(H.job){h+='<div class="hwsec">Poin skill: '+Math.max(0,H.jlv-spent())+'</div>';SK.forEach(s=>h+='<button class="jbtn" data-up="'+s.i+'">+ '+s.n+' ('+s.slv+'/10'+(H.jlv<s.req?', Job '+s.req:'')+')</button>')}return h}
+const _wsk=winSk;winSk=function(){return '<div id="jobbox">'+jobHtml()+'</div>'+_wsk()};
+const jcss=document.createElement('style');jcss.textContent='.jbtn{margin:3px;padding:8px 10px;border-radius:10px;border:1px solid #889;background:#2d2a45;color:#fff;font-size:13px}.jbtn:disabled{background:#c9962f}';document.head.append(jcss);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.jbtn');if(!b||!H)return;e.stopPropagation();const d=b.dataset;
+ if(d.job)setJob(d.job);else if(d.up!==undefined)upSkill(+d.up);else{H.look=H.look==='own'?'':'own';buildGear();save()}
+ renderWin()},true);
+const _load=loadHunt;loadHunt=function(){const r=_load.apply(this,arguments);if(H.job&&!JOBS[H.job])H.job='';applyJob();TIER=0;setTier();return r};
+
 })();
 
 /* v196: bayangan mode hemat, rumput tertiup angin, warna rumput per waktu */
