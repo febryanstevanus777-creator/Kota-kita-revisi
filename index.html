@@ -540,7 +540,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (bayangan tipis tanpa garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v221</div>
+    <div class="credit">© Febryan Games · v222</div>
   </div>
 </div>
 
@@ -608,7 +608,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v221</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v222</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1627,7 +1627,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v221 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v222 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -6630,8 +6630,16 @@ function buildWorld(){
  const F=(w,h,d,c,x,y,z)=>B(w,h,d,c,x,y,z,{p:WG,flat:true}),Bx=(w,h,d,c,x,y,z,ry)=>B(w,h,d,c,x,y,z,{p:WG,ry});
  const disc=(r,h,c,x,y,z)=>{const m=new T.Mesh(CY,fmat(c));m.scale.set(r,h,r);m.position.set(x,y,z);m.receiveShadow=true;WG.add(m);return m};
  /* tanah per zona */
- F(340,0.4,640,0x66b546,0,-0.2,-160);F(284,0.05,57,0x86d65e,0,0.02,38.5);F(284,0.05,73,0x3e8645,0,0.02,-26.5);F(284,0.05,46,0x5d6140,0,0.02,-86);
- F(284,0.05,91,0x4d6b4a,0,0.02,-154.5);F(284,0.05,100,0xc9a063,0,0.02,-250);F(284,0.05,170,0xdbe7f0,0,0.02,-385);/* v213: Rawa, Tebing, Salju *//* v200: zona tidak lagi tumpang tindih (kedip/z-fighting) */
+ /* v222: lantai zona bertekstur halus (bercak tipis, bisa diulang mulus) supaya tidak satu warna polos */
+ const gTex=(kind,w,d)=>{const SZ=LQ?128:256,cv=document.createElement('canvas');cv.width=cv.height=SZ;const g2=cv.getContext('2d'),im=g2.createImageData(SZ,SZ);let sd=(kind.length*7919+(w|0)*31+(d|0))>>>0;const rn=()=>(sd=(sd*1664525+1013904223)>>>0)/4294967296;
+  const oc=[[6,0.5],[14,0.3],[30,0.2]],gr=oc.map(([n])=>Array.from({length:n*n},rn)),sm=t=>t*t*(3-2*t);
+  const sp=(a,n,u,v)=>{const x=u*n,y=v*n,fx=sm(x-Math.floor(x)),fy=sm(y-Math.floor(y)),x0=Math.floor(x)%n,y0=Math.floor(y)%n,x1=(x0+1)%n,y1=(y0+1)%n;return(a[y0*n+x0]*(1-fx)+a[y0*n+x1]*fx)*(1-fy)+(a[y1*n+x0]*(1-fx)+a[y1*n+x1]*fx)*fy};
+  const tn=kind==='salju'?[0.975,0.99,1]:kind==='tebing'?[1,0.985,0.96]:[1,1,1];
+  for(let y=0;y<SZ;y++)for(let x=0;x<SZ;x++){let v=0;for(let i=0;i<3;i++)v+=sp(gr[i],oc[i][0],x/SZ,y/SZ)*oc[i][1];v+=(rn()-0.5)*0.1;const b=Math.max(0.9,Math.min(1,0.965+(v-0.5)*0.14)),o=(y*SZ+x)*4;im.data[o]=Math.round(255*b*tn[0]);im.data[o+1]=Math.round(255*b*tn[1]);im.data[o+2]=Math.round(255*b*tn[2]);im.data[o+3]=255}
+  g2.putImageData(im,0,0);const t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(w/14,d/14);t.anisotropy=Math.min(4,ren.capabilities.getMaxAnisotropy());return t};
+ const GT=(kind,w,h,d,c,x,y,z)=>{const m=toon({color:c,map:gTex(kind,w,d)});m.userData.outlineParameters=NOL;return B(w,h,d,c,x,y,z,{p:WG,flat:true,m})};
+ F(340,0.4,640,0x66b546,0,-0.2,-160);GT('padang',284,0.05,57,0x86d65e,0,0.02,38.5);GT('hutan',284,0.05,73,0x3e8645,0,0.02,-26.5);GT('sarang',284,0.05,46,0x5d6140,0,0.02,-86);
+ GT('rawa',284,0.05,91,0x4d6b4a,0,0.02,-154.5);GT('tebing',284,0.05,100,0xc9a063,0,0.02,-250);GT('salju',284,0.05,170,0xdbe7f0,0,0.02,-385);/* v213: Rawa, Tebing, Salju *//* v200: zona tidak lagi tumpang tindih (kedip/z-fighting) */
  F(5,0.06,130,0xc9a66b,0,0.05,2);F(5,0.06,148.9,0xc9a66b,0,0.05,-191.65);F(5,0.06,148.9,0xc9a66b,0,0.05,-340.55);F(85.5,0.06,5,0xc9a66b,45.25,0.065,60);F(5,0.06,23.5,0xc9a66b,84,0.065,45.75);
  disc(CAMP.r,0.07,0xd0c8b2,CAMP.x,0.04,CAMP.z);disc(10,0.09,0xb9b09a,CAMP.x,0.06,CAMP.z);disc(27,0.07,0x77593a,0,0.04,-90);disc(6,0.09,0x5d4429,0,0.06,-90);
  for(let i=1;i<CPT.length;i++){const c=CPT[i];disc(11,0.07,0xd0c8b2,c.x,0.04,c.z)}
@@ -7420,7 +7428,7 @@ function leave(instant){if(!HW.on)return;
  if(instant)go();else fade('Kembali ke Kota Kita…',go)}
 HW.collide=function(p,r){p.x=clamp(p.x,HX-LX,HX+LX);p.z=clamp(p.z,HZ-ZN,HZ+ZS);pushOb(p,r);for(const m of MONS){if(m.dead||!m.g.visible)continue;const dx=p.x-m.x,dz=p.z-m.z,mr=m.d.r*0.6+r,d2=dx*dx+dz*dz;if(d2<mr*mr&&d2>1e-6){const d=Math.sqrt(d2);p.x=m.x+dx/d*mr;p.z=m.z+dz/d*mr}}};
 HW.save=function(){if(H)S.hunt=H;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-HW.post=function(){scene.fog.near=55+camDist*2;scene.fog.far=210+camDist*4;hemi.intensity=Math.max(hemi.intensity,0.55)};
+HW.post=function(){scene.fog.near=55+camDist*2;scene.fog.far=210+camDist*4;/* v222: cahaya siang dunia portal diturunkan (lampu langit 0.55->0.45, matahari x0.795) agar warna tidak terpotong putih/neon; malam tetap */const dk=(typeof inRoom!=='undefined'&&inRoom)?0:Math.max(0,Math.min(1,1-nightK));hemi.intensity=Math.max(hemi.intensity,0.55)*(1-0.182*dk);sun.intensity*=(1-0.205*dk)};
 HW.enter=enter;HW.leave=leave;HW.api={bossAlert,CPT,MONS,NPCS,C,get H(){return H},Dv,addItem,gainExp,castSkill,usePotion,atkBtn,openNpc,hwMenu,hwShop,hwSto,qs,QUESTS,qAccept,qTurn,killMon,ITEMS,get CP(){return CP},dealDamage,hurtPlayer,loadHunt,DROPS,onAct,UI};
 
 /* ---------- PENYAMBUNGAN KE GAME ---------- */
