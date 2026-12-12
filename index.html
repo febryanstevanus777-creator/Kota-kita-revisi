@@ -548,7 +548,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (bayangan tipis tanpa garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri atau ketuk tanah untuk lari. Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v234</div>
+    <div class="credit">© Febryan Games · v240</div>
   </div>
 </div>
 
@@ -616,7 +616,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v238</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v240</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1802,7 +1802,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v238 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v240 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -7080,7 +7080,8 @@ const kMini=it=>kImg(it,'kmini');
 const kThumb=(it,cls,shop)=>'<span class="kth '+(cls||'')+'" data-a="kview" data-k="'+it.mon+'"'+(shop?' data-from="shop" data-id="'+it.id+'"':'')+'>'+kImg(it)+'</span>';
 let KV=null;
 function kvIds(){return UI.stab==='sell'?[]:shopList().map(x=>x[0]).filter(i=>ITEMS[i]&&ITEMS[i].t==='card')}
-function kvClose(){if(KV)KV.classList.remove('on');document.body.classList.remove('kvon')}
+let kvGuard=0;['click','pointerdown','pointerup','touchstart','touchend','mousedown','mouseup'].forEach(t=>window.addEventListener(t,e=>{if(performance.now()<kvGuard&&!(KV&&KV.contains(e.target))){e.stopPropagation();if(t==='click'&&e.cancelable)e.preventDefault()}},true));
+function kvClose(){if(KV)KV.classList.remove('on');document.body.classList.remove('kvon');kvGuard=performance.now()+450;try{UI.at=performance.now()}catch(err){}}
 function kvGo(d){const l=kvIds(),i=l.indexOf(KV.dataset.id);if(i<0||l.length<2)return;const n=l[(i+d+l.length)%l.length];UI.bsel=n;UI.rpg=Math.floor(l.indexOf(n)/RPP);try{rerender()}catch(e){}kView(ITEMS[n].mon,true,n)}
 function kvRefresh(){if(KV&&KV.classList.contains('on')&&KV.dataset.k)kView(KV.dataset.k,KV.dataset.from==='1',KV.dataset.id)}
 function kView(k,fromShop,id){const c=CARDMAP[k],it=ITEMS['k_'+k];if(!c||!it)return;
@@ -7091,12 +7092,12 @@ function kView(k,fromShop,id){const c=CARDMAP[k],it=ITEMS['k_'+k];if(!c||!it)ret
   KV.addEventListener('pointerdown',e=>e.stopPropagation())}
  const bb=fromShop&&id?document.querySelector('button[data-a="buy"][data-id="'+id+'"]'):null;KV.dataset.id=id||'';KV.dataset.k=k;KV.dataset.from=fromShop?'1':'';
  const l=fromShop?kvIds():[],ix=l.indexOf(id),nav=l.length>1&&ix>=0,own=fromShop&&id?countItem(id):-1;KV.dataset.nav=nav?'1':'';
- KV.innerHTML=(nav?'<button class="kvnav l" data-kv="prev" aria-label="Kartu sebelumnya">\u2039</button><button class="kvnav r" data-kv="next" aria-label="Kartu berikutnya">\u203a</button>':'')+'<div class="kvbox"><div class="kvcard'+(c.boss?' boss':'')+'">'+kImg(it)+'<i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></div><div class="kvtx"><h3 style="color:'+RARD[it.r]+'">'+esc(it.n)+'</h3><div class="kvs">Kartu '+KSLOT[c.sl]+' · '+RARN[it.r]+(nav?' · '+(ix+1)+' / '+l.length:'')+'</div>'+(own>=0?'<div class="kvown">Kamu punya '+own+' di tas</div>':'')+'<div class="kvst">'+esc(KST(c.st))+'</div><div class="kve">'+esc(c.ef)+'</div><div class="kvd">Drop '+(c.boss?'1':'0,1')+'% dari '+esc(c.n)+'</div><div class="kvb">'+(bb?'<button data-kv="buy"'+(bb.disabled?' disabled':'')+'>'+esc(bb.textContent)+'</button>':'')+'<button data-kv="x" class="alt">Tutup</button></div></div></div>';
+ KV.innerHTML='<button class="kvx" data-kv="x" aria-label="Tutup">\u2715</button>'+(nav?'<button class="kvnav l" data-kv="prev" aria-label="Kartu sebelumnya">\u2039</button><button class="kvnav r" data-kv="next" aria-label="Kartu berikutnya">\u203a</button>':'')+'<div class="kvbox"><div class="kvcard'+(c.boss?' boss':'')+'">'+kImg(it)+'<i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></div><div class="kvtx"><h3 style="color:'+RARD[it.r]+'">'+esc(it.n)+'</h3><div class="kvs">Kartu '+KSLOT[c.sl]+' · '+RARN[it.r]+(nav?' · '+(ix+1)+' / '+l.length:'')+'</div>'+(own>=0?'<div class="kvown">Kamu punya '+own+' di tas</div>':'')+'<div class="kvst">'+esc(KST(c.st))+'</div><div class="kve">'+esc(c.ef)+'</div><div class="kvd">Drop '+(c.boss?'1':'0,1')+'% dari '+esc(c.n)+'</div><div class="kvb">'+(bb?'<button data-kv="buy"'+(bb.disabled?' disabled':'')+'>'+esc(bb.textContent)+'</button>':'')+'<button data-kv="x" class="alt">Tutup</button></div></div></div>';
  KV.classList.add('on');document.body.classList.add('kvon');try{sfxTick()}catch(e){}}
 try{const st=document.createElement('style');st.textContent='.kth{position:relative;display:block;flex:none;width:64px;height:80px;border-radius:9px;overflow:hidden;margin-right:8px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}.kth.big{width:110px;height:138px;margin:0}.kth img,.kth canvas{width:100%;height:100%;display:block}'
 +'.kth::after,.kvcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.4) 50%,transparent 62%);transform:translateX(-130%);animation:kshine 3.6s ease-in-out infinite;pointer-events:none}'
 +'@keyframes kshine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}.it b .kmini{display:block;margin:auto;width:30px;height:38px;border-radius:5px;pointer-events:none}'
-+'#kview{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;background:rgba(8,12,24,.84);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}#kview.on{display:flex}'
++'#kview{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;background:rgba(8,12,24,.84);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}#kview.on{display:flex}.kvx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px);width:46px;height:46px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(62,68,84,.92);color:#fff;font-size:22px;line-height:1;font-family:inherit;z-index:3}'
 +'.kvbox{display:flex;gap:28px;align-items:center;max-width:94vw;max-height:94vh}.kvcard{position:relative;height:min(82vh,560px);aspect-ratio:4/5;border-radius:8%;overflow:hidden;animation:kfloat 4s ease-in-out infinite;box-shadow:0 0 40px rgba(255,216,74,.35),0 14px 40px rgba(0,0,0,.6);flex:none}'
 +'.kvcard.boss{box-shadow:0 0 64px rgba(255,196,40,.75),0 14px 40px rgba(0,0,0,.6);animation:kfloat 4s ease-in-out infinite,kglow 2.4s ease-in-out infinite alternate}.kvcard img,.kvcard canvas{width:100%;height:100%;display:block}'
 +'.kvcard i{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,220,.8) 30%,transparent 70%);opacity:0;animation:ktw 2.4s ease-in-out infinite;pointer-events:none}.kvcard i.s1{left:16%;top:22%}.kvcard i.s2{left:78%;top:30%;animation-delay:.6s}.kvcard i.s3{left:30%;top:58%;animation-delay:1.2s}.kvcard i.s4{left:70%;top:50%;animation-delay:1.8s}'
@@ -7119,7 +7120,7 @@ const QUESTS=[
  {id:'q9',n:'Raja Yeti',type:'kill',tgt:'rajayeti',need:1,req:'q8',giver:'kapten',turn:'kapten',lv:27,d:'Di puncak salju bersemayam Raja Yeti, musuh terkuat Eldoria. Kalahkan dia dan jadilah legenda.',rw:{exp:30000,gold:15000,items:[['a_es',1],['r_kristal',3]]}}];
 
 /* ---------- STATE ---------- */
-const MAXLV=1000,MAXJ=1000,BAG=60,STO=60,STK=99;
+const MAXLV=1000,MAXJ=1000,BAG=500,STO=60,STK=99;
 let H=null,DC=null;
 const need=lv=>Math.round(18*Math.pow(Math.min(lv,30),1.75)*(1+Math.max(0,lv-30)*0.04)),jneed=j=>Math.round((14*Math.pow(Math.min(j,10),1.9)+10)*(1+Math.max(0,j-10)*0.05));
 const dirty=()=>{DC=null};
@@ -7895,6 +7896,17 @@ body .hwmod.cust #hwMapC{width:max(120px,min(calc(var(--ww) - 44px),calc(var(--w
 .rs-empty{grid-column:1/-1;padding:12px;color:#666;font-size:13px}
 .rs-row{position:relative}.rs-own{position:absolute;right:5px;bottom:3px;font-style:normal;background:#EF9F27;color:#412402;font-weight:800;font-size:11.5px;line-height:1.3;padding:0 7px;border-radius:9px}.rs-own2{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:8px;background:#EF9F27;color:#412402;font-weight:800;font-size:11.5px}
 #hwRow button[data-t="shop"]{font-size:20px;border-color:#ffd23f}
+#hwRow{pointer-events:none;align-items:center}#hwRow>*{pointer-events:auto}
+#hwBarW{position:relative;overflow:hidden;display:flex;align-items:center;pointer-events:none!important;border-radius:20px}
+#hwBar{display:flex;align-items:center;gap:2px;padding:4px 5px;border-radius:18px;background:rgba(12,18,30,.62);border:1px solid rgba(255,255,255,.35);box-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:auto;touch-action:none;transform:none;opacity:1;visibility:visible;transition:transform .28s cubic-bezier(.3,.7,.2,1),opacity .2s,visibility 0s}
+#hwRow #hwBar button{width:38px;height:38px;border-radius:12px;background:none;border:0;box-shadow:none;font-size:19px;padding:0;color:#fff}
+#hwRow #hwBar button[data-t="shop"]{font-size:20px;box-shadow:inset 0 0 0 1.5px #ffd23f}
+#hwRow #hwBar .hwdv{width:1px;height:24px;background:rgba(255,255,255,.25);margin:0 3px;flex:none}
+#hwRow #hwBar button.hwmn{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);font-size:22px;font-weight:800;line-height:1;margin-left:1px}
+#hwRow #hwTab{position:absolute;right:0;top:50%;width:28px;height:40px;padding:0;border-radius:14px;background:rgba(12,18,30,.7);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:24px;font-weight:800;line-height:1;box-shadow:0 2px 0 rgba(0,0,0,.25);transform:translate(130%,-50%);opacity:0;visibility:hidden;transition:transform .28s cubic-bezier(.3,.7,.2,1),opacity .2s,visibility 0s .28s}
+#hwBarW.min #hwBar{transform:translateX(110%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .28s cubic-bezier(.3,.7,.2,1),opacity .2s,visibility 0s linear .28s}
+#hwBarW.min #hwTab{transform:translate(0,-50%);opacity:1;visibility:visible;transition:transform .28s cubic-bezier(.3,.7,.2,1) .1s,opacity .2s .1s,visibility 0s}
+#hwBarW.nt *{transition:none!important}
 body.hwn .rs-main{flex-direction:column}body.hwn .rs-det{flex:none;position:static}body.hwn .rs-di{position:static;padding:8px;min-height:170px}body.hwn .rs-dd{max-height:70px}
 #hwGrip{position:fixed;z-index:30;width:40px;height:40px;border-radius:50%;display:none;place-items:center;background:linear-gradient(180deg,#3a4863,#1b2433);color:#fff;font-size:20px;font-weight:800;line-height:1;border:2.5px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.35);touch-action:none;pointer-events:auto;cursor:nwse-resize;user-select:none;-webkit-user-select:none}
 `;
@@ -7909,10 +7921,25 @@ function buildHud(){const st=document.createElement('style');st.textContent=CSS;
  for(const id of ['hwFull','hwFullP','hwLv','hwGd','hwHpB','hwHpT','hwSpB','hwSpT','hwExB','hwPois','hwQ','hwTgt','hwTn','hwTb','hwAtk','hwP1n','hwP2n'])EL[id]=document.getElementById(id);EL.sk=[...root.querySelectorAll('.sk')];
  const press=(el,fn)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn()});el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()})};
  press(EL.hwAtk,atkBtn);EL.sk.forEach((b,i)=>press(b,()=>castSkill(i)));press($('#hwP1'),()=>usePotion('hp'));press($('#hwP2'),()=>usePotion('sp'));
- const row=document.createElement('div');row.id='hwRow';row.innerHTML='<button data-t="q" aria-label="Misi">📜</button><button data-t="set" aria-label="Pengaturan">⚙️</button><button data-t="shop" aria-label="Toko">🛒</button><button data-t="tog" aria-label="Panel: Tas, Status, Peta">☰</button>';
- $('#tr').append(row);for(const b of row.children){const go=()=>{const t=b.dataset.t;if(busy)return;if(t==='tog'){if(UI.open==='win')hideWin();else hwMenu(UI.tab||'bag',true)}else if(t==='set')$('#sndBtn').click();else if(t==='shop'){if(HW.on)hwShop()}else hwMenu(t)};let t0=0;
- b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;e.preventDefault();e.stopPropagation();t0=Date.now();go()});
- b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(Date.now()-t0<900)return;go()})}
+ const row=document.createElement('div');row.id='hwRow';row.innerHTML='<div id="hwBarW"><div id="hwBar"><button data-t="q" aria-label="Misi">📜</button><button data-t="set" aria-label="Pengaturan">⚙️</button><button data-t="shop" aria-label="Toko">🛒</button><i class="hwdv"></i><button class="hwmn" data-t="min" aria-label="Kecilkan bar">\u203a</button></div><button id="hwTab" type="button" aria-label="Tampilkan bar">\u2039</button></div><button data-t="tog" aria-label="Panel: Tas, Status, Peta">☰</button>';
+ $('#tr').append(row);
+ const goT=t=>{if(busy)return;if(t==='tog'){if(UI.open==='win')hideWin();else hwMenu(UI.tab||'bag',true)}else if(t==='set')$('#sndBtn').click();else if(t==='shop'){if(HW.on)hwShop()}else hwMenu(t)};
+ {const tg=row.querySelector('[data-t="tog"]');let t0=0;
+  tg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;e.preventDefault();e.stopPropagation();t0=Date.now();goT('tog')});
+  tg.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(Date.now()-t0<900)return;goT('tog')})}
+ /* v240: tiga ikon (misi, pengaturan, toko) jadi satu bar; geser ke kanan = minimize, ketuk tab = muncul lagi dari kanan ke kiri */
+ {const bw=row.querySelector('#hwBarW'),bar=row.querySelector('#hwBar'),tab=row.querySelector('#hwTab');
+  const setMin=(m,anim)=>{if(!anim)bw.classList.add('nt');bw.classList.toggle('min',m);try{localStorage.setItem('kk-hwbar',m?'1':'0')}catch(err){}if(!anim)requestAnimationFrame(()=>requestAnimationFrame(()=>bw.classList.remove('nt')))};
+  try{if(localStorage.getItem('kk-hwbar')==='1')setMin(true,false)}catch(err){}
+  let g=null;
+  bar.addEventListener('pointerdown',e=>{e.stopPropagation();g={x:e.clientX,y:e.clientY,id:e.pointerId,sw:false,b:e.target.closest('button[data-t]')};try{bar.setPointerCapture(e.pointerId)}catch(err){}});
+  bar.addEventListener('pointermove',e=>{if(!g||g.sw||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(dx>=36&&Math.abs(dy)<dx){g.sw=true;setMin(true,true)}});
+  const end=e=>{if(!g||e.pointerId!==g.id)return;const m=g;g=null;try{bar.releasePointerCapture(e.pointerId)}catch(err){}
+   if(e.type!=='pointerup'||m.sw||!m.b)return;if(Math.hypot(e.clientX-m.x,e.clientY-m.y)>14)return;const t=m.b.dataset.t;if(t==='min')setMin(true,true);else goT(t)};
+  bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+  bar.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(e.detail===0){const b=e.target.closest('button[data-t]');if(b){if(b.dataset.t==='min')setMin(true,true);else goT(b.dataset.t)}}});
+  tab.addEventListener('pointerdown',e=>{e.stopPropagation()});
+  tab.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();setMin(false,true)})}
  MM=mkMod('hwMenu');SH=mkMod('hwShop');SG=mkMod('hwSto');NP=mkMod('hwNpc');MP=mkMod('hwMap')}
 let MM,SH,SG,NP,MP,WIN,CF;
 function mkMod(id){const el=document.createElement('div');el.id=id;el.className='modal hwmod';el.innerHTML='<div class="sheet card"></div>';document.body.append(el);MODS.push(el);
