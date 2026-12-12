@@ -616,7 +616,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v244</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v245</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1802,7 +1802,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v244 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v245 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -7757,18 +7757,6 @@ body.hw #fsBtn{top:calc(var(--st) + 80px)!important;left:var(--sl)!important;tra
 .hwb.lk{width:46px;height:46px;font-size:22px;background:linear-gradient(145deg,#ffd23f,#e0a800);color:#3a2a00;border-color:#fff}.hwb.lk small{color:#3a2a00}
 .hwb.lk.on{box-shadow:0 0 0 4px rgba(255,210,63,.65),0 4px 0 rgba(27,36,51,.35)}
 .hwb.lk.has{background:linear-gradient(145deg,#ff8a3a,#d9520a);color:#fff}.hwb.lk.has small{color:#fff}
-#hwPick{display:block;width:min(224px,44vw);padding:5px;background:rgba(12,18,30,.82)}
-#hwPick .pkh{cursor:pointer;padding:3px 4px 4px;font-size:12px;opacity:1}
-#hwPick .pk{padding:4px 6px;margin-top:2px;font-size:12px}
-#hwPick .ck{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid #b3b3b3;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;color:#fff}
-#hwPick .pk.sel .ck{background:#378ADD;border-color:#378ADD}
-#hwPick .pk.sel{background:rgba(55,138,221,.22);border-color:#378ADD}
-#hwPick .pk.off{opacity:.55}
-#hwPick .pk s{text-decoration:none;opacity:.85;font-size:11px;flex:none}
-#hwPick .pkb{display:flex;gap:4px;margin-top:5px}
-#hwPick .pkb button{flex:1;min-height:28px;border-radius:8px;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:11.5px;padding:0 4px;white-space:nowrap}
-#hwPick .pkb button.on{background:#1D9E75}
-#hwAtk .an{font-size:9.5px;margin-top:1px}#hwAtk .an:empty{display:none}
 
 #hwLock{right:calc(var(--sr) + 232px);bottom:calc(var(--sb) + 58px)}
 #hwPick{position:absolute;right:calc(var(--sr) + 168px);bottom:calc(var(--sb) + 110px);width:min(232px,46vw);max-height:calc(100vh - var(--sb) - 124px);overflow:auto;display:none;padding:6px;border-radius:14px;color:#fff;background:rgba(12,18,30,.9);border:1px solid rgba(255,255,255,.3);pointer-events:auto;z-index:8;touch-action:manipulation}
@@ -7781,6 +7769,18 @@ body.hw #fsBtn{top:calc(var(--st) + 80px)!important;left:var(--sl)!important;tra
 #hwPick .pk em{font-style:normal;opacity:.75;font-size:11.5px;min-width:30px;text-align:right}
 #hwPick .pk i{display:block;width:34px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;flex:none}#hwPick .pk i u{display:block;height:100%;background:#ff6a6a;text-decoration:none}
 #hwPick .pke,#hwPick .pkf{font-size:11.5px;font-weight:700;opacity:.75;padding:5px 4px 2px}
+#hwPick{display:block;width:min(224px,44vw);padding:5px;background:rgba(12,18,30,.82)}
+#hwPick .pkh{cursor:pointer;padding:3px 4px 4px;font-size:12px;opacity:1}
+#hwPick .pk{padding:4px 6px;margin-top:2px;font-size:12px}
+#hwPick .ck{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid #b3b3b3;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;color:#fff}
+#hwPick .pk.sel .ck{background:#378ADD;border-color:#378ADD}
+#hwPick .pk.sel{background:rgba(55,138,221,.22);border-color:#378ADD}
+#hwPick .pk.off{opacity:.55}
+#hwPick .pk s{text-decoration:none;opacity:.85;font-size:11px;flex:none}
+#hwPick .pkb{display:flex;gap:4px;margin-top:5px}
+#hwPick .pkb button{flex:1;min-height:28px;border-radius:8px;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:11.5px;padding:0 4px;white-space:nowrap}
+#hwPick .pkb button.on{background:#1D9E75}
+#hwAtk .an{font-size:9.5px;margin-top:1px}#hwAtk .an:empty{display:none}
 #hwTgt.lk{pointer-events:auto;cursor:pointer}#hwTh{display:none;font-size:10px;opacity:.85}#hwTgt.lk #hwTh{display:block}#hwTgt .hb i{background:linear-gradient(#ff7a7a,#e03a3a);width:100%}
 .hwb{position:absolute;border-radius:50%;pointer-events:auto;border:3px solid rgba(255,255,255,.85);color:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 4px 0 rgba(27,36,51,.35);touch-action:none;overflow:hidden;font-size:24px;padding:0}
 .hwb small{font-size:10px;font-weight:800;margin-top:2px;opacity:.95}
@@ -8123,7 +8123,7 @@ function hudUpdate(){if(!H)return;const D=Dv();EL.hwLv.textContent='Lv '+H.lv+' 
  {const on=H.pts>0,rb=EL.rowSt||(EL.rowSt=document.querySelector('#hwRow [data-t="st"]')),wt=WIN&&WIN.querySelector('[data-t="st"]');if(rb)rb.classList.toggle('rd',on);if(wt)wt.classList.toggle('rd',on)}
  const aq=qActive()[0];if(aq){EL.hwQ.style.display='block';const t=qProg(aq),n=qNeed(aq);EL.hwQ.textContent='📜 '+aq.n+(qReady(aq)?' · siap diserahkan':' · '+t+'/'+n)}else EL.hwQ.style.display='none';
  const lk=!!(C.lock&&C.lock===C.tgt);if(C.tgt&&!C.tgt.dead){EL.hwTgt.style.display='block';EL.hwTgt.classList.toggle('lk',lk);EL.hwTn.textContent=(lk?'🔒 ':'')+'Lv'+C.tgt.d.lv+' '+C.tgt.d.n;EL.hwTb.style.width=Math.max(0,C.tgt.hp/C.tgt.d.hp*100)+'%'}else{EL.hwTgt.style.display='none';EL.hwTgt.classList.remove('lk')}
- {const hide=busy||C.dead;EL.hwPick.style.display=hide?'none':'';const n=performance.now();if(!hide&&n-pickT>280){pickT=n;TL=typeRows();renderPick();let k=0;for(const o of TL)if(o.dist!=null&&SELT.has(o.ty))k++;EL.hwAtkN.textContent=k?k+' target':(SELT.size&&HUNT?'menunggu':'')}}}
+ {const hide=busy||C.dead;EL.hwPick.style.display=hide?'none':'block';const n=performance.now();if(!hide&&n-pickT>280){pickT=n;TL=typeRows();renderPick();let k=0;for(const o of TL)if(o.dist!=null&&SELT.has(o.ty))k++;EL.hwAtkN.textContent=k?k+' target':(SELT.size&&HUNT?'menunggu':'')}}}
 
 /* ---- panel ---- */
 const btn=(a,i,t,cls)=>'<button data-a="'+a+'" data-i="'+i+'"'+(cls?' class="'+cls+'"':'')+'>'+t+'</button>';
