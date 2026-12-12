@@ -616,7 +616,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v242</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v243</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1802,7 +1802,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v242 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v243 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -7462,6 +7462,20 @@ function dress(g,type,rad){const kind=KIND[type]||'fur',list=[];
 function setDress(g,mode){const d=g.userData.dr;if(!d||d.on===mode)return;d.on=mode;for(const e of d.list){e[0].material=mode===2?e[3]:e[1];e[0].castShadow=mode===2?(Math.max(e[0].scale.x,e[0].scale.y,e[0].scale.z)>=0.3):e[2]}d.bl.visible=mode>=1}
 let MFX=2;try{const v=localStorage.getItem('kotakita-monfx');if(v!==null)MFX=Math.max(0,Math.min(2,+v||0))}catch(e){}
 HW.dressAll=mode=>{MFX=mode;for(const m of MONS)setDress(m.g,mode);try{localStorage.setItem('kotakita-monfx',String(mode))}catch(e){}};HW.monfx=()=>MFX;
+/* v243: penjaga + info monster Eldoria Timur */
+let SPAWN=null,G2=0,GD=0,GREP=0;
+const ZN2=[[-86,-14,['kepiting','manusiaikan','ubur']],[-186,-94,['kerangka','mumi','kobra']],[-286,-194,['kelelawar','hantu','ksatria']],[-386,-294,['anjing','salamander','iblis']]];
+function m2Guard(dt){if(!HW.on||!SPAWN||C.dead)return;const pp=P.pos;
+ GD-=dt;if(GD<=0){GD=1;let el=document.getElementById('m2diag');if(!el){el=document.createElement('div');el.id='m2diag';el.style.cssText='position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:5;font:600 11px system-ui;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:9px;pointer-events:none;white-space:nowrap';document.body.appendChild(el)}
+  if(pp.x<HX+200){el.style.display='none'}else{let n=0,v=0,best=999,alive=0;for(const m of MONS){if(m.x<HX+200||m.dead)continue;alive++;const d=Math.hypot(m.x-pp.x,m.z-pp.z);if(d<56){n++;if(m.g.visible)v++}if(d<best)best=d}
+   el.style.display='block';el.textContent='Monster: dekat '+n+' · tampil '+v+' · terdekat '+(best<999?Math.round(best)+'m':'-')+' · hidup '+alive+(GREP?' · isi ulang '+GREP:'')}}
+ G2-=dt;if(G2>0)return;G2=2;if(pp.x<HX+200)return;
+ const lz=pp.z-HZ,zn=ZN2.find(z=>lz>=z[0]-10&&lz<=z[1]+10);if(!zn)return;
+ let near=0;for(const m of MONS){if(m.x<HX+200)continue;if(Math.hypot(m.x-pp.x,m.z-pp.z)<70)near++}
+ if(near>=3)return;
+ let k=0,tr=0;while(k<8&&tr++<300){const a=rnd(0,6.283),r=rnd(26,60),x=pp.x-HX+Math.cos(a)*r,z=pp.z-HZ+Math.sin(a)*r;
+  if(Math.abs(x-X2)>120||Math.abs(x-X2)<3.5||z<zn[0]-4||z>zn[1]+4)continue;if(!SPAWN.ok(x,z,8))continue;SPAWN.add(zn[2][k%3],x,z);k++}
+ if(k){GREP+=k;toast('Monster Eldoria Timur dimuat di sekitarmu.','gold')}}
 function spawnMonsters(){const used=[],ok=(x,z,d)=>{for(const u of used)if((u[0]-x)**2+(u[1]-z)**2<d*d)return false;return !(Math.hypot(x+58,z-42)<11||Math.hypot(x-84,z-38)<16||CPT.some(c=>Math.hypot(x-c.x,z-c.z)<c.r+8)||POOLS.some(p=>Math.hypot(x-p[0],z-p[1])<p[2]+2))};
  const R2=(a,b)=>rnd(a,b),add=(type,x,z)=>{const d=MON[type],g=BUILD[type]();g.position.set(x+HX,0.03,z+HZ);g.rotation.y=Math.random()*6.28;DY.add(g);dress(g,type,(d.r||0.8)*1.15);
   const m={type,d,g,p:g.userData.p,x:x+HX,z:z+HZ,hx:x+HX,hz:z+HZ,yaw:g.rotation.y,hp:d.hp,st:'idle',t:Math.random()*3,wt:rnd(1,4),wp:null,cd:0,atk:0,warnT:0,dead:false,dieT:0,resp:0,aggro:false,dmgT:0,anim:Math.random()*6,mv:0,hurt:0,kb:0,slam:0,slamT:rnd(4,8),enr:false,inv:false,knx:0,knz:0};
@@ -7475,7 +7489,7 @@ function spawnMonsters(){const used=[],ok=(x,z,d)=>{for(const u of used)if((u[0]
  fill('serigalaes',MON_SPAWN.serigalaes,-WX,WX,-414,-304,8);fill('yeti',MON_SPAWN.yeti,-WX,WX,-414,-304,10);fill('rohes',MON_SPAWN.rohes,-WX,WX,-414,-304,9);
  for(const [x,z] of [[-12,-72],[12,-72],[-16,-104+6],[16,-104+6]])add('goblin',x,z);
  add('rajakatak',0,-160);add('golemraksasa',0,-262);add('rajayeti',0,-380);
- add('chief',0,-91);spawnMap2(add,ok)}
+ add('chief',0,-91);SPAWN={add,ok};spawnMap2(add,ok)}
 
 /* ---------- NPC ---------- */
 const NPCDEF=[
@@ -8694,6 +8708,7 @@ function jobTick(dt){const on=!!(started&&H&&H.job&&HW.on&&JOBS[H.job]);
 
 let JT=0;ANIM.push(dt=>{if(!started||!HW.on||!H)return;
  JT-=dt;if(JT<0){JT=0.5;setTier();if(H.job&&H.jlv!==LJ){LJ=H.jlv;applyJob()}}if(C.buff>0){C.buff-=dt;if(C.buff<=0)dirty()}
+ try{m2Guard(dt)}catch(e){console.error('m2Guard',e)}
  C.resCd=(C.resCd||0)-dt;for(const m of MONS){if(m.venom>0&&!m.dead){m.venom-=dt;m.vt=(m.vt||0)+dt;if(m.vt>=1){m.vt=0;m.hp-=m.vd;m.hurt=0.1;ftxt('-'+m.vd,m.x,hy(m),m.z,'pois');if(m.hp<=0)killMon(m)}}else if(m.dead)m.venom=0}
  for(const m of MONS)if(m.stun>0){m.stun-=dt;m.atk=0;m.swing=false;if(m.sx===undefined){m.sx=m.x;m.sz=m.z}m.x=m.sx;m.z=m.sz;if(m.stun<=0)m.sx=undefined}
 });
