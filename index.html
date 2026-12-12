@@ -616,7 +616,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v236</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v237</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1802,7 +1802,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v236 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v237 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -7862,6 +7862,31 @@ body .hwmod.cust #hwMapC{width:max(120px,min(calc(var(--ww) - 44px),calc(var(--w
 .shq button.mx{width:auto;padding:0 7px;font-size:11px;background:#d9cfae}
 .shq i{min-width:28px;text-align:center;font-style:normal;font-weight:800;font-size:14px;color:#1b2433}
 .hwbt .shq{margin-right:2px}
+/* v237: toko gaya Ragnarok */
+#hwShop .sheet{padding:10px 12px 10px;overflow:auto}
+.rs{--rh:clamp(50px,calc((var(--wh,330px) - 138px)/3),66px);display:flex;flex-direction:column;gap:6px;min-width:0}
+.rs-top{display:flex;align-items:baseline;gap:12px;padding-right:38px;font-weight:800;font-size:14px}.rs-top b{font-size:17px;margin-right:auto}
+.rs-tabs{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.rs-tabs button{padding:5px 11px;border-radius:10px;background:#e8e3d4;font-weight:800;font-size:13px;color:#1b2433}.rs-tabs button.on{background:#1b2433;color:#fff}
+.rs-tabs i{width:1px;height:20px;background:#cfc7b0;margin:0 5px}.rs-tabs button.rs-mat{margin-left:auto;background:#2a9d8f;color:#fff}
+.rs-main{display:flex;gap:10px;min-height:0}
+.rs-left{flex:1.3 1 0;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rs-list{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,var(--rh));gap:6px}
+.rs-row{display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:10px;background:#fff;border:2px solid #e3dcc6;cursor:pointer;min-width:0;overflow:hidden;touch-action:manipulation}
+.rs-row.on{border-color:#2a7fd8;background:#e8f1fc}
+.rs-ic{flex:none;width:32px;display:grid;place-items:center}.rs-ic b{font-size:24px;line-height:1}.rs-ic .kimg{width:28px;height:36px;border-radius:5px;display:block;pointer-events:none}
+.rs-n{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:12.5px;line-height:1.15}
+.rs-n>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}.rs-n small{display:block;margin-top:1px;color:#1f6f63;font-weight:800;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-pg{display:flex;justify-content:center;align-items:center;gap:14px;font-weight:800;font-size:13px}
+.rs-pg button{width:46px;height:26px;padding:0;border-radius:9px;background:#e3dcc6;color:#1b2433;font-weight:800;font-size:17px;line-height:1}.rs-pg button:disabled{opacity:.4}
+.rs-det{flex:1 1 0;min-width:0;position:relative;border-radius:12px;background:#f3eedf;border:1px solid #e3dcc6}
+.rs-di{position:absolute;inset:8px;display:flex;flex-direction:column;gap:6px}
+.rs-dh{display:flex;gap:8px;align-items:center;flex:none}.rs-dh .kth{width:38px;height:48px;margin:0;flex:none}.rs-bi{font-size:30px;width:38px;text-align:center;flex:none}
+.rs-dn{font-weight:800;font-size:14px;line-height:1.2}.rs-dh small{color:#666;font-size:11.5px;font-weight:700}
+.rs-dd{flex:1 1 auto;min-height:0;overflow:auto;font-size:12px;line-height:1.35;color:#333}
+.rs-qt{display:flex;align-items:center;flex:none}
+.rs-go{flex:none;height:34px;border-radius:10px;background:#2a9d8f;color:#fff;font-weight:800;font-size:14px}.rs-go.sell{background:#2a7fd8}.rs-go:disabled{background:#c4c4c4}
+.rs-empty{grid-column:1/-1;padding:12px;color:#666;font-size:13px}
+body.hwn .rs-main{flex-direction:column}body.hwn .rs-det{flex:none;position:static}body.hwn .rs-di{position:static;padding:8px;min-height:170px}body.hwn .rs-dd{max-height:70px}
 #hwGrip{position:fixed;z-index:30;width:40px;height:40px;border-radius:50%;display:none;place-items:center;background:linear-gradient(180deg,#3a4863,#1b2433);color:#fff;font-size:20px;font-weight:800;line-height:1;border:2.5px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.35);touch-action:none;pointer-events:auto;cursor:nwse-resize;user-select:none;-webkit-user-select:none}
 `;
 function buildHud(){const st=document.createElement('style');st.textContent=CSS;document.head.append(st);
@@ -7981,10 +8006,30 @@ function hwMenu(tab,keep){if(!HW.on||!H)return;tab=tab||'bag';if(!keep&&UI.open=
  if(UI.tab!==tab){UI.pg=0;UI.sel=-1;UI.esel='';UI.stsel='';UI.skup=-1;UI.pupc=-1}if(tab==='map'&&(UI.tab!=='map'||UI.open!=='win')){MAPSEL=-1;UI.at=performance.now()}UI.tab=tab;UI.open='win';renderWin();WIN.classList.add('on');syncJz();sfxTick()}
 const bmax=(id,pr)=>{const it=ITEMS[id];let fit;if(!it.stack)fit=bagFree();else{let room=0;for(const s of H.inv)if(s.id===id)room+=STK-s.q;fit=room+bagFree()*STK}return Math.max(0,Math.min(Math.floor(H.gold/pr),fit,99))};
 const bqty=(id,pr)=>clamp((UI.bq&&UI.bq[id])||1,1,Math.max(1,bmax(id,pr)));
-function renderShop(){let h='<h2>Pedagang Rimba</h2><div class="hwtabs"><button data-a="stab" data-t="buy"'+(UI.stab==='buy'?' class="on"':'')+'>Beli</button><button data-a="stab" data-t="sell"'+(UI.stab==='sell'?' class="on"':'')+'>Jual</button></div><div class="hwhead"><span>💰 '+H.gold+' Gold</span><span>Tas '+H.inv.length+'/'+BAG+'</span></div>';
- if(UI.stab==='buy'){h+=shopTabs()+'<div class="shg">';for(const [id,pr0] of shopList()){const pr=Math.max(1,Math.round(pr0*(1-clamp(pv('disc'),0,50)/100))),it=ITEMS[id],q=bqty(id,pr),tot=pr*q,da='data-id="'+id+'" data-p="'+pr+'"';h+='<div class="shrow">'+shopIc(it)+'<span><span style="color:'+RARD[it.r]+';font-weight:800">'+esc(it.n)+'</span><small>'+(itemStats(it)||it.d)+(it.lv>1?' · butuh Lv '+it.lv:'')+shopX(it)+'</small>'+shopTag(id)+'</span><div class="shr"><div class="shq"><button data-a="bq" '+da+' data-d="-1">\u2212</button><i>'+q+'</i><button data-a="bq" '+da+' data-d="1">+</button><button class="mx" data-a="bq" '+da+' data-d="max">Maks</button></div><button data-a="buy" '+da+(H.gold<pr?' disabled':'')+'>'+(q>1?'Beli \u00b7 ':'')+tot.toLocaleString('id-ID')+' G</button></div></div>'}h+='</div>'}
- else{h+='<div class="hwbt"><button data-a="sellmat">Jual semua bahan</button></div>'+bagHtml('shop')}SH.firstChild.innerHTML=HWX+h;kaKick()}
-function hwShop(){sortInv(H.inv);UI.sel=-1;UI.bq={};UI.sq=1;UI.sqk='';renderShop();showMod(SH,'shop')}
+/* v237: toko gaya Ragnarok - tanpa scroll, 6 barang per halaman, daftar kiri + detail kanan */
+const RPP=6,fmtG=n=>Number(n).toLocaleString('id-ID');
+const rsCat=it=>it.t==='card'?'kartu':SLOTOF.includes(it.t)?'equip':it.t==='mat'?'bahan':(it.t==='potion'||it.heal||it.sp)?'ramuan':'lain';
+function rsRow(x,on,attr,sub){const it=x.it;return '<div class="rs-row'+(on?' on':'')+'" data-a="rsel" '+attr+'><span class="rs-ic">'+(it.t==='card'?kMini(it):'<b>'+it.ic+'</b>')+'</span><span class="rs-n"><span style="color:'+RARD[it.r]+'">'+esc(it.n)+'</span><small>'+sub+'</small></span></div>'}
+function rsPager(n,pg){const tp=Math.max(1,Math.ceil(n/RPP));return '<div class="rs-pg"><button data-a="rpg" data-d="-1"'+(pg<=0?' disabled':'')+' aria-label="Halaman sebelumnya">\u2039</button><span>'+(pg+1)+' / '+tp+'</span><button data-a="rpg" data-d="1"'+(pg>=tp-1?' disabled':'')+' aria-label="Halaman berikutnya">\u203a</button></div>'}
+function rsHead(it){const tn=it.t==='card'?'Kartu':(TYN[it.t]||'Item');return '<div class="rs-dh">'+(it.t==='card'?kThumb(it,'',1):'<span class="rs-bi">'+it.ic+'</span>')+'<div><div class="rs-dn" style="color:'+RARD[it.r]+'">'+esc(it.n)+'</div><small>'+RARN[it.r]+' \u00b7 '+tn+(it.lv>1?' \u00b7 Lv '+it.lv:'')+'</small></div></div>'}
+function renderShop(){
+ const buy=UI.stab!=='sell';let items=[],h='<div class="rs"><div class="rs-top"><b>Pedagang Rimba</b><span>\uD83D\uDCB0 '+fmtG(H.gold)+' G</span><span>Tas '+H.inv.length+'/'+BAG+'</span></div><div class="rs-tabs"><button data-a="stab" data-t="buy"'+(buy?' class="on"':'')+'>Beli</button><button data-a="stab" data-t="sell"'+(!buy?' class="on"':'')+'>Jual</button><i></i>';
+ if(buy){const sc=UI.sc||'ramuan';h+=[['ramuan','Ramuan'],['equip','Equip'],['kartu','Kartu']].map(c=>'<button data-a="scat" data-t="'+c[0]+'"'+(sc===c[0]?' class="on"':'')+'>'+c[1]+'</button>').join('');
+  items=shopList().map(([id,pr0])=>({id,it:ITEMS[id],pr:Math.max(1,Math.round(pr0*(1-clamp(pv('disc'),0,50)/100)))}))}
+ else{const sc=UI.ssc||'semua';h+=[['semua','Semua'],['ramuan','Ramuan'],['equip','Equip'],['kartu','Kartu'],['bahan','Bahan']].map(c=>'<button data-a="rcat" data-t="'+c[0]+'"'+(sc===c[0]?' class="on"':'')+'>'+c[1]+'</button>').join('')+'<button class="rs-mat" data-a="sellmat">Jual semua bahan</button>';
+  H.inv.forEach((s,i)=>{const it=ITEMS[s.id];if(!it||!it.p||it.t==='quest')return;if(sc!=='semua'&&rsCat(it)!==sc)return;items.push({id:s.id,it,i,s,pr:Math.round(it.p*(1+pv('sellp')/100))})})}
+ const tp=Math.max(1,Math.ceil(items.length/RPP));UI.rpg=clamp(UI.rpg||0,0,tp-1);const page=items.slice(UI.rpg*RPP,UI.rpg*RPP+RPP);
+ const sel=(buy?items.find(x=>x.id===UI.bsel&&page.includes(x)):items.find(x=>x.i===UI.sel&&page.includes(x)))||page[0];
+ const rows=page.length?page.map(x=>buy?rsRow(x,x===sel,'data-id="'+x.id+'"',fmtG(x.pr)+' G'):rsRow(x,x===sel,'data-i="'+x.i+'"','\u00d7'+x.s.q+' \u00b7 '+fmtG(x.pr)+' G')).join(''):'<div class="rs-empty">'+(buy?'Belum ada barang.':'Tidak ada barang untuk dijual di kategori ini.')+'</div>';
+ let det='';
+ if(sel&&buy){const it=sel.it,id=sel.id,pr=sel.pr,q=bqty(id,pr),tot=pr*q,da='data-id="'+id+'" data-p="'+pr+'"';
+  det=rsHead(it)+'<div class="rs-dd">'+((itemStats(it)||esc(it.d||''))+shopX(it)+(it.lv>1?' \u00b7 butuh Lv '+it.lv:'')).replace(/^\s*\u00b7\s*/,'')+shopTag(id)+'</div><div class="rs-qt"><div class="shq"><button data-a="bq" '+da+' data-d="-1">\u2212</button><i>'+q+'</i><button data-a="bq" '+da+' data-d="1">+</button><button class="mx" data-a="bq" '+da+' data-d="max">Maks</button></div></div><button class="rs-go" data-a="buy" '+da+(H.gold<pr?' disabled':'')+'>Beli'+(q>1?' \u00d7'+q:'')+' \u00b7 '+fmtG(tot)+' G</button>'}
+ else if(sel){const it=sel.it,s=sel.s,i=sel.i,key=s.id+':'+i;if(UI.sqk!==key){UI.sq=1;UI.sqk=key}const q=clamp(UI.sq||1,1,s.q),tot=Math.round(it.p*q*(1+pv('sellp')/100));
+  det=rsHead(it)+'<div class="rs-dd">Kamu punya '+s.q+' \u00b7 '+fmtG(sel.pr)+' G per buah'+((itemStats(it)||it.d)?'<br>'+(itemStats(it)||esc(it.d||'')):'')+'</div><div class="rs-qt"><div class="shq"><button data-a="sq" data-i="'+i+'" data-d="-1">\u2212</button><i>'+q+'</i><button data-a="sq" data-i="'+i+'" data-d="1">+</button><button class="mx" data-a="sq" data-i="'+i+'" data-d="max">Maks</button></div></div><button class="rs-go sell" data-a="sell" data-i="'+i+'">Jual'+(q>1?' \u00d7'+q:'')+' \u00b7 '+fmtG(tot)+' G</button>'}
+ else det='<div class="rs-empty">Pilih kategori lain.</div>';
+ h+='</div><div class="rs-main"><div class="rs-left"><div class="rs-list">'+rows+'</div>'+rsPager(items.length,UI.rpg)+'</div><div class="rs-det"><div class="rs-di">'+det+'</div></div></div></div>';
+ SH.firstChild.innerHTML=HWX+h;kaKick()}
+function hwShop(){sortInv(H.inv);UI.sel=-1;UI.bq={};UI.sq=1;UI.sqk='';UI.rpg=0;UI.bsel='';renderShop();showMod(SH,'shop')}
 function renderSto(){SG.firstChild.innerHTML=HWX+'<h2>Gudang</h2><div class="hwsec">Barang di gudang aman dan tidak hilang.</div>'+bagHtml('sto')+bagHtml('sto2')}
 function hwSto(){sortInv(H.inv);sortInv(H.sto);UI.sel=-1;UI.ssel=-1;renderSto();showMod(SG,'sto')}
 function kaptenLine(){const done=QUESTS.filter(q=>qs(q.id).s===2).length;if(!H.intro||done===0&&!qActive().length)return 'Selamat datang di Eldoria, petualang! Dunia ini penuh monster, tapi juga penuh harta. Ambil misi pertamamu di bawah, lalu keluar kamp lewat jalan tanah ke utara.';
@@ -7995,7 +8040,7 @@ function renderNpc(){const n=UI.npc;let h='<h2>'+esc(n.name)+'</h2>';
  else if(n.id==='gudang'){h+='<p class="npcl">Titipkan barang yang belum kamu butuhkan. Muat '+STO+' slot.</p><div class="hwbt hwbig"><button data-a="opensto">Buka Gudang</button></div>'}
  else if(n.id==='pos'){const ls=QUESTS.filter(q=>q.turn==='pos'&&qs(q.id).s===1);h+='<p class="npcl">'+(ls.length?'Ah, akhirnya ada kiriman dari kamp!':'Pos ini sepi, tapi aku tetap berjaga. Kalau Kapten Eldor menitipkan paket, bawa ke sini.')+'</p>'+ls.map(q=>qCard(q,'pos')).join('')}
  NP.firstChild.innerHTML=HWX+h}
-function openNpc(id){UI.npc=NPCS.find(x=>x.id===id);if(!UI.npc)return;renderNpc();showMod(NP,'npc')}
+function openNpc(id){UI.npc=NPCS.find(x=>x.id===id);if(!UI.npc)return;if(id==='dagang'){hwShop();return}renderNpc();showMod(NP,'npc')}
 function openHwMap(){hwMenu('map')}
 function mapTap(e){if(performance.now()-UI.at<550)return;const c=e.currentTarget,r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*c.width,py=(e.clientY-r.top)/r.height*c.height,sc=Math.min(c.width,c.height)/MAPS;closeMods();setDest(HX+(mapSide(true)?X2:0)+(px-c.width/2)/sc,HZ+MAPC+(py-c.height/2)/sc);toast('Berjalan ke titik yang kamu pilih…')}
 function rerender(){if(UI.open==='win')renderWin();else if(UI.open==='shop')renderShop();else if(UI.open==='sto')renderSto();else if(UI.open==='npc')renderNpc()}
@@ -8010,8 +8055,11 @@ function onAct(a,b){const i=+b.dataset.i;
  case 'btab':UI.bt=+b.dataset.t;UI.pg=0;UI.sel=-1;UI.esel='';break;
  case 'esel':UI.esel=UI.esel===b.dataset.k?'':b.dataset.k;UI.sel=-1;break;
  case 'wardrobe':{hideWin();try{openMirror(b.dataset.c,true)}catch(e){console.error(e);toast('Lemari baju belum bisa dibuka.')}return}
- case 'stab':UI.stab=b.dataset.t;UI.sel=-1;break;
- case 'scat':UI.sc=b.dataset.t;break;
+ case 'stab':UI.stab=b.dataset.t;UI.sel=-1;UI.rpg=0;UI.bsel='';break;
+ case 'scat':UI.sc=b.dataset.t;UI.rpg=0;UI.bsel='';break;
+ case 'rcat':UI.ssc=b.dataset.t;UI.rpg=0;UI.sel=-1;break;
+ case 'rsel':if(b.dataset.id)UI.bsel=b.dataset.id;else UI.sel=i;break;
+ case 'rpg':UI.rpg=(UI.rpg||0)+ +b.dataset.d;UI.bsel='';UI.sel=-1;break;
  case 'kview':kView(b.dataset.k,b.dataset.from==='shop',b.dataset.id);return;
  case 'unsock':{const r=b.dataset.r,k=+b.dataset.k;let it,arr,ent=null;
   if(r.startsWith('e:')){it=ITEMS[H.eq[r.slice(2)]];arr=H.ek[r.slice(2)]}else{ent=H.inv[+r.slice(2)];if(!ent)return;it=ITEMS[ent.id];arr=ent.c}
