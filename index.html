@@ -524,6 +524,14 @@ body.pinching #heli,body.pinching #zoom,body.pinching #act,body.pinching #ride,b
 @media (orientation:portrait){#clothBtn{right:calc(var(--sr) + 10px);bottom:calc(var(--sb) + 290px)}}
 body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 </style>
+<style id="v217css">
+.stc{margin-top:8px;border:2px solid #f1c232;background:#fff8dc;border-radius:12px;padding:6px 9px;font-size:12.5px}.stc>b{font-size:14px}.stch{display:flex;flex-wrap:wrap;gap:1px 8px;margin:2px 0;font-weight:700}.stc small{display:block;color:#a33;font-weight:700}.stq{font-weight:800;margin-top:2px}.stcb{display:flex;gap:6px;margin-top:5px}.stcb button{flex:1;padding:6px 8px;border-radius:10px;background:#2a9d8f;color:#fff;font-weight:800}.stcb button.r{background:#d62839}.srow.sel{background:#fff1b8;border-radius:8px}
+.hwbt.hwbig{margin-top:12px}.hwbt.hwbig button{width:100%;height:46px;border-radius:14px;font-size:16px;background:#2a9d8f;color:#fff;font-weight:800}
+html body.hw #fsBtn{top:calc(var(--st) + 18px)!important;left:calc(var(--sl) + 198px)!important;height:30px!important;min-width:0!important;padding:0 11px!important;font-size:12px!important;line-height:28px!important;border-radius:15px!important;background:rgba(12,18,30,.5)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform:none!important}
+html body.hw #exitB{display:flex!important;align-items:center;justify-content:center;position:fixed!important;top:calc(var(--st) + 18px)!important;left:auto!important;right:calc(var(--sr) + 150px)!important;width:30px!important;height:30px!important;min-width:0!important;padding:0!important;font-size:0!important;border-radius:50%!important;background:rgba(214,32,40,.78)!important;border:1px solid rgba(255,255,255,.5)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
+@media (max-height:430px){html body.hw #fsBtn{left:calc(var(--sl) + 182px)!important}html body.hw #exitB{right:calc(var(--sr) + 134px)!important}}
+</style>
 </head>
 <body>
 <div id="splash"><div><span>mempersembahkan</span><b>FEBRYAN GAMES</b></div></div>
@@ -540,7 +548,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
     <div class="how" id="iosHint" style="display:none">Di iPhone: ketuk tombol Bagikan lalu pilih "Tambahkan ke Layar Utama".</div>
     <label class="chk"><input type="checkbox" id="lq"> Mode hemat (bayangan tipis tanpa garis tepi, lebih ringan di HP lama)</label>
     <div class="how" id="startMsg">Joystick kiri untuk jalan (dorong penuh untuk lari). Geser layar untuk memutar kamera, cubit dua jari atau tombol + / − untuk zoom. Tombol kuning untuk masuk tempat atau ngobrol. Tombol 👊 Pukul untuk tonjok dan tendang apa saja di sekitarmu (tahan untuk beruntun). Nyalakan suara HP. Di laptop: WASD, Shift lari, E aksi, F motor, M peta, scroll untuk zoom.</div>
-    <div class="credit">© Febryan Games · v222</div>
+    <div class="credit">© Febryan Games · v230</div>
   </div>
 </div>
 
@@ -608,7 +616,7 @@ body.pinching #clothBtn{opacity:.35;transition:opacity .12s}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v222</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v230</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1627,7 +1635,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v222 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v230 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -1943,7 +1951,7 @@ function newMissionsOld(){const pool=[...MIS],out=[],used=new Set();while(out.le
 function newDay(){S.day++;S.talked=[];S.st={};S.warn={};S.mis=newMissions();newStory();newWeather();for(const n of npcs)planDay(n);
  let inc=0;for(const id in S.lots)inc+=BIZ[S.lots[id]].inc;if(inc){S.money+=inc;toast('Hasil usahamu pagi ini: +'+rp(inc),'gold');sfxCoin(0.22)}
  toast('Hari '+S.day+' · '+DAYS[(S.day-1)%7]+'. Ada 3 misi baru!');renderMis()}
-function tick(d,sl){const n=S.n,k=d/60,ex=sl?0:exertion;
+function tick(d,sl){if(!sl&&window.__hw&&window.__hw.on)return;const n=S.n,k=d/60,ex=sl?0:exertion;
  n.kenyang-=(sl?1.8:4)*k;if(sl)n.energi+=12*k;else n.energi-=(3+ex*4.5)*k;n.bersih-=(sl?0.8:2.4+ex*3)*k;
  let s=sl?0.2:1.2;if(n.kenyang<20)s+=3;if(n.bersih<20)s+=1.5;if(n.energi<15)s+=1.5;if(!sl&&!busy&&raining())s+=2.5;
  n.senang-=s*k;if(n.kenyang<=0&&!sl)n.energi-=3*k;for(const key in n)n[key]=clamp(n[key],0,100);if(!sl&&n.energi<=0)needFaint=true}
@@ -6500,7 +6508,7 @@ I('h_yeti','Mahkota Es Raja Yeti','👑','helm',4,10000,{st:{def:29,hp:190,int:5
 I('p_super','Ramuan Super','⚗️','potion',2,140,{heal:600,d:'Memulihkan 600 HP.'});
 I('p_biru2','Ramuan Biru Besar','🔷','potion',1,100,{sp:150,d:'Memulihkan 150 SP.'});
 I('q_paket','Paket Kiriman Kapten','📦','quest',0,0,{d:'Antarkan ke Penjaga Pos Timur. Tidak bisa dijual.'});
-/* v229: perlengkapan INT/MATK Mage dan Acolyte */
+/* v230: perlengkapan INT/MATK Mage dan Acolyte */
 I('w_kayuek','Tongkat Kayu Ek','🪄','weapon',1,62,{st:{matk:14,int:2},lv:4,d:'Tongkat ek yang lebih awet untuk penyihir muda.'});
 I('w_perak','Tongkat Perak','🪄','weapon',2,504,{st:{matk:42,int:4},lv:12,d:'Berlapis perak, menyalurkan sihir dengan stabil.'});
 I('w_safir','Tongkat Safir','🔮','weapon',3,1260,{st:{matk:78,int:7},lv:18,d:'Permata safir di ujungnya berdenyut biru.'});
@@ -6785,7 +6793,7 @@ function shopTabs(){const sc=UI.sc||'ramuan';return '<div class="hwtabs">'+[['ra
 const shopIc=it=>it.t==='card'?kThumb(it,'',1):'<b>'+it.ic+'</b>';
 const shopX=it=>(it.t==='card'?' · '+esc(it.ef)+' · slot '+KSLOT[it.slot]:'')+(SLOTOF.includes(it.t)?' · slot kartu '+slotsOf(it):'');
 
-/* ===== v229: ilustrasi kartu + tampilan besar yang bisa diketuk ===== */
+/* ===== v230: ilustrasi kartu + tampilan besar yang bisa diketuk ===== */
 const KIMG=k=>'kartu-'+k+'.webp';
 function kFallback(im){try{const cv=document.createElement('canvas');cv.className='kcv';cv.dataset.k=im.dataset.k;cv.width=220;cv.height=308;im.replaceWith(cv);kaKick()}catch(e){}}
 const kImg=(it,cls)=>'<img class="kimg '+(cls||'')+'" src="'+KIMG(it.mon)+'" alt="'+esc(it.n)+'" data-k="'+it.mon+'" draggable="false" onerror="kFallback(this)">';
@@ -6889,7 +6897,7 @@ function buildWorld(){
  const F=(w,h,d,c,x,y,z)=>B(w,h,d,c,x,y,z,{p:WG,flat:true}),Bx=(w,h,d,c,x,y,z,ry)=>B(w,h,d,c,x,y,z,{p:WG,ry});
  const disc=(r,h,c,x,y,z)=>{const m=new T.Mesh(CY,fmat(c));m.scale.set(r,h,r);m.position.set(x,y,z);m.receiveShadow=true;WG.add(m);return m};
  /* tanah per zona */
- /* v222: lantai zona bertekstur halus (bercak tipis, bisa diulang mulus) supaya tidak satu warna polos */
+ /* v230: lantai zona bertekstur halus (bercak tipis, bisa diulang mulus) supaya tidak satu warna polos */
  const gTex=(kind,w,d)=>{const SZ=LQ?128:256,cv=document.createElement('canvas');cv.width=cv.height=SZ;const g2=cv.getContext('2d'),im=g2.createImageData(SZ,SZ);let sd=(kind.length*7919+(w|0)*31+(d|0))>>>0;const rn=()=>(sd=(sd*1664525+1013904223)>>>0)/4294967296;
   const oc=[[6,0.5],[14,0.3],[30,0.2]],gr=oc.map(([n])=>Array.from({length:n*n},rn)),sm=t=>t*t*(3-2*t);
   const sp=(a,n,u,v)=>{const x=u*n,y=v*n,fx=sm(x-Math.floor(x)),fy=sm(y-Math.floor(y)),x0=Math.floor(x)%n,y0=Math.floor(y)%n,x1=(x0+1)%n,y1=(y0+1)%n;return(a[y0*n+x0]*(1-fx)+a[y0*n+x1]*fx)*(1-fy)+(a[y1*n+x0]*(1-fx)+a[y1*n+x1]*fx)*fy};
@@ -7308,7 +7316,7 @@ const qActive=()=>QUESTS.filter(q=>qs(q.id).s===1);
 /* ---------- PERINGATAN BOSS (v213) ---------- */
 let BA=null,BV=null,baT=0;
 function bossAlert(m,kind){const d=m.d;if(!HW.on)return;
- if(!BA){const st=document.createElement('style');st.textContent='#hwBoss{position:fixed;left:50%;top:calc(var(--st) + 54px);transform:translateX(-50%) scale(.9);z-index:34;pointer-events:none;opacity:0;text-align:center;padding:10px 22px 11px;border-radius:14px;background:linear-gradient(180deg,#8f1020,#5a0a14);border:3px solid #ffd54a;color:#fff;box-shadow:0 0 28px rgba(255,40,40,.75),0 6px 0 rgba(0,0,0,.35);max-width:min(92vw,520px)}#hwBoss.on{animation:hwBossIn 5s ease forwards}#hwBoss b{display:block;color:#ffd54a;font-size:22px;letter-spacing:1px;text-shadow:0 2px 0 #3a0008}#hwBoss span{display:block;font-size:16px;font-weight:800;margin-top:3px;text-shadow:0 2px 0 #3a0008}#hwBoss small{display:block;font-size:12.5px;opacity:.92;margin-top:2px}@keyframes hwBossIn{0%{opacity:0;transform:translateX(-50%) scale(.8)}8%{opacity:1;transform:translateX(-50%) scale(1.07)}14%{transform:translateX(-50%) scale(1)}22%{transform:translateX(-50%) scale(1.04)}30%{transform:translateX(-50%) scale(1)}38%{transform:translateX(-50%) scale(1.04)}46%{transform:translateX(-50%) scale(1)}86%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(.95)}}#hwBossV{position:fixed;inset:0;z-index:33;pointer-events:none;opacity:0;box-shadow:inset 0 0 110px 26px rgba(255,30,30,.55)}#hwBossV.on{animation:hwBossV 2.4s ease-out}@keyframes hwBossV{0%{opacity:0}15%{opacity:1}40%{opacity:.35}60%{opacity:.9}100%{opacity:0}}';document.head.append(st);
+ if(!BA){const st=document.createElement('style');st.textContent='#hwBoss{position:fixed;left:50%;top:calc(var(--st) + 54px);transform:translateX(-50%) scale(.9);z-index:34;pointer-events:none;opacity:0;text-align:center;padding:5px 12px 6px;border-radius:10px;background:linear-gradient(180deg,#8f1020,#5a0a14);border:2px solid #ffd54a;color:#fff;box-shadow:0 0 14px rgba(255,40,40,.7),0 3px 0 rgba(0,0,0,.35);max-width:min(80vw,300px)}#hwBoss.on{animation:hwBossIn 5s ease forwards}#hwBoss b{display:block;color:#ffd54a;font-size:12.5px;letter-spacing:.5px;text-shadow:0 1px 0 #3a0008}#hwBoss span{display:block;font-size:10.5px;font-weight:800;margin-top:1px;text-shadow:0 1px 0 #3a0008}#hwBoss small{display:block;font-size:9.5px;opacity:.92;margin-top:1px}@keyframes hwBossIn{0%{opacity:0;transform:translateX(-50%) scale(.8)}8%{opacity:1;transform:translateX(-50%) scale(1.04)}14%{transform:translateX(-50%) scale(1)}86%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(.95)}}#hwBossV{position:fixed;inset:0;z-index:33;pointer-events:none;opacity:0;box-shadow:inset 0 0 110px 26px rgba(255,30,30,.55)}#hwBossV.on{animation:hwBossV 2.4s ease-out}@keyframes hwBossV{0%{opacity:0}15%{opacity:1}40%{opacity:.35}60%{opacity:.9}100%{opacity:0}}';document.head.append(st);
   BA=document.createElement('div');BA.id='hwBoss';BA.innerHTML='<b></b><span></span><small></small>';document.body.append(BA);BV=document.createElement('div');BV.id='hwBossV';document.body.append(BV)}
  const dx=m.x-P.pos.x,dz=m.z-P.pos.z,dist=Math.round(Math.hypot(dx,dz)),dir=Math.abs(dz)>=Math.abs(dx)?(dz<0?'utara':'selatan'):(dx>0?'timur':'barat');
  const t1=kind==='spawn'?'⚠ BOSS MUNCUL!':kind==='rage'?'⚠ BOSS MENGAMUK!':'⚠ PERINGATAN BOSS!';
@@ -7585,7 +7593,7 @@ function hudUpdate(){if(!H)return;const D=Dv();EL.hwLv.textContent='Lv '+H.lv+' 
  EL.hwHpB.style.width=clamp(H.hp/D.maxhp*100,0,100)+'%';EL.hwHpT.textContent=Math.ceil(H.hp)+' / '+D.maxhp;EL.hwSpB.style.width=clamp(H.sp/D.maxsp*100,0,100)+'%';EL.hwSpT.textContent=Math.floor(H.sp)+' / '+D.maxsp;
  EL.hwExB.style.width=(H.lv>=MAXLV?100:clamp(H.exp/need(H.lv)*100,0,100))+'%';EL.hwPois.style.display=C.pois>0?'block':'none';{const ov=H.inv.length>BAG;EL.hwFull.style.display=ov?'block':'none';if(ov)EL.hwFull.textContent='🎒 Tas '+H.inv.length+'/'+BAG;EL.hwFullP.style.display=ov?'block':'none'}
  EL.hwAtk.classList.toggle('auto',!!(C.auto&&C.tgt));
- SK.forEach((s,i)=>{const b=EL.sk[i],lock=H.lv<s.lv;b.classList.toggle('lock',lock);b.classList.toggle('nosp',!lock&&H.sp<s.sp);b.style.setProperty('--cd',C.cd[s.id]>0?(C.cd[s.id]/s.cd).toFixed(2):0);b.lastChild.textContent=lock?s.req?'Job '+s.req:'Lv'+s.lv:(i+1)});
+ SK.forEach((s,i)=>{const b=EL.sk[i],lock=H.lv<s.lv;b.classList.toggle('lock',lock);b.classList.toggle('nosp',!lock&&H.sp<s.sp);b.style.setProperty('--cd',C.cd[s.id]>0?(C.cd[s.id]/s.cd).toFixed(2):0);b.lastChild.textContent=lock?s.req?'Job '+s.req:'Lv'+s.lv:(H.job&&s.slv?'Lv'+s.slv:(i+1))});
  const hp=['p_merah','p_apel','p_besar','p_roti'].reduce((n,k)=>n+countItem(k),0),sp=countItem('p_biru');EL.hwP1n.textContent=hp;EL.hwP2n.textContent=sp;
  const aq=qActive()[0];if(aq){EL.hwQ.style.display='block';const t=qProg(aq),n=qNeed(aq);EL.hwQ.textContent='📜 '+aq.n+(qReady(aq)?' · siap diserahkan':' · '+t+'/'+n)}else EL.hwQ.style.display='none';
  if(C.tgt&&!C.tgt.dead){EL.hwTgt.style.display='block';EL.hwTn.textContent='Lv'+C.tgt.d.lv+' '+C.tgt.d.n;EL.hwTb.style.width=Math.max(0,C.tgt.hp/C.tgt.d.hp*100)+'%'}else EL.hwTgt.style.display='none'}
@@ -7605,8 +7613,14 @@ function bagHtml(ctx){const arr=ctx==='sto2'?H.sto:H.inv,sel=ctx==='sto2'?UI.sse
 const STD=[['str','STR','Serangan fisik'],['agi','AGI','Menghindar, kecepatan serang'],['vit','VIT','HP dan pertahanan'],['int','INT','Sihir dan SP'],['dex','DEX','Akurasi, kecepatan serang'],['luk','LUK','Kritis dan drop']];
 function statHtml(){const D=Dv();let h='<div class="hwpts">Poin status tersedia: <b>'+H.pts+'</b></div>';
  for(const [k,l,d] of STD){const base=H.st[k],bo=eqS(k),c=statCost(base);h+='<div class="srow"><b>'+l+'</b><span>'+base+(bo?' <em>+'+bo+'</em>':'')+'</span><i>'+d+'</i><button data-a="stat" data-k="'+k+'"'+(H.pts>=c&&base<99?'':' disabled')+'>+ ('+c+')</button></div>'}
- h+='<div class="hwder"><span>ATK '+D.atk+'</span><span>MATK '+D.matk+'</span><span>DEF '+D.def+'</span><span>HP maks '+D.maxhp+'</span><span>SP maks '+D.maxsp+'</span><span>HIT '+D.hit+'</span><span>FLEE '+D.flee+'</span><span>Kritis '+D.crit.toFixed(1)+'%</span><span>Jeda serang '+D.aspd.toFixed(2)+'s</span></div>';
+ h+=statCard();h+='<div class="hwder"><span>ATK '+D.atk+'</span><span>MATK '+D.matk+'</span><span>DEF '+D.def+'</span><span>HP maks '+D.maxhp+'</span><span>SP maks '+D.maxsp+'</span><span>HIT '+D.hit+'</span><span>FLEE '+D.flee+'</span><span>Kritis '+D.crit.toFixed(1)+'%</span><span>Jeda serang '+D.aspd.toFixed(2)+'s</span></div>';
  h+='<div class="hwsec">EXP '+(H.lv>=MAXLV?'MAKS':H.exp+' / '+need(H.lv))+' · Job EXP '+(H.jlv>=MAXJ?'MAKS':H.jexp+' / '+jneed(H.jlv))+'</div><div class="hwsec">Bonus Job Lv '+H.jlv+': +'+H.jlv*2+' ATK, +'+H.jlv*2+' MATK, +'+H.jlv*4+' SP'+(H.jlv>=MAXJ?' · Job Novice sudah maksimal (perubahan job menyusul)':'')+'</div>';return h}
+const STINFO={str:'ATK +1,5 per poin. Dipakai serangan fisik semua job fisik (Swordman, Archer, Thief, Acolyte, Merchant).',agi:'FLEE +1 per poin (lebih sering menghindar) dan jeda serang makin cepat.',vit:'HP maks +9 dan DEF +0,6 per poin.',int:'MATK +2,2 dan SP maks +4 per poin. Dipakai serangan sihir (Mage, sebagian skill Acolyte).',dex:'HIT +1 (akurasi), ATK +0,3, MATK +0,2 dan jeda serang makin cepat.',luk:'Kritis +0,3% dan ATK +0,2 per poin.'};
+function statCard(){const k=UI.stsel;if(!k)return '';const base=H.st[k],c=statCost(base);if(H.pts<c||base>=99){UI.stsel='';return ''}
+ const lb=(STD.find(x=>x[0]===k)||[0,k.toUpperCase()])[1],D0=Dv();H.st[k]=base+1;const D1=Dv();H.st[k]=base;
+ const f=[['ATK','atk'],['MATK','matk'],['DEF','def'],['HP','maxhp'],['SP','maxsp'],['HIT','hit'],['FLEE','flee']],ch=f.filter(x=>D1[x[1]]!==D0[x[1]]).map(x=>'<span>'+x[0]+' '+D0[x[1]]+' → <b class="up">'+D1[x[1]]+'</b></span>');
+ if(D1.crit!==D0.crit)ch.push('<span>Kritis '+D0.crit.toFixed(1)+'% → <b class="up">'+D1.crit.toFixed(1)+'%</b></span>');
+ return '<div class="stc"><b>Naikkan '+lb+'?</b><div>'+lb+' '+base+' → <b class="up">'+(base+1)+'</b> · pakai '+c+' poin (sisa '+(H.pts-c)+')</div><div class="stch">'+(ch.join('')||'<span>Tidak ada perubahan langsung</span>')+'</div><small>Fungsi: '+(STINFO[k]||'')+'</small><small>Poin yang dipakai tidak bisa dikembalikan.</small><div class="stq">Sudah yakin menaikkan ini?</div><div class="stcb"><button data-a="statok">Ya, naikkan</button><button class="r" data-a="statno">Batal</button></div></div>'}
 function eqHtml(){let h='';for(const [sl,l,ic] of SLOTS){const id=H.eq[sl],it=id&&ITEMS[id];h+='<div class="eqr"><b>'+ic+' '+l+'</b><span>'+(it?'<b style="color:'+RARD[it.r]+';width:auto">'+esc(it.n)+'</b> <small>'+itemStats(it)+'</small>':'<small>kosong</small>')+'</span>'+(it?btn('unequip',sl,'Lepas'):'')+'</div>'}
  return h+'<div class="hwsec">Pasang dari tab Tas. Peralatan menambah ATK, DEF, HP, dan status lain.</div>'}
 function skHtml(){return SK.map(s=>'<div class="qc'+(H.lv<s.lv?' done':'')+'"><b>'+s.ic+' '+s.n+'</b><span class="lv">'+(H.lv<s.lv?'Terbuka di '+(s.req?'Job '+s.req:'Lv '+s.lv):'SP '+s.sp+' · jeda '+s.cd+'s')+'</span><p>'+s.d+'</p></div>').join('')+'<div class="hwsec">Ketuk tombol skill di layar (atau tombol 1–4 di keyboard).</div>'}
@@ -7614,7 +7628,8 @@ const rwTxt=q=>q.rw.exp+' EXP · '+q.rw.gold+' Gold'+(q.rw.items||[]).map(([id,n
 function qCard(q,at){const s=qs(q.id);let h='<div class="qc'+(s.s===2?' done':'')+'"><b>'+esc(q.n)+'</b><span class="lv">Lv '+q.lv+'+</span><p>'+esc(q.d)+'</p><div class="rw">Hadiah: '+rwTxt(q)+'</div>';
  if(s.s===2)h+='<div class="pg">Selesai ✔</div>';else if(s.s===1){h+='<div class="pg">Progres '+qProg(q)+'/'+qNeed(q)+'</div>';if(at&&q.turn===at&&qReady(q))h+='<div class="hwbt">'+btn('qt',q.id,'Serahkan Misi')+'</div>';else if(at&&q.turn!==at)h+='<div class="rw">Serahkan di '+(q.turn==='pos'?'Penjaga Pos Timur':'Kapten Eldor')+'.</div>'}
  else if(qAvail(q)){if(at==='kapten'&&q.giver==='kapten')h+='<div class="hwbt">'+btn('qa',q.id,'Terima Misi')+'</div>';else h+='<div class="rw">Ambil di Kapten Eldor.</div>'}else h+='<div class="pg" style="color:#888">Selesaikan misi sebelumnya dulu.</div>';return h+'</div>'}
-function qHtml(){return QUESTS.map(q=>qCard(q,null)).join('')}
+const qSorted=()=>QUESTS.map((q,i)=>[q,i]).sort((a,b)=>((qs(a[0].id).s===2)-(qs(b[0].id).s===2))||a[1]-b[1]).map(x=>x[0]);
+function qHtml(){return qSorted().map(q=>qCard(q,null)).join('')}
 
 /* ---- perbandingan stat & konfirmasi ---- */
 function cmpRows(it){const cur=H.eq[it.t],c=cur&&ITEMS[cur],o=[];for(const k of EQ_ST){const d=((it.st&&it.st[k])||0)-((c&&c.st&&c.st[k])||0);if(d)o.push('<span class="'+(d>0?'up':'dn')+'">'+(d>0?'▲ ':'▼ ')+(STN[k]||k)+' '+(d>0?'+':'')+d+'</span>')}return o}
@@ -7629,7 +7644,7 @@ function hwConfirm(t,html,yes,fn){if(!CF){CF=document.createElement('div');CF.id
  CF.querySelector('h2').textContent=t;CF.querySelector('.sub').innerHTML=html;CF.querySelector('[data-y]').textContent=yes||'Ya';CF._fn=fn;CF._t=performance.now();CF.classList.add('on');sfxTick()}
 
 /* ---- jendela menu gaya Ragnarok (tidak memblokir permainan) ---- */
-function hideWin(){if(WIN&&WIN.classList.contains('on')){WIN.classList.remove('on');if(UI.open==='win')UI.open=''}syncJz()}
+function hideWin(){UI.stsel='';UI.skup=-1;UI.pupc=-1;if(WIN&&WIN.classList.contains('on')){WIN.classList.remove('on');if(UI.open==='win')UI.open=''}syncJz()}
 const BCAT=t=>t==='potion'?0:(t==='weapon'||t==='armor'||t==='helm'||t==='boots'||t==='acc'||t==='card')?1:t==='mat'?2:3;const BTABS=[['🧪','Potion'],['⚔️','Equip'],['🪨','Bahan'],['📦','Item']];
 function winBag(){const hwn=document.body.classList.contains('hwn');let PER=(HWB.cols||5)*3,CH=42,BC=6;if(!hwn){const rv=document.documentElement.style,wh=parseFloat(rv.getPropertyValue('--wh'))||290,ww=parseFloat(rv.getPropertyValue('--ww'))||620,av=wh-119,rows=clamp(Math.floor((av+4)/44),2,8);BC=clamp(Math.floor((ww-342+4)/44),4,10);CH=clamp(Math.floor((av-(rows-1)*4)/rows),34,46);PER=BC*rows}const arr=H.inv;UI.bt=UI.bt||0;const idx=[];arr.forEach((s,k)=>{if(BCAT(ITEMS[s.id].t)===UI.bt)idx.push(k)});const pages=Math.max(1,Math.ceil(idx.length/PER));UI.pg=clamp(UI.pg,0,pages-1);
  const eqs=SLOTS.map(([sl,l,ic])=>{const id=H.eq[sl],it=id&&ITEMS[id];return '<div class="eqs'+(UI.esel===sl?' sel':'')+'" data-a="esel" data-k="'+sl+'"><i>'+(it?it.ic:ic)+'</i>'+(it?'<b style="color:'+RARD[it.r]+'">'+esc(it.n)+'</b>':'<em>'+l+' kosong</em>')+'</div>'}).join('');
@@ -7640,18 +7655,18 @@ function winBag(){const hwn=document.body.classList.contains('hwn');let PER=(HWB
  else det='<small>Ketuk item di tas atau perlengkapan untuk melihat detail.</small>';
  return '<div class="wcols"><div class="wl"><div class="hwsec" style="margin-top:0">Perlengkapan</div>'+eqs+'<div class="hwsec">💰 '+H.gold+' Gold · Lv '+H.lv+'</div></div><div class="wr">'+btabs+'<div class="wpg"><span>'+BTABS[UI.bt][1]+(UI.bt===2?' tempa':'')+' · Tas <b'+(ovb?' style="color:#d62839"':'')+'>'+arr.length+'/'+BAG+'</b></span><span><button data-a="pg" data-d="-1">◀</button> '+(UI.pg+1)+'/'+pages+' <button data-a="pg" data-d="1">▶</button></span></div><div class="wgrid" style="--ch:'+CH+'px;--bc:'+BC+'">'+cells+'</div></div></div><div class="hwdet">'+det+'</div>'}
 function winSt(){const D=Dv();let l='<div class="hwpts">Poin status: <b>'+H.pts+'</b></div>';
- for(const [k,lb,d] of STD){const base=H.st[k],bo=eqS(k),c=statCost(base);l+='<div class="srow"><b>'+lb+'</b><span>'+base+(bo?' <em>+'+bo+'</em>':'')+'</span><i>'+d.split(',')[0]+'</i><button data-a="stat" data-k="'+k+'"'+(H.pts>=c&&base<99?'':' disabled')+'>+ ('+c+')</button></div>'}
- const r='<div class="hwder" style="margin-top:0"><span>ATK '+D.atk+'</span><span>MATK '+D.matk+'</span><span>DEF '+D.def+'</span><span>HP '+D.maxhp+'</span><span>SP '+D.maxsp+'</span><span>HIT '+D.hit+'</span><span>FLEE '+D.flee+'</span><span>Kritis '+D.crit.toFixed(1)+'%</span></div><div class="hwsec">Lv '+H.lv+' · EXP '+(H.lv>=MAXLV?'MAKS':H.exp+' / '+need(H.lv))+'</div><div class="hwsec">Job '+H.jlv+' · EXP '+(H.jlv>=MAXJ?'MAKS':H.jexp+' / '+jneed(H.jlv))+'</div><div class="hwsec">Bonus Job: +'+H.jlv*2+' ATK, +'+H.jlv*2+' MATK, +'+H.jlv*4+' SP</div>';
+ for(const [k,lb,d] of STD){const base=H.st[k],bo=eqS(k),c=statCost(base);l+='<div class="srow'+(UI.stsel===k?' sel':'')+'"><b>'+lb+'</b><span>'+base+(bo?' <em>+'+bo+'</em>':'')+'</span><i>'+d.split(',')[0]+'</i><button data-a="stat" data-k="'+k+'"'+(H.pts>=c&&base<99?'':' disabled')+'>+ ('+c+')</button></div>'}
+ const r='<div class="hwder" style="margin-top:0"><span>ATK '+D.atk+'</span><span>MATK '+D.matk+'</span><span>DEF '+D.def+'</span><span>HP '+D.maxhp+'</span><span>SP '+D.maxsp+'</span><span>HIT '+D.hit+'</span><span>FLEE '+D.flee+'</span><span>Kritis '+D.crit.toFixed(1)+'%</span></div><div class="hwsec">Lv '+H.lv+' · EXP '+(H.lv>=MAXLV?'MAKS':H.exp+' / '+need(H.lv))+'</div><div class="hwsec">Job '+H.jlv+' · EXP '+(H.jlv>=MAXJ?'MAKS':H.jexp+' / '+jneed(H.jlv))+'</div><div class="hwsec">Bonus Job: +'+H.jlv*2+' ATK, +'+H.jlv*2+' MATK, +'+H.jlv*4+' SP</div>'+statCard();
  return '<div class="wcols"><div class="wr" style="flex:1.2">'+l+'</div><div class="wr">'+r+'</div></div>'}
 function winSk(){return '<div class="w2">'+SK.map(s=>'<div class="qc'+(H.lv<s.lv?' done':'')+'"><b>'+s.ic+' '+s.n+'</b><span class="lv">'+(H.lv<s.lv?(s.req?'Job '+s.req:'Lv '+s.lv):'SP '+s.sp)+'</span><p>'+s.d+'</p><div class="rw">Jeda '+s.cd+'s</div></div>').join('')+'</div><div class="hwsec">Ketuk tombol skill di layar atau tekan 1–4.</div>'}
-function winQ(){const per=4,pages=Math.ceil(QUESTS.length/per);UI.pg=clamp(UI.pg,0,pages-1);const l=QUESTS.slice(UI.pg*per,UI.pg*per+per);
+function winQ(){const per=4,pages=Math.ceil(QUESTS.length/per);UI.pg=clamp(UI.pg,0,pages-1);const l=qSorted().slice(UI.pg*per,UI.pg*per+per);
  return '<div class="wpg"><span>Misi</span><span><button data-a="pg" data-d="-1">◀</button> '+(UI.pg+1)+'/'+pages+' <button data-a="pg" data-d="1">▶</button></span></div><div class="w2">'+l.map(q=>qCard(q,null)).join('')+'</div>'}
 function winCos(){return '<div class="npcl">Ganti penampilan karaktermu dari lemari baju. Baju yang sudah kamu beli di kota bisa dipakai gratis di sini.</div><div class="hwbt"><button data-a="wardrobe" data-c="atas">👕 Atasan</button><button data-a="wardrobe" data-c="bawah">👖 Bawahan</button><button data-a="wardrobe" data-c="kepala">🧢 Topi &amp; hijab</button></div>'}
 function renderWin(){if(!WIN||!H)return;placeWin();const tabs=WTABS.map(t=>'<button data-a="tab" data-t="'+t[0]+'"'+(UI.tab===t[0]?' class="on"':'')+'>'+t[1]+'<span class="tl"> '+t[2]+'</span></button>').join('');
  const body=UI.tab==='bag'?winBag():UI.tab==='st'?winSt():UI.tab==='sk'?winSk():UI.tab==='q'?winQ():winCos();
- const sc=WIN.querySelector('.wb'),st=sc?sc.scrollTop:0;WIN.innerHTML='<div class="wh">'+tabs+'<button class="wx" data-a="wclose">✕</button></div><div class="wb'+(UI.tab==='bag'?' bag':'')+'">'+body+'</div>';const nb=WIN.querySelector('.wb');if(nb&&st)nb.scrollTop=st;kaKick()}
+ const sc=WIN.querySelector('.wb'),st=sc?sc.scrollTop:0;WIN.innerHTML='<div class="wh">'+tabs+'<button class="wx" data-a="wclose">✕</button></div><div class="wb'+(UI.tab==='bag'?' bag':'')+'">'+body+'</div>';const nb=WIN.querySelector('.wb');if(nb&&st)nb.scrollTop=st;if(UI.stsel||UI.skup>=0||UI.pupc>=0){const c=WIN.querySelector('.stc');if(c)c.scrollIntoView({block:'nearest'})}kaKick()}
 function hwMenu(tab,keep){if(!HW.on||!H)return;tab=tab||'bag';if(!keep&&UI.open==='win'&&UI.tab===tab){hideWin();return}if(busy&&UI.open!=='win')return;
- if(UI.tab!==tab){UI.pg=0;UI.sel=-1;UI.esel=''}UI.tab=tab;UI.open='win';renderWin();WIN.classList.add('on');syncJz();sfxTick()}
+ if(UI.tab!==tab){UI.pg=0;UI.sel=-1;UI.esel='';UI.stsel='';UI.skup=-1;UI.pupc=-1}UI.tab=tab;UI.open='win';renderWin();WIN.classList.add('on');syncJz();sfxTick()}
 const bmax=(id,pr)=>{const it=ITEMS[id];let fit;if(!it.stack)fit=bagFree();else{let room=0;for(const s of H.inv)if(s.id===id)room+=STK-s.q;fit=room+bagFree()*STK}return Math.max(0,Math.min(Math.floor(H.gold/pr),fit,99))};
 const bqty=(id,pr)=>clamp((UI.bq&&UI.bq[id])||1,1,Math.max(1,bmax(id,pr)));
 function renderShop(){let h='<h2>Pedagang Rimba</h2><div class="hwtabs"><button data-a="stab" data-t="buy"'+(UI.stab==='buy'?' class="on"':'')+'>Beli</button><button data-a="stab" data-t="sell"'+(UI.stab==='sell'?' class="on"':'')+'>Jual</button></div><div class="hwhead"><span>💰 '+H.gold+' Gold</span><span>Tas '+H.inv.length+'/'+BAG+'</span></div>';
@@ -7664,8 +7679,8 @@ function kaptenLine(){const done=QUESTS.filter(q=>qs(q.id).s===2).length;if(!H.i
  if(done===QUESTS.length)return 'Kamu sudah menuntaskan semua misiku. Eldoria berutang budi padamu!';return 'Pertempuran memang berat. Bawa ramuan, pakai perlengkapan terbaikmu, dan jangan lupa pulang ke kamp untuk beristirahat di api unggun.'}
 function renderNpc(){const n=UI.npc;let h='<h2>'+esc(n.name)+'</h2>';
  if(n.id==='kapten'){h+='<p class="npcl">'+kaptenLine()+'</p>';const ls=QUESTS.filter(q=>q.giver==='kapten'||q.turn==='kapten').filter(q=>qs(q.id).s===1||(qs(q.id).s===0&&qAvail(q)));h+=ls.length?ls.map(q=>qCard(q,'kapten')).join(''):'<div class="hwsec">Belum ada misi baru.</div>'}
- else if(n.id==='dagang'){h+='<p class="npcl">Ramuan, senjata, zirah, semua ada. Bahan hasil buruan juga kubeli!</p><div class="hwbt big"><button data-a="openshop">Buka Toko</button></div>'}
- else if(n.id==='gudang'){h+='<p class="npcl">Titipkan barang yang belum kamu butuhkan. Muat '+STO+' slot.</p><div class="hwbt big"><button data-a="opensto">Buka Gudang</button></div>'}
+ else if(n.id==='dagang'){h+='<p class="npcl">Ramuan, senjata, zirah, semua ada. Bahan hasil buruan juga kubeli!</p><div class="hwbt hwbig"><button data-a="openshop">Buka Toko</button></div>'}
+ else if(n.id==='gudang'){h+='<p class="npcl">Titipkan barang yang belum kamu butuhkan. Muat '+STO+' slot.</p><div class="hwbt hwbig"><button data-a="opensto">Buka Gudang</button></div>'}
  else if(n.id==='pos'){const ls=QUESTS.filter(q=>q.turn==='pos'&&qs(q.id).s===1);h+='<p class="npcl">'+(ls.length?'Ah, akhirnya ada kiriman dari kamp!':'Pos ini sepi, tapi aku tetap berjaga. Kalau Kapten Eldor menitipkan paket, bawa ke sini.')+'</p>'+ls.map(q=>qCard(q,'pos')).join('')}
  NP.firstChild.innerHTML=HWX+h}
 function openNpc(id){UI.npc=NPCS.find(x=>x.id===id);if(!UI.npc)return;renderNpc();showMod(NP,'npc')}
@@ -7710,7 +7725,9 @@ function onAct(a,b){const i=+b.dataset.i;
   hwConfirm('Yakin beli barang ini?','<b>'+it.ic+' '+esc(it.n)+' ×'+q+'</b><br>Harga '+pr+' G × '+q+' = <b>'+tot+' Gold</b><br>Gold: '+H.gold+' → <b class="'+(H.gold-tot<50?'dn':'')+'">'+(H.gold-tot)+'</b>'+(itemStats(it)?'<br><small>'+itemStats(it)+'</small>':'')+cmpHtml(it,id)+(it.stack&&countItem(id)?'<div class="cmp">Kamu punya '+countItem(id)+' di tas.</div>':''),'Ya, beli'+(q>1?' ×'+q:''),()=>{if(H.gold<tot){toast('Gold kurang.','bad');return}if(!canFit(id,q)){toast('Tas penuh.','bad');return}H.gold-=tot;addItem(id,q);UI.bq[id]=1;toast('Membeli '+it.n+(q>1?' ×'+q:''));sfxCoin();rerender();save()});return}
  case 'put':case 'putall':{const s=H.inv[i];if(!s)break;const q=a==='putall'?s.q:1,left=addItem(s.id,q,'sto',false,s.c);if(left===q){toast('Gudang penuh.','bad');return}const moved=q-left;s.q-=moved;if(s.q<=0){H.inv.splice(i,1);UI.sel=-1}break}
  case 'take':case 'takeall':{const s=H.sto[i];if(!s)break;const q=a==='takeall'?s.q:1;if(!canFit(s.id,1)){toast('Tas penuh.','bad');return}const left=addItem(s.id,q,null,false,s.c);const moved=q-left;s.q-=moved;if(s.q<=0){H.sto.splice(i,1);UI.ssel=-1}break}
- case 'stat':{const k=b.dataset.k,c=statCost(H.st[k]);if(H.pts>=c&&H.st[k]<99){H.pts-=c;H.st[k]++;dirty();const D=Dv();H.hp=Math.min(H.hp+9,D.maxhp);sfxTick()}break}
+ case 'stat':{const k=b.dataset.k;UI.stsel=UI.stsel===k?'':k;break}
+ case 'statno':UI.stsel='';break;
+ case 'statok':{const k=UI.stsel,c=statCost(H.st[k]);UI.stsel='';if(k&&H.pts>=c&&H.st[k]<99){H.pts-=c;H.st[k]++;dirty();const D=Dv();H.hp=Math.min(H.hp+9,D.maxhp);sfxTick();toast(((STD.find(x=>x[0]===k)||[0,k])[1])+' naik jadi '+H.st[k])}break}
  case 'qa':{const q=QUESTS.find(x=>x.id===b.dataset.i);if(q)qAccept(q);break}
  case 'qt':{const q=QUESTS.find(x=>x.id===b.dataset.i);if(q)qTurn(q);break}
  case 'openshop':hwShop();return;case 'opensto':hwSto();return}
@@ -7770,7 +7787,7 @@ function leave(instant){if(!HW.on)return;
  if(instant)go();else fade('Kembali ke Kota Kita…',go)}
 HW.collide=function(p,r){{const c0=p.x>HX+210?HX+X2:HX;p.x=clamp(p.x,c0-LX,c0+LX)}p.z=clamp(p.z,HZ-ZN,HZ+ZS);pushOb(p,r);for(const m of MONS){if(m.dead||!m.g.visible)continue;const dx=p.x-m.x,dz=p.z-m.z,mr=m.d.r*0.6+r,d2=dx*dx+dz*dz;if(d2<mr*mr&&d2>1e-6){const d=Math.sqrt(d2);p.x=m.x+dx/d*mr;p.z=m.z+dz/d*mr}}};
 HW.save=function(){if(H)S.hunt=H;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-HW.post=function(){scene.fog.near=55+camDist*2;scene.fog.far=210+camDist*4;/* v222: cahaya siang dunia portal diturunkan (lampu langit 0.55->0.45, matahari x0.795) agar warna tidak terpotong putih/neon; malam tetap */const dk=(typeof inRoom!=='undefined'&&inRoom)?0:Math.max(0,Math.min(1,1-nightK));hemi.intensity=Math.max(hemi.intensity,0.55)*(1-0.182*dk);sun.intensity*=(1-0.205*dk)};
+HW.post=function(){scene.fog.near=55+camDist*2;scene.fog.far=210+camDist*4;/* v230: cahaya siang dunia portal diturunkan (lampu langit 0.55->0.45, matahari x0.795) agar warna tidak terpotong putih/neon; malam tetap */const dk=(typeof inRoom!=='undefined'&&inRoom)?0:Math.max(0,Math.min(1,1-nightK));hemi.intensity=Math.max(hemi.intensity,0.55)*(1-0.182*dk);sun.intensity*=(1-0.205*dk)};
 HW.enter=enter;HW.leave=leave;HW.api={bossAlert,CPT,MONS,NPCS,C,get H(){return H},Dv,addItem,gainExp,castSkill,usePotion,atkBtn,openNpc,hwMenu,hwShop,hwSto,qs,QUESTS,qAccept,qTurn,killMon,ITEMS,get CP(){return CP},dealDamage,hurtPlayer,loadHunt,DROPS,onAct,UI};
 
 /* ---------- PENYAMBUNGAN KE GAME ---------- */
@@ -7871,7 +7888,7 @@ const JOBS={
  acolyte:{n:['Acolyte','Priest','Arch Bishop'],c:0xf2e6c4,w:'cross',sk:[S4('Heal','✨','heal',1,14,4),S4('Holy Light','🌟','one',2.6,14,2,{mag:1}),S4('Blessing','🙏','buff',0,35,30),S4('Magnus Exorcismus','✝️','area',4.5,60,10,{mag:1})]},
  merchant:{n:['Merchant','Blacksmith','Mechanic'],c:0xc47a35,w:'hammer',sk:[S4('Mammonite','💰','one',3.2,6,2,{gold:20}),S4('Hammer Fall','🔨','area',1.8,22,6,{stun:3}),S4('Adrenaline Rush','💪','buff',0,35,30),S4('Cart Termination','🛒','one',6.5,40,8,{gold:100})]}};
 
-/* v229: 10 skill pasif per job */
+/* v230: 10 skill pasif per job */
 const UL=[10,20,40,70,100,150,250,400,600,800];
 const PAS={
  sword:[['Sword Mastery','atkp',4,'ATK','%'],['HP Recovery','hpreg',10,'Regen HP','%'],['Increase HP','maxhpp',3,'Max HP','%'],['Iron Skin','defp',3,'DEF','%'],['Endure','endure',3,'Peluang damage masuk berkurang 50%','%'],['Berserk Spirit','berserk',4,'Damage saat HP di bawah 30%','%'],['Parry','parry',2,'Peluang menangkis serangan','%'],['Counter Attack','counter',3,'Peluang balas serang','%'],['Life Drain','drain',1,'Sedot HP dari damage','%'],['Last Stand','laststand',5,'DEF saat HP di bawah 20%','%']],
@@ -7928,7 +7945,7 @@ const _dv=Dv;Dv=function(){const had=DC,D=_dv();if(!had){
   D.maxhp=Math.round(D.maxhp*(1+pv('maxhpp')/100));D.maxsp=Math.round(D.maxsp*(1+pv('maxspp')/100));D.aspd=clamp(D.aspd*(1-pv('aspdp')/100),0.3,1.2)}
  if(C.buff>0){D.atk=Math.round(D.atk*C.buffM);D.matk=Math.round(D.matk*C.buffM);D.aspd*=0.65}}return D};
 /* Tingkat Dunia: monster ikut menguat setiap 30 level */
-/* v229: drop perlengkapan INT dari monster dan boss */
+/* v230: drop perlengkapan INT dari monster dan boss */
 MON.spider.drops.push(['a_sutralaba',1.2]);MON.wolf.drops.push(['w_gadataring',0.8]);MON.goblin.drops.push(['w_tongkattulang',0.8]);MON.chief.drops.push(['h_dukun',35]);MON.chief.drops.push(['w_tongkatrajagoblin',22]);MON.jamur.drops.push(['h_jamur',1]);MON.jamur.drops.push(['c_spora',0.8]);MON.rajakatak.drops.push(['a_lumut',30]);MON.rajakatak.drops.push(['w_gadarawa',20]);MON.kalajengking.drops.push(['w_tongkatkalajengking',0.8]);MON.hyena.drops.push(['b_runegurun',0.8]);MON.kalajengking.drops.push(['w_gadamatahari',0.6]);MON.golem.drops.push(['a_runebatu',0.8]);MON.golemraksasa.drops.push(['w_tongkatintibatu',30]);MON.golemraksasa.drops.push(['w_gadaintisuci',30]);MON.golemraksasa.drops.push(['h_runegolem',25]);MON.serigalaes.drops.push(['b_bulubijak',1]);MON.rohes.drops.push(['a_rohes',0.8]);MON.rohes.drops.push(['c_rohes',1]);MON.rajayeti.drops.push(['w_tongkatbadai',30]);MON.rajayeti.drops.push(['w_gadafajar',30]);MON.rajayeti.drops.push(['a_penyihiragung',25]);
 const MB={};let TIER=0;for(const k in MON)MB[k]=Object.assign({},MON[k]);
 function setTier(){const t=1+Math.floor(Math.max(0,H.lv-30)/30);if(t===TIER)return;const old=TIER;TIER=t;const f=1+(t-1)*0.4,e=1+(t-1)*0.9,r=v=>Math.round(v*f);
@@ -8140,14 +8157,21 @@ let JT=0;ANIM.push(dt=>{if(!started||!HW.on||!H)return;
  for(const m of MONS)if(m.stun>0){m.stun-=dt;m.atk=0;m.swing=false;if(m.sx===undefined){m.sx=m.x;m.sz=m.z}m.x=m.sx;m.z=m.sz;if(m.stun<=0)m.sx=undefined}
 });
 ANIM.push(dt=>{try{jobTick(dt)}catch(e){window.__jerr=String(e&&e.stack||e).slice(0,300)}});
+function skCard(){const i=UI.skup,pi=UI.pupc;
+ if(i>=0){const s=SK[i];if(!s){UI.skup=-1;return ''}const a=H.jobs[H.job].sk,L=a[i];if(H.jlv<s.req||L>=10||spent()>=H.jlv){UI.skup=-1;return ''}
+  const eff=l=>s.k==='heal'?'Pemulihan x'+(1+0.2*(l-1)).toFixed(1):s.k==='buff'?'Durasi '+(10+l)+' dtk':'Kekuatan '+(s.m*(1+0.15*(l-1))).toFixed(2)+'x';
+  return '<div class="stc"><b>Naikkan '+s.ic+' '+s.n+'?</b><div>Skill Lv '+L+' → <b class="up">'+(L+1)+'</b> · pakai 1 poin (sisa '+(H.jlv-spent()-1)+')</div><div class="stch"><span>'+eff(L)+' → <b class="up">'+eff(L+1)+'</b></span></div><small>Poin skill yang dipakai tidak bisa dikembalikan.</small><div class="stq">Sudah yakin menaikkan ini?</div><div class="stcb"><button class="jbtn" data-upok="'+i+'">Ya, naikkan</button><button class="jbtn r" data-upno="1">Batal</button></div></div>'}
+ return ''}
+function pasCard(){const i=UI.pupc;if(!(i>=0))return '';const jj=H.jobs[H.job];if(!jj||!PAS[H.job]||!PAS[H.job][i]){UI.pupc=-1;return ''}jj.ps=jj.ps||new Array(10).fill(0);const L=jj.ps[i]||0,p=PAS[H.job][i];if(H.jlv<UL[i]||L>=10||spent()>=H.jlv){UI.pupc=-1;return ''}
+ return '<div class="stc"><b>Naikkan '+p[0]+'?</b><div>Skill pasif Lv '+L+' → <b class="up">'+(L+1)+'</b> · pakai 1 poin (sisa '+(H.jlv-spent()-1)+')</div><div class="stch"><span>'+p[3]+': +'+fmtN(p[2]*L)+p[4]+' → <b class="up">+'+fmtN(p[2]*(L+1))+p[4]+'</b></span></div><small>Poin skill yang dipakai tidak bisa dikembalikan.</small><div class="stq">Sudah yakin menaikkan ini?</div><div class="stcb"><button class="jbtn" data-pupok="'+i+'">Ya, naikkan</button><button class="jbtn r" data-upno="1">Batal</button></div></div>'}
 function jobHtml(){const cur=H.job||'novice';let h='<div class="hwsec">Job: <b>'+jobName()+'</b> · Job Lv '+H.jlv+' · Tingkat Dunia '+TIER+'</div><div>';
  for(const k of['novice',...Object.keys(JOBS)])h+='<button class="jbtn" data-job="'+k+'"'+(k===cur?' disabled':'')+'>'+(JOBS[k]?JOBS[k].n[0]:'Novice')+'</button>';
  h+='</div><div><button class="jbtn" data-look="1">Tampilan: '+(H.look==='own'?'Kostum sendiri':'Seragam job')+'</button></div>';
- if(H.job){h+='<div class="hwsec">Poin skill: '+Math.max(0,H.jlv-spent())+'</div>';SK.forEach(s=>h+='<button class="jbtn" data-up="'+s.i+'">+ '+s.n+' ('+s.slv+'/10'+(H.jlv<s.req?', Job '+s.req:'')+')</button>');h+=PASHTML()}return h}
+ if(H.job){h+='<div class="hwsec">Poin skill: '+Math.max(0,H.jlv-spent())+'</div>';SK.forEach(s=>h+='<button class="jbtn" data-up="'+s.i+'">+ '+s.n+' ('+s.slv+'/10'+(H.jlv<s.req?', Job '+s.req:'')+')</button>');h+=skCard();h+=PASHTML()+pasCard()}return h}
 const _wsk=winSk;winSk=function(){return '<div id="jobbox">'+jobHtml()+'</div>'+_wsk()};
 const jcss=document.createElement('style');jcss.textContent='.jbtn{margin:3px;padding:8px 10px;border-radius:10px;border:1px solid #889;background:#2d2a45;color:#fff;font-size:13px}.jbtn:disabled{background:#c9962f}';document.head.append(jcss);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.jbtn');if(!b||!H)return;e.stopPropagation();const d=b.dataset;
- if(d.job)setJob(d.job);else if(d.up!==undefined)upSkill(+d.up);else if(d.pup!==undefined)upPas(+d.pup);else{H.look=H.look==='own'?'':'own';buildGear();save()}
+ if(d.job)setJob(d.job);else if(d.up!==undefined){UI.pupc=-1;UI.skup=UI.skup===+d.up?-1:+d.up}else if(d.upok!==undefined){UI.skup=-1;upSkill(+d.upok)}else if(d.pup!==undefined){UI.skup=-1;UI.pupc=UI.pupc===+d.pup?-1:+d.pup}else if(d.pupok!==undefined){UI.pupc=-1;upPas(+d.pupok)}else if(d.upno!==undefined){UI.skup=-1;UI.pupc=-1}else{H.look=H.look==='own'?'':'own';buildGear();save()}
  renderWin()},true);
 const _load=loadHunt;loadHunt=function(){const r=_load.apply(this,arguments);if(H.job&&!JOBS[H.job])H.job='';applyJob();TIER=0;setTier();return r};
 
