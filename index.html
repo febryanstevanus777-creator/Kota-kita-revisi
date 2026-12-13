@@ -616,7 +616,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v257</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v258</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1997,7 +1997,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v257 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v258 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -2299,7 +2299,10 @@ function exitGame(){try{window.kkOffRecord&&window.kkOffRecord()}catch(e){}save(
   b.innerHTML='<h2 style="margin:0;font-size:30px">Sampai jumpa!</h2><p style="margin:0;opacity:.85">Progresmu sudah tersimpan. Kamu boleh menutup halaman ini.</p><button class="big" id="byeBack">Main lagi</button>';document.body.appendChild(b);
   $('#byeBack').onclick=()=>{b.style.display='none';busy=false;audioPause(false)}}
  b.style.display='flex';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}try{window.close()}catch(e){}}
-$('#exitGame').onclick=()=>confirmBox('Keluar dari game?','Progresmu disimpan otomatis. Kamu bisa lanjut lagi kapan saja.','Ya, keluar',exitGame);
+$('#exitGame').onclick=()=>{let a=null;try{a=window.kkAfkState&&window.kkAfkState()}catch(e){}
+ if(a&&a.ready)confirmBox('Mode AFK siaga','Karakter berburu otomatis selagi kamu pergi: '+a.names+'. Hasil dihitung 50%, maksimal 4 jam.','Keluar dan AFK',exitGame);
+ else if(a)confirmBox('Mode AFK belum siaga',a.why,'Tetap keluar',exitGame);
+ else confirmBox('Keluar dari game?','Progresmu disimpan otomatis. Kamu bisa lanjut lagi kapan saja.','Ya, keluar',exitGame)};
 $('#saveNow').onclick=()=>{save();toast('Progres tersimpan di HP ini.','gold')};
 $('#copyCode').onclick=()=>{save();let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}$('#codeBox').value=code;
  try{navigator.clipboard.writeText(code).then(()=>toast('Kode simpanan disalin. Simpan di catatan atau kirim ke HP lain.','gold'),()=>toast('Salin manual kode di kotak bawah.'))}catch(e){toast('Salin manual kode di kotak bawah.')}};
@@ -3530,7 +3533,7 @@ function begin(fromSave,look){fixEnterNames();try{window.__relocLamps&&window.__
  for(const id in S.lots){const L=LOTS.find(l=>l.id===id);if(L)buildBiz(L,S.lots[id])}
  for(let i=0;i<S.extra&&i<EXTRA.length;i++)addNPC(EXTRA[i],['kantor','pasar','none','kantor'][i%4],14+i);
  P.pos.set(S.px,0,S.pz);P.yaw=S.yaw;camYaw=S.yaw;camPitch=0.38;motor.position.set(S.mx,floorAt(S.mx,S.mz),S.mz);motor.rotation.y=Math.PI/2;riding=false;drive=null;ownMotor={kind:'motor',mesh:motor,own:1};PARKED.length=0;PARKED.push(ownMotor);S.cars=S.cars||[];for(const o of S.cars)spawnOwnCar(o);t4Begin();t5Begin();if(S.ride)enterVeh(ownMotor);
- settle();started=true;$('#start').style.display='none';$('#hud').classList.add('on');renderMis();hud();
+ settle();started=true;setTimeout(()=>{try{window.kkOffClaim&&window.kkOffClaim()}catch(e){}},2500);$('#start').style.display='none';$('#hud').classList.add('on');renderMis();hud();
  cam.position.set(P.pos.x-Math.sin(camYaw)*10,6,P.pos.z-Math.cos(camYaw)*10);
  audioInit();audioUpd();
  if(fromSave)toast('Selamat datang kembali! Hari '+S.day+', jam '+hhmm(S.t)+'.');else{toast('Hari pertama di Kota Kita! Cek misimu di kiri atas.','gold');setTimeout(()=>toast('Cubit dua jari atau tombol + / − untuk zoom. Zoom jauh untuk melihat seluruh kota.'),2500);setTimeout(()=>toast('Motormu terparkir di samping rumah. Dekati lalu ketuk "Naik motor".'),5500)}
@@ -8612,24 +8615,30 @@ function kkSaveOn(){if(KKS.on||!HW.on)return;if(!SELT.size){toast('Centang dulu 
 function kkSaveOff(){if(!KKS.on)return;KKS.on=false;clearInterval(KKS.iv);if(KKS.el)KKS.el.style.display='none';try{audioPause(false)}catch(e){}wlAcquire();kkTouch=Date.now()}
 var kkTouch=Date.now();['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{kkTouch=Date.now()},{passive:true,capture:true}));
 setInterval(()=>{if(started&&HW.on&&HUNT&&SELT.size&&!KKS.on&&!C.dead&&!busy&&Date.now()-kkTouch>60000)kkSaveOn()},5000);
-function kkOffRecord(){try{if(!HW.on||!H||C.dead||!HUNT||!SELT.size||localStorage.getItem('kk-off'))return;const ty=[];for(const t of SELT){if(MON[t])ty.push([t,MONS.filter(m=>m.type===t).length])}if(ty.length)localStorage.setItem('kk-off',JSON.stringify({t:Date.now(),ty}))}catch(e){}}
+function kkOffRecord(){try{if(!HW.on||!H||C.dead||localStorage.getItem('kk-off'))return;const ty=[];if(HUNT&&SELT.size)for(const t of SELT){if(MON[t])ty.push([t,MONS.filter(m=>m.type===t).length])}localStorage.setItem('kk-off',JSON.stringify(ty.length?{t:Date.now(),ty}:{t:Date.now(),ty:[],why:HUNT?'sel':'hunt'}))}catch(e){}}
+function kkAfkNote(t,m){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:200001;background:rgba(8,12,24,.82);display:flex;align-items:center;justify-content:center';o.innerHTML='<div style="background:#f7f4ec;color:#2b2a27;border-radius:14px;padding:16px 18px;width:min(340px,90vw)"><div style="font-size:18px;font-weight:800">'+t+'</div><div style="font-size:13px;color:#5e5d58;margin:6px 0 12px;line-height:1.5">'+m+'</div><button style="width:100%;padding:9px;border:0;border-radius:8px;background:#2b2a27;color:#f7f4ec;font:inherit;font-weight:700">Mengerti</button></div>';o.querySelector('button').onclick=()=>o.remove();document.body.appendChild(o)}
 function kkOffClaim(){let r=null;try{r=JSON.parse(localStorage.getItem('kk-off')||'null');localStorage.removeItem('kk-off')}catch(e){}
- if(!r||!H||!HW.on||C.dead)return;const el=Math.min(14400,(Date.now()-r.t)/1000);if(!(el>=60))return;
+ if(!H){try{if(S&&S.hunt&&S.hunt.v===1)loadHunt()}catch(e){}}
+ if(!r||!H||C.dead)return;const el=Math.min(14400,(Date.now()-r.t)/1000);if(!(el>=60))return;
+ const w0=(el>=3600?Math.floor(el/3600)+' j ':'')+Math.floor(el%3600/60)+' m';
+ if(r.why){kkAfkNote('Mode AFK tidak aktif','Kamu pergi '+w0+', tapi tidak ada yang diburu. '+(r.why==='hunt'?'Auto-serang sedang mati. Nyalakan Auto-serang sebelum keluar.':'Belum ada tipe monster yang dicentang. Centang di daftar Target sebelum keluar.'));return}
  const D=Dv(),T=el*0.5,luk=(1+D.luk*0.004)*(1+pv('dropp')/100),lukC=(1+D.luk*0.001)*(1+pv('dropp')/100),list=[];for(const [t,n] of r.ty){const d=MON[t];if(!d||!n)continue;if(d.boss&&H.lv<d.lv)continue;list.push([d,n])}
- if(!list.length)return;let gold=0,exp=0,jexp=0,kills=0,boss=0,lost=0,items=0;const got={},cards=[];
+ if(!list.length){kkAfkNote('Mode AFK tidak menghasilkan','Kamu pergi '+w0+'. Monster yang dipilih belum bisa diburu (bos butuh level lebih tinggi).');return}let gold=0,exp=0,jexp=0,kills=0,boss=0,lost=0,items=0;const got={},cards=[];
  for(const [d,n] of list){const hit=Math.max(1,D.atk*100/(100+d.def*3)*0.9),ttk=clamp(d.hp/hit,1.5,120),k=Math.max(0,Math.min(Math.floor(T/list.length/(ttk+4)),n+Math.floor(n*el/(d.resp+ttk)),3000));
   for(let i=0;i<k;i++){gold+=Math.round(rint(d.gold[0],d.gold[1])*(1+pv('goldp')/100));for(const [id,rate,mn,mx] of d.drops){if(rate>=100||chance(rate*(ITEMS[id].t==='card'?lukC:luk))){got[id]=(got[id]||0)+(mn?rint(mn,mx||mn):1)}}}
   kills+=k;exp+=d.exp*k;jexp+=d.jexp*k;if(d.boss)boss+=k}
- if(!kills)return;
+ if(!kills){kkAfkNote('Mode AFK tidak menghasilkan','Kamu pergi '+w0+'. Tidak ada monster yang sempat dikalahkan.');return}
  for(const id in got){const it=ITEMS[id];if(!it)continue;let q=got[id];if(it.stack){if(canFit(id,q)){addItem(id,q);items+=q;if(it.t==='card')cards.push(it.n+(q>1?' ×'+q:''))}else lost+=q}else for(let i=0;i<q;i++){if(canFit(id,1)){addItem(id,1);items++}else lost++}}
- H.gold+=gold;gainExp(exp,jexp);hudUpdate();save();
+ H.gold+=gold;gainExp(exp,jexp);try{hudUpdate()}catch(e){}save();
  const hh=Math.floor(el/3600),mm=Math.floor(el%3600/60),w=(hh?hh+' j ':'')+mm+' m',b='background:#ebe6d6;border-radius:8px;padding:6px 9px;',o=document.createElement('div');
  o.style.cssText='position:fixed;inset:0;z-index:200001;background:rgba(8,12,24,.82);display:flex;align-items:center;justify-content:center';
  o.innerHTML='<div style="background:#f7f4ec;color:#2b2a27;border-radius:14px;padding:16px 18px;width:min(340px,90vw);max-height:88vh;overflow:auto"><div style="font-size:18px;font-weight:800">Selamat datang kembali</div><div style="font-size:12px;color:#5e5d58;margin:2px 0 10px">Kamu pergi '+w+'. Hasil dihitung 50%, maksimal 4 jam.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px;font-weight:700"><div style="'+b+'"><small>Dibunuh</small><br>'+kills+(boss?' (boss '+boss+')':'')+'</div><div style="'+b+'"><small>EXP</small><br>+'+Math.round(exp)+'</div><div style="'+b+'"><small>Gold</small><br>+'+gold+'</div><div style="'+b+'"><small>Drop</small><br>'+items+' item</div></div>'+(cards.length?'<div style="font-size:13px;margin-top:10px">🃏 '+cards.join(', ')+'</div>':'')+(lost?'<div style="font-size:12px;color:#a32d2d;margin-top:6px">Tas penuh, '+lost+' item hilang.</div>':'')+'<button style="margin-top:12px;width:100%;padding:9px;border:0;border-radius:8px;background:#2b2a27;color:#f7f4ec;font:inherit;font-weight:700">Ambil hasil</button></div>';
  o.querySelector('button').onclick=()=>o.remove();document.body.appendChild(o);toast('Hunt offline: '+kills+' monster dikalahkan.','gold')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)kkOffRecord();else if(HW.on)setTimeout(kkOffClaim,600)});
 addEventListener('pagehide',()=>{kkOffRecord()});
-window.kkOffRecord=kkOffRecord;
+window.kkOffRecord=kkOffRecord;window.kkOffClaim=kkOffClaim;
+window.kkAfkState=()=>{if(!HW.on||!H)return null;const nm=[];for(const t of SELT)if(MON[t])nm.push(MON[t].n);const ready=!!(HUNT&&nm.length&&!C.dead);return{ready,names:nm.slice(0,4).join(', ')+(nm.length>4?' dan lainnya':''),why:C.dead?'Karaktermu sedang KO, jadi AFK tidak berjalan.':!HUNT?'Auto-serang sedang mati, jadi tidak ada yang diburu saat kamu pergi. Nyalakan Auto-serang dulu.':'Belum ada tipe monster yang dicentang. Centang dulu di daftar Target.'}};
+{let ch=null;setInterval(()=>{try{const a=window.kkAfkState();if(!ch){if(!document.body)return;ch=document.createElement('div');ch.textContent='AFK siaga';ch.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);z-index:60;font:600 11px/1 sans-serif;background:rgba(0,0,0,.55);color:#f7f4ec;padding:4px 10px;border-radius:10px;pointer-events:none;display:none';document.body.appendChild(ch)}ch.style.display=a&&a.ready?'block':'none'}catch(e){}},1000)}
 /* v244: tempur gaya Ragnarok - satu tombol SERANG, radius baca 100 m, daftar tipe monster + centang, auto-serang, balas otomatis */
 const LOCK_R=50,LOCK_FAR=65,SKIPM=new Map();let PKD=null;let SELT=new Set(),HUNT=false,PKOPEN=true,pickH='',pickT=0,TL=[];
 try{const a=JSON.parse(localStorage.getItem('kk-atksel')||'[]');if(Array.isArray(a))SELT=new Set(a);HUNT=localStorage.getItem('kk-hunt')==='1';PKOPEN=localStorage.getItem('kk-pkopen')!=='0'}catch(e){}
