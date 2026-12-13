@@ -623,7 +623,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v274</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v275</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -2005,7 +2005,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v274 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v275 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -5291,6 +5291,7 @@ function gArmor(g,view,f,cx,hy){const G=GW,ty=hy+28,front=view==='front',back=vi
    RR(g,cx-10,hy+4,20,9,3,G.gy);poly(g,[cx-8,hy+16,cx+8,hy+16,cx+5,hy+26,cx-5,hy+26],G.gy);RR(g,cx-35,hy-2,7,14,3,G.gy);RR(g,cx+28,hy-2,7,14,3,G.gy)}}
  };}
 /* v274: 5 kostum Legendaris + animasi */
+/* v275: Auto Potion dan Auto Skill bergaya glass */
 window.LEG=(()=>{const TPL={},M=(c,e)=>toon(e?{color:c,emissive:c,emissiveIntensity:.5}:{color:c});
 const D={lg_naga:['Legendaris: Samurai Naga',40000000,'#a81e24','#241a1e','#1fbf8f'],lg_es:['Legendaris: Ratu Es',45000000,'#2e6fc4','#2e6fc4','#dff4ff'],lg_phoenix:['Legendaris: Ksatria Phoenix',50000000,'#f2701d','#45201a','#ffa62b'],lg_ninja:['Legendaris: Ninja Bayangan',40000000,'#1b1a2b','#1b1a2b','#c77dff'],lg_bintang:['Legendaris: Penjaga Bintang',60000000,'#d5dcea','#23306e','#35e0ff']};
 for(const k in D){const [n,p,s,pn]=D[k];COS[k]={n,p,s,pn,pat:'none',leg:1}}
@@ -9197,7 +9198,7 @@ const _tick=tick;tick=function(d,sl){return _tick(HW.on&&!sl?d*0.25:d,sl)};
  cv2.addEventListener('pointerup',e=>{if(!tp||e.pointerId!==tp.id)return;const d=Math.hypot(e.clientX-tp.x,e.clientY-tp.y),dt=performance.now()-tp.t;tp=null;if(d<14&&dt<450&&HW.on&&!busy)tapWorld(e.clientX,e.clientY)},true);
  cv2.addEventListener('pointercancel',()=>{tp=null},true)}
 /* v216: jendela & dialog tepat di tengah (tak menutupi analog dan tombol kanan bawah), tutup otomatis, ketukan jari kedua */
-const CTRL_SEL='#hwQ,#hwLook,#hwPick,#hwTgt,#hwGrip,#hwWin,#hwRow,.hwmod .sheet,#hwCf,.hwb,#hwAtk,#joyZone,#joy,#zoom,#act,#confirm';
+const CTRL_SEL='#hwAutoP,#hwQ,#hwLook,#hwPick,#hwTgt,#hwGrip,#hwWin,#hwRow,.hwmod .sheet,#hwCf,.hwb,#hwAtk,#joyZone,#joy,#zoom,#act,#confirm';
 function ctrlRects(){const out=[],J=document.getElementById('joy');
  if(J&&!J.classList.contains('fl')){const r=J.getBoundingClientRect();if(r.width>20)HWB.j={left:r.left,right:r.right,top:r.top,bottom:r.bottom}}
  out.push(HWB.j||{left:0,right:150,top:innerHeight-150,bottom:innerHeight});
@@ -9484,6 +9485,113 @@ const _dv=Dv;Dv=function(){const had=DC,D=_dv();if(!had){
   D.atk=Math.round(D.atk*(1+pv('atkp')/100));D.matk=Math.round(D.matk*(1+pv('matkp')/100));D.def=Math.round(D.def*(1+pv('defp')/100));
   D.maxhp=Math.round(D.maxhp*(1+pv('maxhpp')/100));D.maxsp=Math.round(D.maxsp*(1+pv('maxspp')/100));D.aspd=clamp(D.aspd*(1-pv('aspdp')/100),0.3,1.2)}
  if(C.buff>0){D.atk=Math.round(D.atk*C.buffM);D.matk=Math.round(D.matk*C.buffM);D.aspd*=0.65}}return D};
+/* v275: Auto Potion + Auto Skill (panel glass, tombol AUTO; ketuk = buka panel, tahan = hidup/mati cepat) */
+const AU={ready:false,acc:0,cast:0,warn:{},open:false};
+const HP_POTS=['p_apel','p_merah','p_besar','p_super'],SP_POTS=['p_biru','p_biru2'];
+function autoCfg(){const a=H.auto||(H.auto={});const p=a.pot||(a.pot={on:0,hp:50,sp:25,pick:'auto'});const s=a.sk||(a.sk={on:0,en:[1,1,1,1],res:20,heal:60});if(!Array.isArray(s.en))s.en=[1,1,1,1];return a}
+function autoWarn(k,msg){const n=performance.now();if(AU.warn[k]&&n-AU.warn[k]<20000)return;AU.warn[k]=n;toast(msg,'bad')}
+function autoPotId(kind,pick,urgent){const D=Dv(),list=kind==='hp'?HP_POTS:SP_POTS,key=kind==='hp'?'heal':'sp',miss=kind==='hp'?D.maxhp-H.hp:D.maxsp-H.sp;if(miss<=0)return null;
+ const have=list.filter(k=>ITEMS[k]&&countItem(k)>0);if(!have.length)return null;
+ if(kind==='hp'&&pick&&pick!=='auto'&&have.includes(pick))return pick;
+ if(urgent)return have[have.length-1];
+ for(const k of have)if(ITEMS[k][key]>=miss*0.7)return k;
+ return have[have.length-1]}
+function skUsable(s){return H.job?(s.lv<=1&&s.slv>0):H.lv>=s.lv}
+function skKind(s){return s.k||({bash:'one',heal:'heal',bolt:'one',quake:'area'})[s.id]||'one'}
+function autoPickSkill(a){const D=Dv(),x=P.pos.x,z=P.pos.z,res=D.maxsp*a.sk.res/100,J=H.job?JOBS[H.job]:null;
+ const tgt=C.tgt&&!C.tgt.dead?C.tgt:null;
+ const fighting=!!tgt||MONS.some(m=>!m.dead&&m.aggro&&(m.st==='attack'||m.st==='chase')&&Math.hypot(m.x-x,m.z-z)<20);
+ const ok=(s,i,keep)=>!!(a.sk.en[i]&&skUsable(s)&&!(C.cd[s.id]>0)&&H.sp>=s.sp&&(keep||H.sp-s.sp>=res)&&!(s.gold&&H.gold<s.gold));
+ for(let i=0;i<SK.length;i++){const s=SK[i];if(!s||skKind(s)!=='heal'||!ok(s,i,true))continue;if(H.hp/D.maxhp*100<a.sk.heal)return i}
+ if(!fighting)return -1;
+ for(let i=0;i<SK.length;i++){const s=SK[i];if(s&&skKind(s)==='buff'&&ok(s,i,false)&&!(C.buff>0))return i}
+ for(let i=0;i<SK.length;i++){const s=SK[i];if(!s||skKind(s)!=='area'||!ok(s,i,false))continue;const r=s.rad||7;let n=0;for(const m of MONS)if(!m.dead&&!m.inv&&Math.hypot(m.x-x,m.z-z)<r+m.d.r)n++;if(n>=2)return i}
+ if(tgt){const dist=Math.hypot(tgt.x-x,tgt.z-z),c=[];
+  SK.forEach((s,i)=>{if(!s)return;const k=skKind(s);if((k!=='one'&&k!=='aim')||!ok(s,i,false))return;
+   const reach=H.job?(J.r?13*(1+pv('range')/100):tgt.d.r+(k==='aim'?5:2.4)):(s.id==='bolt'?s.rng:tgt.d.r+2.4);
+   if(dist<=reach)c.push([s.m||2.2,i])});
+  c.sort((p,q)=>q[0]-p[0]);if(c.length)return c[0][1]}
+ return -1}
+function autoTick(dt){if(!H||!HW.on||C.dead||busy)return;AU.acc+=dt;if(AU.acc<0.2)return;const step=AU.acc;AU.acc=0;AU.cast-=step;
+ const a=autoCfg(),D=Dv();
+ if(a.pot.on&&C.potT<=0){const hpP=H.hp/D.maxhp*100,spP=H.sp/D.maxsp*100;let used=false;
+  if(hpP<a.pot.hp){const id=autoPotId('hp',a.pot.pick,hpP<25);if(id){if(a.pot.pick&&a.pot.pick!=='auto'&&id!==a.pot.pick)autoWarn('pk','Ramuan pilihan habis, memakai ramuan HP lain.');useItem(id);used=true}else autoWarn('hp','Ramuan HP habis. Auto potion tidak bisa memulihkan HP.')}
+  if(!used&&spP<a.pot.sp){const id=autoPotId('sp','auto',false);if(id)useItem(id);else autoWarn('sp','Ramuan Biru habis. Auto potion tidak bisa memulihkan SP.')}}
+ if(a.sk.on&&AU.cast<=0&&!inSafe(P.pos.x,P.pos.z)){const i=autoPickSkill(a);if(i>=0){castSkill(i);AU.cast=0.5}}}
+const AUCSS=`#hwAuto{right:calc(var(--sr) + 8px);bottom:calc(var(--sb) + 106px);width:90px;height:36px;border-radius:18px;flex-direction:row;gap:6px;font-size:14px;letter-spacing:.5px;background:rgba(36,140,86,.4);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1.5px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 16px rgba(0,0,0,.28);overflow:visible;text-shadow:0 1px 2px rgba(0,0,0,.5);z-index:7}
+#hwAuto i.dt{display:none;position:absolute;top:-5px;right:-3px;width:14px;height:14px;border-radius:50%;background:#3ddc57;border:2px solid #fff}#hwAuto.on i.dt{display:block}
+#hwAuto::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);border-radius:18px;pointer-events:none}#hwAuto.hd::before{animation:auHold .55s linear forwards}@keyframes auHold{to{width:100%}}
+.hwb.sk.aon{box-shadow:0 0 0 4px #3ddc57,0 4px 0 rgba(27,36,51,.35)}
+.hwb.pt.aon::after{content:'A';position:absolute;top:2px;right:3px;width:16px;height:16px;border-radius:50%;background:#3ddc57;color:#06210f;font-size:11px;line-height:16px;text-align:center;border:1.5px solid #fff;font-weight:800}
+#hwAutoP{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--st) + 30px);box-sizing:border-box;width:min(452px,calc(100vw - 2*var(--sl) - 24px));display:none;pointer-events:auto;z-index:9;color:#fff;font-weight:700;font-size:12px;padding:8px 12px 10px;border-radius:22px;background:rgba(22,30,52,.42);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 34px rgba(0,0,0,.4);text-shadow:0 1px 2px rgba(0,0,0,.55);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#hwAutoP.on{display:block}
+#hwAutoP .ah{display:flex;align-items:center;justify-content:space-between;padding:0 0 6px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.22);cursor:grab;touch-action:none}
+#hwAutoP .ah b{font-size:16px;letter-spacing:1px}
+#hwAutoP .ax{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);cursor:pointer}
+#hwAutoP .ac{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#hwAutoP .acr{border-left:1px solid rgba(255,255,255,.2);padding-left:14px;min-width:0}#hwAutoP .acl{min-width:0}
+#hwAutoP h4{margin:0 0 4px;font-size:13px;color:#aaffbf}
+#hwAutoP .ar{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:24px}#hwAutoP .ar.dim{opacity:.45}
+#hwAutoP .ar .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hwAutoP .ar2{display:flex;align-items:center;gap:8px;min-height:26px}#hwAutoP .ar2 label{flex:none;width:104px;line-height:1.15;white-space:nowrap}
+#hwAutoP .sw{flex:none;position:relative;width:36px;height:20px;border-radius:10px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#hwAutoP .sw::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+#hwAutoP .sw.on{background:rgba(61,220,87,.75);border-color:rgba(255,255,255,.7)}#hwAutoP .sw.on::after{left:18px}
+#hwAutoP input[type=range]{flex:1;min-width:0;height:22px;background:transparent;-webkit-appearance:none;appearance:none;margin:0}
+#hwAutoP input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:rgba(255,255,255,.28)}
+#hwAutoP input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:#fff;border:2px solid #3ddc57}
+#hwAutoP input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:rgba(255,255,255,.28)}
+#hwAutoP input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #3ddc57}
+#hwAutoP select{flex:1;min-width:0;height:26px;border-radius:9px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);color:#fff;font:700 12px system-ui;padding:0 4px}#hwAutoP select option{color:#111}
+@media (max-height:430px){#hwAuto{width:82px;bottom:calc(var(--sb) + 98px)}#hwAutoP{top:calc(var(--st) + 26px);padding:6px 10px 8px;font-size:11.5px}#hwAutoP .ar{min-height:22px}#hwAutoP .ar2{min-height:24px}#hwAutoP .ah{padding-bottom:4px;margin-bottom:4px}}`;
+function autoSkRows(){const a=autoCfg(),el=document.getElementById('auSk');if(!el)return;let h='';
+ SK.forEach((s,i)=>{if(!s)return;const ok=skUsable(s),k=skKind(s),tag=k==='area'?' · 2+':k==='heal'?' · heal':k==='buff'?' · buff':'';h+='<div class="ar'+(ok?'':' dim')+'"><span class="nm">'+s.ic+' '+s.n+tag+'</span><i class="sw'+(a.sk.en[i]&&ok?' on':'')+'" data-k="'+i+'"></i></div>'});
+ el.innerHTML=h}
+function autoSync(withSel){if(!AU.ready||!H)return;const a=autoCfg(),p=AU.p,q=s=>p.querySelector(s);
+ q('[data-t=pot]').classList.toggle('on',!!a.pot.on);q('[data-t=sk]').classList.toggle('on',!!a.sk.on);
+ q('[data-s=hp]').value=a.pot.hp;q('[data-s=sp]').value=a.pot.sp;q('[data-s=res]').value=a.sk.res;
+ q('#auHpV').textContent=a.pot.hp;q('#auSpV').textContent=a.pot.sp;q('#auRsV').textContent=a.sk.res;
+ if(withSel){const sel=q('[data-s=pick]');let o='<option value="auto">Otomatis (yang pas)</option>';for(const k of HP_POTS)if(ITEMS[k])o+='<option value="'+k+'">'+ITEMS[k].n+' ('+countItem(k)+')</option>';sel.innerHTML=o;sel.value=a.pot.pick||'auto'}
+ autoSkRows()}
+function autoMark(){if(!AU.ready||!H)return;const a=autoCfg(),pon=!!a.pot.on,son=!!a.sk.on;
+ AU.b.classList.toggle('on',pon||son);
+ for(const id of ['hwP1','hwP2']){const e=document.getElementById(id);if(e)e.classList.toggle('aon',pon)}
+ if(EL.sk)EL.sk.forEach((b,i)=>b.classList.toggle('aon',!!(son&&SK[i]&&a.sk.en[i]&&skUsable(SK[i]))))}
+function autoOpen(on){AU.open=on===undefined?!AU.open:!!on;if(AU.open)autoSync(true);AU.p.classList.toggle('on',AU.open)}
+function autoQuick(){const a=autoCfg(),any=a.pot.on||a.sk.on;a.pot.on=a.sk.on=any?0:1;save();autoSync(false);autoMark();toast(any?'Auto potion dan Auto skill MATI':'Auto potion dan Auto skill HIDUP',any?'bad':'gold');sfxTick()}
+function autoEnsure(){if(AU.ready)return;const root=document.getElementById('hw');if(!root||!H)return;AU.ready=true;
+ const st=document.createElement('style');st.textContent=AUCSS;document.head.append(st);
+ const b=document.createElement('button');b.id='hwAuto';b.type='button';b.className='hwb';b.innerHTML='<span>AUTO</span><i class="dt"></i>';root.append(b);AU.b=b;
+ const p=document.createElement('div');p.id='hwAutoP';
+ p.innerHTML='<div class="ah"><b>AUTO</b><span class="ax" data-x="1">✕</span></div><div class="ac"><div class="acl"><h4>Auto potion</h4><div class="ar"><span>Aktif</span><i class="sw" data-t="pot"></i></div>'+
+  '<div class="ar2"><label>HP di bawah <b id="auHpV"></b>%</label><input type="range" min="10" max="90" step="5" data-s="hp"></div>'+
+  '<div class="ar2"><label>SP di bawah <b id="auSpV"></b>%</label><input type="range" min="5" max="80" step="5" data-s="sp"></div>'+
+  '<div class="ar2"><label>Ramuan HP</label><select data-s="pick"></select></div></div>'+
+  '<div class="acr"><h4>Auto skill</h4><div class="ar"><span>Aktif</span><i class="sw" data-t="sk"></i></div><div id="auSk"></div>'+
+  '<div class="ar2"><label>Sisa SP min. <b id="auRsV"></b>%</label><input type="range" min="0" max="60" step="5" data-s="res"></div></div></div>';
+ root.append(p);AU.p=p;
+ p.addEventListener('pointerdown',e=>{if(!e.target.closest('.ah'))e.stopPropagation()});p.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+ p.addEventListener('click',e=>{e.stopPropagation();const a=autoCfg(),t=e.target;
+  if(t.closest('[data-x]')){autoOpen(false);sfxTick();return}
+  const sw=t.closest('.sw');if(!sw)return;
+  if(sw.dataset.t==='pot'){a.pot.on=a.pot.on?0:1}else if(sw.dataset.t==='sk'){a.sk.on=a.sk.on?0:1}
+  else if(sw.dataset.k!==undefined){const i=+sw.dataset.k,s=SK[i];if(!s||!skUsable(s)){toast('Skill ini belum terbuka.','bad');return}a.sk.en[i]=a.sk.en[i]?0:1}
+  sfxTick();save();autoSync(false);autoMark()});
+ p.addEventListener('input',e=>{const t=e.target,a=autoCfg();if(t.dataset.s==='hp')a.pot.hp=+t.value;else if(t.dataset.s==='sp')a.pot.sp=+t.value;else if(t.dataset.s==='res')a.sk.res=+t.value;else return;autoSync(false)});
+ p.addEventListener('change',e=>{const t=e.target,a=autoCfg();if(t.dataset.s==='pick')a.pot.pick=t.value;save()});
+ let dg=null;const hd=p.querySelector('.ah');
+ hd.addEventListener('pointerdown',e=>{if(e.target.closest('.ax'))return;e.preventDefault();e.stopPropagation();const r=p.getBoundingClientRect();dg={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top};try{hd.setPointerCapture(e.pointerId)}catch(_){}});
+ hd.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;const w=p.offsetWidth,h=p.offsetHeight;p.style.transform='none';p.style.left=Math.max(0,Math.min(innerWidth-w,e.clientX-dg.dx))+'px';p.style.top=Math.max(0,Math.min(innerHeight-h,e.clientY-dg.dy))+'px'});
+ const dgEnd=e=>{if(dg&&e.pointerId===dg.id)dg=null};hd.addEventListener('pointerup',dgEnd);hd.addEventListener('pointercancel',dgEnd);
+ let hl=null;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('hd');hl={id:e.pointerId,x:e.clientX,y:e.clientY,done:0,tm:setTimeout(()=>{if(hl){hl.done=1;b.classList.remove('hd');autoQuick()}},550)}});
+ b.addEventListener('pointermove',e=>{if(hl&&e.pointerId===hl.id&&Math.hypot(e.clientX-hl.x,e.clientY-hl.y)>16){clearTimeout(hl.tm);hl=null;b.classList.remove('hd')}});
+ b.addEventListener('pointerup',e=>{if(!hl||e.pointerId!==hl.id)return;const g=hl;hl=null;clearTimeout(g.tm);b.classList.remove('hd');if(!g.done){e.preventDefault();if(busy||C.dead)return;sfxTick();autoOpen()}});
+ b.addEventListener('pointercancel',()=>{if(hl){clearTimeout(hl.tm);hl=null}b.classList.remove('hd')});
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
+ autoSync(true);autoMark()}
+{const _hu=hudUpdate;hudUpdate=function(){_hu();autoEnsure();autoMark()}}
+{const _up=updPlayer;updPlayer=function(dt){_up(dt);try{autoTick(dt)}catch(e){console.error('auto',e)}}}
 /* Tingkat Dunia: monster ikut menguat setiap 30 level */
 /* v230: drop perlengkapan INT dari monster dan boss */
 MON.spider.drops.push(['a_sutralaba',1.2]);MON.wolf.drops.push(['w_gadataring',0.8]);MON.goblin.drops.push(['w_tongkattulang',0.8]);MON.chief.drops.push(['h_dukun',35]);MON.chief.drops.push(['w_tongkatrajagoblin',22]);MON.jamur.drops.push(['h_jamur',1]);MON.jamur.drops.push(['c_spora',0.8]);MON.rajakatak.drops.push(['a_lumut',30]);MON.rajakatak.drops.push(['w_gadarawa',20]);MON.kalajengking.drops.push(['w_tongkatkalajengking',0.8]);MON.hyena.drops.push(['b_runegurun',0.8]);MON.kalajengking.drops.push(['w_gadamatahari',0.6]);MON.golem.drops.push(['a_runebatu',0.8]);MON.golemraksasa.drops.push(['w_tongkatintibatu',30]);MON.golemraksasa.drops.push(['w_gadaintisuci',30]);MON.golemraksasa.drops.push(['h_runegolem',25]);MON.serigalaes.drops.push(['b_bulubijak',1]);MON.rohes.drops.push(['a_rohes',0.8]);MON.rohes.drops.push(['c_rohes',1]);MON.rajayeti.drops.push(['w_tongkatbadai',30]);MON.rajayeti.drops.push(['w_gadafajar',30]);MON.rajayeti.drops.push(['a_penyihiragung',25]);
