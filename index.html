@@ -616,7 +616,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v250</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v251</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1997,7 +1997,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v250 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v251 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -3703,7 +3703,7 @@ function mirLook(){const o=S.outfit;S.outfit=Object.assign({},o,MIR.sel?MIR.sel.
 /* v234: cermin tampil 3D persis seperti karakter aslinya (kostum Ultraman/Gundam tetap memakai gambar lama) */
 let MR3=null,MRY=0,MRP=0,MRV=-1;
 function mir3d(g,W,H){const lk=mirLook(),Z=lk.cos&&COS[lk.cos];if(Z&&Z.full)return false;
- if(!MR3){const cv=document.createElement('canvas');const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setClearColor(0,0);const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60);sc.add(cam);cam.add(new T.HemisphereLight(0xffffff,0x9a93c0,.85));const dl=new T.DirectionalLight(0xfff3ea,.95);dl.position.set(-3,6,8);cam.add(dl);MR3={r,sc,cam,w:0,h:0,root:null,key:'',bound:0}}
+ if(!MR3){const cv=document.createElement('canvas');const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setClearColor(0,0);const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60);sc.add(cam);cam.add(new T.HemisphereLight(0xffffff,0x8a84ac,.45));const dl=new T.DirectionalLight(0xfff3ea,.32);dl.position.set(-3,6,8);cam.add(dl);MR3={r,sc,cam,w:0,h:0,root:null,key:'',bound:0}}
  const m=MR3;
  if(!m.bound&&g.canvas){m.bound=1;const c=g.canvas;c.style.touchAction='none';let dn=null;
   c.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY};try{c.setPointerCapture(e.pointerId)}catch(_){}});
@@ -3715,10 +3715,13 @@ function mir3d(g,W,H){const lk=mirLook(),Z=lk.cos&&COS[lk.cos];if(Z&&Z.full)retu
  const R=6.9,cy=1.42;m.cam.position.set(0,cy+R*Math.sin(MRP),R*Math.cos(MRP));m.cam.lookAt(0,cy,0);
  const key=JSON.stringify(lk);if(m.key!==key||!m.root){if(m.root)m.sc.remove(m.root);const root=P3.build(lk),u={userData:{card:root,ph:0}};for(let i=0;i<30;i++)P3.pose(u,0,.016,false);m.root=root;m.key=key;m.sc.add(root)}
  m.root.rotation.y=MRY;m.root.position.set(0,0,0);m.sc.updateMatrixWorld(true);m.r.render(m.sc,m.cam);g.drawImage(m.r.domElement,0,0,W,H);return true}
+/* v251: PEMBATAS SILAU. Berlaku untuk SEMUA kostum di cermin, termasuk yang ditambahkan nanti. Jangan dihapus. */
+const MIR_KNEE=190,MIR_SLOPE=0.5;
+function mirSoft(g,W,H){const im=g.getImageData(0,0,W,H),d=im.data;for(let i=0;i<d.length;i+=4){const m=Math.max(d[i],d[i+1],d[i+2]);if(m>MIR_KNEE){const f=(MIR_KNEE+(m-MIR_KNEE)*MIR_SLOPE)/m;d[i]*=f;d[i+1]*=f;d[i+2]*=f}}g.putImageData(im,0,0)}
 function drawMirror(){const c=$('#mirC'),g=c.getContext('2d'),W=c.width,H=c.height;const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#9fb4cc');bg.addColorStop(1,'#7f95b0');g.fillStyle=bg;g.fillRect(0,0,W,H);
  g.fillStyle='rgba(255,255,255,.14)';g.fillRect(0,H*0.78,W,H*0.22);g.fillStyle='rgba(27,36,51,.12)';g.beginPath();g.ellipse(W/2,H*0.93,W*0.24,H*0.035,0,0,7);g.fill();
  let ok3=false;try{ok3=mir3d(g,W,H)}catch(e){console.error('cermin 3D',e)}if(!ok3){const v=VIEWS[MIR.view][0],sc=W/96*0.95;g.save();g.translate(W/2-48*sc,H*0.02);g.scale(sc,sc);if(v==='sideR'){g.translate(96,0);g.scale(-1,1)}drawPose(g,mirLook(),v==='sideR'?'side':v,0);g.restore();}
- g.fillStyle='rgba(255,255,255,.08)';g.beginPath();g.moveTo(W*0.1,0);g.lineTo(W*0.32,0);g.lineTo(W*0.02,H*0.45);g.lineTo(0,H*0.45);g.lineTo(0,H*0.2);g.fill();g.beginPath();g.moveTo(W*0.9,H);g.lineTo(W*0.98,H);g.lineTo(W,H*0.75);g.lineTo(W,H*0.62);g.fill()}
+ g.fillStyle='rgba(255,255,255,.08)';g.beginPath();g.moveTo(W*0.1,0);g.lineTo(W*0.32,0);g.lineTo(W*0.02,H*0.45);g.lineTo(0,H*0.45);g.lineTo(0,H*0.2);g.fill();g.beginPath();g.moveTo(W*0.9,H);g.lineTo(W*0.98,H);g.lineTo(W,H*0.75);g.lineTo(W,H*0.62);g.fill();mirSoft(g,W,H)}
 
 /* ---------- v39: tombol Lepas per kategori ---------- */
 function mirDef(){return defOutfit(!!(S.look&&S.look.g==='wanita'))}
