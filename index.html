@@ -8619,7 +8619,9 @@ function buildHud(){const st=document.createElement('style');st.textContent=CSS;
  press(EL.hwTgt,()=>{if(C.lock&&C.lock===C.tgt)releaseLock()});const pkKey=b=>b?(b.dataset.ty||b.dataset.act):null;
  EL.hwPick.addEventListener('pointerdown',e=>{e.stopPropagation();const b=e.target.closest('[data-ty],[data-act]');PKD=b?{k:pkKey(b),x:e.clientX,y:e.clientY,id:e.pointerId}:null});
  EL.hwPick.addEventListener('pointerup',e=>{e.stopPropagation();const d=PKD;PKD=null;if(!d||d.id!==e.pointerId||Math.hypot(e.clientX-d.x,e.clientY-d.y)>10)return;const b=e.target.closest('[data-ty],[data-act]');if(b&&pkKey(b)===d.k)pickAct(b)});
- EL.hwPick.addEventListener('pointercancel',()=>{PKD=null});EL.hwPick.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
+ EL.hwPick.addEventListener('pointercancel',()=>{PKD=null});
+ /* v262: menu target hanya muncul setelah SERANG ditekan; ketuk di luar menu = tutup dan hilang */
+ addEventListener('pointerdown',e=>{if(!PKOPEN)return;const t=e.target;if(t&&t.closest&&(t.closest('#hwPick')||t.closest('#hwAtk')))return;PKOPEN=false;svSel();pickH='';EL.hwPick.style.display='none'},true);EL.hwPick.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
 {const pk=EL.hwPick;let dg=null;
  const clampPos=(l,t)=>{const w=pk.offsetWidth,h=pk.offsetHeight;return[Math.max(0,Math.min(l,innerWidth-w)),Math.max(0,Math.min(t,innerHeight-h))]};
  const place=(l,t)=>{const op=pk.offsetParent||document.body,or=op.getBoundingClientRect(),c=clampPos(l,t);pk.style.left=(c[0]-or.left)+'px';pk.style.top=(c[1]-or.top)+'px';pk.style.right='auto';pk.style.bottom='auto';return c};
@@ -8695,7 +8697,7 @@ window.kkAfkState=()=>{if(!HW.on||!H)return null;const nm=[];for(const t of SELT
 {let ch=null;setInterval(()=>{try{const a=window.kkAfkState();if(!ch){if(!document.body)return;ch=document.createElement('div');ch.textContent='AFK siaga';ch.style.cssText='position:fixed;left:calc(env(safe-area-inset-left,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 96px);z-index:60;font:600 11px/1 sans-serif;background:rgba(0,0,0,.55);color:#f7f4ec;padding:4px 10px;border-radius:10px;pointer-events:none;display:none';document.body.appendChild(ch)}ch.style.display=a&&a.ready?'block':'none'}catch(e){}},1000)}
 /* v244: tempur gaya Ragnarok - satu tombol SERANG, radius baca 100 m, daftar tipe monster + centang, auto-serang, balas otomatis */
 const LOCK_R=50,LOCK_FAR=65,SKIPM=new Map();let PKD=null;let SELT=new Set(),HUNT=false,STAY=false,PKOPEN=false,pickH='',pickT=0,TL=[];
-try{const a=JSON.parse(localStorage.getItem('kk-atksel')||'[]');if(Array.isArray(a))SELT=new Set(a);HUNT=localStorage.getItem('kk-hunt')==='1';PKOPEN=localStorage.getItem('kk-pkopen2')==='1';STAY=localStorage.getItem('kk-stay')==='1'}catch(e){}
+try{const a=JSON.parse(localStorage.getItem('kk-atksel')||'[]');if(Array.isArray(a))SELT=new Set(a);HUNT=localStorage.getItem('kk-hunt')==='1';STAY=localStorage.getItem('kk-stay')==='1'}catch(e){}
 const svSel=()=>{try{localStorage.setItem('kk-atksel',JSON.stringify([...SELT]));localStorage.setItem('kk-hunt',HUNT?'1':'0');localStorage.setItem('kk-pkopen2',PKOPEN?'1':'0');localStorage.setItem('kk-stay',STAY?'1':'0')}catch(e){}};
 /* v250: pindah map -> centang target lama dikosongkan; pesan yang sama tidak menumpuk */
 function resetTargetPick(){SELT.clear();SKIPM.clear();C.listT=null;C.lock=null;if(C.steer){joy.x=joy.y=0;C.steer=false}pickH='';pickT=0;svSel()}
@@ -8739,7 +8741,7 @@ function releaseLock(){C.tgt=null;C.lock=null;C.listT=null;C.auto=false;if(C.ste
 const atkBtn=()=>{if(busy||C.dead||!HW.on)return;
  if(!C.tgt){let n=nextTarget();if(!n&&!SELT.size)n=nearestMon(14);if(n&&STAY&&!stayOk(n))n=null;
   if(!n&&STAY){C.auto=true;toastOnce('Stay Alert: karakter diam dan menyerang monster yang mendekat.');return}
-  if(!n){if(HUNT&&SELT.size){C.auto=true;toastOnce('Menunggu monster terpilih muncul di radius '+LOCK_R+' m…')}else if(SELT.size)toastOnce('Tidak ada monster terpilih dalam radius '+LOCK_R+' m.');else toastOnce('Ketuk bar Target untuk memilih monster, atau dekati monster lalu ketuk Serang.');return}
+  if(!n){if(HUNT&&SELT.size){C.auto=true;toastOnce('Menunggu monster terpilih muncul di radius '+LOCK_R+' m…')}else if(SELT.size)toastOnce('Tidak ada monster terpilih dalam radius '+LOCK_R+' m.');else toastOnce('Centang monster di menu Target, atau dekati monster lalu ketuk Serang.');return}
   C.tgt=n;C.listT=n}
  C.auto=true;sfxTick()};
 
@@ -8753,7 +8755,7 @@ function hudUpdate(){if(!H)return;hudLook();const D=Dv();EL.hwLv.textContent='Lv
  {const on=H.pts>0,rb=EL.rowSt||(EL.rowSt=document.querySelector('#hwRow [data-t="st"]')),wt=WIN&&WIN.querySelector('[data-t="st"]');if(rb)rb.classList.toggle('rd',on);if(wt)wt.classList.toggle('rd',on)}
  const aq=qActive()[0];if(aq){EL.hwQ.style.display='block';const t=qProg(aq),n=qNeed(aq);EL.hwQ.textContent='📜 '+aq.n+(qReady(aq)?' · siap diserahkan':' · '+t+'/'+n)}else EL.hwQ.style.display='none';
  const lk=!!(C.lock&&C.lock===C.tgt);if(C.tgt&&!C.tgt.dead){EL.hwTgt.style.display='block';EL.hwTgt.classList.toggle('lk',lk);EL.hwTn.textContent=(lk?'🔒 ':'')+'Lv'+C.tgt.d.lv+' '+C.tgt.d.n;EL.hwTb.style.width=Math.max(0,C.tgt.hp/C.tgt.d.hp*100)+'%'}else{EL.hwTgt.style.display='none';EL.hwTgt.classList.remove('lk')}
- {const hide=busy||C.dead;EL.hwPick.style.display=hide?'none':'block';const n=performance.now();if(!hide&&n-pickT>280){pickT=n;TL=typeRows();renderPick();let k=0;for(const o of TL)if(o.dist!=null&&SELT.has(o.ty))k++;EL.hwAtkN.textContent=k?k+' target':(SELT.size&&HUNT?'menunggu':'')}}}
+ {const hide=busy||C.dead;EL.hwPick.style.display=(hide||!PKOPEN)?'none':'block';const n=performance.now();if(!hide&&n-pickT>280){pickT=n;TL=typeRows();renderPick();let k=0;for(const o of TL)if(o.dist!=null&&SELT.has(o.ty))k++;EL.hwAtkN.textContent=k?k+' target':(SELT.size&&HUNT?'menunggu':'')}}}
 
 /* ---- panel ---- */
 const btn=(a,i,t,cls)=>'<button data-a="'+a+'" data-i="'+i+'"'+(cls?' class="'+cls+'"':'')+'>'+t+'</button>';
