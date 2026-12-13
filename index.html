@@ -616,7 +616,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v258</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v259</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1997,7 +1997,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v258 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v259 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -2299,10 +2299,11 @@ function exitGame(){try{window.kkOffRecord&&window.kkOffRecord()}catch(e){}save(
   b.innerHTML='<h2 style="margin:0;font-size:30px">Sampai jumpa!</h2><p style="margin:0;opacity:.85">Progresmu sudah tersimpan. Kamu boleh menutup halaman ini.</p><button class="big" id="byeBack">Main lagi</button>';document.body.appendChild(b);
   $('#byeBack').onclick=()=>{b.style.display='none';busy=false;audioPause(false)}}
  b.style.display='flex';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}try{window.close()}catch(e){}}
-$('#exitGame').onclick=()=>{let a=null;try{a=window.kkAfkState&&window.kkAfkState()}catch(e){}
+function askExit(){let a=null;try{a=window.kkAfkState&&window.kkAfkState()}catch(e){}
  if(a&&a.ready)confirmBox('Mode AFK siaga','Karakter berburu otomatis selagi kamu pergi: '+a.names+'. Hasil dihitung 50%, maksimal 4 jam.','Keluar dan AFK',exitGame);
  else if(a)confirmBox('Mode AFK belum siaga',a.why,'Tetap keluar',exitGame);
- else confirmBox('Keluar dari game?','Progresmu disimpan otomatis. Kamu bisa lanjut lagi kapan saja.','Ya, keluar',exitGame)};
+ else confirmBox('Keluar dari game?','Progresmu disimpan otomatis. Kamu bisa lanjut lagi kapan saja.','Ya, keluar',exitGame)}
+$('#exitGame').onclick=askExit;
 $('#saveNow').onclick=()=>{save();toast('Progres tersimpan di HP ini.','gold')};
 $('#copyCode').onclick=()=>{save();let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}$('#codeBox').value=code;
  try{navigator.clipboard.writeText(code).then(()=>toast('Kode simpanan disalin. Simpan di catatan atau kirim ke HP lain.','gold'),()=>toast('Salin manual kode di kotak bawah.'))}catch(e){toast('Salin manual kode di kotak bawah.')}};
@@ -6868,7 +6869,7 @@ const press=(el,fn)=>{let d=null;el.addEventListener('pointerdown',e=>{e.prevent
  el.addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();fn()}})};
 const mkb=(id,fn,par)=>{const b=document.createElement('button');b.id=id;b.type='button';b.className='card p';b.style.cssText=css;press(b,fn);(par||hud).appendChild(b);return b};
 let fpPref=false;try{fpPref=localStorage.getItem('kk-fp')==='1'}catch(e){}
-const fpB=mkb('fpBtn',()=>setFP(!FPV.on)),clB=mkb('cleanBtn',()=>setClean(true)),exB=mkb('exitB',()=>{if(!started)return;confirmBox('Keluar dari game?','Progresmu disimpan otomatis. Kamu bisa lanjut lagi kapan saja.','Ya, keluar',exitGame)},document.body);
+const fpB=mkb('fpBtn',()=>setFP(!FPV.on)),clB=mkb('cleanBtn',()=>setClean(true)),exB=mkb('exitB',()=>{if(!started)return;askExit()},document.body);
 clB.textContent='\u{1F9FC} Mode Bersih';
 const updEx=()=>{exB.textContent='\u{1F6AA} Exit'};updEx();
 const X=document.createElement('button');X.id='cleanX';X.type='button';X.textContent='✕ Kembali ke mode game';X.setAttribute('aria-label','Kembali ke mode game');press(X,()=>setClean(false));document.body.appendChild(X);
@@ -8295,7 +8296,7 @@ body.hw #fsBtn{top:calc(var(--st) + 80px)!important;left:var(--sl)!important;tra
 #hwPick .pke,#hwPick .pkf{font-size:11.5px;font-weight:700;opacity:.75;padding:5px 4px 2px}
 #hwPick{display:block;width:min(224px,44vw);padding:5px;background:rgba(12,18,30,.82)}
 #hwPick .pkh{cursor:pointer;position:sticky;top:-5px;z-index:2;align-items:center;margin:-5px -5px 3px;padding:7px 8px 6px;font-size:12px;opacity:1;background:#0c121e;border-radius:13px 13px 0 0}
-#hwPick .pkh .x{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1}
+#hwPick .pkh{touch-action:none;cursor:grab}#hwPick .pkh .gr{flex:none;width:10px;height:15px;margin-right:7px;background:radial-gradient(circle,rgba(255,255,255,.75) 1.3px,transparent 1.7px) 0 0/5px 5px}#hwPick .pkh .x{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1}
 #hwPick .pk{padding:4px 6px;margin-top:2px;font-size:12px}
 #hwPick .ck{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid #b3b3b3;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;color:#fff}
 #hwPick .pk.sel .ck{background:#378ADD;border-color:#378ADD}
@@ -8578,6 +8579,15 @@ function buildHud(){const st=document.createElement('style');st.textContent=CSS;
  EL.hwPick.addEventListener('pointerdown',e=>{e.stopPropagation();const b=e.target.closest('[data-ty],[data-act]');PKD=b?{k:pkKey(b),x:e.clientX,y:e.clientY,id:e.pointerId}:null});
  EL.hwPick.addEventListener('pointerup',e=>{e.stopPropagation();const d=PKD;PKD=null;if(!d||d.id!==e.pointerId||Math.hypot(e.clientX-d.x,e.clientY-d.y)>10)return;const b=e.target.closest('[data-ty],[data-act]');if(b&&pkKey(b)===d.k)pickAct(b)});
  EL.hwPick.addEventListener('pointercancel',()=>{PKD=null});EL.hwPick.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
+{const pk=EL.hwPick;let dg=null;
+ const clampPos=(l,t)=>{const w=pk.offsetWidth,h=pk.offsetHeight;return[Math.max(0,Math.min(l,innerWidth-w)),Math.max(0,Math.min(t,innerHeight-h))]};
+ const place=(l,t)=>{const op=pk.offsetParent||document.body,or=op.getBoundingClientRect(),c=clampPos(l,t);pk.style.left=(c[0]-or.left)+'px';pk.style.top=(c[1]-or.top)+'px';pk.style.right='auto';pk.style.bottom='auto';return c};
+ const apply=()=>{if(dg)return;try{const q=JSON.parse(localStorage.getItem('kk-pkpos')||'null');if(q&&isFinite(q.x)&&isFinite(q.y))place(q.x*innerWidth,q.y*innerHeight)}catch(e){}};
+ pk.addEventListener('pointerdown',e=>{if(!e.target.closest('.pkh'))return;const r=pk.getBoundingClientRect();dg={id:e.pointerId,ox:e.clientX-r.left,oy:e.clientY-r.top,sx:e.clientX,sy:e.clientY,mv:false}});
+ pk.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;if(!dg.mv){if(Math.hypot(e.clientX-dg.sx,e.clientY-dg.sy)<=10)return;dg.mv=true;try{pk.setPointerCapture(e.pointerId)}catch(_){}}e.preventDefault();place(e.clientX-dg.ox,e.clientY-dg.oy)});
+ const end=e=>{if(!dg||(e&&e.pointerId!==dg.id))return;const m=dg.mv;dg=null;if(m){const r=pk.getBoundingClientRect();try{localStorage.setItem('kk-pkpos',JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}))}catch(_){}}};
+ pk.addEventListener('pointerup',end);pk.addEventListener('pointercancel',end);
+ addEventListener('resize',apply);setInterval(apply,1000);apply()}
  const row=document.createElement('div');row.id='hwRow';row.innerHTML='<div id="hwBarW"><div id="hwBar"><button data-t="q" aria-label="Misi">📜</button><button data-t="set" aria-label="Pengaturan">⚙️</button><button data-t="shop" aria-label="Toko">🛒</button><i class="hwdv"></i><button class="hwmn" data-t="min" aria-label="Kecilkan bar">\u203a</button></div><button id="hwTab" type="button" aria-label="Tampilkan bar">\u2039</button></div><button data-t="tog" aria-label="Panel: Tas, Status, Peta">☰</button>';
  $('#tr').append(row);
  const goT=t=>{if(busy)return;if(t==='tog'){if(UI.open==='win')hideWin();else hwMenu(UI.tab||'bag',true)}else if(t==='set')$('#sndBtn').click();else if(t==='shop'){if(HW.on)hwShop()}else hwMenu(t)};
@@ -8638,7 +8648,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)kkOffRecord
 addEventListener('pagehide',()=>{kkOffRecord()});
 window.kkOffRecord=kkOffRecord;window.kkOffClaim=kkOffClaim;
 window.kkAfkState=()=>{if(!HW.on||!H)return null;const nm=[];for(const t of SELT)if(MON[t])nm.push(MON[t].n);const ready=!!(HUNT&&nm.length&&!C.dead);return{ready,names:nm.slice(0,4).join(', ')+(nm.length>4?' dan lainnya':''),why:C.dead?'Karaktermu sedang KO, jadi AFK tidak berjalan.':!HUNT?'Auto-serang sedang mati, jadi tidak ada yang diburu saat kamu pergi. Nyalakan Auto-serang dulu.':'Belum ada tipe monster yang dicentang. Centang dulu di daftar Target.'}};
-{let ch=null;setInterval(()=>{try{const a=window.kkAfkState();if(!ch){if(!document.body)return;ch=document.createElement('div');ch.textContent='AFK siaga';ch.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);z-index:60;font:600 11px/1 sans-serif;background:rgba(0,0,0,.55);color:#f7f4ec;padding:4px 10px;border-radius:10px;pointer-events:none;display:none';document.body.appendChild(ch)}ch.style.display=a&&a.ready?'block':'none'}catch(e){}},1000)}
+{let ch=null;setInterval(()=>{try{const a=window.kkAfkState();if(!ch){if(!document.body)return;ch=document.createElement('div');ch.textContent='AFK siaga';ch.style.cssText='position:fixed;left:calc(env(safe-area-inset-left,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 96px);z-index:60;font:600 11px/1 sans-serif;background:rgba(0,0,0,.55);color:#f7f4ec;padding:4px 10px;border-radius:10px;pointer-events:none;display:none';document.body.appendChild(ch)}ch.style.display=a&&a.ready?'block':'none'}catch(e){}},1000)}
 /* v244: tempur gaya Ragnarok - satu tombol SERANG, radius baca 100 m, daftar tipe monster + centang, auto-serang, balas otomatis */
 const LOCK_R=50,LOCK_FAR=65,SKIPM=new Map();let PKD=null;let SELT=new Set(),HUNT=false,PKOPEN=true,pickH='',pickT=0,TL=[];
 try{const a=JSON.parse(localStorage.getItem('kk-atksel')||'[]');if(Array.isArray(a))SELT=new Set(a);HUNT=localStorage.getItem('kk-hunt')==='1';PKOPEN=localStorage.getItem('kk-pkopen')!=='0'}catch(e){}
@@ -8660,7 +8670,7 @@ function nextTarget(){const pp=P.pos,now=performance.now();let a=null,ad=1e9;con
  for(let i=0;i<cand.length&&i<5;i++){const m=cand[i][1];if(pfCan(m))return m;SKIPM.set(m,now+15000)}
  return null}
 function renderPick(){if(!EL.hwPick||!H)return;
- let h='<div class="pkh" data-act="tog"><span>Target · radius '+LOCK_R+' m</span><span class="x">'+(PKOPEN?'✕':'▸')+'</span></div>';
+ let h='<div class="pkh" data-act="tog"><span class="gr"></span><span style="flex:1">Target · radius '+LOCK_R+' m</span><span class="x">'+(PKOPEN?'✕':'▸')+'</span></div>';
  if(PKOPEN){
   if(!TL.length)h+='<div class="pke">Tidak ada monster dalam radius '+LOCK_R+' m.</div>';
   for(const o of TL){const d=o.d,on=SELT.has(o.ty),hi=d.lv>=H.lv+5;
