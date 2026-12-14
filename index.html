@@ -10292,7 +10292,7 @@ const pzEffL=s=>s.k==='heal'?'Pemulihan':s.k==='buff'?'Durasi':'Kekuatan';
 const pzEff=(s,l)=>l<1?'—':s.k==='heal'?'x'+(1+0.2*(l-1)).toFixed(1):s.k==='buff'?(10+l)+' dtk':(s.m*(1+0.15*(l-1))).toFixed(2)+'x';
 const pzBtns=(at,canDec,canInc,plus)=>'<button type="button" class="pb m'+(canDec?'':' dis')+'" data-rep="1" '+at+' data-d="-1">−</button><button type="button" class="pb'+(canInc?'':' dis')+'" data-rep="1" '+at+' data-d="1">'+(plus||'+')+'</button><button type="button" class="pb mx'+(canInc?'':' dis')+'" data-rep="1" '+at+' data-d="max">Maks</button>';
 function pzBar(w,cnt,left,used,sub,em){const lab=w==='sk'?'Poin skill':'Poin status';
- return '<div class="pbar">'+(sub||'')+'<span class="pinfo"><span class="pl">'+lab+'</span><span class="ps">Poin</span>: <b>'+left+'</b>'+(em?(used?' <em>(dipakai <u>'+used+'</u>)</em>':(left>0?'<em class="hint"> pilih status lalu +</em>':'')):'')+'</span><button type="button" class="pb rst'+(used?'':' dis')+'" data-pb="reset" data-w="'+w+'">Reset</button><button type="button" class="pb ok'+(used?'':' dis')+'" data-pb="ok" data-w="'+w+'">✔ Naikkan'+(used?' (+'+cnt+')':'')+'</button></div>'}
+ return '<div class="pbar">'+(sub||'')+'<span class="pinfo"><span class="pl">'+lab+'</span><span class="ps">Poin</span>: <b>'+left+'</b>'+(em?(used?' <em>(dipakai <u>'+used+'</u>)</em>':(left>0?'<em class="hint"> pilih status lalu +</em>':'')):'')+'</span><button type="button" class="pb rst'+(used?'':' dis')+'" data-pb="reset" data-w="'+w+'">Reset</button><button type="button" class="pb ok'+(used?'':' dis')+'" data-pb="ok" data-w="'+w+'">✔ Naikkan'+'</button></div>'}
 function pzJobPanel(){const cur=H.job||'novice';
  return '<div class="jrow">'+['novice',...Object.keys(JOBS)].map(k=>'<button type="button" class="pb jc'+(k===cur?' on':'')+((k!==cur&&!H.job&&H.jlv<10)?' lk':'')+'" data-pb="job" data-k="'+k+'">'+(JOBS[k]?JOBS[k].n[0]:'Novice')+'</button>').join('')+'</div>'}
 const pzJobTg=()=>'<button type="button" class="pb jc jtg" data-pb="jopen">⚔<span class="jn"> '+(JOBS[H.job]?JOBS[H.job].n[0]:'Novice')+'</span> ▾</button>'+(H.job?'<button type="button" class="pb jc" data-pb="jview">👘 Tampilan</button>':'');
@@ -10300,7 +10300,7 @@ function pzSkCard(s,i,jj,pk,left){const L=jj.sk[i]|0,add=pk.sk[i],N=L+add,lock=H
  desc=pzType(s)+(s.stun?' · stun '+s.stun+' dtk':'')+(s.gold?' · biaya '+s.gold+' koin':''),
  eff=pzEffL(s)+' '+pzEff(s,L)+(add?' → <b>'+pzEff(s,N)+'</b>':''),
  canInc=!lock&&N<10&&left>0,
- foot=sel?'<div class="pk-f"><span class="pk-b">'+pzBtns('data-pb="sk" data-i="'+i+'"',add>0,canInc)+'</span><button type="button" class="pb ok kn'+(add?'':' dis')+'" data-pb="ok" data-w="sk">Naikkan'+(add?' (+'+add+')':'')+'</button></div>'
+ foot=sel?'<div class="pk-f"><span class="pk-b">'+pzBtns('data-pb="sk" data-i="'+i+'"',add>0,canInc)+'</span><button type="button" class="pb ok kn'+(add?'':' dis')+'" data-pb="ok" data-w="sk">Naikkan</button></div>'
   :'<div class="pk-f"><small>Tombol '+(i+1)+' · SP '+s.sp+' · jeda '+s.cd+'s</small>'+(lock?'':'<span class="pk-sel">Pilih</span>')+'</div>';
  return '<div class="pk-c'+(add?' chg':'')+(lock?' lk':'')+(sel?' sel':'')+'" data-sksel="'+i+'"><div class="pk-h"><b>'+s.ic+' '+esc(s.n)+'</b><span class="pk-lv">'+(lock?'🔒 Job '+s.req:'Lv '+L+(add?'<u>+'+add+'</u>':'')+'/10')+'</span></div>'
   +'<div class="pk-d">'+desc+'<br>'+(lock?'Terbuka di Job '+s.req:eff)+'</div>'+foot+'</div>'}
@@ -10318,7 +10318,7 @@ function pzPasGrid(jj,pk,left){const ord=pasOrder();let sel=UI.psel;if(!(sel>=0&
  const tile=i=>{const p0=PAS[H.job][i],L=jj.ps[i]|0,add=pk.ps[i],N=L+add,lock=H.jlv<UL[i];
   return '<button type="button" class="pb pk-t'+(lock?' lk':'')+(add?' chg':'')+(N>=10?' mx':'')+(i===sel?' on':'')+'" data-pb="psel" data-i="'+i+'"><b>'+esc(p0[0])+'</b><span>'+(lock?'🔒 Job '+UL[i]:'Lv '+N+'/10'+(add?' <u>+'+add+'</u>':''))+'</span></button>'};
  const p0=PAS[H.job][sel],L=jj.ps[sel]|0,add=pk.ps[sel],N=L+add,lock=H.jlv<UL[sel],u=p0[4],f=l=>'+'+fmtN(p0[2]*l)+u,canInc=!lock&&N<10&&left>0;
- return '<div class="pbody" style="--ja:'+(JCOL[H.job]||'#888')+'">'+jobHdr()+'<div class="pk-tg">'+ord.map(tile).join('')+'</div></div><div class="pk-sp"><div class="pk-spt"><span><b>'+esc(p0[0])+'</b> <span class="pk-lv">'+(lock?'🔒 Terbuka di Job '+UL[sel]:'Lv '+N+'/10')+'</span></span><small>'+esc(p0[3])+': '+f(L)+(add?' → <b class="up">'+f(N)+'</b>':'')+' (+'+fmtN(p0[2])+u+'/Lv). Pilih skill, tekan + lalu Naikkan.</small></div><span class="pk-b">'+pzBtns('data-pb="ps" data-i="'+sel+'"',add>0,canInc)+'</span><button type="button" class="pb ok kn'+(add?'':' dis')+'" data-pb="ok" data-w="sk">Naikkan'+(add?' (+'+add+')':'')+'</button></div>'}
+ return '<div class="pbody" style="--ja:'+(JCOL[H.job]||'#888')+'">'+jobHdr()+'<div class="pk-tg">'+ord.map(tile).join('')+'</div></div><div class="pk-sp"><div class="pk-spt"><span><b>'+esc(p0[0])+'</b> <span class="pk-lv">'+(lock?'🔒 Terbuka di Job '+UL[sel]:'Lv '+N+'/10')+'</span></span><small>'+esc(p0[3])+': '+f(L)+(add?' → <b class="up">'+f(N)+'</b>':'')+' (+'+fmtN(p0[2])+u+'/Lv). Pilih skill, tekan + lalu Naikkan.</small></div><span class="pk-b">'+pzBtns('data-pb="ps" data-i="'+sel+'"',add>0,canInc)+'</span><button type="button" class="pb ok kn'+(add?'':' dis')+'" data-pb="ok" data-w="sk">Naikkan</button></div>'}
 function pzWinSt(){pzStNorm();const p=pzSt(),used=pzStUsed(),left=H.pts-used,cnt=STD.reduce((a,x)=>a+(p[x[0]]|0),0);
  dirty();const D0=Dv();const sv={};for(const x of STD){sv[x[0]]=H.st[x[0]];H.st[x[0]]+=p[x[0]]}dirty();const D1=cnt?Dv():D0;for(const x of STD)H.st[x[0]]=sv[x[0]];dirty();
  const items=[['ATK','atk',0,''],['MATK','matk',0,''],['DEF','def',0,''],['HP','maxhp',0,''],['SP','maxsp',0,''],['HIT','hit',0,''],['FLEE','flee',0,''],['Kritis','crit',1,'%'],['Jeda','aspd',2,'s']];
@@ -10376,18 +10376,19 @@ winSt=function(){return pzWinSt()};
  return _oa(a,b)}}
 
 /* ketuk = satu poin, tahan = terus bertambah (aksi dijalankan saat jari diangkat / saat tahan, agar scroll tidak salah ketuk) */
-{const PR={id:-1,d:null,tm:0,iv:0,rep:false,x:0,y:0};
+{let LA=0;const PR={id:-1,d:null,tm:0,iv:0,rep:false,x:0,y:0};
  const stop=()=>{clearTimeout(PR.tm);clearInterval(PR.iv);PR.id=-1;PR.d=null;PR.rep=false};
- const fire=()=>{if(!H||!PR.d){stop();return false}if(pzAct(PR.d)){renderWin();return true}stop();return false};
+ const fire=()=>{if(!H||!PR.d){stop();return false}if(pzAct(PR.d)){LA=performance.now();renderWin();return true}stop();return false};
  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#hwWin .pb[data-rep]');if(!b||!H)return;stop();PR.id=e.pointerId;PR.d=Object.assign({},b.dataset);PR.x=e.clientX;PR.y=e.clientY;PR.rep=false;
   try{WIN.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();
   PR.tm=setTimeout(()=>{PR.rep=true;if(!fire())return;let n=0;PR.iv=setInterval(()=>{n++;if(!fire())return;if(n===8){clearInterval(PR.iv);PR.iv=setInterval(fire,45)}},85)},380)},true);
  const up=e=>{if(e.pointerId!==PR.id)return;const d=PR.d,rep=PR.rep,mv=Math.hypot(e.clientX-PR.x,e.clientY-PR.y);stop();try{WIN.releasePointerCapture(e.pointerId)}catch(_){}
-  if(!rep&&d&&mv<14&&H&&pzAct(d)){sfxTick();renderWin()}};
+  if(!rep&&d&&mv<14&&H&&pzAct(d)){LA=performance.now();sfxTick();renderWin()}};
  window.addEventListener('pointerup',up,true);
  window.addEventListener('pointercancel',e=>{if(e.pointerId===PR.id)stop()},true);
  window.addEventListener('blur',stop);
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#hwWin .pb');if(!b||!H)return;e.stopPropagation();
+  if(!b.dataset.rep&&performance.now()-LA<700)return;
   if(b.dataset.rep){if(e.isTrusted&&e.detail===0&&pzAct(b.dataset))renderWin();return}
   pzClick(b.dataset);renderWin()},true)}
 /* v278: ketuk kartu skill / baris status = hanya memilih (poin tidak bertambah) */
