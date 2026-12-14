@@ -623,7 +623,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v297</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v295</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1911,7 +1911,7 @@ n2_lava:{a:'armor',M:'#1d1d27',D:'#7a1515',A:'#ff6a1a',G:'#ffd23f',h:'horn',hl:1
 n2_chaos:{a:'armor',M:'#14102a',D:'#0c0818',A:'#7b3fe4',G:'#b46bff',h:'horn',hl:1.3,fxT:'void',fxA:'chain',cp:['#2a1f45','#14102a'],core:1}
 });
 
-/* ===== v297: 30 kostum Pahlawan (set 3): tubuh gagah, bahu lebar, warna bergradasi (bukan flat) ===== */
+/* ===== v295: 30 kostum Pahlawan (set 3): tubuh gagah, bahu lebar, warna bergradasi (bukan flat) ===== */
 const SHB=(p,w,h,d,c,x,y,z,rx,ry,rz,k)=>grad(BX(p,w,h,d,c,x,y,z,rx,ry,rz),shade(c,k===undefined?-.34:k));
 function emblem3(g,S,FZ){const A=S.A,G=S.G||A,Z=FZ+.38,Y=1.66;switch(S.em){
  case'star':for(let i=0;i<5;i++){const a=i/5*6.283;CN(g,A,Math.sin(a)*.15,Y+Math.cos(a)*.15,Z,.1,.26,.05,0,0,-a)}mesh(CYL,shade(A,-.3),g,0,Y,Z-.03,.2,.04,.2,Math.PI/2,0,0);SP(g,S.G||A,0,Y,Z+.03,.07,.07,.04);break;
@@ -2089,7 +2089,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v297 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v295 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -8815,7 +8815,7 @@ body.hwn .doll{justify-content:flex-start}body.hwn .dcol{flex-direction:row}body
 /* v263: 6 job baru (Monk, Ninja, Gunslinger, Samurai, Bard, Alchemist) lengkap dengan kostum 3D, gerakan serang, skill dan pasif */
 /* v262: kostum selalu terlihat; menu target ala Ragnarok (bisa di-scroll); skill berderet di bawah */
 #hwLook{position:absolute;left:var(--sl);top:calc(var(--st) + 80px);height:26px;padding:0 11px;border-radius:13px;background:rgba(12,18,30,.62);border:1px solid rgba(255,255,255,.4);color:#fff;font-family:inherit;font-weight:800;font-size:12px;pointer-events:auto;touch-action:none;white-space:nowrap}
-#hwLook.on{background:#ffc83d;border-color:#fff;color:#412402}#hwLook.mix{background:#7c5cff;border-color:#fff;color:#fff}
+#hwLook.on{background:#ffc83d;border-color:#fff;color:#412402}
 #hwQ{top:calc(var(--st) + 144px)}
 #hwPick{right:calc(var(--sr) + 150px);bottom:calc(var(--sb) + 72px);width:min(250px,40vw);max-height:min(320px,calc(100vh - var(--sb) - 172px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #hwPick .pkb{flex-wrap:wrap}
@@ -8840,7 +8840,7 @@ function buildHud(){const st=document.createElement('style');st.textContent=CSS;
  document.body.append(root);WIN=document.createElement('div');WIN.id='hwWin';document.body.append(WIN);WIN.addEventListener('click',e=>{if(performance.now()-(window.__miniAt||0)<650){e.stopPropagation();e.preventDefault();return}const b=e.target.closest('[data-a]');if(b&&!b.disabled)onAct(b.dataset.a,b)});WIN.addEventListener('pointerdown',e=>e.stopPropagation());FL=$('#hwFloat');BARS=$('#hwBars');FLASH=$('#hwFlash');
  for(const id of ['hwFull','hwFullP','hwLv','hwGd','hwHpB','hwHpT','hwSpB','hwSpT','hwExB','hwPois','hwQ','hwTgt','hwTn','hwTb','hwTh','hwPick','hwAtk','hwAtkN','hwP1n','hwP2n','hwP1i','hwP2i'])EL[id]=document.getElementById(id);EL.sk=[...root.querySelectorAll('.sk')];
  const press=(el,fn)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn()});el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()})};
- press(EL.hwAtk,()=>{if(!PKOPEN){PKOPEN=true;svSel();pickH='';TL=typeRows();renderPick()}atkBtn()});EL.sk.forEach((b,i)=>press(b,()=>castSkill(i)));press($('#hwLook'),()=>{if(busy||C.dead)return;H.look=H.look==='own'?'':H.look==='mix'?'own':'mix';buildGear();save();hudLook();sfxTick()});press($('#hwJob'),()=>{if(busy||C.dead)return;kkJobOpen();sfxTick()});press($('#hwP1'),()=>usePotion('hp'));press($('#hwP2'),()=>usePotion('sp'));
+ press(EL.hwAtk,()=>{if(!PKOPEN){PKOPEN=true;svSel();pickH='';TL=typeRows();renderPick()}atkBtn()});EL.sk.forEach((b,i)=>press(b,()=>castSkill(i)));press($('#hwLook'),()=>{if(busy||C.dead)return;H.look=H.look==='own'?'':'own';buildGear();save();hudLook();sfxTick()});press($('#hwJob'),()=>{if(busy||C.dead)return;kkJobOpen();sfxTick()});press($('#hwP1'),()=>usePotion('hp'));press($('#hwP2'),()=>usePotion('sp'));
  press(EL.hwTgt,()=>{if(C.lock&&C.lock===C.tgt)releaseLock()});const pkKey=b=>b?(b.dataset.ty||b.dataset.act):null;
  EL.hwPick.addEventListener('pointerdown',e=>{e.stopPropagation();const b=e.target.closest('[data-ty],[data-act]');PKD=b?{k:pkKey(b),x:e.clientX,y:e.clientY,id:e.pointerId}:null});
  EL.hwPick.addEventListener('pointerup',e=>{e.stopPropagation();const d=PKD;PKD=null;if(!d||d.id!==e.pointerId||Math.hypot(e.clientX-d.x,e.clientY-d.y)>10)return;const b=e.target.closest('[data-ty],[data-act]');if(b&&pkKey(b)===d.k)pickAct(b)});
@@ -8862,7 +8862,7 @@ function buildHud(){const st=document.createElement('style');st.textContent=CSS;
  addEventListener('resize',apply);setInterval(apply,1000);apply()}
  const row=document.createElement('div');row.id='hwRow';row.innerHTML='<div id="hwBarW"><div id="hwBar"><button data-t="q" aria-label="Misi">📜</button><button data-t="set" aria-label="Pengaturan">⚙️</button><button data-t="shop" aria-label="Toko">🛒</button><i class="hwdv"></i><button class="hwmn" data-t="min" aria-label="Kecilkan bar">\u203a</button></div><button id="hwTab" type="button" aria-label="Tampilkan bar">\u2039</button></div><button data-t="tog" aria-label="Panel: Tas, Status, Peta">☰</button>';
  $('#tr').append(row);
- const goT=t=>{if(busy)return;if(t==='tog'){if(UI.open==='win')hideWin();else hwMenu(UI.tab&&UI.tab!=='sk'?UI.tab:'bag',true)}else if(t==='set')$('#sndBtn').click();else if(t==='shop'){if(HW.on)hwShop()}else hwMenu(t)};
+ const goT=t=>{if(busy)return;if(t==='tog'){if(UI.open==='win')hideWin();else hwMenu(UI.tab||'bag',true)}else if(t==='set')$('#sndBtn').click();else if(t==='shop'){if(HW.on)hwShop()}else hwMenu(t)};
  {const tg=row.querySelector('[data-t="tog"]');let t0=0;
   tg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;e.preventDefault();e.stopPropagation();t0=Date.now();goT('tog')});
   tg.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(Date.now()-t0<900)return;goT('tog')})}
@@ -8987,7 +8987,7 @@ const atkBtn=()=>{if(busy||C.dead||!HW.on)return;
   C.tgt=n;C.listT=n}
  C.auto=true;sfxTick()};
 
-function hudLook(){const b=document.getElementById('hwLook');if(!b||!H)return;const o=H.look==='own',m=H.look==='mix',t='👕 '+(o?'Kostum':m?'Menumpuk':'Seragam: AKTIF');if(b.textContent!==t)b.textContent=t;b.classList.toggle('on',o);b.classList.toggle('mix',m);{const jb=document.getElementById('hwJob');if(jb){const k=H.job||'novice',jt=(JEM[k]||'⚔️')+' '+jNameOf(k);if(jb.textContent!==jt){jb.textContent=jt;jb.style.borderColor=JCOL[k]||'#fff';jb.title='Job aktif: '+jNameOf(k)}{const st=jb.style;if(st.width!=='auto'){st.width='auto';st.minWidth='56px';st.maxWidth='132px';st.padding='0 8px';st.overflow='hidden';st.textOverflow='ellipsis'}const w=Math.round(Math.max(56,jb.offsetWidth));if(w>0&&b.dataset.jw!==String(w)){b.dataset.jw=String(w);b.style.setProperty('left','calc(var(--sl) + '+(w+4)+'px)','important')}}}}}
+function hudLook(){const b=document.getElementById('hwLook');if(!b||!H)return;const o=H.look==='own',t='👕 '+(o?'Kostum':'Seragam: AKTIF');if(b.textContent!==t)b.textContent=t;b.classList.toggle('on',o);{const jb=document.getElementById('hwJob');if(jb){const k=H.job||'novice',jt=(JEM[k]||'⚔️')+' '+jNameOf(k);if(jb.textContent!==jt){jb.textContent=jt;jb.style.borderColor=JCOL[k]||'#fff';jb.title='Job aktif: '+jNameOf(k)}{const st=jb.style;if(st.width!=='auto'){st.width='auto';st.minWidth='56px';st.maxWidth='132px';st.padding='0 8px';st.overflow='hidden';st.textOverflow='ellipsis'}const w=Math.round(Math.max(56,jb.offsetWidth));if(w>0&&b.dataset.jw!==String(w)){b.dataset.jw=String(w);b.style.setProperty('left','calc(var(--sl) + '+(w+4)+'px)','important')}}}}}
 function hudUpdate(){if(!H)return;hudLook();const D=Dv();EL.hwLv.textContent='Lv '+H.lv+' · Job '+H.jlv;EL.hwGd.textContent='💰 '+H.gold;
  EL.hwHpB.style.width=clamp(H.hp/D.maxhp*100,0,100)+'%';EL.hwHpT.textContent=Math.ceil(H.hp)+' / '+D.maxhp;EL.hwSpB.style.width=clamp(H.sp/D.maxsp*100,0,100)+'%';EL.hwSpT.textContent=Math.floor(H.sp)+' / '+D.maxsp;
  EL.hwExB.style.width=(H.lv>=MAXLV?100:clamp(H.exp/need(H.lv)*100,0,100))+'%';EL.hwPois.style.display=C.pois>0?'block':'none';{const ov=H.inv.length>BAG;EL.hwFull.style.display=ov?'block':'none';if(ov)EL.hwFull.textContent='🎒 Tas '+H.inv.length+'/'+BAG;EL.hwFullP.style.display=ov?'block':'none'}
@@ -9096,7 +9096,7 @@ setInterval(()=>{if(HW.on&&UI.open==='win'&&UI.tab==='map'&&!CD){const c=documen
 function renderWin(){if(!WIN||!H)return;placeWin();const tabs=WTABS.map(t=>'<button data-a="tab" data-t="'+t[0]+'" class="'+(UI.tab===t[0]?'on ':'')+(t[0]==='st'&&H.pts>0?'rd':'')+'">'+t[1]+'<span class="tl"> '+t[2]+'</span></button>').join('');
  const body=UI.tab==='bag'?winBag():UI.tab==='st'?winSt():UI.tab==='map'?winMap():UI.tab==='sk'?winSk():UI.tab==='q'?winQ():winCos();
  const sc=WIN.querySelector('.wb'),st=sc?sc.scrollTop:0;WIN.innerHTML='<div class="wh">'+tabs+'<button class="wcity" data-a="gotrav">🏙️<span class="tl"> Kota</span></button><button class="wx" data-a="wclose">✕</button></div><div class="wb'+(UI.tab==='bag'?' bag':UI.tab==='map'?' map':'')+'">'+body+'</div>';if(UI.tab==='map')mapInit();const nb=WIN.querySelector('.wb');if(nb&&st)nb.scrollTop=st;if(UI.stsel||UI.skup>=0||UI.pupc>=0){const c=WIN.querySelector('.stc');if(c)c.scrollIntoView({block:'nearest'})}kaKick()}
-function hwMenu(tab,keep){if(!HW.on||!H)return;tab=tab||'bag';if(tab==='sk'){if(busy&&UI.open!=='win')return;if(UI.open==='win')hideWin();kkJobOpen(H.job);sfxTick();return}if(!keep&&UI.open==='win'&&UI.tab===tab){hideWin();return}if(busy&&UI.open!=='win')return;if(UI.open==='shop')closeMods();try{if($('#snd').classList.contains('on'))closePanels()}catch(e){}
+function hwMenu(tab,keep){if(!HW.on||!H)return;tab=tab||'bag';if(!keep&&UI.open==='win'&&UI.tab===tab){hideWin();return}if(busy&&UI.open!=='win')return;if(UI.open==='shop')closeMods();try{if($('#snd').classList.contains('on'))closePanels()}catch(e){}
  if(tab==='bag'&&(UI.tab!=='bag'||UI.open!=='win')){sortInv(H.inv);UI.sel=-1}
  if(UI.tab!==tab){UI.pg=0;UI.sel=-1;UI.esel='';UI.stsel='';UI.skup=-1;UI.pupc=-1}if(tab==='map'&&(UI.tab!=='map'||UI.open!=='win')){MAPSEL=-1;UI.at=performance.now()}UI.tab=tab;UI.open='win';renderWin();WIN.classList.add('on');syncJz();sfxTick()}
 const bmax=(id,pr)=>{const it=ITEMS[id];let fit;if(!it.stack)fit=bagFree();else{let room=0;for(const s of H.inv)if(s.id===id)room+=STK-s.q;fit=room+bagFree()*STK}return Math.max(0,Math.min(Math.floor(H.gold/pr),fit,99))};
@@ -9519,7 +9519,7 @@ function jsel3Init(){try{const S=JSL;if(typeof person!=='function'||!P.obj)retur
  S.hero=g;S.r=r;S.sc=sc;S.cam=cam;S.cv=cv;S.out=T.OutlineEffect?new T.OutlineEffect(r,{defaultThickness:.005,defaultColor:[.14,.11,.2]}):null;S.base=0;
  S.stg.appendChild(cv);return true}catch(e){console.error('jsel3Init',e);return false}}
 function jsel3Dress(k){const S=JSL,live=P.obj,oj=H.job,ol=H.jlv,lv=Math.max(jLvOf(k),10);
- try{jclear();kkHeroSync();P.obj=S.hero;if(k!=='novice'&&JOBS[k]){H.job=k;H.jlv=lv;buildGear()}}catch(e){console.error('jsel3Dress',e)}finally{H.job=oj;H.jlv=ol;P.obj=live}}
+ try{jclear();P.obj=S.hero;if(k!=='novice'&&JOBS[k]){H.job=k;H.jlv=lv;buildGear()}}catch(e){console.error('jsel3Dress',e)}finally{H.job=oj;H.jlv=ol;P.obj=live}}
 function kkAfkUse(list,el,D){const a=autoCfg(),r={hp:0,sp:0,n:0,m:1};const use=(L,key,need)=>{let n=0;for(const id of L){while(need>0&&countItem(id)>0&&ITEMS[id][key]>0&&takeItem(id,1)){need-=ITEMS[id][key];n++}}return n};
  if(a.sk.on){const u=SK.filter((x,i)=>x&&a.sk.en[i]&&skUsable(x)&&x.sp>0);if(u.length){const c=u.reduce((t,x)=>t+x.sp,0)/u.length,have=H.sp+(a.pot.on?SP_POTS.reduce((t,id)=>t+(ITEMS[id]?countItem(id)*(ITEMS[id].sp||0):0),0):0),n=Math.floor(Math.min(el*0.5/8,have/c));if(n>0){r.n=n;r.m=1+0.2*n/(el*0.5/8);const need=n*c-H.sp;H.sp=Math.max(0,H.sp-n*c);if(a.pot.on&&need>0)r.sp=use(SP_POTS,'sp',need)}}}
  if(a.pot.on){let dps=0;for(const [d] of list)dps+=(d.atk[0]+d.atk[1])/2/d.aspd*100/(100+D.def*3);dps/=list.length;r.hp=use(HP_POTS,'heal',Math.max(0,dps*el*0.5*0.25-D.maxhp))}
@@ -9527,7 +9527,7 @@ function kkAfkUse(list,el,D){const a=autoCfg(),r={hp:0,sp:0,n:0,m:1};const use=(
 let KKV=null;
 function kkView(){if(!H||!H.job)return;const S=jselBuild();if(S.m3===undefined)S.m3=jsel3Init();const k=H.job,real=H.jlv>=400?2:H.jlv>=100?1:0,cur=Math.min(real,H.tl&&H.tl[k]!=null?H.tl[k]:2),img=[];
  if(S.m3){const live=P.obj,ol=H.jlv,ot=H.tl,lk=H.look;try{H.tl=null;H.look='';for(const lv of[10,100,400]){jclear();P.obj=S.hero;H.jlv=lv;buildGear();jsel3Draw();img.push(S.cv.toDataURL('image/png'))}}finally{jclear();P.obj=live;H.jlv=ol;H.tl=ot;H.look=lk;buildGear()}}
- if(KKV)KKV.remove();const o=KKV=document.createElement('div');o.id='kkView';o.innerHTML='<h3>Tampilan '+esc(JOBS[k].n[0])+'</h3><small>Hanya penampilan. Skill dan status tidak berubah.'+(H.look==='own'?' Pilih Seragam atau Menumpuk untuk melihatnya.':'')+'</small><div>'+JOBS[k].n.map((n,t)=>'<button data-t="'+t+'" class="'+(t===cur?'on':'')+'"'+(t>real?' disabled':'')+'>'+(img[t]?'<img src="'+img[t]+'" alt="">':'')+'<b>'+esc(n)+'</b><small>'+(t>real?'🔒 Job '+[0,100,400][t]:t===cur?'✔ Dipakai':'Pakai')+'</small></button>').join('')+'</div><button class="x">Kembali</button>';
+ if(KKV)KKV.remove();const o=KKV=document.createElement('div');o.id='kkView';o.innerHTML='<h3>Tampilan '+esc(JOBS[k].n[0])+'</h3><small>Hanya penampilan. Skill dan status tidak berubah.'+(H.look==='own'?' Aktifkan Seragam untuk melihatnya.':'')+'</small><div>'+JOBS[k].n.map((n,t)=>'<button data-t="'+t+'" class="'+(t===cur?'on':'')+'"'+(t>real?' disabled':'')+'>'+(img[t]?'<img src="'+img[t]+'" alt="">':'')+'<b>'+esc(n)+'</b><small>'+(t>real?'🔒 Job '+[0,100,400][t]:t===cur?'✔ Dipakai':'Pakai')+'</small></button>').join('')+'</div><button class="x">Kembali</button>';
  o.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){(H.tl||(H.tl={}))[k]=+b.dataset.t;buildGear();save();kkView()}else{o.remove();KKV=null}};
  for(const ev of['pointerdown','pointerup','touchstart'])o.addEventListener(ev,e=>e.stopPropagation());document.body.appendChild(o)}
 
@@ -9536,12 +9536,9 @@ let KKC={};
 const KKREQ=[0,100,400];
 const kkLv=k=>{const c=H.job||'novice';if(k===c)return H.jlv;const j=H.jobs&&H.jobs[k];return Math.max(10,(j&&j.jlv)||0)};
 const kkCan=()=>!!(H.job||H.jlv>=10);
-function kkHeroSync(){const S=JSL;if(!S||!S.hero||typeof P3==='undefined'||typeof playerLook!=='function')return;const u=S.hero.userData;if(!u||!u.p3||!u.card)return;
- const keep=window.KKUNI;window.KKUNI=H.look!=='own'&&H.look!=='mix';
- try{const pl=playerLook(),old=u.card,nb=P3.build(pl);nb.visible=old.visible;S.hero.remove(old);nb.rotation.y=u.yaw||0;S.hero.add(nb);u.card=nb;u.look=pl}catch(e){console.warn('kkHeroSync',e)}finally{window.KKUNI=keep}}
 function kkImgs(k){if(KKC[k])return KKC[k];const S=jselBuild();if(S.m3===undefined)S.m3=jsel3Init();if(!S.m3)return KKC[k]=[];
  const live=P.obj,oj=H.job,ol=H.jlv,ot=H.tl,lk=H.look,img=[];
- try{H.tl=null;H.job=k;jclear();kkHeroSync();for(const lv of[10,100,400]){jclear();P.obj=S.hero;H.jlv=lv;buildGear();jsel3Draw();img.push(S.cv.toDataURL('image/png'))}}
+ try{H.tl=null;H.look='';H.job=k;for(const lv of[10,100,400]){jclear();P.obj=S.hero;H.jlv=lv;buildGear();jsel3Draw();img.push(S.cv.toDataURL('image/png'))}}
  catch(e){console.warn('kkImgs',e)}
  finally{jclear();P.obj=live;H.job=oj;H.jlv=ol;H.tl=ot;H.look=lk;buildGear()}
  return KKC[k]=img}
@@ -9558,7 +9555,7 @@ function kkJobView(k){if(!H)return;const keys=Object.keys(JOBS),n=keys.length;if
   const pic=imgs[t]?'<img src="'+imgs[t]+'" alt="">':'<span class="kf">'+(JEM[k]||'')+'</span>';
   const bt=t===on?'<button type="button" class="kp cur" data-cur="1">✔ Dipakai</button>':ok?'<button type="button" class="kp" data-t="'+t+'">Pilih</button>':'<button type="button" class="kp no" data-no="'+t+'">Belum memenuhi<br>'+(can?'Job '+KKREQ[t]:'Job Lv 10')+'</button>';
   return '<div class="kc'+(t===on?' on':'')+(ok?'':' lk')+'">'+pic+'<b>'+esc(nm)+'</b>'+bt+'</div>'}).join('');
- const sub=k===cur?'Hanya penampilan. Skill dan status tidak berubah.'+(H.look==='own'?' Pilih Seragam atau Menumpuk untuk melihatnya.':''):(can?'Memilih job ini mengganti skill dan statusmu ke '+esc(J.n[0])+'.':'Ganti job butuh Job Lv 10.');
+ const sub=k===cur?'Hanya penampilan. Skill dan status tidak berubah.'+(H.look==='own'?' Aktifkan Seragam untuk melihatnya.':''):(can?'Memilih job ini mengganti skill dan statusmu ke '+esc(J.n[0])+'.':'Ganti job butuh Job Lv 10.');
  if(KKV)KKV.remove();const o=KKV=document.createElement('div');o.id='kkView';
  o.innerHTML='<div class="kn"><button type="button" data-n="-1">‹ '+esc(JOBS[kp].n[0])+'</button><button type="button" data-n="1">'+esc(JOBS[kn].n[0])+' ›</button></div><h3>Tampilan '+esc(J.n[0])+'</h3><small>'+sub+'</small><div class="kcs">'+cards+'</div><button type="button" class="x">Kembali</button>';
  o.onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -10496,7 +10493,7 @@ function buildGear(){jclear();const J0=H&&JOBS[H.job],r=jrig();if(!J0||!r||!JGB_
  JGB_[H.job](G,H.look!=='own',Math.min(H.jlv>=400?2:H.jlv>=100?1:0,H.tl&&H.tl[H.job]!=null?H.tl[H.job]:2));ACT=null;
  const rd=JH.def.rd;if(JH.HL)JH.HL.userData.a0=JH.HL.rotation.x=rd.wl-(.85*rd.alx+rd.ell);if(JH.HR)JH.HR.userData.a0=JH.HR.rotation.x=(rd.wr||0)-(.85*rd.arx+rd.elr)}
 const jA=(a,b,w)=>a+(b-a)*w;
-function jobTick(dt){if(JSL&&JSL.el.classList.contains('on'))return;agiFx();const on=!!(started&&H&&H.job&&HW.on&&JOBS[H.job]);{const u=on&&H.look!=='own'&&H.look!=='mix';if(u!==!!window.KKUNI){window.KKUNI=u;jclear();refreshPlayer()}}
+function jobTick(dt){if(JSL&&JSL.el.classList.contains('on'))return;agiFx();const on=!!(started&&H&&H.job&&HW.on&&JOBS[H.job]);{const u=on&&H.look!=='own';if(u!==!!window.KKUNI){window.KKUNI=u;jclear();refreshPlayer()}}
  if(!on){if(RIG){for(const o of GL)o.visible=false;RIG.body.rotation.set(0,0,0);for(const k of['legL','legR'])RIG.J[k].rotation.z=0;if(FJ.L)FJ.L.rotation.x=0;if(FJ.R)FJ.R.rotation.x=0}ACT=null;PL=C.lunge;return}
  const r=jrig();if(!r){return}if(r.p!==RIG||!JH.def)buildGear();if(!RIG||!JH.def)return;
  const D=JH.def,J=RIG.J,rd=D.rd;
@@ -10609,7 +10606,7 @@ function pzClick(d){switch(d.pb){
  case 'jview':kkJobOpen(H.job);return;
  case 'jopen':UI.jopen=!UI.jopen;return;
  case 'jsel':if(typeof UI!=='undefined'&&UI)UI.jopen=false;kkJobOpen(H.job);return;
- case 'look':H.look=H.look==='own'?'':H.look==='mix'?'own':'mix';buildGear();save();return;
+ case 'look':H.look=H.look==='own'?'':'own';buildGear();save();return;
  case 'sub':UI.sksub=d.v;return;
   case 'psel':{const i=+d.i;UI.psel=i;if(H.job&&H.jlv<UL[i])toast('Skill pasif ini terbuka di Job '+UL[i],'bad');else sfxTick();return}
  case 'reset':if(d.w==='st')UI.stp=null;else UI.pk=null;sfxTick();return;
