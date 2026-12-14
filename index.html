@@ -623,7 +623,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v296</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v297</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1911,7 +1911,7 @@ n2_lava:{a:'armor',M:'#1d1d27',D:'#7a1515',A:'#ff6a1a',G:'#ffd23f',h:'horn',hl:1
 n2_chaos:{a:'armor',M:'#14102a',D:'#0c0818',A:'#7b3fe4',G:'#b46bff',h:'horn',hl:1.3,fxT:'void',fxA:'chain',cp:['#2a1f45','#14102a'],core:1}
 });
 
-/* ===== v296: 30 kostum Pahlawan (set 3): tubuh gagah, bahu lebar, warna bergradasi (bukan flat) ===== */
+/* ===== v297: 30 kostum Pahlawan (set 3): tubuh gagah, bahu lebar, warna bergradasi (bukan flat) ===== */
 const SHB=(p,w,h,d,c,x,y,z,rx,ry,rz,k)=>grad(BX(p,w,h,d,c,x,y,z,rx,ry,rz),shade(c,k===undefined?-.34:k));
 function emblem3(g,S,FZ){const A=S.A,G=S.G||A,Z=FZ+.38,Y=1.66;switch(S.em){
  case'star':for(let i=0;i<5;i++){const a=i/5*6.283;CN(g,A,Math.sin(a)*.15,Y+Math.cos(a)*.15,Z,.1,.26,.05,0,0,-a)}mesh(CYL,shade(A,-.3),g,0,Y,Z-.03,.2,.04,.2,Math.PI/2,0,0);SP(g,S.G||A,0,Y,Z+.03,.07,.07,.04);break;
@@ -2089,7 +2089,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v296 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v297 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -8862,7 +8862,7 @@ function buildHud(){const st=document.createElement('style');st.textContent=CSS;
  addEventListener('resize',apply);setInterval(apply,1000);apply()}
  const row=document.createElement('div');row.id='hwRow';row.innerHTML='<div id="hwBarW"><div id="hwBar"><button data-t="q" aria-label="Misi">📜</button><button data-t="set" aria-label="Pengaturan">⚙️</button><button data-t="shop" aria-label="Toko">🛒</button><i class="hwdv"></i><button class="hwmn" data-t="min" aria-label="Kecilkan bar">\u203a</button></div><button id="hwTab" type="button" aria-label="Tampilkan bar">\u2039</button></div><button data-t="tog" aria-label="Panel: Tas, Status, Peta">☰</button>';
  $('#tr').append(row);
- const goT=t=>{if(busy)return;if(t==='tog'){if(UI.open==='win')hideWin();else hwMenu(UI.tab||'bag',true)}else if(t==='set')$('#sndBtn').click();else if(t==='shop'){if(HW.on)hwShop()}else hwMenu(t)};
+ const goT=t=>{if(busy)return;if(t==='tog'){if(UI.open==='win')hideWin();else hwMenu(UI.tab&&UI.tab!=='sk'?UI.tab:'bag',true)}else if(t==='set')$('#sndBtn').click();else if(t==='shop'){if(HW.on)hwShop()}else hwMenu(t)};
  {const tg=row.querySelector('[data-t="tog"]');let t0=0;
   tg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;e.preventDefault();e.stopPropagation();t0=Date.now();goT('tog')});
   tg.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(Date.now()-t0<900)return;goT('tog')})}
@@ -9096,7 +9096,7 @@ setInterval(()=>{if(HW.on&&UI.open==='win'&&UI.tab==='map'&&!CD){const c=documen
 function renderWin(){if(!WIN||!H)return;placeWin();const tabs=WTABS.map(t=>'<button data-a="tab" data-t="'+t[0]+'" class="'+(UI.tab===t[0]?'on ':'')+(t[0]==='st'&&H.pts>0?'rd':'')+'">'+t[1]+'<span class="tl"> '+t[2]+'</span></button>').join('');
  const body=UI.tab==='bag'?winBag():UI.tab==='st'?winSt():UI.tab==='map'?winMap():UI.tab==='sk'?winSk():UI.tab==='q'?winQ():winCos();
  const sc=WIN.querySelector('.wb'),st=sc?sc.scrollTop:0;WIN.innerHTML='<div class="wh">'+tabs+'<button class="wcity" data-a="gotrav">🏙️<span class="tl"> Kota</span></button><button class="wx" data-a="wclose">✕</button></div><div class="wb'+(UI.tab==='bag'?' bag':UI.tab==='map'?' map':'')+'">'+body+'</div>';if(UI.tab==='map')mapInit();const nb=WIN.querySelector('.wb');if(nb&&st)nb.scrollTop=st;if(UI.stsel||UI.skup>=0||UI.pupc>=0){const c=WIN.querySelector('.stc');if(c)c.scrollIntoView({block:'nearest'})}kaKick()}
-function hwMenu(tab,keep){if(!HW.on||!H)return;tab=tab||'bag';if(!keep&&UI.open==='win'&&UI.tab===tab){hideWin();return}if(busy&&UI.open!=='win')return;if(UI.open==='shop')closeMods();try{if($('#snd').classList.contains('on'))closePanels()}catch(e){}
+function hwMenu(tab,keep){if(!HW.on||!H)return;tab=tab||'bag';if(tab==='sk'){if(busy&&UI.open!=='win')return;if(UI.open==='win')hideWin();kkJobOpen(H.job);sfxTick();return}if(!keep&&UI.open==='win'&&UI.tab===tab){hideWin();return}if(busy&&UI.open!=='win')return;if(UI.open==='shop')closeMods();try{if($('#snd').classList.contains('on'))closePanels()}catch(e){}
  if(tab==='bag'&&(UI.tab!=='bag'||UI.open!=='win')){sortInv(H.inv);UI.sel=-1}
  if(UI.tab!==tab){UI.pg=0;UI.sel=-1;UI.esel='';UI.stsel='';UI.skup=-1;UI.pupc=-1}if(tab==='map'&&(UI.tab!=='map'||UI.open!=='win')){MAPSEL=-1;UI.at=performance.now()}UI.tab=tab;UI.open='win';renderWin();WIN.classList.add('on');syncJz();sfxTick()}
 const bmax=(id,pr)=>{const it=ITEMS[id];let fit;if(!it.stack)fit=bagFree();else{let room=0;for(const s of H.inv)if(s.id===id)room+=STK-s.q;fit=room+bagFree()*STK}return Math.max(0,Math.min(Math.floor(H.gold/pr),fit,99))};
@@ -9519,7 +9519,7 @@ function jsel3Init(){try{const S=JSL;if(typeof person!=='function'||!P.obj)retur
  S.hero=g;S.r=r;S.sc=sc;S.cam=cam;S.cv=cv;S.out=T.OutlineEffect?new T.OutlineEffect(r,{defaultThickness:.005,defaultColor:[.14,.11,.2]}):null;S.base=0;
  S.stg.appendChild(cv);return true}catch(e){console.error('jsel3Init',e);return false}}
 function jsel3Dress(k){const S=JSL,live=P.obj,oj=H.job,ol=H.jlv,lv=Math.max(jLvOf(k),10);
- try{jclear();P.obj=S.hero;if(k!=='novice'&&JOBS[k]){H.job=k;H.jlv=lv;buildGear()}}catch(e){console.error('jsel3Dress',e)}finally{H.job=oj;H.jlv=ol;P.obj=live}}
+ try{jclear();kkHeroSync();P.obj=S.hero;if(k!=='novice'&&JOBS[k]){H.job=k;H.jlv=lv;buildGear()}}catch(e){console.error('jsel3Dress',e)}finally{H.job=oj;H.jlv=ol;P.obj=live}}
 function kkAfkUse(list,el,D){const a=autoCfg(),r={hp:0,sp:0,n:0,m:1};const use=(L,key,need)=>{let n=0;for(const id of L){while(need>0&&countItem(id)>0&&ITEMS[id][key]>0&&takeItem(id,1)){need-=ITEMS[id][key];n++}}return n};
  if(a.sk.on){const u=SK.filter((x,i)=>x&&a.sk.en[i]&&skUsable(x)&&x.sp>0);if(u.length){const c=u.reduce((t,x)=>t+x.sp,0)/u.length,have=H.sp+(a.pot.on?SP_POTS.reduce((t,id)=>t+(ITEMS[id]?countItem(id)*(ITEMS[id].sp||0):0),0):0),n=Math.floor(Math.min(el*0.5/8,have/c));if(n>0){r.n=n;r.m=1+0.2*n/(el*0.5/8);const need=n*c-H.sp;H.sp=Math.max(0,H.sp-n*c);if(a.pot.on&&need>0)r.sp=use(SP_POTS,'sp',need)}}}
  if(a.pot.on){let dps=0;for(const [d] of list)dps+=(d.atk[0]+d.atk[1])/2/d.aspd*100/(100+D.def*3);dps/=list.length;r.hp=use(HP_POTS,'heal',Math.max(0,dps*el*0.5*0.25-D.maxhp))}
@@ -9536,9 +9536,12 @@ let KKC={};
 const KKREQ=[0,100,400];
 const kkLv=k=>{const c=H.job||'novice';if(k===c)return H.jlv;const j=H.jobs&&H.jobs[k];return Math.max(10,(j&&j.jlv)||0)};
 const kkCan=()=>!!(H.job||H.jlv>=10);
+function kkHeroSync(){const S=JSL;if(!S||!S.hero||typeof P3==='undefined'||typeof playerLook!=='function')return;const u=S.hero.userData;if(!u||!u.p3||!u.card)return;
+ const keep=window.KKUNI;window.KKUNI=H.look!=='own'&&H.look!=='mix';
+ try{const pl=playerLook(),old=u.card,nb=P3.build(pl);nb.visible=old.visible;S.hero.remove(old);nb.rotation.y=u.yaw||0;S.hero.add(nb);u.card=nb;u.look=pl}catch(e){console.warn('kkHeroSync',e)}finally{window.KKUNI=keep}}
 function kkImgs(k){if(KKC[k])return KKC[k];const S=jselBuild();if(S.m3===undefined)S.m3=jsel3Init();if(!S.m3)return KKC[k]=[];
  const live=P.obj,oj=H.job,ol=H.jlv,ot=H.tl,lk=H.look,img=[];
- try{H.tl=null;H.look='';H.job=k;for(const lv of[10,100,400]){jclear();P.obj=S.hero;H.jlv=lv;buildGear();jsel3Draw();img.push(S.cv.toDataURL('image/png'))}}
+ try{H.tl=null;H.job=k;jclear();kkHeroSync();for(const lv of[10,100,400]){jclear();P.obj=S.hero;H.jlv=lv;buildGear();jsel3Draw();img.push(S.cv.toDataURL('image/png'))}}
  catch(e){console.warn('kkImgs',e)}
  finally{jclear();P.obj=live;H.job=oj;H.jlv=ol;H.tl=ot;H.look=lk;buildGear()}
  return KKC[k]=img}
