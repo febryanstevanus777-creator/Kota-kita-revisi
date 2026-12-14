@@ -8815,6 +8815,7 @@ function kkAfkNote(t,m){const o=document.createElement('div');o.style.cssText='p
 function afkCards(cs){if(!cs.length)return '';cs.sort((a,b)=>(b.it.r||0)-(a.it.r||0));let n=0,rows='';for(const {it,q} of cs){n+=q;const bo=CARDMAP[it.mon]&&CARDMAP[it.mon].boss;
   rows+='<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span class="kth sm" style="border:2px solid '+RARD[it.r]+'">'+kImg(it)+'</span><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:800">'+esc(it.n)+(q>1?' <span style="color:#6b4e00">\u00d7'+q+'</span>':'')+(bo?' <span style="background:#ffc233;color:#5a3f00;border-radius:5px;padding:0 5px;font-size:11px">Boss</span>':'')+'</div><div style="font-size:12px;color:#5e5d58">'+esc(it.ef)+'</div></div></div>'}
   return '<div style="margin-top:10px;border:2px solid #c9962a;background:#fff8e1;border-radius:10px;padding:7px 9px"><div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:#6b4e00"><span>\ud83c\udccf Kartu didapat</span><span style="background:#ffc233;color:#5a3f00;border-radius:6px;padding:0 7px">'+n+' kartu</span></div>'+rows+'</div>'}
+/* v282: tombol - / + / Maks di panel Status tampil di semua baris (STR sampai LUK), tidak lagi hanya di baris yang dipilih; garis kuning tetap jadi penanda baris terpilih */
 /* v281: hasil AFK pakai rumus damage yang sama dengan pertarungan asli (ATK/MATK, hit, kritis, aspd, pasif, kartu), waktu dibagi ke semua tipe monster tanpa pembulatan ke 0 per tipe, plus rincian monster dibunuh */
 function kkAfkTtk(d,t,D){try{const J=H.job?JOBS[H.job]:null,fm={d,type:t,stun:0};let one;
  if(J&&J.mag){one=D.matk*100/(100+d.def*2)*pmul(fm)*cardMul(fm,false)+2.5}
@@ -10332,7 +10333,7 @@ function pzWinSt(){pzStNorm();const p=pzSt(),used=pzStUsed(),left=H.pts-used,cnt
  const items=[['ATK','atk',0,''],['MATK','matk',0,''],['DEF','def',0,''],['HP','maxhp',0,''],['SP','maxsp',0,''],['HIT','hit',0,''],['FLEE','flee',0,''],['Kritis','crit',1,'%'],['Jeda','aspd',2,'s']];
  const dh=items.map(x=>{const fm=v=>(x[2]?v.toFixed(x[2]):v)+x[3],a=fm(D0[x[1]]),b=fm(D1[x[1]]);return '<span>'+x[0]+' '+(a===b?'<b>'+a+'</b>':a+' → <b class="up">'+b+'</b>')+'</span>'}).join('');
  const rows=STD.map(x=>{const k=x[0],base=H.st[k],n=p[k]|0,bo=eqS(k),nxt=statCost(base+n),can=base+n<STMAX&&left>=nxt;
-  return '<div class="pk-s'+(n?' chg':'')+(UI.stsel===k?' sel':'')+'" data-stsel="'+k+'"><b class="pk-sl">'+x[1]+'</b><span class="pk-sv">'+base+(n?'<u>→'+(base+n)+'</u>':'')+(bo?'<em>+'+bo+'</em>':'')+'</span><i class="pk-sd">'+esc(x[2].split(',')[0])+'</i><span class="pk-b">'+(UI.stsel===k?pzBtns('data-pb="st" data-k="'+k+'"',n>0,can,base+n>=STMAX?'MAKS':'+ ('+nxt+')'):'')+'</span></div>'}).join('');
+  return '<div class="pk-s'+(n?' chg':'')+(UI.stsel===k?' sel':'')+'" data-stsel="'+k+'"><b class="pk-sl">'+x[1]+'</b><span class="pk-sv">'+base+(n?'<u>→'+(base+n)+'</u>':'')+(bo?'<em>+'+bo+'</em>':'')+'</span><i class="pk-sd">'+esc(x[2].split(',')[0])+'</i><span class="pk-b">'+(pzBtns('data-pb="st" data-k="'+k+'"',n>0,can,base+n>=STMAX?'MAKS':'+ ('+nxt+')'))+'</span></div>'}).join('');
  return pzBar('st',cnt,left,used,'',true)+'<div class="pbody"><div class="pk-st"><div class="pk-rows">'+rows+'</div><div class="pk-res"><div class="pk-rh">'+(cnt?'Hasil setelah Yakin':'Kemampuan kamu')+'</div><div class="pk-rg">'+dh+'</div><div class="pk-ex"><b>ASPD '+(1/D1.aspd).toFixed(1)+'/dtk</b> (serangan per detik). Tiap poin AGI dan DEX menambahnya.</div>'
   +'<div class="pk-ex">Lv '+H.lv+' · EXP '+(H.lv>=MAXLV?'MAKS':H.exp+' / '+need(H.lv))+'</div><div class="pk-ex">Job '+H.jlv+' · EXP '+(H.jlv>=MAXJ?'MAKS':H.jexp+' / '+jneed(H.jlv))+'</div><div class="pk-ex">Bonus Job: +'+H.jlv*2+' ATK, +'+H.jlv*2+' MATK, +'+H.jlv*4+' SP</div><div class="pk-ex">Tingkat Dunia '+TIER+'</div></div></div></div>'}
 function pzAct(d){
@@ -10342,7 +10343,7 @@ function pzAct(d){
   if(cur>=10){toast('Sudah maksimal (10/10).');return false}
   const left=pzLeft();if(left<=0){toast('Poin skill habis.','bad');return false}
   arr[i]+=d.d==='max'?Math.min(10-cur,left):1;return true}
- if(d.pb==='st'){const k=d.k,p=pzSt(),base=H.st[k],n=p[k]|0;
+ if(d.pb==='st'){const k=d.k,p=pzSt(),base=H.st[k],n=p[k]|0;UI.stsel=k;
   if(d.d==='-1'){if(n<=0)return false;p[k]--;return true}
   if(base+n>=STMAX){toast('Status sudah maksimal ('+STMAX+').');return false}
   let left=H.pts-pzStUsed();const c=statCost(base+n);if(left<c){toast('Poin status tidak cukup (butuh '+c+').','bad');return false}
