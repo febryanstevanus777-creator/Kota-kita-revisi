@@ -2299,7 +2299,7 @@ $('#vSfx').oninput=e=>{VOL.sfx=+e.target.value;VOL.mute=false;applyVol();volUI()
 $('#vVeh').oninput=e=>{VOL.veh=+e.target.value;VOL.mute=false;applyVol();volUI();saveVol()};
 $('#sndOff').onclick=()=>{VOL.mute=!VOL.mute;audioInit();applyVol();volUI();saveVol()};
 $('#sndBtn').onclick=()=>{audioInit();openPanel('snd')};
-function openPanel(id){for(const x of ['mis','snd','trav'])$('#'+x).classList.toggle('on',x===id);busy=true;sfxTick()}
+function openPanel(id){for(const x of ['mis','snd','trav'])$('#'+x).classList.toggle('on',x===id);busy=!(id==='snd'&&window.__hw&&window.__hw.on);sfxTick()}
 function closePanels(){$('#mis').classList.remove('on');$('#snd').classList.remove('on');$('#trav').classList.remove('on');busy=false}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=e=>{e.stopPropagation();closePanels()});
 function exitGame(){try{window.kkOffRecord&&window.kkOffRecord()}catch(e){}save();closePanels();audioPause(true);busy=true;let b=$('#bye');
@@ -8797,7 +8797,7 @@ function buildHud(){const st=document.createElement('style');st.textContent=CSS;
 let MM,SH,SG,NP,MP,WIN,CF;
 function mkMod(id){const el=document.createElement('div');el.id=id;el.className='modal hwmod';el.innerHTML='<div class="sheet card"></div>';document.body.append(el);MODS.push(el);
  el.addEventListener('click',e=>{if(e.target===el){if(performance.now()-(UI.at||0)<550)return;closeMods();return}const b=e.target.closest('[data-a]');if(b&&!b.disabled)onAct(b.dataset.a,b)});return el}
-function showMod(el,name){hideWin();placeWin(name);UI.at=performance.now();for(const m of MODS)m.classList.remove('on');el.classList.add('on');syncJz();UI.open=name;busy=true;sfxTick()}
+function showMod(el,name){hideWin();placeWin(name);UI.at=performance.now();for(const m of MODS)m.classList.remove('on');el.classList.add('on');syncJz();UI.open=name;busy=(name!=='shop');try{$('#snd').classList.remove('on')}catch(e){}sfxTick()}
 function closeMods(){hideWin();for(const m of MODS)m.classList.remove('on');UI.open='';busy=false;UI.sel=-1;UI.ssel=-1;syncJz()}
 /* v254: respawn tepat waktu, MODE HEMAT BATERAI, HUNT OFFLINE (boss ikut), ANIMASI KARTU MONSTER */
 function monCardReveal(it){if(KKS.on)return;const c={id:-1,name:it.n+'<br><small style="font-weight:500;opacity:.85">'+(it.ef||'')+'</small>',r:it.r>=4?'BOSS':'MONSTER'};window.__crPush&&window.__crPush({c,rar:Math.min(3,Math.max(1,it.r-1)),isNew:false,mon:it})}
@@ -9008,7 +9008,7 @@ setInterval(()=>{if(HW.on&&UI.open==='win'&&UI.tab==='map'&&!CD){const c=documen
 function renderWin(){if(!WIN||!H)return;placeWin();const tabs=WTABS.map(t=>'<button data-a="tab" data-t="'+t[0]+'" class="'+(UI.tab===t[0]?'on ':'')+(t[0]==='st'&&H.pts>0?'rd':'')+'">'+t[1]+'<span class="tl"> '+t[2]+'</span></button>').join('');
  const body=UI.tab==='bag'?winBag():UI.tab==='st'?winSt():UI.tab==='map'?winMap():UI.tab==='sk'?winSk():UI.tab==='q'?winQ():winCos();
  const sc=WIN.querySelector('.wb'),st=sc?sc.scrollTop:0;WIN.innerHTML='<div class="wh">'+tabs+'<button class="wcity" data-a="gotrav">🏙️<span class="tl"> Kota</span></button><button class="wx" data-a="wclose">✕</button></div><div class="wb'+(UI.tab==='bag'?' bag':UI.tab==='map'?' map':'')+'">'+body+'</div>';if(UI.tab==='map')mapInit();const nb=WIN.querySelector('.wb');if(nb&&st)nb.scrollTop=st;if(UI.stsel||UI.skup>=0||UI.pupc>=0){const c=WIN.querySelector('.stc');if(c)c.scrollIntoView({block:'nearest'})}kaKick()}
-function hwMenu(tab,keep){if(!HW.on||!H)return;tab=tab||'bag';if(!keep&&UI.open==='win'&&UI.tab===tab){hideWin();return}if(busy&&UI.open!=='win')return;
+function hwMenu(tab,keep){if(!HW.on||!H)return;tab=tab||'bag';if(!keep&&UI.open==='win'&&UI.tab===tab){hideWin();return}if(busy&&UI.open!=='win')return;if(UI.open==='shop')closeMods();try{if($('#snd').classList.contains('on'))closePanels()}catch(e){}
  if(tab==='bag'&&(UI.tab!=='bag'||UI.open!=='win')){sortInv(H.inv);UI.sel=-1}
  if(UI.tab!==tab){UI.pg=0;UI.sel=-1;UI.esel='';UI.stsel='';UI.skup=-1;UI.pupc=-1}if(tab==='map'&&(UI.tab!=='map'||UI.open!=='win')){MAPSEL=-1;UI.at=performance.now()}UI.tab=tab;UI.open='win';renderWin();WIN.classList.add('on');syncJz();sfxTick()}
 const bmax=(id,pr)=>{const it=ITEMS[id];let fit;if(!it.stack)fit=bagFree();else{let room=0;for(const s of H.inv)if(s.id===id)room+=STK-s.q;fit=room+bagFree()*STK}return Math.max(0,Math.min(Math.floor(H.gold/pr),fit,99))};
