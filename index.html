@@ -8753,11 +8753,15 @@ function buildHud(){const st=document.createElement('style');st.textContent=CSS;
  document.body.append(root);WIN=document.createElement('div');WIN.id='hwWin';document.body.append(WIN);WIN.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)onAct(b.dataset.a,b)});WIN.addEventListener('pointerdown',e=>e.stopPropagation());FL=$('#hwFloat');BARS=$('#hwBars');FLASH=$('#hwFlash');
  for(const id of ['hwFull','hwFullP','hwLv','hwGd','hwHpB','hwHpT','hwSpB','hwSpT','hwExB','hwPois','hwQ','hwTgt','hwTn','hwTb','hwTh','hwPick','hwAtk','hwAtkN','hwP1n','hwP2n'])EL[id]=document.getElementById(id);EL.sk=[...root.querySelectorAll('.sk')];
  const press=(el,fn)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn()});el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()})};
- press(EL.hwAtk,()=>{if(!PKOPEN){PKOPEN=true;svSel();pickH='';TL=typeRows();renderPick()}atkBtn()});EL.sk.forEach((b,i)=>press(b,()=>castSkill(i)));press($('#hwLook'),()=>{if(busy||C.dead)return;H.look=H.look==='own'?'':'own';buildGear();save();hudLook();sfxTick()});press($('#hwJob'),()=>{if(busy||C.dead)return;openJobSel();sfxTick()});press($('#hwP1'),()=>usePotion('hp'));press($('#hwP2'),()=>usePotion('sp'));
+ press(EL.hwAtk,()=>{if(!PKOPEN){PKOPEN=true;svSel();pickH='';TL=typeRows();renderPick()}atkBtn()});EL.sk.forEach((b,i)=>press(b,()=>castSkill(i)));press($('#hwLook'),()=>{if(busy||C.dead)return;H.look=H.look==='own'?'':'own';buildGear();save();hudLook();sfxTick()});press($('#hwJob'),()=>{if(busy||C.dead)return;kkJobOpen();sfxTick()});press($('#hwP1'),()=>usePotion('hp'));press($('#hwP2'),()=>usePotion('sp'));
  press(EL.hwTgt,()=>{if(C.lock&&C.lock===C.tgt)releaseLock()});const pkKey=b=>b?(b.dataset.ty||b.dataset.act):null;
  EL.hwPick.addEventListener('pointerdown',e=>{e.stopPropagation();const b=e.target.closest('[data-ty],[data-act]');PKD=b?{k:pkKey(b),x:e.clientX,y:e.clientY,id:e.pointerId}:null});
  EL.hwPick.addEventListener('pointerup',e=>{e.stopPropagation();const d=PKD;PKD=null;if(!d||d.id!==e.pointerId||Math.hypot(e.clientX-d.x,e.clientY-d.y)>10)return;const b=e.target.closest('[data-ty],[data-act]');if(b&&pkKey(b)===d.k)pickAct(b)});
  EL.hwPick.addEventListener('pointercancel',()=>{PKD=null});
+ {const pk=EL.hwPick;let sd=null;
+  pk.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.target.closest('.pkh'))return;sd={id:e.pointerId,y:e.clientY,st:pk.scrollTop,mv:false}},true);
+  pk.addEventListener('pointermove',e=>{if(!sd||e.pointerId!==sd.id)return;const dy=e.clientY-sd.y;if(!sd.mv&&Math.abs(dy)>6){sd.mv=true;PKD=null;try{pk.setPointerCapture(e.pointerId)}catch(_){}}if(sd.mv){pk.scrollTop=sd.st-dy;e.preventDefault()}});
+  const sdEnd=e=>{if(sd&&e.pointerId===sd.id)sd=null};pk.addEventListener('pointerup',sdEnd,true);pk.addEventListener('pointercancel',sdEnd,true)}
  /* v262: menu target hanya muncul setelah SERANG ditekan; ketuk di luar menu = tutup dan hilang */
  addEventListener('pointerdown',e=>{if(!PKOPEN)return;const t=e.target;if(t&&t.closest&&(t.closest('#hwPick')||t.closest('#hwAtk')))return;PKOPEN=false;svSel();pickH='';EL.hwPick.style.display='none'},true);EL.hwPick.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
 {const pk=EL.hwPick;let dg=null;
@@ -9425,6 +9429,43 @@ function kkView(){if(!H||!H.job)return;const S=jselBuild();if(S.m3===undefined)S
  if(KKV)KKV.remove();const o=KKV=document.createElement('div');o.id='kkView';o.innerHTML='<h3>Tampilan '+esc(JOBS[k].n[0])+'</h3><small>Hanya penampilan. Skill dan status tidak berubah.'+(H.look==='own'?' Aktifkan Seragam untuk melihatnya.':'')+'</small><div>'+JOBS[k].n.map((n,t)=>'<button data-t="'+t+'" class="'+(t===cur?'on':'')+'"'+(t>real?' disabled':'')+'>'+(img[t]?'<img src="'+img[t]+'" alt="">':'')+'<b>'+esc(n)+'</b><small>'+(t>real?'🔒 Job '+[0,100,400][t]:t===cur?'✔ Dipakai':'Pakai')+'</small></button>').join('')+'</div><button class="x">Kembali</button>';
  o.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){(H.tl||(H.tl={}))[k]=+b.dataset.t;buildGear();save();kkView()}else{o.remove();KKV=null}};
  for(const ev of['pointerdown','pointerup','touchstart'])o.addEventListener(ev,e=>e.stopPropagation());document.body.appendChild(o)}
+
+/* v278: tombol Job kiri atas = kartu tampilan tiap tingkat job + tombol Pilih / Belum memenuhi */
+let KKC={};
+const KKREQ=[0,100,400];
+const kkLv=k=>{const c=H.job||'novice';if(k===c)return H.jlv;const j=H.jobs&&H.jobs[k];return Math.max(10,(j&&j.jlv)||0)};
+const kkCan=()=>!!(H.job||H.jlv>=10);
+function kkImgs(k){if(KKC[k])return KKC[k];const S=jselBuild();if(S.m3===undefined)S.m3=jsel3Init();if(!S.m3)return KKC[k]=[];
+ const live=P.obj,oj=H.job,ol=H.jlv,ot=H.tl,lk=H.look,img=[];
+ try{H.tl=null;H.look='';H.job=k;for(const lv of[10,100,400]){jclear();P.obj=S.hero;H.jlv=lv;buildGear();jsel3Draw();img.push(S.cv.toDataURL('image/png'))}}
+ catch(e){console.warn('kkImgs',e)}
+ finally{jclear();P.obj=live;H.job=oj;H.jlv=ol;H.tl=ot;H.look=lk;buildGear()}
+ return KKC[k]=img}
+function kkPick(k,t){if(!H||C.dead)return;if(!kkCan()){toast('Ganti job butuh Job Lv 10.','bad');return}
+ if(kkLv(k)<KKREQ[t]){toast('Belum memenuhi: butuh Job '+KKREQ[t]+'.','bad');return}
+ if(k!==(H.job||'novice'))setJob(k);
+ if(H.job===k){(H.tl||(H.tl={}))[k]=t;buildGear();save()}
+ try{sfxCoin()}catch(_){}}
+function kkJobOpen(k){KKC={};kkJobView(k)}
+function kkJobView(k){if(!H)return;const keys=Object.keys(JOBS),n=keys.length;if(!k||!JOBS[k])k=(H.job&&JOBS[H.job])?H.job:keys[0];
+ const cur=H.job||'novice',can=kkCan(),lv=kkLv(k),imgs=kkImgs(k),real=lv>=400?2:lv>=100?1:0,
+  on=(k===cur)?Math.min(real,H.tl&&H.tl[k]!=null?H.tl[k]:2):-1,i=keys.indexOf(k),kp=keys[(i+n-1)%n],kn=keys[(i+1)%n],J=JOBS[k];
+ const cards=J.n.map((nm,t)=>{const ok=can&&lv>=KKREQ[t];
+  const pic=imgs[t]?'<img src="'+imgs[t]+'" alt="">':'<span class="kf">'+(JEM[k]||'')+'</span>';
+  const bt=t===on?'<button type="button" class="kp cur" data-cur="1">✔ Dipakai</button>':ok?'<button type="button" class="kp" data-t="'+t+'">Pilih</button>':'<button type="button" class="kp no" data-no="'+t+'">Belum memenuhi<br>'+(can?'Job '+KKREQ[t]:'Job Lv 10')+'</button>';
+  return '<div class="kc'+(t===on?' on':'')+(ok?'':' lk')+'">'+pic+'<b>'+esc(nm)+'</b>'+bt+'</div>'}).join('');
+ const sub=k===cur?'Hanya penampilan. Skill dan status tidak berubah.'+(H.look==='own'?' Aktifkan Seragam untuk melihatnya.':''):(can?'Memilih job ini mengganti skill dan statusmu ke '+esc(J.n[0])+'.':'Ganti job butuh Job Lv 10.');
+ if(KKV)KKV.remove();const o=KKV=document.createElement('div');o.id='kkView';
+ o.innerHTML='<div class="kn"><button type="button" data-n="-1">‹ '+esc(JOBS[kp].n[0])+'</button><button type="button" data-n="1">'+esc(JOBS[kn].n[0])+' ›</button></div><h3>Tampilan '+esc(J.n[0])+'</h3><small>'+sub+'</small><div class="kcs">'+cards+'</div><button type="button" class="x">Kembali</button>';
+ o.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.n){try{sfxTick()}catch(_){}kkJobView(keys[(i+ +b.dataset.n+n)%n]);return}
+  if(b.dataset.t!==undefined){kkPick(k,+b.dataset.t);kkJobView(k);return}
+  if(b.dataset.no!==undefined){const t=+b.dataset.no;toast(can?'Belum memenuhi: '+J.n[t]+' butuh Job '+KKREQ[t]+'.':'Ganti job butuh Job Lv 10.','bad');return}
+  if(b.classList.contains('x')){o.remove();KKV=null}};
+ for(const ev of['pointerdown','pointerup','touchstart'])o.addEventListener(ev,e=>e.stopPropagation());document.body.appendChild(o)}
+{const st=document.createElement('style');st.textContent='#kkView .kn{width:min(92vw,560px);justify-content:space-between}#kkView .kn button{flex-direction:row;padding:4px 14px;font-weight:700;font-size:13px;border-radius:14px}#kkView small{font-size:12px;opacity:.85;text-align:center;padding:0 12px}#kkView .kc{flex-direction:column;align-items:center;background:rgba(20,12,40,.66);border:2px solid #ffffff44;border-radius:16px;padding:6px 8px;gap:3px;min-width:0}#kkView .kc.on{border-color:#ffc83d}#kkView .kc.lk img,#kkView .kc.lk .kf{opacity:.55}#kkView .kc img{height:min(32vh,170px)}#kkView .kc b{font-size:15px}#kkView .kp{padding:6px 12px;border-radius:12px;background:#ffc83d;color:#3a2600;font-weight:800;font-size:13px;border:0;line-height:1.15;text-align:center}#kkView .kp.cur{background:transparent;color:#ffc83d;border:2px solid #ffc83d}#kkView .kp.no{background:#5b3a6e;color:#e6d8f0;font-weight:700;font-size:11.5px}#kkView .kf{font-size:60px;line-height:1.4}#hwPick{touch-action:none}'
+ +'#hwWin .pk-c.sel,#hwWin .pk-s.sel{border-color:#e1b12c;box-shadow:0 0 0 2px #e1b12c66}#hwWin .pk-c[data-sksel],#hwWin .pk-s[data-stsel]{cursor:pointer}#hwWin .pk-f small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hwWin .pk-sel{flex:none;background:#e3dcc6;color:#1b2433;border-radius:8px;padding:2px 9px;font-size:11.5px;font-weight:800}#hwWin .pb.ok.kn{min-width:0;height:27px;padding:0 10px;border:0;border-radius:8px;font-size:12.5px;font-weight:800;white-space:nowrap}';
+ document.head.appendChild(st)}
 {const st=document.createElement('style');const BG="linear-gradient(rgba(14,6,30,.66),rgba(14,6,30,.72)),url(latar-singgasana.jpg) center/cover";st.textContent='#kkView{position:fixed;inset:0;z-index:100000;background:'+BG+';color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-family:"Baloo 2",system-ui,sans-serif}#kkView h3{margin:0;font-size:22px}#kkView div{display:flex;gap:10px}#kkView button{font-family:inherit;color:#fff;background:rgba(20,12,40,.66);border:2px solid #ffffff44;border-radius:16px;padding:6px 10px;display:flex;flex-direction:column;align-items:center}#kkView button.on{border-color:#ffc83d}#kkView button:disabled{opacity:.45}#kkView img{height:min(46vh,220px)}#kkView .x{padding:8px 34px;background:#c9962a;font-weight:800}#jsel{background:'+BG+'!important}body #hwJob,body #hwLook{top:calc(var(--st) + 80px)!important;height:26px;box-sizing:border-box;padding:0;font-size:11px}body #hwJob{width:56px}body #hwLook{left:calc(var(--sl) + 60px)!important;width:104px}body #kkAfk{top:calc(var(--st) + 110px)!important;width:164px;box-sizing:border-box;justify-content:center}';document.head.appendChild(st)}
 function jsel3Restore(){try{jclear();buildGear()}catch(e){console.error('jsel3Restore',e)}}
 function jsel3Draw(){const S=JSL;try{P3.pose(S.hero,0,.016,false)}catch(e){}S.hero.position.y=0;S.hero.rotation.y=S.base;(S.out||S.r).render(S.sc,S.cam)}
@@ -9585,12 +9626,18 @@ function autoEnsure(){if(AU.ready)return;const root=document.getElementById('hw'
   '<div class="ar2"><label>Sisa SP min. <b id="auRsV"></b>%</label><input type="range" min="0" max="60" step="5" data-s="res"></div></div></div>';
  root.append(p);AU.p=p;
  p.addEventListener('pointerdown',e=>{if(!e.target.closest('.ah'))e.stopPropagation()});p.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
- p.addEventListener('click',e=>{e.stopPropagation();const a=autoCfg(),t=e.target;
+ const autoTap=t=>{const a=autoCfg();
   if(t.closest('[data-x]')){autoOpen(false);sfxTick();return}
   const sw=t.closest('.sw');if(!sw)return;
   if(sw.dataset.t==='pot'){a.pot.on=a.pot.on?0:1}else if(sw.dataset.t==='sk'){a.sk.on=a.sk.on?0:1}
   else if(sw.dataset.k!==undefined){const i=+sw.dataset.k,s=SK[i];if(!s||!skUsable(s)){toast('Skill ini belum terbuka.','bad');return}a.sk.en[i]=a.sk.en[i]?0:1}
-  sfxTick();save();autoSync(false);autoMark()});
+  sfxTick();save();autoSync(false);autoMark()};
+ /* v278: ketuk lewat pointer supaya tetap peka saat jari lain menahan analog */
+ let tpd=null,tpAt=-1e9;
+ p.addEventListener('pointerdown',e=>{if(e.target.closest('[data-x],.sw'))tpd={id:e.pointerId,x:e.clientX,y:e.clientY}});
+ p.addEventListener('pointerup',e=>{const d=tpd;tpd=null;if(!d||d.id!==e.pointerId||Math.hypot(e.clientX-d.x,e.clientY-d.y)>12)return;const el=document.elementFromPoint(e.clientX,e.clientY)||e.target;if(!p.contains(el)||!el.closest('[data-x],.sw'))return;tpAt=performance.now();autoTap(el)});
+ p.addEventListener('pointercancel',()=>{tpd=null});
+ p.addEventListener('click',e=>{e.stopPropagation();if(performance.now()-tpAt<700)return;autoTap(e.target)});
  p.addEventListener('input',e=>{const t=e.target,a=autoCfg();if(t.dataset.s==='hp')a.pot.hp=+t.value;else if(t.dataset.s==='sp')a.pot.sp=+t.value;else if(t.dataset.s==='res')a.sk.res=+t.value;else return;autoSync(false)});
  p.addEventListener('change',e=>{const t=e.target,a=autoCfg();if(t.dataset.s==='pick')a.pot.pick=t.value;save()});
  let dg=null;const hd=p.querySelector('.ah');
@@ -10245,17 +10292,18 @@ const pzEffL=s=>s.k==='heal'?'Pemulihan':s.k==='buff'?'Durasi':'Kekuatan';
 const pzEff=(s,l)=>l<1?'—':s.k==='heal'?'x'+(1+0.2*(l-1)).toFixed(1):s.k==='buff'?(10+l)+' dtk':(s.m*(1+0.15*(l-1))).toFixed(2)+'x';
 const pzBtns=(at,canDec,canInc,plus)=>'<button type="button" class="pb m'+(canDec?'':' dis')+'" data-rep="1" '+at+' data-d="-1">−</button><button type="button" class="pb'+(canInc?'':' dis')+'" data-rep="1" '+at+' data-d="1">'+(plus||'+')+'</button><button type="button" class="pb mx'+(canInc?'':' dis')+'" data-rep="1" '+at+' data-d="max">Maks</button>';
 function pzBar(w,cnt,left,used,sub,em){const lab=w==='sk'?'Poin skill':'Poin status';
- return '<div class="pbar">'+(sub||'')+'<span class="pinfo"><span class="pl">'+lab+'</span><span class="ps">Poin</span>: <b>'+left+'</b>'+(em?(used?' <em>(dipakai <u>'+used+'</u>)</em>':(left>0?'<em class="hint"> ketuk + lalu Yakin</em>':'')):'')+'</span><button type="button" class="pb rst'+(used?'':' dis')+'" data-pb="reset" data-w="'+w+'">Reset</button><button type="button" class="pb ok'+(used?'':' dis')+'" data-pb="ok" data-w="'+w+'">✔ Yakin'+(used?' (+'+cnt+')':'')+'</button></div>'}
+ return '<div class="pbar">'+(sub||'')+'<span class="pinfo"><span class="pl">'+lab+'</span><span class="ps">Poin</span>: <b>'+left+'</b>'+(em?(used?' <em>(dipakai <u>'+used+'</u>)</em>':(left>0?'<em class="hint"> pilih status lalu +</em>':'')):'')+'</span><button type="button" class="pb rst'+(used?'':' dis')+'" data-pb="reset" data-w="'+w+'">Reset</button><button type="button" class="pb ok'+(used?'':' dis')+'" data-pb="ok" data-w="'+w+'">✔ Naikkan'+(used?' (+'+cnt+')':'')+'</button></div>'}
 function pzJobPanel(){const cur=H.job||'novice';
  return '<div class="jrow">'+['novice',...Object.keys(JOBS)].map(k=>'<button type="button" class="pb jc'+(k===cur?' on':'')+((k!==cur&&!H.job&&H.jlv<10)?' lk':'')+'" data-pb="job" data-k="'+k+'">'+(JOBS[k]?JOBS[k].n[0]:'Novice')+'</button>').join('')+'</div>'}
 const pzJobTg=()=>'<button type="button" class="pb jc jtg" data-pb="jopen">⚔<span class="jn"> '+(JOBS[H.job]?JOBS[H.job].n[0]:'Novice')+'</span> ▾</button>'+(H.job?'<button type="button" class="pb jc" data-pb="jview">👘 Tampilan</button>':'');
-function pzSkCard(s,i,jj,pk,left){const L=jj.sk[i]|0,add=pk.sk[i],N=L+add,lock=H.jlv<s.req,
+function pzSkCard(s,i,jj,pk,left){const L=jj.sk[i]|0,add=pk.sk[i],N=L+add,lock=H.jlv<s.req,sel=!lock&&UI.sksj===H.job&&UI.sksel===i,
  desc=pzType(s)+(s.stun?' · stun '+s.stun+' dtk':'')+(s.gold?' · biaya '+s.gold+' koin':''),
  eff=pzEffL(s)+' '+pzEff(s,L)+(add?' → <b>'+pzEff(s,N)+'</b>':''),
- canInc=!lock&&N<10&&left>0;
- return '<div class="pk-c'+(add?' chg':'')+(lock?' lk':'')+'"><div class="pk-h"><b>'+s.ic+' '+esc(s.n)+'</b><span class="pk-lv">'+(lock?'🔒 Job '+s.req:'Lv '+L+(add?'<u>+'+add+'</u>':'')+'/10')+'</span></div>'
-  +'<div class="pk-d">'+desc+'<br>'+(lock?'Terbuka di Job '+s.req:eff)+'</div>'
-  +'<div class="pk-f"><small>Tombol '+(i+1)+' · SP '+s.sp+' · jeda '+s.cd+'s</small><span class="pk-b">'+pzBtns('data-pb="sk" data-i="'+i+'"',add>0,canInc)+'</span></div></div>'}
+ canInc=!lock&&N<10&&left>0,
+ foot=sel?'<div class="pk-f"><span class="pk-b">'+pzBtns('data-pb="sk" data-i="'+i+'"',add>0,canInc)+'</span><button type="button" class="pb ok kn'+(add?'':' dis')+'" data-pb="ok" data-w="sk">Naikkan'+(add?' (+'+add+')':'')+'</button></div>'
+  :'<div class="pk-f"><small>Tombol '+(i+1)+' · SP '+s.sp+' · jeda '+s.cd+'s</small>'+(lock?'':'<span class="pk-sel">Pilih</span>')+'</div>';
+ return '<div class="pk-c'+(add?' chg':'')+(lock?' lk':'')+(sel?' sel':'')+'" data-sksel="'+i+'"><div class="pk-h"><b>'+s.ic+' '+esc(s.n)+'</b><span class="pk-lv">'+(lock?'🔒 Job '+s.req:'Lv '+L+(add?'<u>+'+add+'</u>':'')+'/10')+'</span></div>'
+  +'<div class="pk-d">'+desc+'<br>'+(lock?'Terbuka di Job '+s.req:eff)+'</div>'+foot+'</div>'}
 function pzPasRow(p0,i,jj,pk,left){const L=jj.ps[i]|0,add=pk.ps[i],N=L+add,lock=H.jlv<UL[i],u=p0[4],f=l=>'+'+fmtN(p0[2]*l)+u,
  eff=p0[3]+': '+f(L)+(add?' → <b>'+f(N)+'</b>':'')+' (+'+fmtN(p0[2])+u+'/Lv)',canInc=!lock&&N<10&&left>0;
  return '<div class="pk-p'+(add?' chg':'')+(lock?' lk':'')+'"><div class="pk-pt"><div class="l1"><b>'+esc(p0[0])+'</b><span class="pk-lv">'+(lock?'🔒 Job '+UL[i]:'Lv '+L+(add?'<u>+'+add+'</u>':'')+'/10')+'</span></div><small>'+eff+'</small></div>'
@@ -10270,13 +10318,13 @@ function pzPasGrid(jj,pk,left){const ord=pasOrder();let sel=UI.psel;if(!(sel>=0&
  const tile=i=>{const p0=PAS[H.job][i],L=jj.ps[i]|0,add=pk.ps[i],N=L+add,lock=H.jlv<UL[i];
   return '<button type="button" class="pb pk-t'+(lock?' lk':'')+(add?' chg':'')+(N>=10?' mx':'')+(i===sel?' on':'')+'" data-pb="psel" data-i="'+i+'"><b>'+esc(p0[0])+'</b><span>'+(lock?'🔒 Job '+UL[i]:'Lv '+N+'/10'+(add?' <u>+'+add+'</u>':''))+'</span></button>'};
  const p0=PAS[H.job][sel],L=jj.ps[sel]|0,add=pk.ps[sel],N=L+add,lock=H.jlv<UL[sel],u=p0[4],f=l=>'+'+fmtN(p0[2]*l)+u,canInc=!lock&&N<10&&left>0;
- return '<div class="pbody" style="--ja:'+(JCOL[H.job]||'#888')+'">'+jobHdr()+'<div class="pk-tg">'+ord.map(tile).join('')+'</div></div><div class="pk-sp"><div class="pk-spt"><span><b>'+esc(p0[0])+'</b> <span class="pk-lv">'+(lock?'🔒 Terbuka di Job '+UL[sel]:'Lv '+N+'/10')+'</span></span><small>'+esc(p0[3])+': '+f(L)+(add?' → <b class="up">'+f(N)+'</b>':'')+' (+'+fmtN(p0[2])+u+'/Lv). Ketuk kartu = +1 Lv.</small></div><span class="pk-b">'+pzBtns('data-pb="ps" data-i="'+sel+'"',add>0,canInc)+'</span></div>'}
+ return '<div class="pbody" style="--ja:'+(JCOL[H.job]||'#888')+'">'+jobHdr()+'<div class="pk-tg">'+ord.map(tile).join('')+'</div></div><div class="pk-sp"><div class="pk-spt"><span><b>'+esc(p0[0])+'</b> <span class="pk-lv">'+(lock?'🔒 Terbuka di Job '+UL[sel]:'Lv '+N+'/10')+'</span></span><small>'+esc(p0[3])+': '+f(L)+(add?' → <b class="up">'+f(N)+'</b>':'')+' (+'+fmtN(p0[2])+u+'/Lv). Pilih skill, tekan + lalu Naikkan.</small></div><span class="pk-b">'+pzBtns('data-pb="ps" data-i="'+sel+'"',add>0,canInc)+'</span><button type="button" class="pb ok kn'+(add?'':' dis')+'" data-pb="ok" data-w="sk">Naikkan'+(add?' (+'+add+')':'')+'</button></div>'}
 function pzWinSt(){pzStNorm();const p=pzSt(),used=pzStUsed(),left=H.pts-used,cnt=STD.reduce((a,x)=>a+(p[x[0]]|0),0);
  dirty();const D0=Dv();const sv={};for(const x of STD){sv[x[0]]=H.st[x[0]];H.st[x[0]]+=p[x[0]]}dirty();const D1=cnt?Dv():D0;for(const x of STD)H.st[x[0]]=sv[x[0]];dirty();
  const items=[['ATK','atk',0,''],['MATK','matk',0,''],['DEF','def',0,''],['HP','maxhp',0,''],['SP','maxsp',0,''],['HIT','hit',0,''],['FLEE','flee',0,''],['Kritis','crit',1,'%'],['Jeda','aspd',2,'s']];
  const dh=items.map(x=>{const fm=v=>(x[2]?v.toFixed(x[2]):v)+x[3],a=fm(D0[x[1]]),b=fm(D1[x[1]]);return '<span>'+x[0]+' '+(a===b?'<b>'+a+'</b>':a+' → <b class="up">'+b+'</b>')+'</span>'}).join('');
  const rows=STD.map(x=>{const k=x[0],base=H.st[k],n=p[k]|0,bo=eqS(k),nxt=statCost(base+n),can=base+n<STMAX&&left>=nxt;
-  return '<div class="pk-s'+(n?' chg':'')+'"><b class="pk-sl">'+x[1]+'</b><span class="pk-sv">'+base+(n?'<u>→'+(base+n)+'</u>':'')+(bo?'<em>+'+bo+'</em>':'')+'</span><i class="pk-sd">'+esc(x[2].split(',')[0])+'</i><span class="pk-b">'+pzBtns('data-pb="st" data-k="'+k+'"',n>0,can,base+n>=STMAX?'MAKS':'+ ('+nxt+')')+'</span></div>'}).join('');
+  return '<div class="pk-s'+(n?' chg':'')+(UI.stsel===k?' sel':'')+'" data-stsel="'+k+'"><b class="pk-sl">'+x[1]+'</b><span class="pk-sv">'+base+(n?'<u>→'+(base+n)+'</u>':'')+(bo?'<em>+'+bo+'</em>':'')+'</span><i class="pk-sd">'+esc(x[2].split(',')[0])+'</i><span class="pk-b">'+(UI.stsel===k?pzBtns('data-pb="st" data-k="'+k+'"',n>0,can,base+n>=STMAX?'MAKS':'+ ('+nxt+')'):'')+'</span></div>'}).join('');
  return pzBar('st',cnt,left,used,'',true)+'<div class="pbody"><div class="pk-st"><div class="pk-rows">'+rows+'</div><div class="pk-res"><div class="pk-rh">'+(cnt?'Hasil setelah Yakin':'Kemampuan kamu')+'</div><div class="pk-rg">'+dh+'</div><div class="pk-ex"><b>ASPD '+(1/D1.aspd).toFixed(1)+'/dtk</b> (serangan per detik). Tiap poin AGI dan DEX menambahnya.</div>'
   +'<div class="pk-ex">Lv '+H.lv+' · EXP '+(H.lv>=MAXLV?'MAKS':H.exp+' / '+need(H.lv))+'</div><div class="pk-ex">Job '+H.jlv+' · EXP '+(H.jlv>=MAXJ?'MAKS':H.jexp+' / '+jneed(H.jlv))+'</div><div class="pk-ex">Bonus Job: +'+H.jlv*2+' ATK, +'+H.jlv*2+' MATK, +'+H.jlv*4+' SP</div><div class="pk-ex">Tingkat Dunia '+TIER+'</div></div></div></div>'}
 function pzAct(d){
@@ -10305,12 +10353,12 @@ function pzStCommit(){pzStNorm();const p=pzSt();let n=0;const parts=[];
  dirty();const D=Dv();H.hp=Math.min(H.hp+9*n,D.maxhp);sfxCoin();toast('Status naik: '+parts.join(', '),'gold');save()}
 function pzClick(d){switch(d.pb){
  case 'job':UI.jopen=false;if((d.k||'novice')!==(H.job||'novice'))setJob(d.k);return;
- case 'jview':kkView();return;
+ case 'jview':kkJobOpen(H.job);return;
  case 'jopen':UI.jopen=!UI.jopen;return;
- case 'jsel':openJobSel();return;
+ case 'jsel':if(typeof UI!=='undefined'&&UI)UI.jopen=false;kkJobOpen(H.job);return;
  case 'look':H.look=H.look==='own'?'':'own';buildGear();save();return;
  case 'sub':UI.sksub=d.v;return;
-  case 'psel':{const i=+d.i;UI.psel=i;if(H.job){if(H.jlv<UL[i])toast('Skill pasif ini terbuka di Job '+UL[i],'bad');else if(pzAct({pb:'ps',i:d.i,d:'1'}))sfxTick()}return}
+  case 'psel':{const i=+d.i;UI.psel=i;if(H.job&&H.jlv<UL[i])toast('Skill pasif ini terbuka di Job '+UL[i],'bad');else sfxTick();return}
  case 'reset':if(d.w==='st')UI.stp=null;else UI.pk=null;sfxTick();return;
  case 'ok':if(d.w==='st')pzStCommit();else pzSkCommit();return}}
 winSk=function(){return pzWinSk()};
@@ -10342,6 +10390,11 @@ winSt=function(){return pzWinSt()};
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#hwWin .pb');if(!b||!H)return;e.stopPropagation();
   if(b.dataset.rep){if(e.isTrusted&&e.detail===0&&pzAct(b.dataset))renderWin();return}
   pzClick(b.dataset);renderWin()},true)}
+/* v278: ketuk kartu skill / baris status = hanya memilih (poin tidak bertambah) */
+document.addEventListener('click',e=>{if(!H||!e.target.closest)return;if(e.target.closest('#hwWin .pb'))return;const c=e.target.closest('#hwWin [data-sksel],#hwWin [data-stsel]');if(!c)return;
+ if(c.dataset.sksel!==undefined){const i=+c.dataset.sksel;if(!H.job||!SK[i]||H.jlv<SK[i].req){toast('Terbuka di Job '+(SK[i]?SK[i].req:''),'bad');return}UI.sksj=H.job;UI.sksel=i}
+ else UI.stsel=c.dataset.stsel;
+ try{sfxTick()}catch(_){}renderWin()},true);
 const _load=loadHunt;loadHunt=function(){const r=_load.apply(this,arguments);if(H.job&&!JOBS[H.job])H.job='';applyJob();TIER=0;setTier();return r};
 
 })();
