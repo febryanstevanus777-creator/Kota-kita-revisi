@@ -574,6 +574,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
     <label class="sl">Musik <input type="range" id="vMus" min="0" max="100"><output id="oMus"></output></label>
     <label class="sl">Suasana kota <input type="range" id="vSfx" min="0" max="100"><output id="oSfx"></output></label>
     <label class="sl">Kendaraan <input type="range" id="vVeh" min="0" max="100"><output id="oVeh"></output></label>
+    <label class="sl">Suara pukulan <input type="range" id="vHit" min="0" max="100"><output id="oHit"></output></label>
     <label class="chk"><input type="checkbox" id="lq2"> Mode hemat (kualitas grafis lebih ringan)</label>
     <label class="chk"><input type="checkbox" id="fps30"> Batasi 30 FPS (HP lebih adem, baterai awet)</label>
     <div class="hr">Tulisan nama tempat</div>
@@ -623,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v300</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v302</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -768,7 +769,7 @@ try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.day&&j.n)saved
 let LBLM=0;try{LBLM=+(localStorage.getItem(KEY+'-lbl')||0)||0}catch(e){}
 let LQ=false;try{LQ=localStorage.getItem(KEY+'-lq')==='1'}catch(e){}
 let FPSL=0;try{FPSL=localStorage.getItem(KEY+'-fps30')==='1'?1000/30:0}catch(e){}
-let VOL={mus:60,sfx:80,veh:40,mute:false};try{Object.assign(VOL,JSON.parse(localStorage.getItem(KEY+'-vol')||'{}'))}catch(e){}
+let VOL={mus:60,sfx:80,veh:40,hit:80,mute:false};try{Object.assign(VOL,JSON.parse(localStorage.getItem(KEY+'-vol')||'{}'))}catch(e){}
 $('#lq').checked=LQ;$('#lq2').checked=LQ;
 let started=false,busy=false,exertion=0,riding=false,needFaint=false,walkAcc=0,playerSpeed=0;
 
@@ -2089,7 +2090,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v300 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v302 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -2339,7 +2340,7 @@ const AF={pagi:'musik-pagi.mp3',malam:'musik-malam.mp3',siang:'kota-siang.mp3',j
 const MUS=['pagi','malam'];
 const AU={ctx:null,on:false,els:{}};
 function audioInit(){if(AU.ctx)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;let c;try{c=new AC({latencyHint:'playback'})}catch(e){c=new AC()}AU.ctx=c;
- AU.master=c.createGain();{const lim=c.createDynamicsCompressor();lim.threshold.value=-14;lim.knee.value=10;lim.ratio.value=12;lim.attack.value=0.003;lim.release.value=0.25;const pg=c.createGain();pg.gain.value=0.85;AU.master.connect(lim);lim.connect(pg);pg.connect(c.destination)}AU.mus=c.createGain();AU.sfx=c.createGain();AU.mus.connect(AU.master);AU.sfx.connect(AU.master);AU.veh=c.createGain();AU.veh.connect(AU.master);applyVol();
+ AU.master=c.createGain();{const lim=c.createDynamicsCompressor();lim.threshold.value=-14;lim.knee.value=10;lim.ratio.value=12;lim.attack.value=0.003;lim.release.value=0.25;const pg=c.createGain();pg.gain.value=0.85;AU.master.connect(lim);lim.connect(pg);pg.connect(c.destination)}AU.mus=c.createGain();AU.sfx=c.createGain();AU.mus.connect(AU.master);AU.sfx.connect(AU.master);AU.veh=c.createGain();AU.veh.connect(AU.master);AU.hit=c.createGain();AU.hit.connect(AU.sfx);applyVol();
  for(const k in AF){const a=new Audio();a.crossOrigin='anonymous';a.src=AF[k];a.loop=true;a.preload='auto';const s=c.createMediaElementSource(a),g=c.createGain();g.gain.value=0;s.connect(g);g.connect(MUS.includes(k)||k==='tegang'?AU.mus:AU.sfx);AU.els[k]={a,g};a.play().catch(()=>{})}
  for(const [k,f] of [['pass','motor-lewat.wav'],['passCar','mobil-lewat.wav'],['engMotor','mesin-motor.wav'],['engCar','mesin-mobil.wav']])fetch(f).then(r=>r.arrayBuffer()).then(b=>c.decodeAudioData(b,buf=>{AU[k]=buf},()=>{})).catch(()=>{});
  const nb=seamNoise(c,2,0.6);
@@ -2348,7 +2349,7 @@ function audioInit(){if(AU.ctx)return;try{const AC=window.AudioContext||window.w
  AU.on=true;c.resume&&c.resume()}catch(e){AU.on=false}}
 function tenseDuck(sec,k){try{if(!AU.ctx)return;const n=AU.ctx.currentTime;if((AU.tdUntil||0)<n){AU.tdK=k;AU.tdUntil=n+sec}else{AU.tdK=Math.min(AU.tdK||1,k);AU.tdUntil=Math.max(AU.tdUntil,n+sec)}}catch(e){}}
 function seamNoise(c,sec,pole){const n=Math.floor(c.sampleRate*sec),sn=Math.floor(c.sampleRate*0.12),x=new Float32Array(n+sn);let l=0;for(let i=0;i<x.length;i++){l=l*pole+(Math.random()*2-1)*(1-pole);x[i]=l}const b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=x[i];for(let i=0;i<sn;i++){const k=i/sn;d[i]=x[i]*Math.sqrt(k)+x[n+i]*Math.sqrt(1-k)}return b}
-function applyVol(){if(!AU.ctx)return;const t=AU.ctx.currentTime,m=VOL.mute?0:1;AU.mus.gain.setTargetAtTime(VOL.mus/100*m,t,0.1);AU.sfx.gain.setTargetAtTime(VOL.sfx/100*m,t,0.1);if(AU.veh)AU.veh.gain.setTargetAtTime(VOL.veh/100*1.5*m,t,0.1)}
+function applyVol(){if(!AU.ctx)return;const t=AU.ctx.currentTime,m=VOL.mute?0:1;AU.mus.gain.setTargetAtTime(VOL.mus/100*m,t,0.1);AU.sfx.gain.setTargetAtTime(VOL.sfx/100*m,t,0.1);if(AU.veh)AU.veh.gain.setTargetAtTime(VOL.veh/100*1.5*m,t,0.1);if(AU.hit)AU.hit.gain.setTargetAtTime(Math.max(0,VOL.hit)/80,t,0.1)}
 function beep(f,t0,dur,type,vol,dest){const c=AU.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+0.01);g.gain.setValueAtTime(vol,t0+dur-0.03);g.gain.linearRampToValueAtTime(0,t0+dur);o.connect(g);g.connect(dest||AU.sfx);o.start(t0);o.stop(t0+dur+0.02)}
 function sfxHorn(k){if(!AU.on)return;k=k==null?1:k;if(k<0.03)return;const c=AU.ctx,t=c.currentTime,lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;const hg=c.createGain();hg.gain.value=0.4*k;lp.connect(hg);hg.connect(AU.sfx);for(const [s,d] of [[0,0.13],[0.2,0.22]]){beep(415,t+s,d,'square',0.09,lp);beep(523,t+s,d,'square',0.07,lp)}}
 function sfxCoin(k){if(!AU.on)return;k=k==null?1:k;const t=AU.ctx.currentTime;beep(1319,t,0.09,'sine',0.12*k);beep(1760,t+0.08,0.22,'sine',0.12*k)}
@@ -2376,11 +2377,12 @@ function audioUpd(){if(!AU.on)return;const c=AU.ctx,t=c.currentTime,h=S.t/60,day
  AU.rainG.gain.setTargetAtTime(started&&raining()&&!SHOW?0.1*inside*(1-0.4*(AU.engK||0)):0,t,SHOW?0.3:0.8);
  AU.engG.gain.setTargetAtTime(0,t,0.15);AU.o1.frequency.setTargetAtTime(42+playerSpeed*4.5,t,0.15);AU.o2.frequency.setTargetAtTime(21+playerSpeed*2.2,t,0.15)}
 function audioPause(p){if(!AU.ctx)return;AU.paused=!!p;for(const k in AU.els){const a=AU.els[k].a;if(p)a.pause();else a.play().catch(()=>{})}if(p)AU.ctx.suspend&&AU.ctx.suspend();else AU.ctx.resume&&AU.ctx.resume()}
-function volUI(){$('#vMus').value=VOL.mus;$('#vSfx').value=VOL.sfx;$('#vVeh').value=VOL.veh;$('#oMus').textContent=VOL.mus;$('#oSfx').textContent=VOL.sfx;$('#oVeh').textContent=VOL.veh;$('#sndOff').textContent=VOL.mute?'Nyalakan suara':'Bisukan semua';$('#sndBtn').textContent=VOL.mute?'Pengaturan (bisu)':'Pengaturan'}
+function volUI(){$('#vMus').value=VOL.mus;$('#vSfx').value=VOL.sfx;$('#vVeh').value=VOL.veh;$('#vHit').value=VOL.hit;$('#oMus').textContent=VOL.mus;$('#oSfx').textContent=VOL.sfx;$('#oVeh').textContent=VOL.veh;$('#oHit').textContent=VOL.hit;$('#sndOff').textContent=VOL.mute?'Nyalakan suara':'Bisukan semua';$('#sndBtn').textContent=VOL.mute?'Pengaturan (bisu)':'Pengaturan'}
 const saveVol=()=>{try{localStorage.setItem(KEY+'-vol',JSON.stringify(VOL))}catch(e){}};
 $('#vMus').oninput=e=>{VOL.mus=+e.target.value;VOL.mute=false;applyVol();volUI();saveVol()};
 $('#vSfx').oninput=e=>{VOL.sfx=+e.target.value;VOL.mute=false;applyVol();volUI();saveVol()};
 $('#vVeh').oninput=e=>{VOL.veh=+e.target.value;VOL.mute=false;applyVol();volUI();saveVol()};
+$('#vHit').oninput=e=>{VOL.hit=+e.target.value;VOL.mute=false;applyVol();volUI();saveVol()};
 $('#sndOff').onclick=()=>{VOL.mute=!VOL.mute;audioInit();applyVol();volUI();saveVol()};
 $('#sndBtn').onclick=()=>{audioInit();openPanel('snd')};
 function openPanel(id){for(const x of ['mis','snd','trav'])$('#'+x).classList.toggle('on',x===id);busy=!(id==='snd'&&window.__hw&&window.__hw.on);sfxTick()}
@@ -6618,7 +6620,7 @@ function tone(f0,f1,dur,vol,type){try{if(!AU||!AU.on||!AU.ctx)return;const c=AU.
 const SFXN=['pukul-1','pukul-2','pukul-3','kena-1','kena-2','kena-3','pria-1','pria-2','pria-3','wanita-1','wanita-2','wanita-3','kesal-pria-1','kesal-pria-2','kesal-pria-3','kesal-pria-4','kesal-pria-5','kesal-pria-6','kesal-pria-7','kesal-wanita-1','kesal-wanita-2','pria-4','wanita-4'],SFXB={};let sfxLd=0;
 function sfxLoad(){if(sfxLd||!AU||!AU.ctx)return;sfxLd=1;for(const n of SFXN)fetch(n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>{const p=AU.ctx.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no)})).then(b=>{SFXB[n]=b}).catch(()=>{})}
 {const _t=setInterval(()=>{sfxLoad();if(sfxLd)clearInterval(_t)},2000)}
-function sfxPlay(pre,vol,rate){try{if(!AU||!AU.on||!AU.ctx)return false;const L=[];for(let i=1;i<=8;i++)if(SFXB[pre+'-'+i])L.push(pre+'-'+i);if(!L.length)return false;const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=SFXB[L[Math.floor(Math.random()*L.length)]];s.playbackRate.value=rate||1;g.gain.value=vol;s.connect(g);g.connect(AU.sfx);s.start();return true}catch(e){return false}}
+function sfxPlay(pre,vol,rate){try{if(!AU||!AU.on||!AU.ctx)return false;const L=[];for(let i=1;i<=8;i++)if(SFXB[pre+'-'+i])L.push(pre+'-'+i);if(!L.length)return false;const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=SFXB[L[Math.floor(Math.random()*L.length)]];s.playbackRate.value=rate||1;g.gain.value=vol;s.connect(g);g.connect((pre==='pukul'||pre==='kena')&&AU.hit?AU.hit:AU.sfx);s.start();return true}catch(e){return false}}
 function sfxVoice(fem,kind,dist){const v=clamp(1-(dist||0)/30,0.25,1);if(fem){if(kind!=='tolong'&&Math.random()<0.4&&sfxPlay('kesal-wanita',0.9*v,1))return true;return sfxPlay('wanita',0.9*v,rnd(0.96,1.05))}if(kind!=='tolong'&&Math.random()<0.4&&sfxPlay('kesal-pria',0.9*v,1))return true;return sfxPlay('pria',0.9*v,rnd(0.96,1.05))}
 const snd=(heavy,ko)=>{if(SFXB['kena-1']||SFXB['kena-2']||SFXB['kena-3']){setTimeout(()=>sfxPlay('kena',heavy?1:0.8,rnd(0.94,1.06)),60);if(ko)tone(520,780,0.14,0.05,'triangle');return}tone(heavy?430:540,heavy?120:150,0.1,heavy?0.36:0.28,'triangle');tone(heavy?170:210,heavy?46:60,heavy?0.22:0.15,heavy?0.32:0.24);tone(1100,350,0.035,0.09,'square');nz(0.05,heavy?0.2:0.14,'bandpass',heavy?700:950);if(ko)tone(520,780,0.14,0.05,'triangle')};
 const sndSwing=kick=>{if(!sfxPlay('pukul',kick?0.7:0.55,rnd(0.95,1.08)))tone(kick?420:520,kick?200:260,0.1,0.05)};
@@ -8278,9 +8280,9 @@ const GA=()=>window.KK.AU;
 let _sxNb=null;const _sxT={};
 function sxNoise(){const c=GA().ctx;if(!_sxNb||_sxNb.sampleRate!==c.sampleRate){const n=c.sampleRate,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;_sxNb=b}return _sxNb}
 function sxN(t,dur,type,f0,f1,q,vol,att){const c=GA().ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=sxNoise();s.loop=true;f.type=type;f.Q.value=q||1;f.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
- g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+(att||0.004));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(f);f.connect(g);g.connect(GA().sfx);s.start(t,Math.random()*0.5);s.stop(t+dur+0.03)}
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+(att||0.004));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(f);f.connect(g);g.connect(GA().hit||GA().sfx);s.start(t,Math.random()*0.5);s.stop(t+dur+0.03)}
 function sxT(t,f0,f1,dur,type,vol,att){const c=GA().ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
- g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+(att||0.004));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(GA().sfx);o.start(t);o.stop(t+dur+0.03)}
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+(att||0.004));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(GA().hit||GA().sfx);o.start(t);o.stop(t+dur+0.03)}
 function sxBell(t,f,dur,vol){sxT(t,f,f,dur,'sine',vol,0.002);sxT(t,f*2.76,f*2.76,dur*0.6,'sine',vol*0.5,0.002);sxT(t,f*5.4,f*5.4,dur*0.35,'sine',vol*0.25,0.002)}
 const SX={
  swing_blade:t=>{sxN(t,0.16,'bandpass',600,3200,1.4,0.2,0.02)},
@@ -8306,11 +8308,23 @@ const SX={
  kill:t=>{sxT(t,700,110,0.16,'sine',0.08,0.002);sxN(t,0.1,'bandpass',1200,400,1,0.06,0.002);sxBell(t+0.05,1400,0.18,0.02)},
  hurt:t=>{sxT(t,200,70,0.18,'sine',0.12,0.002);sxN(t,0.12,'lowpass',900,300,0.8,0.08,0.002);sxT(t,320,160,0.1,'sawtooth',0.03,0.002)}};
 function sxPlay(n){const f=SX[n];if(!f)return;const t=GA().ctx.currentTime,l=_sxT[n]||0;if(t-l<0.035)return;_sxT[n]=t;f(t+0.005)}
+/* v301: suara kritis diganti dengan file kritis.mp3 */
+const CRB={b:null,ld:0,cur:null};
+function critLoad(){try{const A=GA();if(CRB.b||CRB.ld||!A||!A.ctx)return;CRB.ld=1;fetch('kritis.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>{const p=A.ctx.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no)})).then(b=>{CRB.b=b}).catch(()=>{CRB.ld=0})}catch(e){}}
+{let _cn=0;const _ct=setInterval(()=>{critLoad();if(CRB.b||++_cn>40)clearInterval(_ct)},1500)}
+function critPlay(){try{const A=GA();if(!CRB.b||!A||!A.ctx)return false;const c=A.ctx,t=c.currentTime+0.003;
+ /* v302: menyesuaikan jeda serang player: makin cepat serangnya, makin cepat (maks 1,5x) dan makin pendek suaranya; dipotong di akhir jeda dengan fade out */
+ let iv=1.15;try{iv=Dv().aspd}catch(e){}iv=Math.min(1.3,Math.max(0.25,+iv||1.15));
+ const rate=1+0.5*Math.min(1,Math.max(0,(1.15-iv)/0.85)),len=Math.max(0.2,iv*0.96),fade=Math.min(0.12,len*0.35);
+ if(CRB.cur){try{CRB.cur.g.gain.cancelScheduledValues(t);CRB.cur.g.gain.setValueAtTime(CRB.cur.g.gain.value,t);CRB.cur.g.gain.linearRampToValueAtTime(0.0001,t+0.03);CRB.cur.s.stop(t+0.05)}catch(e){}}
+ const s=c.createBufferSource(),g=c.createGain();s.buffer=CRB.b;s.playbackRate.value=rate;
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.5,t+0.006);g.gain.setValueAtTime(0.5,t+Math.max(0.01,len-fade));g.gain.linearRampToValueAtTime(0.0001,t+len);
+ s.connect(g);g.connect(A.hit||A.sfx);s.start(t);s.stop(t+len+0.02);CRB.cur={s,g};s.onended=()=>{if(CRB.cur&&CRB.cur.s===s)CRB.cur=null};return true}catch(e){return false}}
 function sxCat(x){const j=H&&H.job;if(x==='mag')return j==='bard'?'note':'magic';const J=JOBS[j];return(J&&SXW[J.w])||'blunt'}
 function sxMain(k,x){const c=sxCat(x);
  if(k==='hit'){sxPlay('hit_'+c);return true}
  if(k==='hitS'){sxPlay('hit_'+c);sxPlay('thump');return true}
- if(k==='crit'){sxPlay('crit');return true}
+ if(k==='crit'){if(!critPlay())sxPlay('crit');return true}
  if(k==='hurt'||k==='kill'){sxPlay(k);return true}
  if(k==='swing'){const sh={arrow:'shot_arrow',bullet:'shot_bullet',shuriken:'shot_shuriken',magic:'shot_magic',note:'shot_note',glass:'shot_glass',blade:'swing_blade',blunt:'swing_blunt',stab:'swing_stab'};sxPlay(sh[c]||'swing_blunt');return true}
  if(k==='cast'){sxPlay('shot_magic');return true}
