@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v304</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v305</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -2090,7 +2090,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v304 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v305 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -9673,6 +9673,7 @@ function kkPick(k,t){if(!H||C.dead)return;if(!kkCan()){toast('Ganti job butuh Jo
  if(k!==(H.job||'novice'))setJob(k);
  if(H.job===k){(H.tl||(H.tl={}))[k]=t;buildGear();save()}
  try{sfxCoin()}catch(_){}}
+let KKFROM='';/* v305: tampilan job dari menu Tas kembali ke menu Tas */
 function kkJobOpen(k){KKC={};kkJobView(k)}
 function kkJobView(k){if(!H)return;const keys=Object.keys(JOBS),n=keys.length;if(!k||!JOBS[k])k=(H.job&&JOBS[H.job])?H.job:keys[0];
  const cur=H.job||'novice',can=kkCan(),lv=kkLv(k),imgs=kkImgs(k),real=lv>=400?2:lv>=100?1:0,
@@ -9682,13 +9683,13 @@ function kkJobView(k){if(!H)return;const keys=Object.keys(JOBS),n=keys.length;if
   const bt=t===on?'<button type="button" class="kp cur" data-cur="1">✔ Dipakai</button>':ok?'<button type="button" class="kp" data-t="'+t+'">Pilih</button>':'<button type="button" class="kp no" data-no="'+t+'">Belum memenuhi<br>'+(can?'Job '+KKREQ[t]:'Job Lv 10')+'</button>';
   return '<div class="kc'+(t===on?' on':'')+(ok?'':' lk')+'">'+pic+'<b>'+esc(nm)+'</b>'+bt+'</div>'}).join('');
  const sub=k===cur?'Hanya penampilan. Skill dan status tidak berubah.'+(H.look==='own'?' Pilih Seragam atau Menumpuk untuk melihatnya.':''):(can?'Memilih job ini mengganti skill dan statusmu ke '+esc(J.n[0])+'.':'Ganti job butuh Job Lv 10.');
- if(KKV)KKV.remove();const o=KKV=document.createElement('div');o.id='kkView';
+ if(!KKV)KKFROM=(typeof UI!=='undefined'&&UI&&UI.open==='win')?UI.tab:'';if(KKV)KKV.remove();const o=KKV=document.createElement('div');o.id='kkView';
  o.innerHTML='<div class="kn"><button type="button" data-n="-1">‹ '+esc(JOBS[kp].n[0])+'</button><button type="button" data-n="1">'+esc(JOBS[kn].n[0])+' ›</button></div><h3>Tampilan '+esc(J.n[0])+'</h3><small>'+sub+'</small><div class="kcs">'+cards+'</div><button type="button" class="x">Kembali</button>';
  o.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.n){try{sfxTick()}catch(_){}kkJobView(keys[(i+ +b.dataset.n+n)%n]);return}
   if(b.dataset.t!==undefined){kkPick(k,+b.dataset.t);kkJobView(k);return}
   if(b.dataset.no!==undefined){const t=+b.dataset.no;toast(can?'Belum memenuhi: '+J.n[t]+' butuh Job '+KKREQ[t]+'.':'Ganti job butuh Job Lv 10.','bad');return}
-  if(b.classList.contains('x')){o.remove();KKV=null}};
+  if(b.classList.contains('x')){o.remove();KKV=null;if(KKFROM){const f=KKFROM;KKFROM='';try{if(HW.on&&H){UI.tab=f;UI.open='win';renderWin();WIN.classList.add('on');syncJz()}}catch(_){}}}};
  for(const ev of['pointerdown','pointerup','touchstart'])o.addEventListener(ev,e=>e.stopPropagation());document.body.appendChild(o)}
 {const st=document.createElement('style');st.textContent='#kkView .kn{width:min(92vw,560px);justify-content:space-between}#kkView .kn button{flex-direction:row;padding:4px 14px;font-weight:700;font-size:13px;border-radius:14px}#kkView small{font-size:12px;opacity:.85;text-align:center;padding:0 12px}#kkView .kc{flex-direction:column;align-items:center;background:rgba(20,12,40,.66);border:2px solid #ffffff44;border-radius:16px;padding:6px 8px;gap:3px;min-width:0}#kkView .kc.on{border-color:#ffc83d}#kkView .kc.lk img,#kkView .kc.lk .kf{opacity:.55}#kkView .kc img{height:min(32vh,170px)}#kkView .kc b{font-size:15px}#kkView .kp{padding:6px 12px;border-radius:12px;background:#ffc83d;color:#3a2600;font-weight:800;font-size:13px;border:0;line-height:1.15;text-align:center}#kkView .kp.cur{background:transparent;color:#ffc83d;border:2px solid #ffc83d}#kkView .kp.no{background:#5b3a6e;color:#e6d8f0;font-weight:700;font-size:11.5px}#kkView .kf{font-size:60px;line-height:1.4}#hwPick{touch-action:none}'
  +'#hwWin .pk-c.sel,#hwWin .pk-s.sel{border-color:#e1b12c;box-shadow:0 0 0 2px #e1b12c66}#hwWin .pk-c[data-sksel],#hwWin .pk-s[data-stsel]{cursor:pointer}#hwWin .pk-f small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hwWin .pk-sel{flex:none;background:#e3dcc6;color:#1b2433;border-radius:8px;padding:2px 9px;font-size:11.5px;font-weight:800}#hwWin .pb.ok.kn{min-width:0;height:27px;padding:0 10px;border:0;border-radius:8px;font-size:12.5px;font-weight:800;white-space:nowrap}';
