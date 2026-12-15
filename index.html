@@ -8830,7 +8830,7 @@ body .hwmod.cust #hwMapC{width:max(120px,min(calc(var(--ww) - 44px),calc(var(--w
 #hwBarW.min #hwTab{transform:translate(0,-50%);opacity:1;visibility:visible;transition:transform .28s cubic-bezier(.3,.7,.2,1) .1s,opacity .2s .1s,visibility 0s}
 #hwBarW.nt *{transition:none!important}
 body.hwn .rs-main{flex-direction:column}body.hwn .rs-det{flex:none;position:static}body.hwn .rs-di{position:static;padding:8px;min-height:170px}body.hwn .rs-dd{max-height:70px}
-#hwGrip{position:fixed;z-index:30;width:40px;height:40px;border-radius:50%;display:none;place-items:center;background:linear-gradient(180deg,#3a4863,#1b2433);color:#fff;font-size:20px;font-weight:800;line-height:1;border:2.5px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.35);touch-action:none;pointer-events:auto;cursor:nwse-resize;user-select:none;-webkit-user-select:none}
+#hwTS{position:fixed;z-index:30;display:none;gap:5px}#hwTS button{height:30px;min-width:42px;padding:0 8px;border-radius:15px;border:2px solid #fff;background:linear-gradient(180deg,#3a4863,#1b2433);color:#fff;font:800 14px/1 inherit;box-shadow:0 2px 0 rgba(0,0,0,.35);touch-action:manipulation;pointer-events:auto}#hwGrip{position:fixed;z-index:30;width:40px;height:40px;border-radius:50%;display:none;place-items:center;background:linear-gradient(180deg,#3a4863,#1b2433);color:#fff;font-size:20px;font-weight:800;line-height:1;border:2.5px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.35);touch-action:none;pointer-events:auto;cursor:nwse-resize;user-select:none;-webkit-user-select:none}
 /* v236: Status & Skill tanpa scroll, poin ditumpuk lalu Yakin; Equip: tombol Pasang/Jual di atas */
 #hwWin .wb.fit{display:flex;flex-direction:column;gap:4px;overflow:hidden;padding:4px 8px 6px}
 body #hwWin:not(.cust) .wb.fit{height:calc(var(--wh,290px) - 46px)}
@@ -9429,7 +9429,7 @@ const _tick=tick;tick=function(d,sl){return _tick(HW.on&&!sl?d*0.25:d,sl)};
  cv2.addEventListener('pointerup',e=>{if(!tp||e.pointerId!==tp.id)return;const d=Math.hypot(e.clientX-tp.x,e.clientY-tp.y),dt=performance.now()-tp.t;tp=null;if(d<14&&dt<450&&HW.on&&!busy)tapWorld(e.clientX,e.clientY)},true);
  cv2.addEventListener('pointercancel',()=>{tp=null},true)}
 /* v216: jendela & dialog tepat di tengah (tak menutupi analog dan tombol kanan bawah), tutup otomatis, ketukan jari kedua */
-const CTRL_SEL='#hwAutoP,#hwQ,#hwLook,#hwPick,#hwTgt,#hwGrip,#hwWin,#hwRow,.hwmod .sheet,#hwCf,.hwb,#hwAtk,#joyZone,#joy,#zoom,#act,#confirm';
+const CTRL_SEL='#hwAutoP,#hwQ,#hwLook,#hwPick,#hwTgt,#hwGrip,#hwTS,#hwWin,#hwRow,.hwmod .sheet,#hwCf,.hwb,#hwAtk,#joyZone,#joy,#zoom,#act,#confirm';
 function ctrlRects(){const out=[],J=document.getElementById('joy');
  if(J&&!J.classList.contains('fl')){const r=J.getBoundingClientRect();if(r.width>20)HWB.j={left:r.left,right:r.right,top:r.top,bottom:r.bottom}}
  out.push(HWB.j||{left:0,right:150,top:innerHeight-150,bottom:innerHeight});
@@ -9460,13 +9460,18 @@ const winOf=k=>k==='win'?WIN:k==='shop'?SH:k==='sto'?SG:k==='npc'?NP:k==='map'?M
 const boxOf=k=>{const e=winOf(k);return e?(k==='win'?e:e.firstChild):null};
 const CBASE={win:[620,290],shop:[640,300],sto:[640,300],npc:[560,230],map:[560,360]};
 const custClamp=(c,key)=>{const B=CBASE[key]||[620,290],vw=innerWidth,vh=innerHeight,w=clamp(Math.round(c.w),Math.round(B[0]*.5),vw-6),h=clamp(Math.round(c.h),Math.round(B[1]*.5),vh-6);return {w,h,x:clamp(Math.round(c.x),0,vw-w),y:clamp(Math.round(c.y),0,vh-h)}};
-function applyCust(key){const c=CUST[key],el=winOf(key);if(!c||!el)return;const g=custClamp(c,key),B=CBASE[key]||[620,290],k=clamp(Math.min(g.w/B[0],g.h/B[1]),.5,1.6),vw=g.w/k,vh=g.h/k;el.classList.add('cust');const rs=document.documentElement.style;
+const TSK='kotakita-hwts';let TS=1.2;try{const v=parseFloat(localStorage.getItem(TSK));if(v>=.9&&v<=1.8)TS=v}catch(e){}
+function applyCust(key){const el=winOf(key);if(!el)return;const rs=document.documentElement.style;let c=CUST[key];
+ if(!c){const w=parseFloat(rs.getPropertyValue('--ww')),h=parseFloat(rs.getPropertyValue('--wh'));if(!(w>0&&h>0))return;const tp=parseFloat(getComputedStyle(WIN).top);c={w,h,x:(innerWidth-w)/2,y:isFinite(tp)?tp:10}}
+ const g=custClamp(c,key),k=TS,vw=g.w/k,vh=g.h/k;el.classList.add('cust');
  rs.setProperty('--ww',vw.toFixed(1)+'px');rs.setProperty('--wh',vh.toFixed(1)+'px');rs.setProperty('--wx',g.x+'px');rs.setProperty('--wy',g.y+'px');rs.setProperty('--ws',k.toFixed(4));
  document.body.classList.toggle('hwn',vw<560);HWB.cols=Math.max(5,Math.min(8,Math.floor((vw-24)/46)));rs.setProperty('--gc',HWB.cols);HWB.x0=Math.max(60,g.x-8)}
 {const _pw=placeWin;placeWin=function(key){for(const e of [WIN,...MODS])e&&e.classList.remove('cust');_pw();try{applyCust(key||UI.open||'win')}catch(e){console.error('cust',e)}requestAnimationFrame(updGrip)}}
+const TB=document.createElement('div');TB.id='hwTS';TB.innerHTML='<button type="button" data-ts="-1" aria-label="Perkecil tulisan">A−</button><button type="button" data-ts="1" aria-label="Perbesar tulisan">A+</button>';document.body.append(TB);
+TB.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;const d=+b.dataset.ts,n=Math.round(clamp(TS+d*.1,.9,1.8)*10)/10;if(n===TS){toast(d>0?'Tulisan sudah paling besar.':'Tulisan sudah paling kecil.');return}TS=n;try{localStorage.setItem(TSK,String(TS))}catch(err){}const k=curKey();if(k)refreshKey(k);toast('Ukuran tulisan '+Math.round(TS*100)+'%')});
 const GR=document.createElement('div');GR.id='hwGrip';GR.textContent='⤡';GR.setAttribute('aria-label','Ubah ukuran jendela');document.body.append(GR);
 function curKey(){if(!HW.on||!WIN)return '';if(WIN.classList.contains('on'))return 'win';return MODS.some(m=>m.classList.contains('on'))&&UI.open&&UI.open!=='win'?UI.open:''}
-function updGrip(){const k=curKey(),bx=k&&boxOf(k);if(!bx){GR.style.display='none';return}const r=bx.getBoundingClientRect();if(r.width<20||r.height<20){GR.style.display='none';return}GR.style.display='grid';GR.style.left=clamp(r.right-20,0,innerWidth-40)+'px';GR.style.top=clamp(r.bottom-20,0,innerHeight-40)+'px'}
+function updGrip(){const k=curKey(),bx=k&&boxOf(k);if(!bx){GR.style.display='none';TB.style.display='none';return}const r=bx.getBoundingClientRect();if(r.width<20||r.height<20){GR.style.display='none';TB.style.display='none';return}GR.style.display='grid';TB.style.display='flex';TB.style.left=clamp(r.right-20-6-92,0,innerWidth-92)+'px';TB.style.top=clamp(r.bottom-14,0,innerHeight-32)+'px';GR.style.left=clamp(r.right-20,0,innerWidth-40)+'px';GR.style.top=clamp(r.bottom-20,0,innerHeight-40)+'px'}
 setInterval(updGrip,250);
 function refreshKey(k){placeWin(k);if(k==='win')renderWin();else if(k==='shop')renderShop();else if(k==='sto')renderSto();else if(k==='npc')renderNpc();else if(k==='map'){const c=$('#hwMapC');c&&hwMapDraw(c,true)}syncJz();updGrip()}
 let CD=null,CLK=0,LT=0,RAF=0;
