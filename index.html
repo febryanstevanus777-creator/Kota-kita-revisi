@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v308</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v311</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -2090,7 +2090,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v308 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v311 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -10799,6 +10799,51 @@ document.addEventListener('click',e=>{if(!H||!e.target.closest)return;if(e.targe
  else UI.stsel=c.dataset.stsel;
  try{sfxTick()}catch(_){}renderWin()},true);
 /* v307: Knight / Rune Knight bisa naik Peco sangar (tombol 🦅 di bar atas kiri): lari 2x, leher kekar, ekor berapi */
+/* v311: ekor api model B — pita lidah api bergelombang yang selalu menghadap kamera + tetesan api melayang */
+function kkTailFlame(T,parent){
+ const TG=[{ax:0,ay:1,L:1.4,W:.2,ph:0},{ax:-.9,ay:.35,L:1.2,W:.18,ph:2.1},{ax:.9,ay:.35,L:1.2,W:.18,ph:4},{ax:0,ay:-.05,L:1.9,W:.26,ph:1},{ax:0,ay:-.75,L:1.1,W:.16,ph:3.1}];
+ const LY=[{c:[.84,.19,.1],w:1,l:1},{c:[1,.54,.12],w:.64,l:.86},{c:[1,.89,.48],w:.34,l:.66}];
+ const NT=12,ND=7,NDR=5,rib=[];let nv=0;
+ for(let li=0;li<3;li++){
+  for(let ti=0;ti<TG.length;ti++){rib.push({k:0,ti,li,n:NT,v0:nv});nv+=2*(NT+1)}
+  if(li<2)for(let d=0;d<ND;d++){rib.push({k:1,ti:d,li,n:NDR,v0:nv});nv+=2*(NDR+1)}}
+ const pos=new Float32Array(nv*3),col=new Float32Array(nv*3),idx=[];
+ for(const r of rib){const c=LY[r.k?r.li+1:r.li].c;for(let i=0;i<2*(r.n+1);i++)col.set(c,(r.v0+i)*3);
+  for(let i=0;i<r.n;i++){const a=r.v0+2*i;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));g.setAttribute('color',new T.BufferAttribute(col,3));g.setIndex(idx);
+ const mat=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.97,depthWrite:false,side:T.DoubleSide,fog:false});mat.userData.outlineParameters={visible:false};
+ const mesh=new T.Mesh(g,mat);mesh.frustumCulled=false;mesh.renderOrder=11;parent.add(mesh);
+ const drops=[];for(let i=0;i<ND;i++)drops.push({l:0,ml:1,x:0,y:0,z:0,vx:0,vy:0,vz:0,sz:.1,ph:0});
+ const V=new T.Vector3(),Tn=new T.Vector3(),Sd=new T.Vector3(),p0=new T.Vector3(),p1=new T.Vector3(),UP=new T.Vector3(0,1,0);
+ let tm=0,acc=0;
+ const wp=s=>Math.pow(Math.sin(Math.PI*Math.pow(s,.62)),.9);
+ function spine(ti,u,run,out){const q=TG[ti],L=q.L*(.8+.5*run)*(1+.06*Math.sin(tm*6+q.ph)),A=(.2+.1*run)*(L/1.5),om=7+4*run,lift=.55*(1-.6*Math.min(1,run));
+  out.set(q.ax*u*L*.5+A*Math.sin(u*6.8-tm*om+q.ph)*Math.pow(u,.8),q.ay*u*L*.5+lift*u*u*L*.5+A*.75*Math.sin(u*5.6-tm*om*.9+q.ph+1.4)*u,-u*L)}
+ function put(i,a,b){pos[i*3]=a.x;pos[i*3+1]=a.y;pos[i*3+2]=a.z;pos[i*3+3]=b.x;pos[i*3+4]=b.y;pos[i*3+5]=b.z}
+ const A2=new T.Vector3(),B2=new T.Vector3();
+ function update(dt,run,spd,cl){
+  tm+=dt;
+  acc+=dt*(4+6*Math.min(1,run));
+  while(acc>=1){acc--;const d=drops.find(q=>q.l<=0);if(!d)break;d.l=d.ml=.9+Math.random()*.6;d.x=(Math.random()-.5)*.25;d.y=.05+Math.random()*.25;d.z=-.45-Math.random()*.5;d.vx=(Math.random()-.5)*.8;d.vy=.7+Math.random()*.9;d.vz=-(spd*.8+.6+Math.random()*.8);d.sz=.09+Math.random()*.08;d.ph=Math.random()*6.28}
+  for(const d of drops){if(d.l<=0)continue;d.l-=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.z+=d.vz*dt;d.vy*=Math.max(0,1-.8*dt);d.vz*=Math.max(0,1-.5*dt)}
+  for(const r of rib){
+   if(r.k===0){const q=TG[r.ti],ly=LY[r.li];
+    for(let i=0;i<=r.n;i++){const s=i/r.n,u=s*ly.l;
+     spine(r.ti,u,run,p0);spine(r.ti,Math.min(1,u+.03),run,p1);Tn.subVectors(p1,p0);if(Tn.lengthSq()<1e-9)Tn.set(0,0,-1);
+     V.subVectors(cl,p0);Sd.crossVectors(Tn,V);const m=Sd.length();if(m<1e-6)Sd.set(1,0,0);else Sd.multiplyScalar(1/m);
+     const w=q.W*ly.w*wp(s)*(1+.1*Math.sin(tm*9+q.ph+s*5)),saw=1+.42*(Math.abs((((s*5+q.ph*.3+tm*.6)%1)+1)%1-.5)*2-.5);
+     A2.copy(p0).addScaledVector(Sd,w);B2.copy(p0).addScaledVector(Sd,-w*saw);put(r.v0+2*i,A2,B2)}}
+   else{const d=drops[r.ti];
+    if(d.l<=0){A2.set(0,-60,0);for(let i=0;i<=r.n;i++)put(r.v0+2*i,A2,A2);continue}
+    const age=1-d.l/d.ml,k=Math.sin(Math.PI*Math.pow(age,.7)),h=d.sz*3.6*k*(r.li?.62:1),w0=d.sz*.95*k*(r.li?.55:1);
+    for(let i=0;i<=r.n;i++){const s=i/r.n;p0.set(d.x+.07*Math.sin(tm*12+d.ph)*s*h,d.y+s*h,d.z);
+     V.subVectors(cl,p0);Sd.crossVectors(UP,V);const m=Sd.length();if(m<1e-6)Sd.set(1,0,0);else Sd.multiplyScalar(1/m);
+     const w=w0*Math.sin(Math.PI*Math.pow(s,.45));A2.copy(p0).addScaledVector(Sd,w);B2.copy(p0).addScaledVector(Sd,-w);put(r.v0+2*i,A2,B2)}}
+  }
+  g.attributes.position.needsUpdate=true}
+ return {mesh,update}
+}
+
 function kkBuildPeco(T,LQ){
  const GC={},MC={};
  const pm=(col,o)=>{o=o||{};const k=col+'|'+(o.em||0)+'|'+(o.sh||40)+'|'+(o.sp||0x444444);if(MC[k])return MC[k];const m=new T.MeshPhongMaterial({color:col,shininess:o.sh||40,specular:o.sp||0x444444,emissive:o.em||0});m.userData.outlineParameters={visible:false};return MC[k]=m};
@@ -10912,12 +10957,7 @@ function kkBuildPeco(T,LQ){
   const dx=Math.sin(rx)*Math.sin(ry),dy=Math.cos(rx),dz=Math.sin(rx)*Math.cos(ry);
   SP(TL,mEmber,dx*l*.88,dy*l*.88,dz*l*.88,.075,l*.26,rx,ry)}
  const FL=new T.Group();FL.position.set(0,.06,-.28);FL.userData.keep=true;TL.add(FL);
- const lathe=(()=>{const pts=[[0,0],[.2,.05],[.31,.25],[.28,.58],[.19,.95],[.09,1.3],[0,1.65]].map(p=>new T.Vector2(p[0],p[1]));return new T.LatheGeometry(pts,8)})();
- const tongues=[];
- const TD=[[-2,.8,.7],[-1,.9,.85],[0,1,1],[1,.9,.85],[2,.8,.7],[0,.6,.55]];
- TD.forEach((d,j)=>{const g=new T.Group();g.rotation.order='YXZ';const brx=-1.22+(j===5?.45:0),bry=d[0]*.3;g.rotation.set(brx,bry,0);FL.add(g);
-  const layers=[[fx('#e2301a',.92),1,1],[fx('#ff8a1f',.95),.72,.8],[fx('#ffe27a',.95),.42,.6]].map((l,li)=>{const m=new T.Mesh(lathe,l[0]);m.renderOrder=11+li;m.scale.set(l[1]*d[1],l[2]*d[2],l[1]*d[1]);g.add(m);return m});
-  tongues.push({g,brx,bry,j,sz:d[2],layers})});
+ const fire=kkTailFlame(T,FL),camL=new T.Vector3();
 
  /* ---- kaki ---- */
  const legs=[];
@@ -10957,7 +10997,7 @@ function kkBuildPeco(T,LQ){
   const kz=-L1*Math.sin(a),ky=-L1*Math.cos(a),t2=Math.atan2(-(tz-kz),-(ty-ky));
   L.hip.rotation.x=a;L.knee.rotation.x=t2-a;L.ankle.rotation.x=-t2+tilt}
  let ph=0,t=0;
- function update(dt,spd,yawRate){
+ function update(dt,spd,yawRate,camPos){
   t+=dt;dt=Math.min(dt,.05);
   const amp=Math.min(1,spd/6),run=Math.min(1.25,spd/14);
   if(spd>.4)ph+=dt*PI*2*(1.1+spd*.21);
@@ -10973,12 +11013,10 @@ function kkBuildPeco(T,LQ){
   for(const w of wings)w.g.rotation.z=w.s*(.1+.5*Math.max(0,run-.25)*(.6+.4*Math.sin(ph*2+1)));
   TL.rotation.y=Math.sin(t*2.4)*.1+Math.sin(ph)*.05*amp;
   CR.rotation.x=Math.sin(t*9)*.05+(-.12*run);
-  for(const q of tongues){const j=q.j,n1=Math.sin(t*(11+j*1.7)+j*2.1)*.5+Math.sin(t*(19+j*2.3)+j)*.5,n2=Math.sin(t*(13+j*1.3)+j*4)*.5+Math.sin(t*(23+j)+j*2)*.5,n3=Math.sin(t*(8+j*.9)+j*1.1);
-   const len=(.6+.5*run)*(1+.17*n1)*q.sz,wid=(1+.15*n2)*(1-.22*run);
-   q.g.scale.set(wid,len,wid);q.g.rotation.x=q.brx-.2*run+.1*n3;q.g.rotation.y=q.bry*(1+.6*run)+.12*Math.sin(t*7+j*1.9);
-   q.layers[2].material.opacity=.85+.1*n2}
+  if(camPos){FL.updateWorldMatrix(true,false);camL.copy(camPos);FL.worldToLocal(camL)}else camL.set(10,4,-10);
+  fire.update(dt,run,spd,camL)
  }
- return {root,update,flame:FL,legs,body,head:HD};
+ return {root,update,flame:FL,legs,body,head:HD,fire};
 }
 
 /* v307: Peco sangar — mount Knight / Rune Knight di Eldoria, lari 2x, ekor berapi */
@@ -10997,7 +11035,7 @@ try{(function(){
   PCO=kkBuildPeco(T,LQ);PCO.root.visible=false;scene.add(PCO.root);
   const sm=new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.32,depthWrite:false});sm.userData.outlineParameters={visible:false};
   SH=new T.Mesh(new T.CircleGeometry(1,20),sm);SH.rotation.order='YXZ';SH.scale.set(1.5,2.1,1);SH.visible=false;scene.add(SH);
-  FT=flameTex();const n=(LQ?48:96)+1;
+  FT=flameTex();const n=(LQ?24:48)+1;
   PA={pos:new Float32Array(n*3),siz:new Float32Array(n),col:new Float32Array(n*4)};
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(PA.pos,3).setUsage(T.DynamicDrawUsage));g.setAttribute('aSize',new T.BufferAttribute(PA.siz,1).setUsage(T.DynamicDrawUsage));g.setAttribute('aCol',new T.BufferAttribute(PA.col,4).setUsage(T.DynamicDrawUsage));
   const pmat=new T.ShaderMaterial({uniforms:{map:{value:FT},uScale:{value:700}},vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false});pmat.userData.outlineParameters={visible:false};
@@ -11006,9 +11044,9 @@ try{(function(){
  function spawn(x,y,z,vx,vy,vz,life,sz,spark){let p=null;for(let i=0;i<PART.length;i++){const q=PART[(ptr+i)%PART.length];if(q.l<=0){p=q;ptr=(ptr+i+1)%PART.length;break}}if(!p)return;
   p.l=p.ml=life;p.vx=vx;p.vy=vy;p.vz=vz;p.sz=sz;p.sp=spark?1:0;p.x=x;p.y=y;p.z=z}
  function tailEmit(n,run){PCO.flame.getWorldPosition(tw);const yw=P.yaw,bx=-Math.sin(yw),bz=-Math.cos(yw);
-  for(let i=0;i<n;i++){const sk=Math.random()<.16,back=(.9+Math.random()*1.4+run*3.4)*(sk?1.6:1),up=sk?(1.4+Math.random()*2.4):(.9+Math.random()*1.6),side=(Math.random()-.5)*(sk?2.6:1.5),lat=(Math.random()-.5)*.4;
-   spawn(tw.x+(Math.random()-.5)*.3,tw.y+(Math.random()-.3)*.25,tw.z+(Math.random()-.5)*.3,bx*back-bz*side,up,bz*back+bx*side,(sk?.5:.5)+Math.random()*(sk?.5:.45),sk?.22+Math.random()*.2:.55+Math.random()*.6+lat*0,sk)}}
- function burst(n,r){const x=P.pos.x,y=P.y,z=P.pos.z;for(let i=0;i<n;i++){const a=Math.random()*PI*2,v=1.5+Math.random()*2.6;spawn(x+Math.cos(a)*r,y+.3+Math.random()*.4,z+Math.sin(a)*r,Math.cos(a)*v,.8+Math.random()*2,Math.sin(a)*v,.45+Math.random()*.4,.45+Math.random()*.5,Math.random()<.3)}}
+  for(let i=0;i<n;i++){const back=1.4+Math.random()*2.2+run*3.6,up=.8+Math.random()*2.2,side=(Math.random()-.5)*2.4;
+   spawn(tw.x+(Math.random()-.5)*.35,tw.y+(Math.random()-.2)*.3,tw.z+(Math.random()-.5)*.35,bx*back-bz*side,up,bz*back+bx*side,.45+Math.random()*.5,.14+Math.random()*.16,true)}}
+ function burst(n,r){const x=P.pos.x,y=P.y,z=P.pos.z;for(let i=0;i<n;i++){const a=Math.random()*PI*2,v=1.5+Math.random()*2.6;spawn(x+Math.cos(a)*r,y+.3+Math.random()*.4,z+Math.sin(a)*r,Math.cos(a)*v,.8+Math.random()*2,Math.sin(a)*v,.45+Math.random()*.4,.2+Math.random()*.2,true)}}
  const c0=new T.Color(),cA=new T.Color(0xfff0a0),cB=new T.Color(0xff8a1f),cC=new T.Color(0xc42414);
  function updPart(dt,gx,gy,gz,gs,go){if(!PTS)return;PTS.material.uniforms.uScale.value=(ren.domElement.height||800)/(2*Math.tan(cam.fov*PI/360));
   const pos=PA.pos,siz=PA.siz,col=PA.col;let any=false;
@@ -11016,7 +11054,7 @@ try{(function(){
   for(let i=0;i<PART.length;i++){const p=PART[i],o=i+1;
    if(p.l<=0){siz[o]=0;col[o*4+3]=0;continue}
    p.l-=dt;if(p.l<=0){siz[o]=0;col[o*4+3]=0;continue}any=true;
-   const a=1-p.l/p.ml;p.vy+=(p.sp?-2.2:1.4)*dt;const dr=Math.max(0,1-1.5*dt);p.vx*=dr;p.vz*=dr;if(!p.sp)p.vy*=dr;
+   const a=1-p.l/p.ml;p.vy+=(p.sp?-1.6:1.4)*dt;const dr=Math.max(0,1-1.5*dt);p.vx*=dr;p.vz*=dr;if(!p.sp)p.vy*=dr;
    p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;
    const k=p.sp?(1-a*.6):(a<.2?.55+a*2.2:1-(a-.2)*.95);
    if(a<.4)c0.copy(cA).lerp(cB,a/.4);else c0.copy(cB).lerp(cC,(a-.4)/.6);
@@ -11043,9 +11081,9 @@ try{(function(){
    const mv=Math.hypot(P.pos.x-PK.lx,P.pos.z-PK.lz)/Math.max(dt,.001);PK.lx=P.pos.x;PK.lz=P.pos.z;PK.spd+=(Math.min(mv,40)-PK.spd)*(1-Math.exp(-dt*9));
    let dy=P.yaw-lastYaw;while(dy>PI)dy-=PI*2;while(dy<-PI)dy+=PI*2;lastYaw=P.yaw;PK.yr+=((dy/Math.max(dt,.001))-PK.yr)*(1-Math.exp(-dt*10));
    const r0=PCO.root;r0.position.set(P.pos.x,P.y,P.pos.z);r0.rotation.y=P.yaw;r0.scale.setScalar(.25+.75*eb);
-   PCO.update(dt,PK.spd,PK.yr);
+   PCO.update(dt,PK.spd,PK.yr,cam.position);
    SH.position.set(P.pos.x,P.y+.05,P.pos.z);SH.rotation.set(-PI/2,P.yaw,0);
-   const run=Math.min(1.25,PK.spd/14);acc+=dt*((LQ?20:36)+(LQ?24:62)*Math.min(1,run));let c=0;while(acc>=1&&c<6){acc--;c++;tailEmit(1,run)}if(acc>6)acc=0;
+   const run=Math.min(1.25,PK.spd/14);acc+=dt*((LQ?6:12)+(LQ?8:22)*Math.min(1,run));let c=0;while(acc>=1&&c<6){acc--;c++;tailEmit(1,run)}if(acc>6)acc=0;
    PCO.flame.getWorldPosition(tw);gx=tw.x;gy=tw.y+.1;gz=tw.z;gs=0;go=0;
    const r=jrig();if(r&&r.p&&r.p.J){const J=r.p.J;if(J.legL&&J.legR){J.legL.rotation.x=-.9;J.legL.rotation.z=-.5;J.legR.rotation.x=-.9;J.legR.rotation.z=.5}if(!ACT&&r.p.body)r.p.body.rotation.x=.1*Math.min(1,PK.spd/14)}
   }
