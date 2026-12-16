@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v311</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v313</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -2090,7 +2090,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v311 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v313 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -8100,6 +8100,13 @@ Object.assign(BUILD,{
  ratu:()=>{const g=NEWT.ratu();g.scale.setScalar(MON.ratu.bs*0.9);return g},
  anjing:NEWT.anjing,salamander:NEWT.salamander,iblis:NEWT.iblis,
  naga:()=>{const g=NEWT.naga();g.scale.setScalar(MON.naga.bs*0.7);return g}});
+/* v313: monster Eldoria Timur lebih besar dan berisi */
+{const big=(k,boss)=>{const mk=BUILD[k],f=boss?1.12:1.3;BUILD[k]=()=>{const g=mk(),P0=g.userData.p||{};
+  for(const a of [...(P0.legs||[]),...(P0.arms||[])]){a.scale.x*=f;a.scale.z*=f}
+  const w=new T.Group();for(const c of [...g.children])w.add(c);w.scale.set(boss?1.25:1.55,boss?1.2:1.4,boss?1.25:1.55);g.add(w);return g};
+  MON[k].r*=boss?1.2:1.4};
+ for(const k of ['kepiting','manusiaikan','ubur','kerangka','mumi','kobra','kelelawar','hantu','ksatria','anjing','salamander','iblis'])big(k,false);
+ for(const k of ['kepitingraja','firaun','ratu','naga'])big(k,true)}
 function gAnim(p,m,t,mv,lean,sw){const b=p.b;
  if(p.gen==='quad'){const s=Math.sin(t*12)*(mv?0.7:0.03);p.legs.forEach((l,i)=>{l.rotation.x=i%2?-s:s});b.position.z=lean*0.6;b.rotation.x=lean*0.25}
  else if(p.gen==='hum'){const s=Math.sin(t*8)*(mv?0.7:0.05);p.legs[0].rotation.x=s;p.legs[1].rotation.x=-s;p.arms[0].rotation.x=-s*0.8;p.arms[1].rotation.x=m.swing?-2.6*Math.sin(sw*Math.PI):s*0.8;b.rotation.x=lean*0.3;if(m.slam>0)p.arms[0].rotation.x=p.arms[1].rotation.x=-2.6}
@@ -8455,7 +8462,7 @@ function updDrops(dt){for(let i=DROPS.length-1;i>=0;i--){const d=DROPS[i];d.t+=d
   if(d.life<=0||d.life<6&&Math.sin(d.t*14)>0.7&&false){DY.remove(d.g);d.el.remove();DROPS.splice(i,1);continue}
   const p=dist<10?scr(d.x,1.5,d.z):null;if(p){d.el.style.display='block';d.el.style.transform='translate('+p[0]+'px,'+p[1]+'px) translate(-50%,-100%)'}else d.el.style.display='none'}
  fullT-=dt}
-function killMon(m){m.dead=true;m.dieT=0;m.st='dead';m.resp=m.d.resp;m.aggro=false;m.inv=false;m.swing=false;m.slam=0;if(m.ring){DY.remove(m.ring);m.ring=null}if(C.tgt===m)C.tgt=null;const d=m.d;
+function killMon(m){m.dead=true;m.dieT=0;m.st='dead';m.resp=m.d.resp/2;m.aggro=false;m.inv=false;m.swing=false;m.slam=0;if(m.ring){DY.remove(m.ring);m.ring=null}if(C.tgt===m)C.tgt=null;const d=m.d;
  const gx2=chance(pv('goldx')),g=Math.round(rint(d.gold[0],d.gold[1])*(1+pv('goldp')/100)*(gx2?2:1));if(gx2)ftxt('Koin ganda!',m.x,hy(m)+2.3,m.z,'gold');H.gold+=g;if(KKS.on){KKS.k++;KKS.e+=d.exp;KKS.g+=g}ftxt('+'+d.exp+' EXP',m.x,hy(m)+0.6,m.z,'exp');ftxt('+'+g+' Gold',m.x,hy(m)+1.5,m.z,'gold');snd('kill');
  fxBurst(m.x,1,m.z,m.type==='slime'?0x6fdc6f:0xffe27a,12,5);H.kills[m.type]=(H.kills[m.type]||0)+1;rollDrops(m);if(pv('greed')>0&&chance(pv('greed')))rollDrops(m,true);gainExp(d.exp,d.jexp);questKill(m.type);
  if(d.boss){toast(d.n+' tumbang! Ambil hartamu.','gold');fxPillar(m.x,m.z,0xffd54a,12,1.6);showMvp(d)}}
@@ -8513,7 +8520,7 @@ function updMon(m,dt){const d=m.d,pp=P.pos;
   if(m.dieT>=0.8)m.g.visible=false;m.resp-=dt;
   if(m.resp<=0){m.grace=1.5;m.dead=false;m.hp=d.hp;m.x=m.hx;m.z=m.hz;m.st='idle';m.g.rotation.z=0;m.g.scale.setScalar(bs);m.g.position.set(m.x,0.03,m.z);m.g.visible=true;m.enr=false;m.inv=false;m.wp=null;m.warnT=performance.now()+60000;fxRing(m.x,m.z,0xffffff,0.3,2.2,0.5);if(d.boss)bossAlert(m,'spawn')}return}
  const dp=Math.hypot(pp.x-m.x,pp.z-m.z);
- if(dp>78){if(m.st!=='idle'){m.x=m.hx;m.z=m.hz;m.hp=d.hp;m.st='idle';m.inv=false;m.aggro=false;m.g.position.set(m.x,0.03,m.z)}m.g.visible=false;return}
+ if(dp>115){if(m.st!=='idle'){m.x=m.hx;m.z=m.hz;m.hp=d.hp;m.st='idle';m.inv=false;m.aggro=false;m.g.position.set(m.x,0.03,m.z)}m.g.visible=false;return}
  m.g.visible=true;m.hurt-=dt;m.dmgT-=dt;if(m.grace>0)m.grace-=dt;
  const safe=inSafe(pp.x,pp.z);let mx=0,mz=0,spd=0;
  if(d.boss&&!m.enr&&m.hp<d.hp*0.5){m.enr=true;toast(d.n+' mengamuk!','bad');if(dp<60)bossAlert(m,'rage');fxRing(m.x,m.z,0xff3a3a,1,9,0.8)}
@@ -8551,11 +8558,13 @@ function updPlayer(dt){const D=Dv(),pp=P.pos;C.hurt+=dt;cardTick(dt);C.atkT-=dt;
  const manual=joy.id!==null||keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight;
  if(C.dest){if(manual||C.dead||C.tgt)clearDest();else{const dx=C.dest.x-pp.x,dz=C.dest.z-pp.z;if(Math.hypot(dx,dz)<1.2)clearDest();else{const pt=pfNext(C.dest,pp,1.3,dt);if(pt==='skip'){clearDest();toast('Jalan terhalang. Coba lewat jalur lain.')}else{if(pt)steer(pt[0]-pp.x,pt[1]-pp.z);else steer(dx,dz);C.steer=true;C.dest.pt+=dt;if(C.dest.pt>1.5){if(Math.hypot(pp.x-C.dest.px,pp.z-C.dest.pz)<0.6){clearDest();toast('Jalan terhalang. Coba lewat jalur lain.')}else{C.dest.px=pp.x;C.dest.pz=pp.z;C.dest.pt=0}}}}}}
  if(manual){if(C.auto||C.rs)C.rs=0.8;C.auto=false;if(C.steer){C.steer=false}}
- else{if(C.rs>0){C.rs-=dt;if(C.rs<=0){C.rs=0;if(!C.dead&&(C.tgt||(HUNT&&SELT.size)))C.auto=true}}if(C.steer&&!C.tgt&&!C.dest){joy.x=joy.y=0;C.steer=false}}
+ else{if(C.rs>0){C.rs-=dt;if(C.rs<=0){C.rs=0;if(!C.dead&&(C.tgt||HUNT))C.auto=true}}if(C.steer&&!C.tgt&&!C.dest){joy.x=joy.y=0;C.steer=false}}
  if(C.tgt&&!C.dead){const m=C.tgt,dx=m.x-pp.x,dz=m.z-pp.z,dist=Math.hypot(dx,dz),reach=m.d.r+1.55+(window.__jr||0);
   if(dist>reach+0.5){if(STAY&&!manual){C.tgt=null;C.listT=null;C.stM=null;if(C.steer){joy.x=joy.y=0;C.steer=false}}else if((C.auto||(m.aggro&&(m.st==='attack'||m.st==='chase')))&&!manual){const pt=pfNext(m,pp,reach,dt);if(pt==='skip'){PFskip(m)}else{if(pt)steer(pt[0]-pp.x,pt[1]-pp.z);else steer(dx,dz);C.steer=true;if(C.stM!==m){C.stM=m;C.stT=0;C.stX=pp.x;C.stZ=pp.z;PF.stuck=0}C.stT+=dt;if(C.stT>1.6){if(Math.hypot(pp.x-C.stX,pp.z-C.stZ)<1){if(++PF.stuck>=2){PFskip(m)}else{PF.path=null;PF.next=0;C.stT=0;C.stX=pp.x;C.stZ=pp.z}}else{PF.stuck=0;C.stT=0;C.stX=pp.x;C.stZ=pp.z}}}}else if(C.steer){joy.x=joy.y=0;C.steer=false}}
   else{if(C.steer){joy.x=joy.y=0;C.steer=false}if(!manual){P.yaw=Math.atan2(dx,dz);if(C.atkT<=0)basicAttack(m)}}}
- else if(!C.tgt&&!manual&&!C.dead&&(C.auto||(HUNT&&SELT.size&&!safe&&!C.dest))){let n=nextTarget()||(C.auto&&!SELT.size?nearestMon(9):null);if(n&&STAY&&!stayOk(n))n=null;if(n){C.tgt=n;C.listT=SELT.size?n:null;C.auto=true}else if(!HUNT&&!STAY){C.auto=false;if(C.steer){joy.x=joy.y=0;C.steer=false}}else if(C.steer&&!C.dest){joy.x=joy.y=0;C.steer=false}}
+ else if(!C.tgt&&!manual&&!C.dead&&((C.auto&&!(HUNT&&safe))||(HUNT&&!safe&&!C.dest))){let n=nextTarget()||(C.auto&&!SELT.size?nearestMon(9):null);if(n&&STAY&&!stayOk(n))n=null;if(n){C.tgt=n;C.listT=(HUNT||SELT.size)?n:null;C.auto=true}else if(!HUNT&&!STAY){C.auto=false;if(C.steer){joy.x=joy.y=0;C.steer=false}}else if(C.steer&&!C.dest){joy.x=joy.y=0;C.steer=false}}
+ if(HUNT&&C.tgt&&C.listT===C.tgt&&!C.lock&&!manual&&!C.dead){if(safe){C.tgt=null;C.listT=null;C.auto=false;if(C.steer){joy.x=joy.y=0;C.steer=false}}
+  else if(!STAY){C.reT=(C.reT||0)-dt;if(C.reT<=0){C.reT=1;const c=C.tgt,dc=Math.hypot(c.x-pp.x,c.z-pp.z);if(dc>c.d.r+2.05){const n=nextTarget();if(n&&n!==c&&Math.hypot(n.x-pp.x,n.z-pp.z)<dc-5){C.tgt=n;C.listT=n}}}}}
  if(C.lunge>0){C.lunge=Math.max(0,C.lunge-dt*5);const o=P.obj;o.position.x+=Math.sin(P.yaw)*C.lunge*0.7;o.position.z+=Math.cos(P.yaw)*C.lunge*0.7}
  if(C.tgt){if(!TRING.m){TRING.mt=bmat(0xff4a4a,0.9);TRING.m=new T.Mesh(RINGG,TRING.mt);DY.add(TRING.m)}const m=C.tgt,r=m.d.r+0.6+Math.sin(performance.now()/160)*0.08;if(TRING.mt&&TRING.mt.color)TRING.mt.color.setHex(C.lock&&C.lock===C.tgt?0xffd23f:0xff4a4a);TRING.m.visible=true;TRING.m.position.set(m.x,0.13,m.z);TRING.m.scale.set(r,1,r)}else if(TRING.m)TRING.m.visible=false;
  if(C.dest){if(!DST.m){DST.mt=bmat(0x4cd964,0.9);DST.m=new T.Mesh(RINGG,DST.mt);DY.add(DST.m)}const r=0.9+Math.sin(performance.now()/180)*0.12;DST.m.visible=true;DST.m.position.set(C.dest.x,0.13,C.dest.z);DST.m.scale.set(r,1,r)}else if(DST.m)DST.m.visible=false}
@@ -9041,7 +9050,7 @@ function kkOffClaim(){let r=null;try{r=JSON.parse(localStorage.getItem('kk-off')
  if(r.why){kkAfkNote('Mode AFK tidak aktif','Kamu pergi '+w0+', tapi tidak ada yang diburu. '+(r.why==='hunt'?'Auto-serang sedang mati. Nyalakan Auto-serang sebelum keluar.':'Belum ada tipe monster yang dicentang. Centang di daftar Target sebelum keluar.'));return}
  const D=Dv(),T=el*0.5,luk=(1+D.luk*0.004)*(1+pv('dropp')/100),lukC=(1+D.luk*0.001)*(1+pv('dropp')/100),list=[];for(const [t,n] of r.ty){const d=MON[t];if(!d||!n)continue;if(d.boss&&H.lv<d.lv)continue;list.push([d,n,t])}
  if(!list.length){kkAfkNote('Mode AFK tidak menghasilkan','Kamu pergi '+w0+'. Monster yang dipilih belum bisa diburu (bos butuh level lebih tinggi).');return}let gold=0,exp=0,jexp=0,kills=0,boss=0,lost=0,lostC=0,items=0;const got={},cards=[];
- let carry=0;const pt=[],ttks=[];for(const [d,n,t] of list){const ttk=kkAfkTtk(d,t,D),capK=Math.min(n+n*el/(d.resp+ttk),3000);ttks.push(ttk);carry+=Math.min(T/list.length/(ttk+3),capK);const k=Math.max(0,Math.floor(carry+1e-9));carry-=k;pt.push({d,k});
+ let carry=0;const pt=[],ttks=[];for(const [d,n,t] of list){const ttk=kkAfkTtk(d,t,D),capK=Math.min(n+n*el/(d.resp/2+ttk),3000);ttks.push(ttk);carry+=Math.min(T/list.length/(ttk+3),capK);const k=Math.max(0,Math.floor(carry+1e-9));carry-=k;pt.push({d,k});
   for(let i=0;i<k;i++){gold+=Math.round(rint(d.gold[0],d.gold[1])*(1+pv('goldp')/100));for(const [id,rate,mn,mx] of d.drops){if(rate>=100||chance(rate*(ITEMS[id].t==='card'?lukC:luk))){got[id]=(got[id]||0)+(mn?rint(mn,mx||mn):1)}}}
   kills+=k;exp+=d.exp*k;jexp+=d.jexp*k;if(d.boss)boss+=k}
  if(!kills){const ns=Math.max(1,Math.ceil(2*list.length/ttks.reduce((a,x)=>a+1/(x+3),0)/60)),nw=(ns>=60?Math.floor(ns/60)+' j ':'')+(ns%60)+' m';kkAfkNote('Mode AFK tidak menghasilkan','Kamu pergi '+w0+'. Waktu pergi terlalu singkat untuk membunuh monster yang dipilih. Coba pergi minimal sekitar '+nw+'.');return}
@@ -9059,7 +9068,7 @@ window.kkOffRecord=kkOffRecord;window.kkOffClaim=kkOffClaim;
 window.kkAfkState=()=>{if(!HW.on||!H)return null;const nm=[];for(const t of SELT)if(MON[t])nm.push(MON[t].n);const ready=!!(nm.length&&!C.dead);return{ready,names:nm.slice(0,4).join(', ')+(nm.length>4?' dan lainnya':''),why:C.dead?'Karaktermu sedang KO, jadi AFK tidak berjalan.':'Belum ada tipe monster yang dicentang. Centang dulu di daftar Target.'}};
 {let ch=null;setInterval(()=>{try{const a=window.kkAfkState();if(!ch){if(!document.body)return;if(!document.getElementById('kkAfkCss')){const st=document.createElement('style');st.id='kkAfkCss';st.textContent='#kkAfk{position:fixed;left:var(--sl);top:calc(var(--st) + 110px);z-index:60;height:26px;display:none;align-items:center;gap:6px;padding:0 11px 0 7px;border-radius:13px;background:rgba(12,18,30,.62);border:1px solid #2fd27a;color:#d9ffe9;font-weight:800;font-size:12px;line-height:1;font-family:inherit;pointer-events:none;white-space:nowrap}#kkAfk svg{flex:none;width:17px;height:17px}#kkAfk i{width:7px;height:7px;border-radius:50%;background:#2fd27a;animation:kkAfkP 1.6s ease-out infinite}@keyframes kkAfkP{0%{box-shadow:0 0 0 0 rgba(47,210,122,.65)}100%{box-shadow:0 0 0 7px rgba(47,210,122,0)}}@media (max-height:430px){#kkAfk{top:calc(var(--st) + 104px)}}';document.head.appendChild(st)}ch=document.createElement('div');ch.id='kkAfk';ch.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#2fd27a"/><path d="M8 12l3 3 5-6" stroke="#0b2a1a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AFK siaga</span><i></i>';document.body.appendChild(ch)}ch.style.display=a&&a.ready?'flex':'none'}catch(e){}},1000)}
 /* v244: tempur gaya Ragnarok - satu tombol SERANG, radius baca 100 m, daftar tipe monster + centang, auto-serang, balas otomatis */
-const LOCK_R=50,LOCK_FAR=65,SKIPM=new Map();let PKD=null;let SELT=new Set(),HUNT=false,STAY=false,PKOPEN=false,pickH='',pickT=0,TL=[];
+const LOCK_R=100,LOCK_FAR=115,SKIPM=new Map();let PKD=null;let SELT=new Set(),HUNT=false,STAY=false,PKOPEN=false,pickH='',pickT=0,TL=[];
 try{const a=JSON.parse(localStorage.getItem('kk-atksel')||'[]');if(Array.isArray(a))SELT=new Set(a);HUNT=localStorage.getItem('kk-hunt')==='1';STAY=localStorage.getItem('kk-stay')==='1'}catch(e){}
 const svSel=()=>{try{localStorage.setItem('kk-atksel',JSON.stringify([...SELT]));localStorage.setItem('kk-hunt',HUNT?'1':'0');localStorage.setItem('kk-pkopen2',PKOPEN?'1':'0');localStorage.setItem('kk-stay',STAY?'1':'0')}catch(e){}};
 /* v250: pindah map -> centang target lama dikosongkan; pesan yang sama tidak menumpuk */
@@ -9076,7 +9085,7 @@ const stayOk=m=>Math.hypot(m.x-P.pos.x,m.z-P.pos.z)<=m.d.r+2.05+(window.__jr||0)
 function nextTarget(){const pp=P.pos,now=performance.now();let a=null,ad=1e9;const cand=[];
  for(const m of MONS){if(m.dead||m.inv)continue;const d=Math.hypot(m.x-pp.x,m.z-pp.z);
   if((m.st==='attack'||m.st==='chase')&&d<14&&d<ad&&(!STAY||stayOk(m))){ad=d;a=m}
-  if(SELT.size&&d<=LOCK_R&&SELT.has(m.type)&&(!STAY||stayOk(m))){const sk=SKIPM.get(m);if(sk&&sk>now)continue;cand.push([d,m])}}
+  if(d<=LOCK_R&&(SELT.has(m.type)||(HUNT&&!m.d.boss))&&(!STAY||stayOk(m))){const sk=SKIPM.get(m);if(sk&&sk>now)continue;cand.push([d,m])}}
  if(a)return a;cand.sort((x,y)=>x[0]-y[0]);
  /* v253: pilih yang terdekat DAN bisa dijangkau; yang terkurung dilewati */
  for(let i=0;i<cand.length&&i<5;i++){const m=cand[i][1];if(pfCan(m))return m;SKIPM.set(m,now+15000)}
@@ -9096,7 +9105,7 @@ function pickAct(b){const ty=b.dataset.ty,a=b.dataset.act;
  else if(a==='none'){SELT.clear();if(C.tgt&&C.listT===C.tgt){C.tgt=null;C.listT=null;if(C.steer){joy.x=joy.y=0;C.steer=false}}}
  else if(a==='stay'){STAY=!STAY;toast(STAY?'Stay Alert hidup: karakter diam di tempat dan hanya menyerang monster yang sudah dekat.':'Stay Alert mati.')}
  else if(a==='save'){kkSaveOn();return}
- else if(a==='hunt'){HUNT=!HUNT;toast(HUNT?'Auto-serang hidup: tipe yang dicentang diserang otomatis saat muncul di radius '+LOCK_R+' m.':'Auto-serang mati.')}
+ else if(a==='hunt'){HUNT=!HUNT;if(!HUNT){C.tgt=null;C.listT=null;C.auto=false;if(C.steer){joy.x=joy.y=0;C.steer=false}}toast(HUNT?'Auto-serang hidup: monster terdekat diserang otomatis (bos hanya jika dicentang) dalam radius '+LOCK_R+' m.':'Auto-serang mati.')}
  svSel();pickH='';TL=typeRows();renderPick();sfxTick()}
 function closePick(){}
 function cycleLock(){const pp=P.pos,l=MONS.filter(m=>!m.dead&&!m.inv&&Math.hypot(m.x-pp.x,m.z-pp.z)<=LOCK_R).sort((a,b)=>Math.hypot(a.x-pp.x,a.z-pp.z)-Math.hypot(b.x-pp.x,b.z-pp.z)).slice(0,5);if(!l.length){toast('Tidak ada monster dalam radius '+LOCK_R+' m.');return}C.tgt=l[(l.indexOf(C.tgt)+1)%l.length];C.listT=null;C.auto=true;sfxTick()}
@@ -9105,7 +9114,7 @@ function releaseLock(){C.tgt=null;C.lock=null;C.listT=null;C.auto=false;if(C.ste
 const atkBtn=()=>{if(busy||C.dead||!HW.on)return;
  if(!C.tgt){let n=nextTarget();if(!n&&!SELT.size)n=nearestMon(14);if(n&&STAY&&!stayOk(n))n=null;
   if(!n&&STAY){C.auto=true;toastOnce('Stay Alert: karakter diam dan menyerang monster yang mendekat.');return}
-  if(!n){if(HUNT&&SELT.size){C.auto=true;toastOnce('Menunggu monster terpilih muncul di radius '+LOCK_R+' m…')}else if(SELT.size)toastOnce('Tidak ada monster terpilih dalam radius '+LOCK_R+' m.');else toastOnce('Centang monster di menu Target, atau dekati monster lalu ketuk Serang.');return}
+  if(!n){if(HUNT){C.auto=true;toastOnce('Menunggu monster muncul di radius '+LOCK_R+' m…')}else if(SELT.size)toastOnce('Tidak ada monster terpilih dalam radius '+LOCK_R+' m.');else toastOnce('Centang monster di menu Target, atau dekati monster lalu ketuk Serang.');return}
   C.tgt=n;C.listT=n}
  C.auto=true;sfxTick()};
 
@@ -9119,7 +9128,7 @@ function hudUpdate(){if(!H)return;hudLook();const D=Dv();EL.hwLv.textContent='Lv
  {const on=H.pts>0,rb=EL.rowSt||(EL.rowSt=document.querySelector('#hwRow [data-t="st"]')),wt=WIN&&WIN.querySelector('[data-t="st"]');if(rb)rb.classList.toggle('rd',on);if(wt)wt.classList.toggle('rd',on)}
  const aq=qActive()[0];if(aq){EL.hwQ.style.display='block';const t=qProg(aq),n=qNeed(aq);EL.hwQ.textContent='📜 '+aq.n+(qReady(aq)?' · siap diserahkan':' · '+t+'/'+n)}else EL.hwQ.style.display='none';
  const lk=!!(C.lock&&C.lock===C.tgt);if(C.tgt&&!C.tgt.dead&&!PKOPEN){EL.hwTgt.style.display='block';EL.hwTgt.classList.toggle('lk',lk);EL.hwTn.textContent=(lk?'🔒 ':'')+'Lv'+C.tgt.d.lv+' '+C.tgt.d.n;EL.hwTb.style.width=Math.max(0,C.tgt.hp/C.tgt.d.hp*100)+'%'}else{EL.hwTgt.style.display='none';EL.hwTgt.classList.remove('lk')}
- {const hide=busy||C.dead;EL.hwPick.style.display=(hide||!PKOPEN)?'none':'block';const n=performance.now();if(!hide&&n-pickT>280){pickT=n;TL=typeRows();renderPick();let k=0;for(const o of TL)if(o.dist!=null&&SELT.has(o.ty))k++;EL.hwAtkN.textContent=k?k+' target':(SELT.size&&HUNT?'menunggu':'')}}}
+ {const hide=busy||C.dead;EL.hwPick.style.display=(hide||!PKOPEN)?'none':'block';const n=performance.now();if(!hide&&n-pickT>280){pickT=n;TL=typeRows();renderPick();let k=0;for(const o of TL)if(o.dist!=null&&SELT.has(o.ty))k++;EL.hwAtkN.textContent=k?k+' target':(HUNT?'auto':'')}}}
 
 /* ---- panel ---- */
 const btn=(a,i,t,cls)=>'<button data-a="'+a+'" data-i="'+i+'"'+(cls?' class="'+cls+'"':'')+'>'+t+'</button>';
