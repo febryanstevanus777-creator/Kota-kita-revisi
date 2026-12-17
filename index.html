@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v318</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v319</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -2091,7 +2091,7 @@ function person(look){let body=null;try{body=P3.build(look);window.__p3n=(window
  let cv=null;const u={card:body,tex:{image:null,needsUpdate:false,offset:{set(){}}},mat:m,yaw:0,ph:Math.random()*6,fr:-1,sh,p3:true,look};
  Object.defineProperty(u,'canvas',{configurable:true,enumerable:true,get(){return cv||(cv=drawChar(u.look))},set(v){cv=v}});
  g.userData=u;sprites.push(g);scene.add(g);return g}
-try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v318 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
+try{setInterval(()=>{const el=document.querySelector('.credit');if(!el)return;const n=window.__p3n||0,e=window.__p3e;el.textContent='© Febryan Games · v319 · '+(e?'3D GAGAL: '+e:(n?'3D aktif ('+n+' karakter)':'3D belum dipakai'))},1500)}catch(_){}
 function personSprite(look){const cv=drawChar(look),tex=new T.CanvasTexture(cv);tex.repeat.set(0.25,0.25);tex.anisotropy=4;
  const m=new T.MeshBasicMaterial({map:tex,alphaTest:0.5});m.userData.outlineParameters=NOL;
  const g=new T.Group(),card=new T.Mesh(cardGeo,m);card.rotation.order='YXZ';g.add(card);const sh=new T.Mesh(blobGeo,blobMat);sh.position.y=0.06;sh.renderOrder=1;g.add(sh);
@@ -8946,6 +8946,7 @@ body.hwn #hwWin .pk-tg{grid-template-columns:repeat(3,minmax(0,1fr))}
 body.hwn .doll{justify-content:flex-start}body.hwn .dcol{flex-direction:row}body.hwn #bagDoll{display:none}
 
 /* v269: AFK siaga pakai logo perisai + titik hidup dan ditaruh di bawah tombol kostum; bar target kembali ke bawah dan disembunyikan saat menu target terbuka */
+/* v319: target terkunci = semua damage (skill area, pasif) hanya ke monster itu */
 /* v318: ketuk monster = target terkunci (hanya monster itu diserang, tidak pindah/lari ke monster lain) */
 /* v317: 12 skill aktif baru (slot ke-5, Job 250) dan 8 skill pasif baru (Job 500) */
 /* v264: animasi kartu tidak hilang otomatis, tunggu pemain menekan Close */
@@ -9567,7 +9568,7 @@ window.addEventListener('pointercancel',e=>{DN.delete(e.pointerId)},true);
 window.addEventListener('pointerup',e=>{const d=DN.get(e.pointerId);if(!d)return;DN.delete(e.pointerId);if(!HW.on)return;if(performance.now()-d.t>700||Math.hypot(e.clientX-d.x,e.clientY-d.y)>16)return;const el=document.elementFromPoint(e.clientX,e.clientY);if(!el||!el.closest||!el.closest('#hwWin,.hwmod .sheet,#hwCf'))return;SYN.t=performance.now();SYN.el=el;el.click()},true);
 window.addEventListener('click',e=>{if(e.isTrusted&&SYN.el&&performance.now()-SYN.t<500&&(e.target===SYN.el||SYN.el.contains(e.target)||e.target.contains(SYN.el))){e.stopImmediatePropagation();e.preventDefault()}},true);
 function tapWorld(sx,sy){let best=null,bd=1e9;for(const m of MONS){if(m.dead||m.inv||!m.g.visible)continue;const p=scr(m.x,hy(m)*0.5,m.z);if(!p)continue;const d=Math.hypot(p[0]-sx,p[1]-sy),lim=m.d.boss?110:62;if(d<lim&&d<bd){bd=d;best=m}}
- if(best){C.tgt=best;C.lock=best;C.listT=null;C.auto=true;sfxTick();toastOnce('Target dikunci: hanya monster ini yang diserang. Ketuk bar target untuk melepas.');return}
+ if(best){C.tgt=best;C.lock=best;C.listT=null;C.auto=true;sfxTick();toastOnce('Target dikunci: semua serangan (termasuk skill area) hanya ke monster ini. Ketuk bar target untuk melepas.');return}
  for(const n of NPCS){const p=scr(n.gx,1.6,n.gz);if(p&&Math.hypot(p[0]-sx,p[1]-sy)<64){if(Math.hypot(n.gx-P.pos.x,n.gz-P.pos.z)<7)openNpc(n.id);else toast('Dekati '+n.name+' dulu.');return}}
  const rc=ren.domElement.getBoundingClientRect(),rr=new T.Raycaster();rr.setFromCamera(new T.Vector2((sx-rc.left)/rc.width*2-1,-((sy-rc.top)/rc.height*2-1)),cam);const o=rr.ray.origin,d=rr.ray.direction;
  if(d.y<-0.02){const t=(0.03-o.y)/d.y,x=o.x+d.x*t,z=o.z+d.z*t;if(Math.hypot(x-P.pos.x,z-P.pos.z)>1.5&&Math.hypot(x-P.pos.x,z-P.pos.z)<140)setDest(x,z)}}
@@ -9931,12 +9932,12 @@ const X5S={
 /* ---- penyambung ke castSkill, hurtPlayer, updMon, killMon, dealDamage, pasBasic ---- */
 {const _hpl=hurtPlayer;hurtPlayer=function(raw,m,sure){if(C.dead||!HW.on)return _hpl(raw,m,sure);
   if(C.invT>0){ftxt('Kebal!',P.pos.x,3.2,P.pos.z,'skill');fxRing(P.pos.x,P.pos.z,0xfff2a8,0.5,2.2,0.35);return}
-  if(C.ctrT>0&&m&&!m.dead&&!(C.ctrCd>0)){C.ctrCd=0.3;const a=Math.atan2(m.x-P.pos.x,m.z-P.pos.z);fxSlash(P.pos.x+Math.sin(a)*1.2,1.3,P.pos.z+Math.cos(a)*1.2,a,0xff5a5a,3.4);fxRing(P.pos.x,P.pos.z,0xff5a5a,0.4,3,0.4);ftxt('COUNTER!',P.pos.x,3.7,P.pos.z,'big skill');snd('swing');dealDamage(m,'phys',C.ctrM||3,{sure:true,skill:1})}
+  if(C.ctrT>0&&m&&!m.dead&&!(C.ctrCd>0)){C.ctrCd=0.3;const a=Math.atan2(m.x-P.pos.x,m.z-P.pos.z);fxSlash(P.pos.x+Math.sin(a)*1.2,1.3,P.pos.z+Math.cos(a)*1.2,a,0xff5a5a,3.4);fxRing(P.pos.x,P.pos.z,0xff5a5a,0.4,3,0.4);ftxt('COUNTER!',P.pos.x,3.7,P.pos.z,'big skill');snd('swing');dealDamage(m,'phys',C.ctrM||3,{sure:true,skill:1,counter:true})}
   return _hpl(raw,m,sure)}}
 {const _um=updMon;updMon=function(m,dt){if(m.slow>0&&!m.dead){m.slow-=dt;dt*=0.5}return _um(m,dt)}}
 {const _km=killMon;killMon=function(m){if(m.dead)return _km(m);const bl=pv('pbloom')>0&&(m.venom>0||m.odn>0),x=m.x,z=m.z,pw=pv('pbloom')/100;_km(m);
   if(bl){fxRing(x,z,0x9aff4a,0.4,6,0.6);fxBurst(x,1.2,z,0x9aff4a,24,8);ftxt('Poison Bloom!',x,2.6,z,'skill');for(const mm of MONS)if(mm!==m&&!mm.dead&&!mm.inv&&Math.hypot(mm.x-x,mm.z-z)<6+mm.d.r)dealDamage(mm,'phys',pw,{sure:true,skill:1})}}}
-{const _dd=dealDamage;dealDamage=function(m,kind,mult,o){const sn=pv('snipe');if(sn>0&&m&&!m.dead){const d=Math.hypot(m.x-P.pos.x,m.z-P.pos.z);mult*=1+Math.min(40,sn*d)/100}return _dd(m,kind,mult,o)}}
+{const _dd=dealDamage;dealDamage=function(m,kind,mult,o){if(C.lock&&!C.lock.dead&&m&&m!==C.lock&&!(o&&o.counter))return false;const sn=pv('snipe');if(sn>0&&m&&!m.dead){const d=Math.hypot(m.x-P.pos.x,m.z-P.pos.z);mult*=1+Math.min(40,sn*d)/100}return _dd(m,kind,mult,o)}}
 function x5Basic(m,kind){
  const ba=pv('baura');if(ba>0){C.bc=(C.bc||0)+1;if(C.bc>=5){C.bc=0;const x=P.pos.x,z=P.pos.z;fxRing(x,z,0xff9a3a,0.5,6.5,0.5);fxRing(x,z,0xffffff,0.3,4.5,0.4);fxBurst(x,0.8,z,0xffb347,12,7);ftxt('Blade Aura!',x,3.4,z,'skill');
    for(const mm of MONS)if(!mm.dead&&!mm.inv&&Math.hypot(mm.x-x,mm.z-z)<6+mm.d.r)dealDamage(mm,'phys',ba/100,{sure:true,skill:1})}}
