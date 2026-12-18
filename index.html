@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v325</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v326</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -7551,11 +7551,15 @@ function newHunt(){return{v:1,lv:1,exp:0,jlv:1,jexp:0,st:{str:5,agi:5,vit:5,int:
 function loadHunt(){if(!S.hunt||S.hunt.v!==1)S.hunt=newHunt();H=S.hunt;for(const k of ['inv','sto'])H[k]=H[k]||[];H.eq=H.eq||{};H.ek=H.ek||{};H.q=H.q||{};H.kills=H.kills||{};H.cp=H.cp|0;if(!CPT[H.cp])H.cp=0;dirty();const d=Dv();if(!(H.hp>0))H.hp=d.maxhp;if(!(H.sp>=0))H.sp=d.maxsp;H.hp=Math.min(H.hp,d.maxhp);H.sp=Math.min(H.sp,d.maxsp)}
 const eqS=k=>{let s=0;for(const sl in H.eq){const it=ITEMS[H.eq[sl]];if(it&&it.st&&it.st[k])s+=it.st[k];const cs=H.ek&&H.ek[sl];if(cs)for(const c of cs){const ci=ITEMS[c];if(ci&&ci.st&&ci.st[k])s+=ci.st[k]}}return s};
 const bs=k=>H.st[k]+eqS(k);
+/* v326: ASPD gaya Ragnarok: jeda serang menurun landai, batas bawah 0,2 dtk (5 pukulan per detik, setara ASPD 190) */
+const ASPD_MIN=0.2;
+function aspdCurve(agi,dex){const s=Math.max(0,agi*0.007+dex*0.004);return ASPD_MIN+0.95*Math.exp(-s/1.2)}
+function aspdNum(d){return Math.round(200-50*Math.max(ASPD_MIN,d))}
 function Dv(){if(DC)return DC;const lv=H.lv,j=H.jlv,str=bs('str'),agi=bs('agi'),vit=bs('vit'),int=bs('int'),dex=bs('dex'),luk=bs('luk');
  return DC={str,agi,vit,int,dex,luk,maxhp:Math.round(70+vit*9+lv*14+eqS('hp')),maxsp:Math.round(20+int*4+lv*3+j*4+eqS('sp')),
   atk:Math.round(4+str*1.5+dex*0.3+luk*0.2+lv*0.8+j*2+eqS('atk')),matk:Math.round(3+int*2.2+dex*0.2+lv*0.8+j*2+eqS('matk')),
   def:Math.round(vit*0.6+lv*0.4+eqS('def')),hit:lv+dex+20+j,flee:lv+agi+j+eqS('flee'),crit:Math.min(60,1+luk*0.3+eqS('crit')),
-  aspd:1.15-agi*0.007-dex*0.004}}
+  aspd:aspdCurve(agi,dex)}}
 const STMAX=1000;
 const statCost=v=>1+Math.floor(v/10);
 
@@ -9210,7 +9214,7 @@ function afkCards(cs){if(!cs.length)return '';cs.sort((a,b)=>(b.it.r||0)-(a.it.r
 function kkAfkTtk(d,t,D){try{const J=H.job?JOBS[H.job]:null,fm={d,type:t,stun:0};let one;
  if(J&&J.mag){one=D.matk*100/(100+d.def*2)*pmul(fm)*cardMul(fm,false)+2.5}
  else{const hp_=clamp(75+(D.hit-d.flee),55,100)/100,cr=Math.min(1,Math.max(0,D.crit/100)),b=D.atk*100/(100+d.def*3),pm=pmul(fm);one=b*hp_*((1-cr)*pm*cardMul(fm,false)+cr*(1.5+pv('critd')/100)*pm*cardMul(fm,true))}
- one=Math.max(1,one);const ex=1+pv('dbl')/100+agiShadowP()/100+0.8*pv('falcon')/100,dps=one*ex/Math.max(0.3,D.aspd);
+ one=Math.max(1,one);const ex=1+pv('dbl')/100+agiShadowP()/100+0.8*pv('falcon')/100,dps=one*ex/Math.max(ASPD_MIN,D.aspd);
  const v=d.hp/dps;if(!isFinite(v))throw 0;return clamp(v,1.5,120)}catch(e){const h=Math.max(1,D.atk*100/(100+d.def*3)*0.9);return clamp(d.hp/h,1.5,120)}}
 function afkMons(pt){const r=pt.filter(x=>x.q>0);if(!r.length)return '';let rows='';for(const x of r)rows+='<div style="display:flex;justify-content:space-between;font-size:13px;padding:1px 0"><span>'+esc(x.d.n)+(x.d.boss?' <span style="background:#ffc233;color:#5a3f00;border-radius:5px;padding:0 5px;font-size:11px">Boss</span>':'')+'</span><b>'+x.q+'</b></div>';
  return '<div style="margin-top:10px;border-top:1px solid #d9d4c4;padding-top:6px"><div style="font-size:12px;color:#5e5d58;margin-bottom:3px">Rincian monster dibunuh</div>'+rows+'</div>'}
@@ -9324,7 +9328,7 @@ function bagHtml(ctx){const arr=ctx==='sto2'?H.sto:H.inv,sel=ctx==='sto2'?UI.sse
 const STD=[['str','STR','Serangan fisik'],['agi','AGI','Serang cepat & hindar, bayangan serang (AGI 100+)'],['vit','VIT','HP dan pertahanan'],['int','INT','Sihir dan SP'],['dex','DEX','Akurasi, kecepatan serang'],['luk','LUK','Kritis dan drop']];
 function statHtml(){const D=Dv();let h='<div class="hwpts">Poin status tersedia: <b>'+H.pts+'</b></div>';
  for(const [k,l,d] of STD){const base=H.st[k],bo=eqS(k),c=statCost(base);h+='<div class="srow"><b>'+l+'</b><span>'+base+(bo?' <em>+'+bo+'</em>':'')+'</span><i>'+d+'</i><button data-a="stat" data-k="'+k+'"'+(H.pts>=c&&base<STMAX?'':' disabled')+'>+ ('+c+')</button></div>'}
- h+=statCard();h+='<div class="hwder"><span>ATK '+D.atk+'</span><span>MATK '+D.matk+'</span><span>DEF '+D.def+'</span><span>HP maks '+D.maxhp+'</span><span>SP maks '+D.maxsp+'</span><span>HIT '+D.hit+'</span><span>FLEE '+D.flee+'</span><span>Kritis '+D.crit.toFixed(1)+'%</span><span>Jeda serang '+D.aspd.toFixed(2)+'s</span></div>';
+ h+=statCard();h+='<div class="hwder"><span>ATK '+D.atk+'</span><span>MATK '+D.matk+'</span><span>DEF '+D.def+'</span><span>HP maks '+D.maxhp+'</span><span>SP maks '+D.maxsp+'</span><span>HIT '+D.hit+'</span><span>FLEE '+D.flee+'</span><span>Kritis '+D.crit.toFixed(1)+'%</span><span>ASPD '+aspdNum(D.aspd)+'</span><span>Jeda serang '+D.aspd.toFixed(2)+'s</span></div>';
  h+='<div class="hwsec">EXP '+(H.lv>=MAXLV?'MAKS':H.exp+' / '+need(H.lv))+' · Job EXP '+(H.jlv>=MAXJ?'MAKS':H.jexp+' / '+jneed(H.jlv))+'</div><div class="hwsec">Bonus Job Lv '+H.jlv+': +'+H.jlv*2+' ATK, +'+H.jlv*2+' MATK, +'+H.jlv*4+' SP'+(H.jlv>=MAXJ?' · Job Novice sudah maksimal (perubahan job menyusul)':'')+'</div>';return h}
 const STINFO={str:'ATK +1,5 per poin. Dipakai serangan fisik semua job fisik (Swordman, Archer, Thief, Acolyte, Merchant, Monk, Ninja, Gunslinger, Samurai, Alchemist).',agi:'FLEE +1 per poin (lebih sering menghindar) dan jeda serang makin cepat.',vit:'HP maks +9 dan DEF +0,6 per poin.',int:'MATK +2,2 dan SP maks +4 per poin. Dipakai serangan sihir (Mage, Bard, sebagian skill Acolyte).',dex:'HIT +1 (akurasi), ATK +0,3, MATK +0,2 dan jeda serang makin cepat.',luk:'Kritis +0,3% dan ATK +0,2 per poin.'};
 function statCard(){const k=UI.stsel;if(!k)return '';const base=H.st[k],c=statCost(base);if(H.pts<c||base>=STMAX){UI.stsel='';return ''}
@@ -10007,13 +10011,13 @@ const _cast=castSkill;castSkill=function(i){const s=SK[i];if(!H.job)return _cast
  pay();P.yaw=Math.atan2(m.x-x,m.z-z);snd('swing');const go=()=>{s.k==='aim'?around(m.x,m.z,5.5):hit(m)};
  if(J.r)fxSkillShot(J,s,{x,z},m,go);else{fxSlash(x+Math.sin(P.yaw)*1.2,1.4,z+Math.cos(P.yaw)*1.2,P.yaw,J.c,2.6);go()}};
 const _dv=Dv;Dv=function(){const had=DC,D=_dv();if(!had){
- if(H.job){const sa=(k,n)=>{if(!n)return;D[k]+=n;if(k==='str')D.atk+=Math.round(n*1.5);else if(k==='luk'){D.atk+=Math.round(n*0.2);D.crit=Math.min(60,D.crit+n*0.3)}else if(k==='dex'){D.hit+=n;D.atk+=Math.round(n*0.3);D.matk+=Math.round(n*0.2);D.aspd-=n*0.004}else if(k==='agi'){D.flee+=n;D.aspd-=n*0.007}};
+ if(H.job){const sa=(k,n)=>{if(!n)return;D[k]+=n;if(k==='str')D.atk+=Math.round(n*1.5);else if(k==='luk'){D.atk+=Math.round(n*0.2);D.crit=Math.min(60,D.crit+n*0.3)}else if(k==='dex'){D.hit+=n;D.atk+=Math.round(n*0.3);D.matk+=Math.round(n*0.2)}else if(k==='agi'){D.flee+=n}};
   sa('str',pv('str'));sa('luk',pv('luk'));const dp=pv('dexagi');if(dp){sa('dex',Math.round(D.dex*dp/100));sa('agi',Math.round(D.agi*dp/100))}
   const eq=pv('eqp');if(eq)for(const [a,b] of [['atk','atk'],['matk','matk'],['def','def'],['maxhp','hp'],['maxsp','sp']])D[a]+=Math.round(eqS(b)*eq/100);
   D.hit+=pv('hit');D.flee+=pv('flee');D.crit=Math.min(60,D.crit+pv('crit'));
   D.atk=Math.round(D.atk*(1+pv('atkp')/100));D.matk=Math.round(D.matk*(1+pv('matkp')/100));D.def=Math.round(D.def*(1+pv('defp')/100));
-  D.maxhp=Math.round(D.maxhp*(1+pv('maxhpp')/100));D.maxsp=Math.round(D.maxsp*(1+pv('maxspp')/100));D.aspd=clamp(D.aspd*(1-pv('aspdp')/100),0.05,1.2)}
- if(C.buff>0){D.atk=Math.round(D.atk*C.buffM);D.matk=Math.round(D.matk*C.buffM);D.aspd*=0.65}}return D};
+  D.maxhp=Math.round(D.maxhp*(1+pv('maxhpp')/100));D.maxsp=Math.round(D.maxsp*(1+pv('maxspp')/100));D.aspd=clamp(aspdCurve(D.agi,D.dex)*(1-pv('aspdp')/100),ASPD_MIN,1.2)}
+ if(C.buff>0){D.atk=Math.round(D.atk*C.buffM);D.matk=Math.round(D.matk*C.buffM);D.aspd=Math.max(ASPD_MIN,D.aspd*0.65)}}return D};
 /* ================= v317: 12 SKILL AKTIF BARU (slot ke-5, Job Lv 250) + 8 SKILL PASIF BARU (Job Lv 500) ================= */
 const x5N=(n,ic,k,m,sp,cd,x,dd,eff,effl)=>S4(n,ic,k,m,sp,cd,Object.assign({rq:250,dd,eff,effl,ult:1},x));
 JOBS.sword.sk.push(x5N('Berserk Cleave','🪓','area',4.5,40,8,{x:'cleave',hp:1},'Tebas semua musuh di sekitarmu 450% · memakan 10% HP'));
@@ -10114,7 +10118,7 @@ function x5Basic(m,kind){
 {const _dv3=Dv;Dv=function(){const had=DC,D=_dv3();if(!had&&H&&H.job){
   const sp=pv('sphere');if(sp>0&&C.sph>0)D.atk=Math.round(D.atk*(1+C.sph*sp/100));
   const mm=pv('mammon');if(mm>0)D.atk=Math.round(D.atk*(1+Math.min(mm,H.gold/10000)/100));
-  if(C.btT>0)D.aspd=clamp(D.aspd*0.71,0.05,1.2)}return D}}
+  if(C.btT>0)D.aspd=clamp(D.aspd*0.71,ASPD_MIN,1.2)}return D}}
 
 /* ---- pewaktu: kebal, counter, bullet time, racun, bola roh, homunculus ---- */
 let X5HM=null;
@@ -11073,7 +11077,7 @@ function pzWinSt(){pzStNorm();const p=pzSt(),used=pzStUsed(),left=H.pts-used,cnt
  const dh=items.map(x=>{const fm=v=>(x[2]?v.toFixed(x[2]):v)+x[3],a=fm(D0[x[1]]),b=fm(D1[x[1]]);return '<span>'+x[0]+' '+(a===b?'<b>'+a+'</b>':a+' → <b class="up">'+b+'</b>')+'</span>'}).join('');
  const rows=STD.map(x=>{const k=x[0],base=H.st[k],n=p[k]|0,bo=eqS(k),nxt=statCost(base+n),can=base+n<STMAX&&left>=nxt;
   return '<div class="pk-s'+(n?' chg':'')+(UI.stsel===k?' sel':'')+'" data-stsel="'+k+'"><b class="pk-sl">'+x[1]+'</b><span class="pk-sv">'+base+(n?'<u>→'+(base+n)+'</u>':'')+(bo?'<em>+'+bo+'</em>':'')+'</span><i class="pk-sd">'+esc(x[2].split(',')[0])+'</i><span class="pk-b">'+(pzBtns('data-pb="st" data-k="'+k+'"',n>0,can,base+n>=STMAX?'MAKS':'+ ('+nxt+')'))+'</span></div>'}).join('');
- return pzBar('st',cnt,left,used,'',true)+'<div class="pbody"><div class="pk-st"><div class="pk-rows">'+rows+'</div><div class="pk-res"><div class="pk-rh">'+(cnt?'Hasil setelah Yakin':'Kemampuan kamu')+'</div><div class="pk-rg">'+dh+'</div><div class="pk-ex"><b>ASPD '+(1/D1.aspd).toFixed(1)+'/dtk</b> (serangan per detik). Tiap poin AGI dan DEX menambahnya.</div>'
+ return pzBar('st',cnt,left,used,'',true)+'<div class="pbody"><div class="pk-st"><div class="pk-rows">'+rows+'</div><div class="pk-res"><div class="pk-rh">'+(cnt?'Hasil setelah Yakin':'Kemampuan kamu')+'</div><div class="pk-rg">'+dh+'</div><div class="pk-ex"><b>ASPD '+aspdNum(D1.aspd)+'</b> ('+(1/D1.aspd).toFixed(1)+' serangan per detik, batas 5). Tiap poin AGI dan DEX menambahnya, makin tinggi makin kecil tambahannya.</div>'
   +'<div class="pk-ex">Lv '+H.lv+' · EXP '+(H.lv>=MAXLV?'MAKS':H.exp+' / '+need(H.lv))+'</div><div class="pk-ex">Job '+H.jlv+' · EXP '+(H.jlv>=MAXJ?'MAKS':H.jexp+' / '+jneed(H.jlv))+'</div><div class="pk-ex">Bonus Job: +'+H.jlv*2+' ATK, +'+H.jlv*2+' MATK, +'+H.jlv*4+' SP</div><div class="pk-ex">Tingkat Dunia '+TIER+'</div></div></div></div>'}
 function pzAct(d){
  if(d.pb==='sk'||d.pb==='ps'){if(!H.job)return false;const kind=d.pb,i=+d.i,jj=H.jobs[H.job],arr=pzPk()[kind],base=((kind==='sk'?jj.sk:jj.ps)[i])|0,cur=base+arr[i];
