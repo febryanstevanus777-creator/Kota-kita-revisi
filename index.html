@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v324</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v325</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -3590,6 +3590,7 @@ function frame(now){requestAnimationFrame(frame);if(window.TVON)return;if(KKS.on
  if(SC.on){updSoccer(dt);return}
  if(started){
   if(!busy){passTime(dt*MPS,false);if(RIDE)updRide(dt);else if(!VIEW)movePlayer(dt);if(needFaint)faint();if(autosave){autosave=false;save()}}
+  else if(typeof HW!=='undefined'&&HW&&HW.on&&typeof kkSoftBusy==='function'&&kkSoftBusy()&&!RIDE&&!VIEW){movePlayer(dt)} /* v325: analog tetap jalan saat menu/kostum terbuka di dunia portal */
   if(W){W.time-=dt;$('#wbar i').style.width=clamp(W.time/20*100,0,100)+'%';if(W.time<=0)endWork(false)}
   if(SHOW)updShow(dt);else if(VIEW)updView(dt);else if(!RIDE)updCam(dt);copNear=updCops(dt);updFlee(dt);t4Update(dt);t5Update(dt);updRhythm();
   nearT-=dt;if(nearT<=0){nearT=0.12;findTarget()}
@@ -8513,7 +8514,8 @@ function gainExp(e,je){e=Math.round(e*(1+pv('expp')/100));je=Math.round(je*(1+pv
  if(up){dirty();const d=Dv();H.hp=d.maxhp;H.sp=d.maxsp;fxPillar(P.pos.x,P.pos.z,0xffd54a,9,1.2);fxRing(P.pos.x,P.pos.z,0xffe27a,0.6,6,0.9);fxRing(P.pos.x,P.pos.z,0xffffff,0.3,4,0.7);ftxt('LEVEL UP!',P.pos.x,3.6,P.pos.z,'big lvl');snd('lvl');
   toast('Naik level! Lv '+H.lv+' · +'+Math.min(10,4+Math.floor(H.lv/8))+' poin status','gold');const ns=SK.find(s=>s.lv===H.lv);if(ns)setTimeout(()=>toast('Skill baru: '+ns.n+'!','gold'),1200);save()}
  dirty()}
-function dealDamage(m,kind,mult,o){o=o||{};if(m.dead||m.inv)return false;const D=Dv();let dmg,crit=false;
+function dealDamage(m,kind,mult,o){o=o||{};if(m.dead||m.inv)return false;
+ if(o.skill&&typeof HW!=='undefined'&&HW&&HW.on){if(C.lock&&!C.lock.dead){if(m!==C.lock)return false}else if(SELT.size&&m!==C.tgt&&!SELT.has(m.type)&&!(RETAL&&m.st==='attack'))return false} /* v325: lock = hanya target itu; tanpa lock hanya yang dicentang atau yang sudah menyerang (Serang balik) */const D=Dv();let dmg,crit=false;
  if(kind==='mag')dmg=D.matk*mult*rnd(0.92,1.08)*100/(100+m.d.def*2)+rnd(0,5);
  else{if(!o.sure&&Math.random()*100>clamp(75+(D.hit-m.d.flee),55,100)){ftxt('Meleset',m.x,hy(m),m.z,'miss');return false}
   crit=o.crit||Math.random()*100<D.crit;dmg=D.atk*mult*rnd(0.9,1.1)*100/(100+m.d.def*3);if(crit)dmg*=1.5+pv('critd')/100}
@@ -9256,8 +9258,8 @@ function typeRows(){const mp=new Map(),pp=P.pos;
 const stayOk=m=>Math.hypot(m.x-P.pos.x,m.z-P.pos.z)<=m.d.r+2.05+(window.__jr||0);
 function nextTarget(){const pp=P.pos,now=performance.now();let a=null,ad=1e9;const cand=[];
  for(const m of MONS){if(m.dead||m.inv)continue;const d=Math.hypot(m.x-pp.x,m.z-pp.z);
-  if((m.st==='attack'||m.st==='chase')&&d<14&&d<ad&&(!STAY||stayOk(m))){ad=d;a=m}
-  if(d<=LOCK_R&&(SELT.has(m.type)||(HUNT&&!m.d.boss))&&(!STAY||stayOk(m))){const sk=SKIPM.get(m);if(sk&&sk>now)continue;cand.push([d,m])}}
+  if(((m.st==='attack'&&(RETAL||SELT.has(m.type)||!SELT.size))||(m.st==='chase'&&(SELT.has(m.type)||!SELT.size)))&&d<14&&d<ad&&(!STAY||stayOk(m))){ad=d;a=m}
+  if(d<=LOCK_R&&(SELT.has(m.type)||(HUNT&&!SELT.size&&!m.d.boss))&&(!STAY||stayOk(m))){const sk=SKIPM.get(m);if(sk&&sk>now)continue;cand.push([d,m])}}
  if(a)return a;cand.sort((x,y)=>x[0]-y[0]);
  /* v253: pilih yang terdekat DAN bisa dijangkau; yang terkurung dilewati */
  for(let i=0;i<cand.length&&i<5;i++){const m=cand[i][1];if(pfCan(m))return m;SKIPM.set(m,now+15000)}
@@ -9610,7 +9612,7 @@ const _tick=tick;tick=function(d,sl){return _tick(HW.on&&!sl?d*0.25:d,sl)};
 
 /* ---------- INPUT: ketuk monster, keyboard ---------- */
 {const cv2=ren.domElement;let tp=null;
- cv2.addEventListener('pointerdown',e=>{if(!HW.on||busy)return;tp=tp?null:{id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}},true);
+ cv2.addEventListener('pointerdown',e=>{if(!HW.on||busy)return;if(performance.now()<(window.__tapBlk||0))return;tp=tp?null:{id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}},true);
  cv2.addEventListener('pointerup',e=>{if(!tp||e.pointerId!==tp.id)return;const d=Math.hypot(e.clientX-tp.x,e.clientY-tp.y),dt=performance.now()-tp.t;tp=null;if(d<14&&dt<450&&HW.on&&!busy)tapWorld(e.clientX,e.clientY)},true);
  cv2.addEventListener('pointercancel',()=>{tp=null},true)}
 /* v216: jendela & dialog tepat di tengah (tak menutupi analog dan tombol kanan bawah), tutup otomatis, ketukan jari kedua */
@@ -9724,13 +9726,14 @@ function endCD(e){if(!CD||e.pointerId!==CD.id)return;const d=CD;CD=null;
 window.addEventListener('pointerup',endCD,true);window.addEventListener('pointercancel',endCD,true);
 window.addEventListener('click',e=>{if(performance.now()-CLK<300){e.stopPropagation();e.preventDefault()}},true);
 window.addEventListener('resize',()=>{if(HW.on&&((WIN&&WIN.classList.contains('on'))||MODS.some(m=>m.classList.contains('on')))){placeWin();syncJz()}});
-window.addEventListener('pointerdown',e=>{if(!HW.on||!WIN)return;if(document.body.classList.contains('kvon'))return;const win=WIN.classList.contains('on'),dlg=!!UI.open&&UI.open!=='win'&&MODS.some(m=>m.classList.contains('on'));if(!win&&!dlg)return;if(CF&&CF.classList.contains('on'))return;const t=e.target;if(!t||!t.closest||t.closest(CTRL_SEL))return;if(dlg){if(performance.now()-(UI.at||0)<400)return;closeMods()}else hideWin()},true);
+window.addEventListener('pointerdown',e=>{if(!HW.on||!WIN)return;if(document.body.classList.contains('kvon'))return;const win=WIN.classList.contains('on'),dlg=!!UI.open&&UI.open!=='win'&&MODS.some(m=>m.classList.contains('on'));if(!win&&!dlg)return;if(CF&&CF.classList.contains('on'))return;const t=e.target;if(!t||!t.closest||t.closest(CTRL_SEL))return;window.__tapBlk=performance.now()+700;if(dlg){if(performance.now()-(UI.at||0)<400)return;closeMods()}else hideWin()},true);
 const SYN={t:0,el:null},DN=new Map();
 window.addEventListener('pointerdown',e=>{if(e.isPrimary||e.pointerType==='mouse')return;DN.set(e.pointerId,{x:e.clientX,y:e.clientY,t:performance.now()})},true);
 window.addEventListener('pointercancel',e=>{DN.delete(e.pointerId)},true);
 window.addEventListener('pointerup',e=>{const d=DN.get(e.pointerId);if(!d)return;DN.delete(e.pointerId);if(!HW.on)return;if(performance.now()-d.t>700||Math.hypot(e.clientX-d.x,e.clientY-d.y)>16)return;const el=document.elementFromPoint(e.clientX,e.clientY);if(!el||!el.closest||!el.closest('#hwWin,.hwmod .sheet,#hwCf'))return;SYN.t=performance.now();SYN.el=el;el.click()},true);
 window.addEventListener('click',e=>{if(e.isTrusted&&SYN.el&&performance.now()-SYN.t<500&&(e.target===SYN.el||SYN.el.contains(e.target)||e.target.contains(SYN.el))){e.stopImmediatePropagation();e.preventDefault()}},true);
 function tapWorld(sx,sy){let best=null,bd=1e9;for(const m of MONS){if(m.dead||m.inv||!m.g.visible)continue;const p=scr(m.x,hy(m)*0.5,m.z);if(!p)continue;const d=Math.hypot(p[0]-sx,p[1]-sy),lim=m.d.boss?110:62;if(d<lim&&d<bd){bd=d;best=m}}
+ if(best&&C.lock&&!C.lock.dead&&best!==C.lock){toastOnce('Sedang lock ke '+C.lock.d.n+'. Ketuk bar target untuk melepas dulu.');return}
  if(best){C.tgt=best;C.lock=best;C.listT=null;C.auto=true;sfxTick();toastOnce('Target dikunci: semua serangan (termasuk skill area) hanya ke monster ini. Ketuk bar target untuk melepas.');return}
  for(const n of NPCS){const p=scr(n.gx,1.6,n.gz);if(p&&Math.hypot(p[0]-sx,p[1]-sy)<64){if(Math.hypot(n.gx-P.pos.x,n.gz-P.pos.z)<7)openNpc(n.id);else toast('Dekati '+n.name+' dulu.');return}}
  const rc=ren.domElement.getBoundingClientRect(),rr=new T.Raycaster();rr.setFromCamera(new T.Vector2((sx-rc.left)/rc.width*2-1,-((sy-rc.top)/rc.height*2-1)),cam);const o=rr.ray.origin,d=rr.ray.direction;
