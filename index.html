@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v323</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v324</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -9217,13 +9217,15 @@ function kkOffClaim(){let r=null;try{r=JSON.parse(localStorage.getItem('kk-off')
  if(!r||!H||C.dead)return;const el=(Date.now()-r.t)/1000;if(!(el>=60))return;
  const w0=(el>=3600?Math.floor(el/3600)+' j ':'')+Math.floor(el%3600/60)+' m';
  if(r.why){kkAfkNote('Mode AFK tidak aktif','Kamu pergi '+w0+', tapi tidak ada yang diburu. '+(r.why==='hunt'?'Auto-serang sedang mati. Nyalakan Auto-serang sebelum keluar.':'Belum ada tipe monster yang dicentang. Centang di daftar Target sebelum keluar.'));return}
- const D=Dv(),T=el*0.5,luk=(1+D.luk*0.004)*(1+pv('dropp')/100),lukC=(1+D.luk*0.001)*(1+pv('dropp')/100),list=[];for(const [t,n] of r.ty){const d=MON[t];if(!d||!n)continue;if(d.boss&&H.lv<d.lv)continue;list.push([d,n,t])}
- if(!list.length){kkAfkNote('Mode AFK tidak menghasilkan','Kamu pergi '+w0+'. Monster yang dipilih belum bisa diburu (bos butuh level lebih tinggi).');return}let gold=0,exp=0,jexp=0,kills=0,boss=0,lost=0,lostC=0,items=0;const got={},cards=[];
+ const D=Dv(),T=el*0.5,luk=(1+D.luk*0.004)*(1+pv('dropp')/100),lukC=(1+D.luk*0.001)*(1+pv('dropp')/100),list=[];for(const [t,n] of r.ty){const d=MON[t];if(!d||!n)continue;list.push([d,n,t])}
+ if(!list.length){kkAfkNote('Mode AFK tidak menghasilkan','Kamu pergi '+w0+'. Belum ada tipe monster yang dipilih untuk diburu.');return}let gold=0,exp=0,jexp=0,kills=0,boss=0,lost=0,lostC=0,items=0;const got={},cards=[];
  let carry=0;const pt=[],ttks=[];for(const [d,n,t] of list){const ttk=kkAfkTtk(d,t,D),capK=Math.min(n+n*el/(d.resp/2+ttk),3000);ttks.push(ttk);carry+=Math.min(T/list.length/(ttk+3),capK);const k=Math.max(0,Math.floor(carry+1e-9));carry-=k;pt.push({d,k});
   for(let i=0;i<k;i++){gold+=Math.round(rint(d.gold[0],d.gold[1])*(1+pv('goldp')/100));for(const [id,rate,mn,mx] of d.drops){if(rate>=100||chance(rate*(ITEMS[id].t==='card'?lukC:luk))){got[id]=(got[id]||0)+(mn?rint(mn,mx||mn):1)}}}
   kills+=k;exp+=d.exp*k;jexp+=d.jexp*k;if(d.boss)boss+=k}
+ /* v324: semua level monster (termasuk bos) bisa drop; pergi singkat pun dapat minimal 1 monster */
+ if(!kills){const d=list[0][0];gold+=Math.round(rint(d.gold[0],d.gold[1])*(1+pv('goldp')/100));for(const [id,rate,mn,mx] of d.drops){if(rate>=100||chance(rate*(ITEMS[id].t==='card'?lukC:luk))){got[id]=(got[id]||0)+(mn?rint(mn,mx||mn):1)}}kills=1;exp+=d.exp;jexp+=d.jexp;if(d.boss)boss++;pt[0].k=1}
  if(!kills){const ns=Math.max(1,Math.ceil(2*list.length/ttks.reduce((a,x)=>a+1/(x+3),0)/60)),nw=(ns>=60?Math.floor(ns/60)+' j ':'')+(ns%60)+' m';kkAfkNote('Mode AFK tidak menghasilkan','Kamu pergi '+w0+'. Waktu pergi terlalu singkat untuk membunuh monster yang dipilih. Coba pergi minimal sekitar '+nw+'.');return}
- const AF=kkAfkUse(list,el,D);gold=Math.round(gold*AF.m);exp*=AF.m;jexp*=AF.m;pt.forEach(x=>x.q=Math.round(x.k*AF.m));kills=pt.reduce((a,x)=>a+x.q,0);boss=pt.reduce((a,x)=>a+(x.d.boss?x.q:0),0);
+ const AF=kkAfkUse(list,el,D);gold=Math.round(gold*AF.m);exp*=AF.m;jexp*=AF.m;pt.forEach(x=>x.q=Math.round(x.k*AF.m));kills=pt.reduce((a,x)=>a+x.q,0);if(kills<1){pt[0].q=1;kills=1}boss=pt.reduce((a,x)=>a+(x.d.boss?x.q:0),0);
  for(const id in got){const it=ITEMS[id];if(!it)continue;let q=got[id];if(it.stack){if(canFit(id,q)){addItem(id,q);if(it.t==='card')cards.push({it,q});else items+=q}else{if(it.t==='card')lostC+=q;else lost+=q}}else for(let i=0;i<q;i++){if(canFit(id,1)){addItem(id,1);items++}else lost++}}
  H.gold+=gold;gainExp(exp,jexp);try{hudUpdate()}catch(e){}save();
  const hh=Math.floor(el/3600),mm=Math.floor(el%3600/60),w=(hh?hh+' j ':'')+mm+' m',b='background:#ebe6d6;border-radius:8px;padding:6px 9px;',o=document.createElement('div');
