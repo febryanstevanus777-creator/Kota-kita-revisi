@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v326</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v327</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -7548,13 +7548,24 @@ const need=lv=>Math.round(18*Math.pow(Math.min(lv,30),1.75)*(1+Math.max(0,lv-30)
 const dirty=()=>{DC=null};
 function newHunt(){return{v:1,lv:1,exp:0,jlv:1,jexp:0,st:{str:5,agi:5,vit:5,int:5,dex:5,luk:5},pts:0,hp:0,sp:0,gold:100,
  inv:[{id:'p_merah',q:5},{id:'p_apel',q:3},{id:'p_roti',q:2},{id:'w_kayu',q:1}],sto:[],eq:{weapon:'w_latih',armor:'a_kain',helm:'h_kain'},q:{},kills:{},intro:0}}
-function loadHunt(){if(!S.hunt||S.hunt.v!==1)S.hunt=newHunt();H=S.hunt;for(const k of ['inv','sto'])H[k]=H[k]||[];H.eq=H.eq||{};H.ek=H.ek||{};H.q=H.q||{};H.kills=H.kills||{};H.cp=H.cp|0;if(!CPT[H.cp])H.cp=0;dirty();const d=Dv();if(!(H.hp>0))H.hp=d.maxhp;if(!(H.sp>=0))H.sp=d.maxsp;H.hp=Math.min(H.hp,d.maxhp);H.sp=Math.min(H.sp,d.maxsp)}
-const eqS=k=>{let s=0;for(const sl in H.eq){const it=ITEMS[H.eq[sl]];if(it&&it.st&&it.st[k])s+=it.st[k];const cs=H.ek&&H.ek[sl];if(cs)for(const c of cs){const ci=ITEMS[c];if(ci&&ci.st&&ci.st[k])s+=ci.st[k]}}return s};
+function loadHunt(){if(!S.hunt||S.hunt.v!==1)S.hunt=newHunt();H=S.hunt;for(const k of ['inv','sto'])H[k]=H[k]||[];H.eq=H.eq||{};H.ek=H.ek||{};H.er=H.er||{};H.q=H.q||{};H.kills=H.kills||{};H.cp=H.cp|0;if(!CPT[H.cp])H.cp=0;dirty();const d=Dv();if(!(H.hp>0))H.hp=d.maxhp;if(!(H.sp>=0))H.sp=d.maxsp;H.hp=Math.min(H.hp,d.maxhp);H.sp=Math.min(H.sp,d.maxsp)}
+const eqS=k=>{let s=0;for(const sl in H.eq){const it=ITEMS[H.eq[sl]];if(it&&it.st&&it.st[k])s+=it.st[k];if(it)s+=refB(it,k,(H.er&&H.er[sl])|0);const cs=H.ek&&H.ek[sl];if(cs)for(const c of cs){const ci=ITEMS[c];if(ci&&ci.st&&ci.st[k])s+=ci.st[k]}}return s};
 const bs=k=>H.st[k]+eqS(k);
 /* v326: ASPD gaya Ragnarok: jeda serang menurun landai, batas bawah 0,2 dtk (5 pukulan per detik, setara ASPD 190) */
 const ASPD_MIN=0.2;
 function aspdCurve(agi,dex){const s=Math.max(0,agi*0.007+dex*0.004);return ASPD_MIN+0.95*Math.exp(-s/1.2)}
 function aspdNum(d){return Math.round(200-50*Math.max(ASPD_MIN,d))}
+/* v327: REFINE / TEMPA EQUIP gaya Ragnarok (+1 sampai +10), bijih, dan Pandai Besi */
+const REFT=['weapon','armor','helm','boots'],REFMAX=10,REFBUY=600,REFCH=[100,100,100,100,60,50,40,30,20,10];
+const refChance=L=>REFCH[L-1]||0;
+function refB(it,k,r){if(!it||!(r>0))return 0;if(it.t==='weapon'){if((k==='atk'||k==='matk')&&it.st&&it.st[k])return Math.max(r,Math.round(it.st[k]*0.06*r));return 0}
+ if(REFT.includes(it.t)&&k==='def')return Math.max(r,Math.round(((it.st&&it.st.def)||0)*0.08*r));return 0}
+function refIt(it,r){r=r|0;if(!it||r<=0||!REFT.includes(it.t))return it;const st=Object.assign({},it.st||{});for(const k of ['atk','matk','def']){const b=refB(it,k,r);if(b)st[k]=(st[k]||0)+b}return Object.assign({},it,{n:'+'+r+' '+it.n,st})}
+const refOre=it=>it.t==='weapon'?'m_bijihw':'m_bijiha';
+const refCost=(it,L)=>Math.round(((it.p||0)*0.12+80)*L);
+I('m_bijihw','Bijih Tempa','⛏️','mat',1,120,{d:'Bijih untuk menempa senjata di Pandai Besi.'});
+I('m_bijiha','Bijih Pelindung','🔩','mat',1,100,{d:'Bijih untuk menempa zirah, helm, dan sepatu di Pandai Besi.'});
+function refDropOre(m){try{const d=m.d;if(!d)return;const L=d.lv||1,boss=!!d.boss,rate=Math.min(6,2+L/25),lk=1+Dv().luk*0.002;for(const id of ['m_bijihw','m_bijiha']){if(boss)dropItem(id,rint(2,4),m.x,m.z);else if(chance(rate*lk))dropItem(id,1,m.x,m.z)}}catch(e){console.error('v327 ore',e)}}
 function Dv(){if(DC)return DC;const lv=H.lv,j=H.jlv,str=bs('str'),agi=bs('agi'),vit=bs('vit'),int=bs('int'),dex=bs('dex'),luk=bs('luk');
  return DC={str,agi,vit,int,dex,luk,maxhp:Math.round(70+vit*9+lv*14+eqS('hp')),maxsp:Math.round(20+int*4+lv*3+j*4+eqS('sp')),
   atk:Math.round(4+str*1.5+dex*0.3+luk*0.2+lv*0.8+j*2+eqS('atk')),matk:Math.round(3+int*2.2+dex*0.2+lv*0.8+j*2+eqS('matk')),
@@ -7564,9 +7575,9 @@ const STMAX=1000;
 const statCost=v=>1+Math.floor(v/10);
 
 /* ---------- INVENTORY ---------- */
-function addItem(id,q,to,over,cc){q=q||1;const arr=H[to||'inv'],cap=to==='sto'?STO:(over?1e9:BAG),it=ITEMS[id];let left=q;
+function addItem(id,q,to,over,cc,rr){q=q||1;const arr=H[to||'inv'],cap=to==='sto'?STO:(over?1e9:BAG),it=ITEMS[id];let left=q;
  if(it.stack)for(const s of arr)if(s.id===id&&s.q<STK){const a=Math.min(STK-s.q,left);s.q+=a;left-=a;if(!left)return 0}
- while(left>0){if(arr.length>=cap)return left;const a=it.stack?Math.min(STK,left):1;arr.push(cc&&cc.length?{id,q:a,c:cc.slice()}:{id,q:a});left-=a}return 0}
+ while(left>0){if(arr.length>=cap)return left;const a=it.stack?Math.min(STK,left):1;{const e={id,q:a};if(cc&&cc.length)e.c=cc.slice();if(rr>0)e.r=rr;arr.push(e)}left-=a}return 0}
 const countItem=id=>H.inv.reduce((n,s)=>n+(s.id===id?s.q:0),0);
 function takeItem(id,q){let left=q;for(let i=H.inv.length-1;i>=0&&left>0;i--){const s=H.inv[i];if(s.id!==id)continue;const a=Math.min(s.q,left);s.q-=a;left-=a;if(s.q<=0)H.inv.splice(i,1)}return left===0}
 const bagFree=()=>BAG-H.inv.length;
@@ -8360,6 +8371,9 @@ function spawnMonsters(){const used=[],ok=(x,z,d)=>{for(const u of used)if((u[0]
 const NPCDEF=[
  {id:'kapten',name:'Kapten Eldor',x:-7,z:82,look:{hair:'short',hc:'#a3a3ab',shirt:'#c1121f',pants:'#3a3a3a',skin:SKIN[2]},line:'Selamat datang di Eldoria!'},
  {id:'dagang',name:'Pedagang Rimba',x:11,z:81.5,look:{hair:'cap',hc:'#2b2020',cap:'#2a9d8f',shirt:'#6a994e',pants:'#5c4a3a',skin:SKIN[3]},line:'Ramuan dan perlengkapan, murah meriah!'},
+ {id:'pandai',name:'Pandai Besi',x:2.5,z:84.5,look:{hair:'short',hc:'#2b2020',shirt:'#8a5a2b',pants:'#3a3a3a',skin:SKIN[2]},line:'Tempa equipmu di sini.'},
+ {id:'pandai2',name:'Pandai Besi Timur',x:421,z:84,look:{hair:'short',hc:'#2b2020',shirt:'#8a5a2b',pants:'#3a3a3a',skin:SKIN[2]},line:'Tempa equipmu di sini.'},
+ {id:'pandai3',name:'Pandai Besi Barat',x:-419,z:84,look:{hair:'short',hc:'#2b2020',shirt:'#8a5a2b',pants:'#3a3a3a',skin:SKIN[2]},line:'Tempa equipmu di sini.'},
  {id:'gudang',name:'Penjaga Gudang',x:-12.5,z:84.5,look:{hair:'bun',hc:'#2b2020',shirt:'#b5838d',pants:'#3d405b',skirt:1,skin:SKIN[1]},line:'Titip barangmu di sini, aman.'},
  {id:'dagang2',name:'Pedagang Kamp Timur',x:427,z:84,look:{hair:'cap',hc:'#2b2020',cap:'#c9a227',shirt:'#8a5a2b',pants:'#5c4a3a',skin:SKIN[2]},line:'Perlengkapan untuk petualang Timur!'},
   {id:'dagang3',name:'Pedagang Kamp Barat',x:-413,z:84,look:{hair:'spiky',hc:'#d8d8e8',shirt:'#3a235f',pants:'#2c2838',skin:SKIN[1]},line:'Hanya yang terkuat bertahan di Barat.'},
@@ -8628,7 +8642,7 @@ function updDrops(dt){for(let i=DROPS.length-1;i>=0;i--){const d=DROPS[i];d.t+=d
  fullT-=dt}
 function killMon(m){m.dead=true;m.dieT=0;m.st='dead';m.resp=m.d.resp/2;m.aggro=false;m.inv=false;m.swing=false;m.slam=0;if(m.ring){DY.remove(m.ring);m.ring=null}if(C.tgt===m)C.tgt=null;const d=m.d;
  const gx2=chance(pv('goldx')),g=Math.round(rint(d.gold[0],d.gold[1])*(1+pv('goldp')/100)*(gx2?2:1));if(gx2)ftxt('Koin ganda!',m.x,hy(m)+2.3,m.z,'gold');H.gold+=g;if(KKS.on){KKS.k++;KKS.e+=d.exp;KKS.g+=g}ftxt('+'+d.exp+' EXP',m.x,hy(m)+0.6,m.z,'exp');ftxt('+'+g+' Gold',m.x,hy(m)+1.5,m.z,'gold');snd('kill');
- fxBurst(m.x,1,m.z,m.type==='slime'?0x6fdc6f:0xffe27a,12,5);H.kills[m.type]=(H.kills[m.type]||0)+1;rollDrops(m);if(pv('greed')>0&&chance(pv('greed')))rollDrops(m,true);gainExp(d.exp,d.jexp);questKill(m.type);
+ fxBurst(m.x,1,m.z,m.type==='slime'?0x6fdc6f:0xffe27a,12,5);H.kills[m.type]=(H.kills[m.type]||0)+1;rollDrops(m);refDropOre(m);if(pv('greed')>0&&chance(pv('greed')))rollDrops(m,true);gainExp(d.exp,d.jexp);questKill(m.type);
  if(d.boss){toast(d.n+' tumbang! Ambil hartamu.','gold');fxPillar(m.x,m.z,0xffd54a,12,1.6);showMvp(d)}}
 let MVPX=null;function showMvp(d){const be=Math.round(d.exp*0.2),bj=Math.round(d.jexp*0.2);gainExp(be,bj);if(FL){if(MVPX)MVPX.el.remove();const el=document.createElement('div');el.className='hwmvp';el.textContent='MVP';FL.append(el);MVPX={el,t:0}}const cv=ren.domElement;cv.classList.remove('hwshk');void cv.offsetWidth;cv.classList.add('hwshk');setTimeout(()=>cv.classList.remove('hwshk'),500);toast('Kamu MVP! Bonus +'+be+' EXP','gold')}
 
@@ -9314,7 +9328,7 @@ const btn=(a,i,t,cls)=>'<button data-a="'+a+'" data-i="'+i+'"'+(cls?' class="'+c
 const kcStrip=(n,max)=>{let h='<span class="kstrip">';for(let k=0;k<max;k++)h+='<b class="kc1'+(k<n?'':' e')+'">'+(k<n?'\u2605':'')+'</b>';return h+'</span>'};
 try{const st=document.createElement('style');st.id='v291css';st.textContent='#hwWin .dsl.kst{height:auto;min-height:48px;padding:2px 1px 3px;justify-content:space-between}#hwWin .dsl.kst i{font-size:17px}#hwWin .dsl.kst small{font-size:9px}#hwWin .dsl .kstrip{display:flex;gap:1px;justify-content:center;align-items:center;margin-top:1px;padding:1px 2px;border-radius:5px;background:#e8e4fa;pointer-events:none}#hwWin .dsl .kc1{display:block;box-sizing:border-box;width:8px;height:13px;border-radius:2px;background:#7F77DD;border:1px solid #3C3489;color:#ffe27a;font-size:8px;line-height:11px;text-align:center;font-weight:800}#hwWin .dsl .kc1.e{background:transparent;border:1px dashed #7F77DD;color:transparent}#hwWin .dsl .kcn{position:absolute;right:1px;top:1px;font-size:8px;font-weight:800;font-style:normal;background:#534AB7;color:#fff;border-radius:5px;padding:0 3px;line-height:11px;pointer-events:none}body:not(.hwn) #hwWin .wb.bag .dsl{width:44px}body:not(.hwn) #hwWin .wb.bag .dsl.kst{max-height:64px;min-height:48px}.ksl .kslot.f{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 3px}.ksl .kmini{display:block;width:26px;height:34px;border-radius:4px;flex:none}';document.head.appendChild(st)}catch(e){}
 const kcIcons=(n,max)=>{let h='<span class="bgcz">';for(let k=0;k<max;k++)h+='<i class="bgci'+(k<n?'':' e')+'"></i>';return h+'</span>'};
-const cell=(s,i,sel,a)=>{const it=ITEMS[s.id],nk=SLOTOF.includes(it.t)&&s.c?s.c.filter(Boolean).length:0;return '<div class="it'+(sel?' sel':'')+(nk?' bgcard':'')+'" data-a="'+a+'" data-i="'+i+'" style="--c:'+RARD[it.r]+'"'+(nk?' title="Berkartu: '+nk+' kartu"':'')+'><b>'+(it.t==='card'?kMini(it):it.ic)+'</b>'+(s.q>1?'<small>'+s.q+'</small>':'')+(nk?kcIcons(nk,slotsOf(it))+'<em class="bgcn">'+nk+'</em>':'')+'</div>'};
+const cell=(s,i,sel,a)=>{const it=ITEMS[s.id],nk=SLOTOF.includes(it.t)&&s.c?s.c.filter(Boolean).length:0;return '<div class="it'+(sel?' sel':'')+(nk?' bgcard':'')+'" data-a="'+a+'" data-i="'+i+'" style="--c:'+RARD[it.r]+'"'+(nk?' title="Berkartu: '+nk+' kartu"':'')+'><b>'+(it.t==='card'?kMini(it):it.ic)+'</b>'+(s.r>0?'<em class="rfb">+'+s.r+'</em>':'')+(s.q>1?'<small>'+s.q+'</small>':'')+(nk?kcIcons(nk,slotsOf(it))+'<em class="bgcn">'+nk+'</em>':'')+'</div>'};
 const nkOf=s=>{const it=ITEMS[s.id];return it&&SLOTOF.includes(it.t)&&s.c?s.c.filter(Boolean).length:0};
 function info(it){if(it.t==='card')return cardInfo(it);let h='<div class="inm" style="color:'+RARD[it.r]+'">'+esc(it.n)+' <small>'+RARN[it.r]+' · '+TYN[it.t]+(it.lv>1?' · butuh Lv '+it.lv:'')+'</small></div><div class="ids">'+esc(it.d||'')+'</div>';const st=itemStats(it);if(st)h+='<div class="ist">'+st+'</div>';if(it.p&&it.t!=='quest')h+='<div class="ipr">Jual '+it.p+' Gold</div>';return h}
 function bagBtns(s,i,ctx){const it=ITEMS[s.id];let b='';
@@ -9382,13 +9396,13 @@ function cardPanel(it,s){const c=CARDMAP[it.mon]||{},z={hutan:'Hutan',rawa:'Rawa
  return '<div class="kd">'+kThumb(it,'')+'<div class="kdr"><div class="kfx">'+esc(it.ef)+'</div>'+(st?'<div class="stchip">'+st.split(' \u00b7 ').map(x=>'<span>'+x+'</span>').join(' ')+'</div>':'')+(c.boss?'<div class="kboss">Kartu bos</div>':'')+'<div class="kdo">Asal: '+esc(c.n||it.mon)+(z?' \u00b7 '+esc(z):'')+(s&&s.q>1?' \u00b7 Punya '+s.q:'')+'</div></div></div><div class="kdh">Ketuk Pasang untuk memasang ke '+KSLOT[it.slot]+' yang punya slot kosong. Dilepas lagi dengan biaya '+KFEE.toLocaleString('id-ID')+' Gold. Ketuk gambar untuk memperbesar.</div>'}
 try{const st=document.createElement('style');st.textContent='.kd{display:flex;gap:8px;align-items:flex-start}.kd .kth{width:52px;height:66px;margin:0}.kdr{flex:1;min-width:0}.kfx{background:#fff1c7;color:#6b4e00;border-radius:6px;padding:3px 6px;font-weight:800;margin:0 0 3px}.kboss{display:inline-block;background:#ffc233;color:#5a3f00;border-radius:5px;padding:0 6px;font-weight:800;font-size:11px;margin:0 0 3px}.kdo,.kdh{color:#555;font-size:11.5px;line-height:1.35}.kdh{margin-top:4px}.btabs button{position:relative}.btabs .newb{position:absolute;top:0;right:1px;background:#ffc233;color:#5a3f00;border-radius:6px;padding:0 4px;font-size:10px;font-style:normal;font-weight:800;line-height:14px;pointer-events:none}body:not(.hwn) .btabs button .tl{display:none}body:not(.hwn) .btabs button.on .tl{display:inline}body:not(.hwn) .btabs button.on{flex:2.4}.kth.sm{width:34px;height:44px;margin:0}';document.head.appendChild(st)}catch(e){}
 function winBag(){const hwn=document.body.classList.contains('hwn');let PER=(HWB.cols||5)*3,CH=42,BC=6;if(!hwn){const rv=document.documentElement.style,wh=parseFloat(rv.getPropertyValue('--wh'))||290,ww=parseFloat(rv.getPropertyValue('--ww'))||620,av=wh-119,rows=clamp(Math.floor((av+4)/44),2,8);BC=clamp(Math.floor((ww-404+4)/44),4,10);CH=clamp(Math.floor((av-(rows-1)*4)/rows),34,46);PER=BC*rows}const arr=H.inv;UI.bt=UI.bt||0;const idx=[];arr.forEach((s,k)=>{if(BCAT(ITEMS[s.id].t)===UI.bt)idx.push(k)});let nKc=0;if(UI.bt===1){const a1=idx.filter(k=>nkOf(arr[k])>0),a2=idx.filter(k=>nkOf(arr[k])===0);nKc=a1.length;idx.length=0;idx.push(...a1,...a2)}const pages=Math.max(1,Math.ceil(idx.length/PER));UI.pg=clamp(UI.pg,0,pages-1);
- const dsl=sl=>{const row=SLOTS.find(x=>x[0]===sl),id=H.eq[sl],it=id&&ITEMS[id];const nk=it&&H.ek&&H.ek[sl]?H.ek[sl].filter(Boolean).length:0;return '<button type="button" class="dsl'+(it?' f':'')+(nk?' bgcard2':'')+(it&&slotsOf(it)?' kst':'')+(UI.esel===sl?' sel':'')+'" data-a="esel" data-k="'+sl+'" aria-label="'+row[1]+(it?': '+esc(it.n):' kosong')+'"'+(it?' style="--c:'+RARD[it.r]+'"':'')+'><i>'+(it?it.ic:row[2])+'</i><small>'+row[1]+'</small>'+(it&&slotsOf(it)?kcStrip(nk,slotsOf(it)):'')+'</button>'};
+ const dsl=sl=>{const row=SLOTS.find(x=>x[0]===sl),id=H.eq[sl],it=id&&ITEMS[id];const nk=it&&H.ek&&H.ek[sl]?H.ek[sl].filter(Boolean).length:0;return '<button type="button" class="dsl'+(it?' f':'')+(nk?' bgcard2':'')+(it&&slotsOf(it)?' kst':'')+(UI.esel===sl?' sel':'')+'" data-a="esel" data-k="'+sl+'" aria-label="'+row[1]+(it?': '+esc(it.n):' kosong')+'"'+(it?' style="--c:'+RARD[it.r]+'"':'')+'><i>'+(it?it.ic:row[2])+'</i>'+(it&&H.er&&H.er[sl]>0?'<em class="rfb">+'+H.er[sl]+'</em>':'')+'<small>'+row[1]+'</small>'+(it&&slotsOf(it)?kcStrip(nk,slotsOf(it)):'')+'</button>'};
  const eqs='<div class="doll"><div class="dcol">'+dsl('helm')+dsl('armor')+dsl('boots')+'</div><canvas id="bagDoll" width="220" height="330" aria-label="Karakter kamu"></canvas><div class="dcol">'+dsl('weapon')+dsl('acc')+'</div></div>';
  let cells='';for(let k=UI.pg*PER;k<(UI.pg+1)*PER;k++){const ri=idx[k],s=ri!==undefined?arr[ri]:null;cells+=s?cell(s,ri,ri===UI.sel,'sel'):'<div class="it em"></div>'}
  const ovb=arr.length>BAG,btabs='<div class="btabs">'+BTABS.map((t,i)=>'<button data-a="btab" data-t="'+i+'" title="'+t[1]+'" aria-label="'+t[1]+'"'+(UI.bt===i?' class="on"':'')+'>'+t[0]+'<span class="tl"> '+t[1]+'</span>'+(i===2&&!cardTabSeen()?'<em class="newb">Baru</em>':'')+'</button>').join('')+'</div>';
- let det;if(UI.esel&&H.eq[UI.esel]){const id=H.eq[UI.esel],it=ITEMS[id];det=dtHtml(it,btn('unequip',UI.esel,'Lepas'),dtBody(it,id,sockHtml('e:'+UI.esel,it,H.ek[UI.esel]),false),(H.ek[UI.esel]||[]).filter(Boolean).length)}
+ let det;if(UI.esel&&H.eq[UI.esel]){const id=H.eq[UI.esel],it=refIt(ITEMS[id],H.er&&H.er[UI.esel]);det=dtHtml(it,btn('unequip',UI.esel,'Lepas'),dtBody(it,id,sockHtml('e:'+UI.esel,it,H.ek[UI.esel]),false),(H.ek[UI.esel]||[]).filter(Boolean).length)}
  else if(arr[UI.sel]&&ITEMS[arr[UI.sel].id].t==='card'){const s=arr[UI.sel],it=ITEMS[s.id];det=dtHtml(it,bagBtns(s,UI.sel,'bag'),cardPanel(it,s))}
- else if(arr[UI.sel]){const s=arr[UI.sel],it=ITEMS[s.id];det=dtHtml(it,bagBtns(s,UI.sel,'bag'),dtBody(it,s.id,SLOTOF.includes(it.t)?sockHtml('i:'+UI.sel,it,s.c):'',true),nkOf(s))}
+ else if(arr[UI.sel]){const s=arr[UI.sel],it=refIt(ITEMS[s.id],s.r);det=dtHtml(it,bagBtns(s,UI.sel,'bag'),dtBody(it,s.id,SLOTOF.includes(it.t)?sockHtml('i:'+UI.sel,it,s.c):'',true),nkOf(s))}
  else det=UI.bt===2?'<small>Ketuk kartu untuk melihat efeknya, lalu tekan Pasang.</small>':'<small>Ketuk item di tas atau perlengkapan untuk melihat detail.</small>';
  return '<div class="wcols"><div class="wl">'+eqs+'<div class="djob" style="--jc:'+(JCOL[H.job||'novice']||'#7F77DD')+'">'+(JEM[H.job||'novice']||'⚔️')+' '+esc(jNameOf(H.job||'novice'))+' <small>Job Lv '+(H.jlv||0)+'</small></div><div class="hwsec">💰 '+H.gold+' Gold · Lv '+H.lv+'</div></div><div class="wr">'+btabs+'<div class="wpg"><span>'+BTABS[UI.bt][1]+(UI.bt===3?' tempa':'')+(nKc?'<span class="bggrp">Berkartu '+nKc+' di depan</span>':'')+' · Tas <b'+(ovb?' style="color:#d62839"':'')+'>'+arr.length+'/'+BAG+'</b><button class="rapi" data-a="rapi" data-w="inv">Rapikan</button></span><span><button data-a="pg" data-d="-1">◀</button> '+(UI.pg+1)+'/'+pages+' <button data-a="pg" data-d="1">▶</button></span></div><div class="wgrid" style="--ch:'+CH+'px;--bc:'+BC+'">'+cells+'</div></div></div><div class="hwdet">'+det+'</div>'}
 function winSt(){const D=Dv();let l='<div class="hwpts">Poin status: <b>'+H.pts+'</b></div>';
@@ -9439,8 +9453,40 @@ function renderSto(){SG.firstChild.innerHTML=HWX+'<h2>Gudang</h2><div class="hws
 function hwSto(){sortInv(H.inv);sortInv(H.sto);UI.sel=-1;UI.ssel=-1;renderSto();showMod(SG,'sto')}
 function kaptenLine(){const done=QUESTS.filter(q=>qs(q.id).s===2).length;if(!H.intro||done===0&&!qActive().length)return 'Selamat datang di Eldoria, petualang! Dunia ini penuh monster, tapi juga penuh harta. Ambil misi pertamamu di bawah, lalu keluar kamp lewat jalan tanah ke utara.';
  if(done===QUESTS.length)return 'Kamu sudah menuntaskan semua misiku. Eldoria berutang budi padamu!';return 'Pertempuran memang berat. Bawa ramuan, pakai perlengkapan terbaikmu, dan jangan lupa pulang ke kamp untuk beristirahat di api unggun.'}
+/* v327: UI Pandai Besi */
+{const st=document.createElement('style');st.textContent='.rfb{position:absolute;right:2px;top:1px;font-style:normal;font-size:11px;font-weight:800;color:#c0392b;background:#fff;border-radius:6px;padding:0 3px;line-height:1.2;pointer-events:none}.dsl{position:relative}.rf-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;margin:4px 0 8px;flex-wrap:wrap}.rfg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}.rfc{position:relative;border:2px solid var(--c,#888);border-radius:10px;background:#fff;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}.rfc.sel{background:#fff1b8;box-shadow:0 0 0 2px #1b2433}.rfe{position:absolute;left:3px;bottom:1px;font-style:normal;font-size:10px;font-weight:800;background:#2a7fd8;color:#fff;border-radius:5px;padding:0 4px}.rf-sel{background:#fdf0d5;border-radius:12px;padding:10px 12px;margin:8px 0}.rf-nm{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:800}.rf-nm em{font-style:normal;color:#2a7fd8}.rf-st{font-size:13px;margin:4px 0}.rf-st .up{color:#2a9d3a}.rf-bar{height:9px;border-radius:5px;background:#e3dccb;overflow:hidden;margin:4px 0 8px}.rf-bar i{display:block;height:100%;background:#e0a010}.rf-bar i.g{background:#3a9a2a}.rf-bar i.r{background:#d94a3a}.rf-row{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}.rf-warn,.rf-ok{font-size:13px;font-weight:700;border-radius:8px;padding:6px 10px;margin:8px 0}.rf-warn{background:#fde4e1;color:#b3261e}.rf-ok{background:#e1f3df;color:#1f7a2e}';document.head.appendChild(st)}
+const RFN=['pandai','pandai2','pandai3'];
+function rfList(){const r=[];for(const sl of REFT){const id=H.eq[sl];if(id)r.push({ref:'e:'+sl,id,lv:(H.er&&H.er[sl])|0,eq:1})}
+ H.inv.forEach((s,i)=>{const it=ITEMS[s.id];if(it&&REFT.includes(it.t))r.push({ref:'i:'+i,id:s.id,lv:s.r|0,eq:0})});return r}
+function rfGet(ref){if(!ref)return null;if(ref[0]==='e'){const sl=ref.slice(2),id=H.eq[sl];return id?{it:ITEMS[id],lv:(H.er&&H.er[sl])|0,sl}:null}const s=H.inv[+ref.slice(2)];return s&&ITEMS[s.id]&&REFT.includes(ITEMS[s.id].t)?{it:ITEMS[s.id],lv:s.r|0,s}:null}
+function rfCards(sel){return (sel.sl?(H.ek[sel.sl]||[]):(sel.s.c||[])).filter(Boolean)}
+function rfHtml(){const L=rfList(),sel=rfGet(UI.rf);if(!sel)UI.rf='';
+ let h='<div class="rf-top"><span>💰 '+fmtG(H.gold)+' G</span><span>Bijih Tempa '+countItem('m_bijihw')+' · Bijih Pelindung '+countItem('m_bijiha')+'</span></div><p class="npcl">Pilih equip yang mau ditempa (P = sedang dipakai). Mulai +5 ke atas ada risiko hancur.</p>';
+ h+=L.length?'<div class="rfg">'+L.map(o=>{const it=ITEMS[o.id];return '<div class="rfc'+(o.ref===UI.rf?' sel':'')+'" data-a="rfsel" data-r="'+o.ref+'" style="--c:'+RARD[it.r]+'"><b>'+it.ic+'</b>'+(o.lv>0?'<em class="rfb">+'+o.lv+'</em>':'')+(o.eq?'<em class="rfe">P</em>':'')+'</div>'}).join('')+'</div>':'<div class="hwsec">Kamu belum punya senjata atau zirah untuk ditempa.</div>';
+ if(sel){const it=sel.it,lv=sel.lv;h+='<div class="rf-sel"><div class="rf-nm"><b style="color:'+RARD[it.r]+'">'+esc(it.n)+'</b><span>+'+lv+(lv<REFMAX?' → <em>+'+(lv+1)+'</em>':' (maks)')+'</span></div>';
+  if(lv>=REFMAX)h+='<div class="rf-ok">Sudah mencapai +'+REFMAX+'.</div></div>';
+  else{const nx=lv+1,ch=refChance(nx),ore=refOre(it),a0=refIt(it,lv),a1=refIt(it,nx),cost=refCost(it,nx),cs=rfCards(sel).length;
+   const sd=['atk','matk','def'].filter(k=>a1.st&&a1.st[k]!==undefined&&a1.st[k]!==((a0.st||{})[k])).map(k=>STN[k]+' '+((a0.st||{})[k]||0)+' → <b class="up">'+a1.st[k]+'</b>').join(' · ');
+   h+=(sd?'<div class="rf-st">'+sd+'</div>':'')+'<div class="rf-row"><span>Peluang berhasil</span><b>'+ch+'%</b></div><div class="rf-bar"><i class="'+(ch>=100?'g':ch>=40?'':'r')+'" style="width:'+ch+'%"></i></div>'
+    +'<div class="rf-row"><span>Bahan</span><span>1 '+esc(ITEMS[ore].n)+' (punya '+countItem(ore)+')</span></div><div class="rf-row"><span>Biaya</span><span>'+fmtG(cost)+' G</span></div>'
+    +(nx<=4?'<div class="rf-ok">Aman, tidak akan hancur.</div>':'<div class="rf-warn">Kalau gagal, equip hancur.'+(cs?' Kartu yang terpasang kembali ke tas.':'')+'</div>')
+    +'<div class="hwbt hwbig"><button data-a="rfgo">Tempa ke +'+nx+'</button></div></div>'}}
+ h+='<div class="hwsec">Beli bijih (tiap '+REFBUY+' G)</div><div class="hwbt"><button data-a="rfbuy" data-t="w" data-n="1">Tempa x1</button><button data-a="rfbuy" data-t="a" data-n="1">Pelindung x1</button><button data-a="rfbuy" data-t="w" data-n="10">Tempa x10</button><button data-a="rfbuy" data-t="a" data-n="10">Pelindung x10</button></div>';
+ return h}
+function rfBuy(t,n){const id=t==='a'?'m_bijiha':'m_bijihw';n=n>1?n:1;const pr=REFBUY*n;if(H.gold<pr){toast('Gold kurang.','bad');return}if(!canFit(id,n)){toast('Tas penuh.','bad');return}H.gold-=pr;addItem(id,n);sfxCoin();toast('+ '+ITEMS[id].n+(n>1?' x'+n:''))}
+function rfGo(){const sel=rfGet(UI.rf);if(!sel){toast('Pilih equip dulu.','bad');return}
+ const it=sel.it,lv=sel.lv,nx=lv+1;if(lv>=REFMAX){toast('Sudah mencapai +'+REFMAX+'.','bad');return}
+ const ore=refOre(it),cost=refCost(it,nx);
+ if(countItem(ore)<1){toast('Butuh 1 '+ITEMS[ore].n+'. Beli di bawah.','bad');return}
+ if(H.gold<cost){toast('Gold kurang.','bad');return}
+ takeItem(ore,1);H.gold-=cost;if(sel.s)UI.rf='i:'+H.inv.indexOf(sel.s);
+ if(Math.random()*100<refChance(nx)){if(sel.sl){H.er=H.er||{};H.er[sel.sl]=nx}else sel.s.r=nx;dirty();sfxCoin();toast(it.n+' naik ke +'+nx+'!','gold');return}
+ const cards=rfCards(sel);if(sel.sl){delete H.eq[sel.sl];delete H.ek[sel.sl];if(H.er)delete H.er[sel.sl]}else{H.inv.splice(H.inv.indexOf(sel.s),1)}
+ UI.rf='';for(const c of cards)addItem(c,1,null,true);dirty();{const D=Dv();H.hp=Math.min(H.hp,D.maxhp);H.sp=Math.min(H.sp,D.maxsp)}sfxTick();
+ toast('Gagal! '+it.n+' +'+lv+' hancur.'+(cards.length?' Kartu kembali ke tas.':''),'bad')}
 function renderNpc(){const n=UI.npc;let h='<h2>'+esc(n.name)+'</h2>';
- if(n.id==='kapten'){h+='<p class="npcl">'+kaptenLine()+'</p>';const ls=QUESTS.filter(q=>q.giver==='kapten'||q.turn==='kapten').filter(q=>qs(q.id).s===1||(qs(q.id).s===0&&qAvail(q)));h+=ls.length?ls.map(q=>qCard(q,'kapten')).join(''):'<div class="hwsec">Belum ada misi baru.</div>'}
+ if(RFN.includes(n.id)){h+=rfHtml()}
+ else if(n.id==='kapten'){h+='<p class="npcl">'+kaptenLine()+'</p>';const ls=QUESTS.filter(q=>q.giver==='kapten'||q.turn==='kapten').filter(q=>qs(q.id).s===1||(qs(q.id).s===0&&qAvail(q)));h+=ls.length?ls.map(q=>qCard(q,'kapten')).join(''):'<div class="hwsec">Belum ada misi baru.</div>'}
  else if(n.id==='dagang'){h+='<p class="npcl">Ramuan, senjata, zirah, semua ada. Bahan hasil buruan juga kubeli!</p><div class="hwbt hwbig"><button data-a="openshop">Buka Toko</button></div>'}
  else if(n.id==='gudang'){h+='<p class="npcl">Titipkan barang yang belum kamu butuhkan. Muat '+STO+' slot.</p><div class="hwbt hwbig"><button data-a="opensto">Buka Gudang</button></div>'}
  else if(n.id==='pos'){const ls=QUESTS.filter(q=>q.turn==='pos'&&qs(q.id).s===1);h+='<p class="npcl">'+(ls.length?'Ah, akhirnya ada kiriman dari kamp!':'Pos ini sepi, tapi aku tetap berjaga. Kalau Kapten Eldor menitipkan paket, bawa ke sini.')+'</p>'+ls.map(q=>qCard(q,'pos')).join('')}
@@ -9459,6 +9505,9 @@ function onAct(a,b){const i=+b.dataset.i;
  case 'gotrav':hideWin();window.__travOpen&&window.__travOpen();return;
  case 'pg':UI.pg+=+b.dataset.d;break;
  case 'btab':UI.bt=+b.dataset.t;UI.pg=0;UI.sel=-1;UI.esel='';if(UI.bt===2)cardTabSeen(1);break;
+ case 'rfsel':UI.rf=UI.rf===b.dataset.r?'':b.dataset.r;break;
+ case 'rfgo':rfGo();break;
+ case 'rfbuy':rfBuy(b.dataset.t,+b.dataset.n);break;
  case 'esel':UI.esel=UI.esel===b.dataset.k?'':b.dataset.k;UI.sel=-1;break;
  case 'wardrobe':{hideWin();try{openMirror(b.dataset.c,true)}catch(e){console.error(e);toast('Lemari baju belum bisa dibuka.')}return}
  case 'stab':UI.stab=b.dataset.t;UI.sel=-1;UI.rpg=0;UI.bsel='';break;
@@ -9483,8 +9532,8 @@ function onAct(a,b){const i=+b.dataset.i;
  case 'sel':UI.sel=UI.sel===i?-1:i;UI.esel='';break;
  case 'ssel':UI.ssel=UI.ssel===i?-1:i;break;
  case 'use':{const s=H.inv[i];if(s)useItem(s.id);UI.sel=-1;break}
- case 'equip':{const s=H.inv[i];if(!s)break;const it=ITEMS[s.id];if(H.lv<it.lv){toast('Butuh Level '+it.lv+' untuk memakai ini.','bad');return}const old=H.eq[it.t],oc=H.ek[it.t];H.eq[it.t]=s.id;H.ek[it.t]=s.c||[];H.inv.splice(i,1);if(old)addItem(old,1,null,false,oc);dirty();H.hp=Math.min(H.hp,Dv().maxhp);H.sp=Math.min(H.sp,Dv().maxsp);toast('Memakai '+it.n);UI.sel=-1;UI.esel='';break}
- case 'unequip':{const id=H.eq[b.dataset.i];if(!id)break;if(bagFree()<1){toast('Tas penuh.','bad');return}const oc=H.ek[b.dataset.i];delete H.eq[b.dataset.i];delete H.ek[b.dataset.i];UI.esel='';addItem(id,1,null,false,oc);dirty();H.hp=Math.min(H.hp,Dv().maxhp);H.sp=Math.min(H.sp,Dv().maxsp);break}
+ case 'equip':{const s=H.inv[i];if(!s)break;const it=ITEMS[s.id];if(H.lv<it.lv){toast('Butuh Level '+it.lv+' untuk memakai ini.','bad');return}const old=H.eq[it.t],oc=H.ek[it.t],orf=(H.er&&H.er[it.t])|0;H.er=H.er||{};H.eq[it.t]=s.id;H.ek[it.t]=s.c||[];H.er[it.t]=s.r|0;H.inv.splice(i,1);if(old)addItem(old,1,null,false,oc,orf);dirty();H.hp=Math.min(H.hp,Dv().maxhp);H.sp=Math.min(H.sp,Dv().maxsp);toast('Memakai '+it.n);UI.sel=-1;UI.esel='';break}
+ case 'unequip':{const id=H.eq[b.dataset.i];if(!id)break;if(bagFree()<1){toast('Tas penuh.','bad');return}const oc=H.ek[b.dataset.i],orf=(H.er&&H.er[b.dataset.i])|0;delete H.eq[b.dataset.i];delete H.ek[b.dataset.i];if(H.er)delete H.er[b.dataset.i];UI.esel='';addItem(id,1,null,false,oc,orf);dirty();H.hp=Math.min(H.hp,Dv().maxhp);H.sp=Math.min(H.sp,Dv().maxsp);break}
  case 'rapi':{const sto=b.dataset.w==='sto';sortInv(sto?H.sto:H.inv);UI.sel=-1;UI.ssel=-1;UI.esel='';toast(sto?'Gudang dirapikan.':'Tas dirapikan.');break}
   case 'sq':{const s=H.inv[i];if(!s)break;const key=s.id+':'+i;if(UI.sqk!==key){UI.sq=1;UI.sqk=key}const d=b.dataset.d;UI.sq=clamp(d==='max'?s.q:(UI.sq||1)+ +d,1,s.q);break}
  case 'bq':{const id=b.dataset.id,pr=+b.dataset.p,m=bmax(id,pr);if(m<1){toast(H.gold<pr?'Gold kurang.':'Tas penuh.','bad');return}const d=b.dataset.d;UI.bq=UI.bq||{};UI.bq[id]=clamp(d==='max'?m:bqty(id,pr)+ +d,1,m);break}
@@ -9493,8 +9542,8 @@ function onAct(a,b){const i=+b.dataset.i;
   hwConfirm('Jual semua bahan?',n+' jenis bahan akan terjual.<br>Kamu mendapat <b class="up">+'+g+' Gold</b><br>Gold: '+H.gold+' → '+(H.gold+g),'Ya, jual semua',()=>{let g2=0;for(let k=H.inv.length-1;k>=0;k--){const s=H.inv[k],it=ITEMS[s.id];if(it.t==='mat'){g2+=Math.round(it.p*s.q*(1+pv('sellp')/100));H.inv.splice(k,1)}}UI.sel=-1;H.gold+=g2;toast('Semua bahan terjual · +'+g2+' Gold','gold');sfxCoin();rerender();save()});return}
  case 'buy':{const id=b.dataset.id,pr=+b.dataset.p,it=ITEMS[id],m=bmax(id,pr);if(H.gold<pr){toast('Gold kurang.','bad');return}if(m<1){toast('Tas penuh.','bad');return}const q=bqty(id,pr),tot=pr*q;UI.bq=UI.bq||{};
   hwConfirm('Yakin beli barang ini?','<b>'+it.ic+' '+esc(it.n)+' ×'+q+'</b><br>Harga '+pr+' G × '+q+' = <b>'+tot+' Gold</b><br>Gold: '+H.gold+' → <b class="'+(H.gold-tot<50?'dn':'')+'">'+(H.gold-tot)+'</b>'+(itemStats(it)?'<br><small>'+itemStats(it)+'</small>':'')+cmpHtml(it,id)+(it.stack&&countItem(id)?'<div class="cmp">Kamu punya '+countItem(id)+' di tas.</div>':''),'Ya, beli'+(q>1?' ×'+q:''),()=>{if(H.gold<tot){toast('Gold kurang.','bad');return}if(!canFit(id,q)){toast('Tas penuh.','bad');return}H.gold-=tot;addItem(id,q);UI.bq[id]=1;toast('Membeli '+it.n+(q>1?' ×'+q:''));sfxCoin();rerender();try{kvRefresh()}catch(e){}save()});return}
- case 'put':case 'putall':{const s=H.inv[i];if(!s)break;const q=a==='putall'?s.q:1,left=addItem(s.id,q,'sto',false,s.c);if(left===q){toast('Gudang penuh.','bad');return}const moved=q-left;s.q-=moved;if(s.q<=0){H.inv.splice(i,1);UI.sel=-1}break}
- case 'take':case 'takeall':{const s=H.sto[i];if(!s)break;const q=a==='takeall'?s.q:1;if(!canFit(s.id,1)){toast('Tas penuh.','bad');return}const left=addItem(s.id,q,null,false,s.c);const moved=q-left;s.q-=moved;if(s.q<=0){H.sto.splice(i,1);UI.ssel=-1}break}
+ case 'put':case 'putall':{const s=H.inv[i];if(!s)break;const q=a==='putall'?s.q:1,left=addItem(s.id,q,'sto',false,s.c,s.r);if(left===q){toast('Gudang penuh.','bad');return}const moved=q-left;s.q-=moved;if(s.q<=0){H.inv.splice(i,1);UI.sel=-1}break}
+ case 'take':case 'takeall':{const s=H.sto[i];if(!s)break;const q=a==='takeall'?s.q:1;if(!canFit(s.id,1)){toast('Tas penuh.','bad');return}const left=addItem(s.id,q,null,false,s.c,s.r);const moved=q-left;s.q-=moved;if(s.q<=0){H.sto.splice(i,1);UI.ssel=-1}break}
  case 'stat':{const k=b.dataset.k;UI.stsel=UI.stsel===k?'':k;break}
  case 'statno':UI.stsel='';break;
  case 'statok':{const k=UI.stsel,c=statCost(H.st[k]);UI.stsel='';if(k&&H.pts>=c&&H.st[k]<STMAX){H.pts-=c;H.st[k]++;dirty();const D=Dv();H.hp=Math.min(H.hp+9,D.maxhp);sfxTick();toast(((STD.find(x=>x[0]===k)||[0,k])[1])+' naik jadi '+H.st[k])}break}
