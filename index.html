@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v338</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v339</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -3808,6 +3808,17 @@ function confirmBox(t,m,yes,fn){$('#cfT').textContent=t;$('#cfM').textContent=m;
  $('#cfYes').onclick=()=>{$('#confirm').classList.remove('on');fn()};$('#cfNo').onclick=()=>$('#confirm').classList.remove('on');$('#cfX').onclick=()=>$('#confirm').classList.remove('on')}
 /* v337: X merah dan Batal bisa ditekan jari kedua saat analog kiri masih ditahan (klik tidak keluar untuk jari kedua) */
 
+
+/* v339: cermin portal bisa digeser semau pemain (tarik judulnya), posisi diingat */
+(function(){const bx=document.querySelector('#mirror .mirbox'),hd=document.querySelector('#mirror .mirHead'),md=document.getElementById('mirror');if(!bx||!hd||!md)return;let d=null,pos={x:0,y:0};
+ try{const q=JSON.parse(localStorage.getItem('kk-mirpos')||'null');if(q&&isFinite(q.x)&&isFinite(q.y))pos=q}catch(e){}
+ const apply=()=>{bx.style.translate=md.classList.contains('ptl')?pos.x+'px '+pos.y+'px':''};
+ const fit=()=>{if(!md.classList.contains('ptl'))return;const r=bx.getBoundingClientRect();let dx=0,dy=0;if(r.left<4)dx=4-r.left;else if(r.right>innerWidth-4)dx=innerWidth-4-r.right;if(r.top<4)dy=4-r.top;else if(r.bottom>innerHeight-4)dy=innerHeight-4-r.bottom;if(dx||dy){pos.x+=dx;pos.y+=dy;apply()}};
+ window.kkMirFit=()=>{apply();fit()};
+ hd.addEventListener('pointerdown',e=>{if(!md.classList.contains('ptl')||e.target.closest('button'))return;d={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:pos.x,oy:pos.y};try{hd.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ hd.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;pos.x=d.ox+e.clientX-d.sx;pos.y=d.oy+e.clientY-d.sy;apply();fit()});
+ const end=e=>{if(!d||(e&&e.pointerId!==d.id))return;d=null;try{localStorage.setItem('kk-mirpos',JSON.stringify(pos))}catch(_){}};hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);
+ addEventListener('resize',()=>{if(md.classList.contains('on'))window.kkMirFit()})})();
 /* v338: jari kedua di cermin/konfirmasi tetap jalan saat analog kiri ditahan (klik tidak keluar untuk jari kedua) */
 ['mirror','confirm'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
  el.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'||joy.id===null||e.pointerId===joy.id)return;const b=e.target.closest&&e.target.closest('button');if(!b||b.disabled)return;b.__sT=performance.now();b.click()},true);
@@ -3842,7 +3853,7 @@ $('#scQuit').onclick=()=>{if(!SC.on||SC.end)return;confirmBox('Menyerah?','Perta
 /* ---------- cermin fashion ---------- */
 const MIR={cat:'atas',ward:false,sel:null,view:0};const VIEWS=[['front','Depan'],['side','Samping'],['back','Belakang'],['sideR','Samping']];
 function openShop(cat,ward){openMirror(cat||'atas',!!ward)}
-function openMirror(cat,ward,cats){busy=true;MIR.portal=!!MIR.pn;MIR.pn=false;$('#mirror').classList.toggle('ptl',MIR.portal);MIR.cat=cat;MIR.ward=ward;MIR.view=0;MIR.cats=cats||(ward?['jepang'].concat(Object.keys(CATN).filter(k=>k!=='jepang')):['atas','bawah','kepala','aks']);if(ward&&!cats)MIR.cat=FASH.some(f=>f.c==='jepang'&&S.owned.includes(f.n))?'jepang':(cat==='jepang'?'atas':cat);const L=FASH.filter(f=>f.c===cat&&(!ward||S.owned.includes(f.n)));MIR.sel=null;
+function openMirror(cat,ward,cats){MIR.portal=!!MIR.pn;MIR.pn=false;busy=!MIR.portal;$('#mirror').classList.toggle('ptl',MIR.portal);MIR.cat=cat;MIR.ward=ward;MIR.view=0;MIR.cats=cats||(ward?['jepang'].concat(Object.keys(CATN).filter(k=>k!=='jepang')):['atas','bawah','kepala','aks']);if(ward&&!cats)MIR.cat=FASH.some(f=>f.c==='jepang'&&S.owned.includes(f.n))?'jepang':(cat==='jepang'?'atas':cat);const L=FASH.filter(f=>f.c===cat&&(!ward||S.owned.includes(f.n)));MIR.sel=null;
  $('#mirT').textContent=ward?'Lemari & cermin':(cat==='jepang'||cat==='aks')?'Toko Jepang':'Ruang pas · Mal Fashion';$('#mirSub').textContent=ward?'Coba baju yang sudah kamu punya di depan cermin, gratis.':'Pilih baju, lihat dulu di cermin, putar untuk melihat dari samping dan belakang. Beli kalau cocok.';
  renderMirror();$('#mirror').classList.add('on');sfxTick();tabsPeek()}
 function mirLook(){const o=S.outfit;S.outfit=Object.assign({},o,MIR.sel?MIR.sel.set:{});const l=playerLook();S.outfit=o;return l}
@@ -8883,9 +8894,8 @@ body.hw #zoom{right:auto;left:calc(var(--sl) + 6px);bottom:calc(var(--sb) + 150p
 
 
 /* v338: cermin kostum dunia portal tidak menutup layar: dunia tetap jalan, area analog bebas, bisa disentuh bersamaan */
-#mirror.ptl.on{background:transparent;pointer-events:none;place-items:center end;padding:6px 6px 6px 190px}
+#mirror.ptl.on{background:transparent;pointer-events:none}#mirror.ptl .mirHead{touch-action:none;cursor:grab}#mirror.ptl .mirHead h2::before{content:'✥ ';opacity:.6}
 #mirror.ptl .mirbox{pointer-events:auto;max-width:100%}
-@media (orientation:portrait){#mirror.ptl.on{place-items:start center;padding:6px 6px 190px}#mirror.ptl .mirbox{max-height:calc(100dvh - 200px)}}
 #mirror #mirCt{display:none}#mirror.ptl #mirCt{display:flex;align-items:center;gap:6px;margin-top:4px;flex:none}
 #mirCt .chip{height:36px;font-size:12px;padding:0 10px;white-space:nowrap;flex:none}#mirCt .chip:disabled{opacity:.45}#mirCt .ctS{flex:1;min-width:0;font-size:12px;line-height:1.25;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mirror.ptl .mirbox{overflow:hidden}#mirror.ptl .mirR{min-height:0;overflow:hidden;display:flex;flex-direction:column}
@@ -9471,7 +9481,7 @@ function ctMirRender(){const box=document.getElementById('mirCt');if(!box)return
  document.getElementById('ctPayAll').onclick=()=>{const L=ctList(),T=L.reduce((a,i)=>a+FASH[i].p,0);if(!L.length)return;if(S.money<T){toast('Uang kota tidak cukup.','bad');return}
   confirmBox('Bayar semua?',L.map(i=>FASH[i].n).join(', ')+' · total '+rp(T),'Ya, bayar',()=>{if(S.money<T)return;S.money-=T;L.forEach(i=>{const g=FASH[i];if(!S.owned.includes(g.n))S.owned.push(g.n);try{if(g.c==='jepang'||g.c==='aks')ev('kostum')}catch(e){}});S.cart=[];try{sfxCoin()}catch(e){}try{hud()}catch(e){}save();toast('Dibayar '+rp(T)+' · '+L.length+' barang masuk lemari.','gold');renderMirror()})}}
 window.ctMirRender=ctMirRender;
-function ctOpenMirror(){try{closeMods()}catch(e){}try{hideWin()}catch(e){}MIR.pn=true;try{openMirror('jepang',false,['jepang','atas','bawah','kepala','aks']);$('#mirT').textContent='Kostum \u00b7 Dunia Portal'}catch(e){console.error(e);toast('Cermin belum bisa dibuka.')}}
+function ctOpenMirror(){try{closeMods()}catch(e){}try{hideWin()}catch(e){}MIR.pn=true;try{openMirror('jepang',false,['jepang','atas','bawah','kepala','aks']);$('#mirT').textContent='Kostum \u00b7 Dunia Portal';if(window.kkMirFit)window.kkMirFit()}catch(e){console.error(e);toast('Cermin belum bisa dibuka.')}}
 function winCart(){
  const cats=['jepang'].concat(Object.keys(CATN).filter(k=>k!=='jepang'));const cc=cats.includes(UI.ccat)?UI.ccat:cats[0];UI.cuns=UI.cuns||[];
  const inC=new Set(ctList().map(i=>FASH[i].n));
