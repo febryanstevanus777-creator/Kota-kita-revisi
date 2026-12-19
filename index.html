@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v333</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v334</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -8933,7 +8933,7 @@ body.hw #zoom{right:auto;left:calc(var(--sl) + 6px);bottom:calc(var(--sb) + 150p
 #hwCf{background:transparent!important}
 body.hwn .tl{display:none}
 body.hwn #hwWin .wh{padding:5px 4px 0;gap:2px}
-body.hwn #hwWin .wh button{padding:5px 6px;font-size:16px}
+body.hwn #hwWin .wh button{padding:5px 5px;font-size:16px;flex:0 1 auto;min-width:0}
 body.hwn #hwWin .wh .wx{padding:3px 9px;font-size:14px}
 body.hwn #hwWin .wb{padding:6px 8px 8px}
 body.hwn #hwWin .hwdet{margin:6px -8px -8px;padding:5px 8px 8px}
@@ -9039,7 +9039,7 @@ body .hwmod.cust #hwMapC{width:max(120px,min(calc(var(--ww) - 44px),calc(var(--w
 #hwBarW{position:relative;overflow:hidden;display:flex;align-items:center;pointer-events:none!important;border-radius:20px}
 #hwBar{display:flex;align-items:center;gap:2px;padding:4px 5px;border-radius:18px;background:rgba(12,18,30,.62);border:1px solid rgba(255,255,255,.35);box-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:auto;touch-action:none;transform:none;opacity:1;visibility:visible;transition:transform .28s cubic-bezier(.3,.7,.2,1),opacity .2s,visibility 0s}
 #hwRow #hwBar button{width:38px;height:38px;border-radius:12px;background:none;border:0;box-shadow:none;font-size:19px;padding:0;color:#fff}
-#hwRow #hwBar button[data-t="shop"]{font-size:20px;box-shadow:inset 0 0 0 1.5px #ffd23f}
+#hwRow #hwBar button[data-t="shop"]{font-size:20px;box-shadow:inset 0 0 0 1.5px #ffd23f}#hwRow #hwBar button[data-t="cart"]{font-size:20px;box-shadow:inset 0 0 0 1.5px #ff7aa8}
 #hwRow #hwBar .hwdv{width:1px;height:24px;background:rgba(255,255,255,.25);margin:0 3px;flex:none}
 #hwRow #hwBar button.hwmn{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);font-size:22px;font-weight:800;line-height:1;margin-left:1px}
 #hwRow #hwTab{position:absolute;right:0;top:50%;width:28px;height:40px;padding:0;border-radius:14px;background:rgba(12,18,30,.7);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:24px;font-weight:800;line-height:1;box-shadow:0 2px 0 rgba(0,0,0,.25);transform:translate(130%,-50%);opacity:0;visibility:hidden;transition:transform .28s cubic-bezier(.3,.7,.2,1),opacity .2s,visibility 0s .28s}
@@ -9207,7 +9207,7 @@ function buildHud(){const st=document.createElement('style');st.textContent=CSS;
  const end=e=>{if(!dg||(e&&e.pointerId!==dg.id))return;const m=dg.mv;dg=null;if(m){const r=pk.getBoundingClientRect();try{localStorage.setItem('kk-pkpos2',JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}))}catch(_){}}};
  pk.addEventListener('pointerup',end);pk.addEventListener('pointercancel',end);
  addEventListener('resize',apply);setInterval(apply,1000);apply()}
- const row=document.createElement('div');row.id='hwRow';row.innerHTML='<div id="hwBarW"><div id="hwBar"><button data-t="q" aria-label="Misi">📜</button><button data-t="set" aria-label="Pengaturan">⚙️</button><button data-t="shop" aria-label="Toko">🛒</button><i class="hwdv"></i><button class="hwmn" data-t="min" aria-label="Kecilkan bar">\u203a</button></div><button id="hwTab" type="button" aria-label="Tampilkan bar">\u2039</button></div><button data-t="tog" aria-label="Panel: Tas, Status, Peta">☰</button>';
+ const row=document.createElement('div');row.id='hwRow';row.innerHTML='<div id="hwBarW"><div id="hwBar"><button data-t="q" aria-label="Misi">📜</button><button data-t="set" aria-label="Pengaturan">⚙️</button><button data-t="shop" aria-label="Toko">🛒</button><button data-t="cart" aria-label="Keranjang">🛍️</button><i class="hwdv"></i><button class="hwmn" data-t="min" aria-label="Kecilkan bar">\u203a</button></div><button id="hwTab" type="button" aria-label="Tampilkan bar">\u2039</button></div><button data-t="tog" aria-label="Panel: Tas, Status, Peta">☰</button>';
  $('#tr').append(row);
  const goT=t=>{if(busy)return;if(t==='tog'){if(UI.open==='win')hideWin();else hwMenu(UI.tab||'bag',true)}else if(t==='set')$('#sndBtn').click();else if(t==='shop'){if(HW.on)hwShop()}else hwMenu(t)};
  {const tg=row.querySelector('[data-t="tog"]');let t0=0;
