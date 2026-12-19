@@ -48,7 +48,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #rideEnd,#viewBack{position:absolute;left:50%;bottom:calc(var(--sb) + 18px);transform:translateX(-50%);display:none;background:var(--gold);z-index:5}#hud.ride #rideEnd{display:block}#viewBack.on{display:block}
 #placeBar{position:absolute;left:50%;bottom:calc(var(--sb) + 10px);transform:translateX(-50%);display:none;padding:8px 12px;text-align:center;width:min(420px,92vw)}#placeBar.on{display:block}
 #placeBar b{display:block;font-size:16px}#placeBar small{display:block;font-size:12px;opacity:.7;margin-bottom:6px}#placeBar div{display:flex;gap:6px}#placeBar button{flex:1;height:46px;border-radius:12px;background:#eef1f5;font-weight:800;font-size:15px}#placeBar #plOk{background:#2ecc71;color:#fff}#placeBar #plOk:disabled{opacity:.4}
-#confirm{z-index:60}.cfbox{width:min(380px,92vw);text-align:center;position:relative}.cfbox h2{padding:0 36px}.cfx{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:10px;background:#d62839;color:#fff;font-size:18px;font-weight:800;line-height:1;padding:0;border:0;z-index:3;box-shadow:0 2px 0 rgba(0,0,0,.25)}.cfB{display:flex;gap:10px;margin-top:6px}.cfB button{flex:1}
+#cfM{white-space:pre-line}#confirm{z-index:60}.cfbox{width:min(380px,92vw);text-align:center;position:relative}.cfbox h2{padding:0 36px}.cfx{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:10px;background:#d62839;color:#fff;font-size:18px;font-weight:800;line-height:1;padding:0;border:0;z-index:3;box-shadow:0 2px 0 rgba(0,0,0,.25)}.cfB{display:flex;gap:10px;margin-top:6px}.cfB button{flex:1}
 #scQuit{position:absolute;right:calc(var(--sr) + 10px);top:var(--st);height:40px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.92);font-weight:800;font-size:14px;z-index:3}
 #scBtns #bTackle{width:100px;height:100px;font-size:18px;background:#ff8fab;box-shadow:0 5px 0 #c9576f}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v340</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v341</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -9623,6 +9623,16 @@ async function fgAnim(win,ic,nm,lv0,nx,ncards,done){
  }catch(e){console.error('v328 anim',e)}
  finish()}
 function fgGo(){if(FGBUSY)return;const sel=rfGet(UI.rf);if(!sel){toast('Pilih equip dulu.','bad');return}
+ const it=sel.it,lv=sel.lv,nx=lv+1;if(lv>=REFMAX){toast('Sudah mencapai +'+REFMAX+'.','bad');return}
+ const ore=refOre(it),cost=refCost(it,nx),q=Math.max(0,Math.min(UI.fgq|0,refNeedP(nx))),chp=Math.min(100,refChance(nx)+q*REFPRO);
+ if(countItem(ore)<1){toast('Butuh 1 '+ITEMS[ore].n+'. Beli di bawah.','bad');return}
+ if(q>0&&countItem('m_bijihp')<q){toast('Bijih Pelindung kurang '+(q-countItem('m_bijihp'))+' butir. Beli di bawah.','bad');return}
+ if(H.gold<cost){toast('Gold kurang.','bad');return}
+ const nc=rfCards(sel).length;
+ const warn=chp>=100?'Peluang berhasil 100%. Equip aman, tidak akan hancur.':'Peluang berhasil '+chp+'%. Kalau gagal, equip hancur dan tidak bisa dikembalikan.'+(nc?' Kartu terpasang ('+nc+') kembali ke tas.':'');
+ const msg=warn+'\nTingkat: +'+lv+' \u2192 +'+nx+'\nBahan: 1 '+ITEMS[ore].n+(q>0?'\nBijih Pelindung: '+q+' butir':'')+'\nBiaya: '+fmtG(cost)+' G';
+ confirmBox('Tempa '+it.n+'?',msg,'Ya, tempa',()=>fgRun())}
+function fgRun(){if(FGBUSY)return;const sel=rfGet(UI.rf);if(!sel){toast('Pilih equip dulu.','bad');return}
  const it=sel.it,lv=sel.lv,nx=lv+1;if(lv>=REFMAX){toast('Sudah mencapai +'+REFMAX+'.','bad');return}
  const ore=refOre(it),cost=refCost(it,nx),q=Math.max(0,Math.min(UI.fgq|0,refNeedP(nx))),chp=Math.min(100,refChance(nx)+q*REFPRO);
  if(countItem(ore)<1){toast('Butuh 1 '+ITEMS[ore].n+'. Beli di bawah.','bad');return}
