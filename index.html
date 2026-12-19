@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v337</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v338</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -3807,6 +3807,11 @@ function buyCar(c){const own=(S.cars||[]).some(x=>x.k===c.k);if(own){toast(c.n+'
 function confirmBox(t,m,yes,fn){$('#cfT').textContent=t;$('#cfM').textContent=m;$('#cfYes').textContent=yes||'Ya, yakin';$('#confirm').classList.add('on');sfxTick();
  $('#cfYes').onclick=()=>{$('#confirm').classList.remove('on');fn()};$('#cfNo').onclick=()=>$('#confirm').classList.remove('on');$('#cfX').onclick=()=>$('#confirm').classList.remove('on')}
 /* v337: X merah dan Batal bisa ditekan jari kedua saat analog kiri masih ditahan (klik tidak keluar untuk jari kedua) */
+
+/* v338: jari kedua di cermin/konfirmasi tetap jalan saat analog kiri ditahan (klik tidak keluar untuk jari kedua) */
+['mirror','confirm'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
+ el.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'||joy.id===null||e.pointerId===joy.id)return;const b=e.target.closest&&e.target.closest('button');if(!b||b.disabled)return;b.__sT=performance.now();b.click()},true);
+ el.addEventListener('click',e=>{if(!e.isTrusted)return;const b=e.target.closest&&e.target.closest('button');if(b&&b.__sT&&performance.now()-b.__sT<700){e.stopImmediatePropagation();e.preventDefault()}},true)});
 ['cfX','cfNo'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;if(joy.id!==null&&e.pointerId!==joy.id)$('#confirm').classList.remove('on')})});
 
 /* ---------- kendaraan yang ditinggal diambil warga ---------- */
@@ -8876,6 +8881,11 @@ body.hw #zoom{right:auto;left:calc(var(--sl) + 6px);bottom:calc(var(--sb) + 150p
 .hwdet{margin-top:7px;padding:7px 9px;background:#f4efe0;border-radius:10px;font-size:13px;min-height:44px}.inm{font-weight:800;font-size:15px}.inm small{font-weight:600;color:#555}.ids{color:#444}.ist{font-weight:700;color:#2a6b2a}.ipr{color:#8a6a10;font-weight:700}
 
 
+
+/* v338: cermin kostum dunia portal tidak menutup layar: dunia tetap jalan, area analog bebas, bisa disentuh bersamaan */
+#mirror.ptl.on{background:transparent;pointer-events:none;place-items:center end;padding:6px 6px 6px 190px}
+#mirror.ptl .mirbox{pointer-events:auto;max-width:100%}
+@media (orientation:portrait){#mirror.ptl.on{place-items:start center;padding:6px 6px 190px}#mirror.ptl .mirbox{max-height:calc(100dvh - 200px)}}
 #mirror #mirCt{display:none}#mirror.ptl #mirCt{display:flex;align-items:center;gap:6px;margin-top:4px;flex:none}
 #mirCt .chip{height:36px;font-size:12px;padding:0 10px;white-space:nowrap;flex:none}#mirCt .chip:disabled{opacity:.45}#mirCt .ctS{flex:1;min-width:0;font-size:12px;line-height:1.25;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mirror.ptl .mirbox{overflow:hidden}#mirror.ptl .mirR{min-height:0;overflow:hidden;display:flex;flex-direction:column}
