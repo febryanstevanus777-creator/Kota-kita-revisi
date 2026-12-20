@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v350</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v351</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -7384,9 +7384,27 @@ const CARDS=[
  ['anjing','Anjing Neraka','weapon',82,{atk:45,crit:7},{asp:4},'Kecepatan serang +4%',1450000,'api'],
  ['salamander','Salamander Lava','armor',84,{def:110,hp:1800},{red:9},'Kurangi damage dari monster 9%',1450000,'api'],
  ['iblis','Iblis Kecil','acc',85,{str:8,atk:40},{psn:15},'15% racuni musuh saat menyerang',1450000,'api'],
- ['naga','Naga Api','weapon',89,{atk:120,str:12,crit:10},{vsBoss:15},'Damage ke bos +15%',10000000,'api']];
-const CARDMAP={};
-for(const [k,n,sl,lv,st,fx,ef,pr,z] of CARDS){const boss=pr>=1500000;CARDMAP[k]={k,n,sl,lv,st,fx,ef,pr,z,boss};
+ ['naga','Naga Api','weapon',89,{atk:120,str:12,crit:10},{vsBoss:15},'Damage ke bos +15%',10000000,'api'],
+/* v351: kartu monster Eldoria Barat */
+['serigalakristal','Serigala Kristal','weapon',95,{atk:55,crit:8},{asp:5},'Kecepatan serang +5%',2200000,'kristal'],
+['peribeku','Peri Beku','acc',96,{matk:110,int:16,sp:250},{spr:5},'SP pulih lebih cepat',2300000,'kristal'],
+['beruanghitam','Beruang Salju Hitam','armor',97,{def:130,hp:2400},{red:10},'Kurangi damage dari monster 10%',2300000,'kristal'],
+['ratukristal','Ratu Kristal','helm',100,{matk:120,int:18,sp:400},{vsBoss:18},'Damage ke bos +18%',14000000,'kristal'],
+['zombikabut','Zombi Kabut','armor',101,{def:145,hp:2800},{regen:2},'Regen HP 2% tiap 5 detik',2500000,'kabut'],
+['penyihirtulang','Penyihir Tulang','weapon',102,{matk:130,int:16},{psn:14},'14% racuni musuh saat menyerang',2600000,'kabut'],
+['gargoyle','Gargoyle','boots',103,{def:40,agi:14,flee:28},{spd:16},'Kecepatan lari +16%',2600000,'kabut'],
+['rajalich','Raja Lich','acc',106,{matk:160,int:22,sp:500},{vsBoss:20},'Damage ke bos +20%',18000000,'kabut'],
+['prajuritbesi','Prajurit Besi','armor',107,{def:170,hp:3200},{red:11},'Kurangi damage dari monster 11%',2900000,'benteng'],
+['meriamhidup','Meriam Hidup','weapon',108,{atk:75,crit:9},{critd:22},'Damage kritis +22%',3000000,'benteng'],
+['minotaur','Minotaur Baja','acc',109,{str:12,atk:70},{psn:16},'16% racuni musuh saat menyerang',3100000,'benteng'],
+['titan','Jenderal Titan','armor',112,{def:230,hp:5000,vit:14},{red:13},'Kurangi damage dari monster 13%',22000000,'benteng'],
+['bayanganhampa','Bayangan Hampa','boots',114,{agi:16,flee:34},{spd:18},'Kecepatan lari +18%',3400000,'jurang'],
+['matagelap','Mata Kegelapan','helm',116,{int:16,matk:100,sp:300},{spr:6},'SP pulih lebih cepat',3500000,'jurang'],
+['malaikatjatuh','Malaikat Jatuh','weapon',118,{atk:95,crit:12},{asp:6},'Kecepatan serang +6%',3600000,'jurang'],
+['nagahampa','Naga Kehampaan','weapon',125,{atk:170,str:18,crit:14},{vsBoss:25},'Damage ke bos +25%',30000000,'jurang']];
+try{Object.assign(KZ,{kristal:['#8fd4ff','#e0f4ff','#6fa8d8','#3a6a9a'],kabut:['#8fb8a0','#d8ecd8','#4a7a62','#2a4a3a'],benteng:['#c8a07a','#f0dcc0','#8a6a4a','#4a3428'],jurang:['#9a6ad0','#e0ccf4','#5a3a8a','#2c1a4a']});Object.assign(KZP,{kristal:'#bdeeff',kabut:'#c8f0c0',benteng:'#ffd0a0',jurang:'#e0b8ff'})}catch(e){}
+const CARDMAP={};const WZC={kristal:1,kabut:1,benteng:1,jurang:1};
+for(const [k,n,sl,lv,st,fx,ef,pr,z] of CARDS){const boss=WZC[z]?pr>=14000000:pr>=1500000;CARDMAP[k]={k,n,sl,lv,st,fx,ef,pr,z,boss};
  I('k_'+k,'Kartu '+n,'🃏','card',boss?4:(lv>=21?3:2),Math.round(pr*0.05),{st,fx,ef,slot:sl,mon:k,zone:z,lv:1,d:'Kartu monster '+n+'.'});
  if(MON[k])MON[k].drops.push(['k_'+k,1])}
 /* equip baru untuk mengisi celah level */
@@ -7934,6 +7952,15 @@ Object.assign(MON,{
  zombikabut:M3('Zombi Kabut',57,{spd:2.2,poison:1}),penyihirtulang:M3('Penyihir Tulang',59),gargoyle:M3('Gargoyle',61,{spd:3.6}),rajalich:B3('Raja Lich',62,'Kuburan Kabut','w_bk_tongkatlich'),
  prajuritbesi:M3('Prajurit Besi',63),meriamhidup:M3('Meriam Hidup',65,{spd:2,r:2}),minotaur:M3('Minotaur Baja',67,{r:2}),titan:B3('Jenderal Titan',68,'Benteng Besi','a_bk_titan'),
  bayanganhampa:M3('Bayangan Hampa',69,{spd:3.6}),matagelap:M3('Mata Kegelapan',71),malaikatjatuh:M3('Malaikat Jatuh',73,{spd:4}),nagahampa:B3('Naga Kehampaan',75,'Jurang Kehampaan','h_bk_hampa')});
+
+I('m_bk_kristal','Kristal Beku','🧊','mat',2,3000,{d:'Serpihan kristal dari Hutan Kristal Beku.'});
+I('m_bk_tulang','Tulang Kabut','🦴','mat',2,4500,{d:'Tulang berselimut kabut dari Kuburan Kabut.'});
+I('m_bk_baja','Pecahan Baja Hitam','🔩','mat',2,6500,{d:'Pecahan zirah dari Benteng Besi.'});
+I('m_bk_inti','Inti Kehampaan','🔮','mat',3,9000,{d:'Inti gelap dari Jurang Kehampaan.'});
+{const ZM=['m_bk_kristal','m_bk_tulang','m_bk_baja','m_bk_inti'],ZK=[['serigalakristal','peribeku','beruanghitam','ratukristal'],['zombikabut','penyihirtulang','gargoyle','rajalich'],['prajuritbesi','meriamhidup','minotaur','titan'],['bayanganhampa','matagelap','malaikatjatuh','nagahampa']],
+ EQ={serigalakristal:['w_bk_pedang','b_bk_sepatu'],peribeku:['w_bk_tongkat','a_bk_jubah'],beruanghitam:['a_bk_zirah','h_bk_helm'],zombikabut:['w_bk_gada','c_bk_kalung'],penyihirtulang:['w_bk_belati','a_bk_jubah'],gargoyle:['w_bk_busur','b_bk_sepatu'],prajuritbesi:['w_bk_pedang','h_bk_helm'],meriamhidup:['w_bk_palu','c_bk_gelang'],minotaur:['a_bk_zirah','w_bk_palu'],bayanganhampa:['w_bk_belati','c_bk_kalung'],matagelap:['w_bk_tongkat','c_bk_kalung'],malaikatjatuh:['w_bk_gada','c_bk_gelang']};
+ ZK.forEach((zk,zi)=>zk.forEach(k=>{const m=MON[k];if(!m)return;const bs=!!m.boss,dr=m.drops.filter(d=>d[0]!=='m_bara');dr.unshift([ZM[zi],bs?100:45,bs?4:1,bs?7:2]);if(!bs){dr.push([EQ[k][0],0.8],[EQ[k][1],0.5])}if(CARDMAP[k])dr.push(['k_'+k,1]);m.drops=dr}))}
+for(const [id,p] of [['w_bk_pedangratu',620000],['w_bk_tongkatlich',700000],['a_bk_titan',780000],['h_bk_hampa',900000]])if(!SHOP.some(x=>x[0]===id))SHOP.push([id,p]);
 }catch(e){console.error('v316 data',e)}
 function bGen(k,c,c2,ex){const g=new T.Group(),b=new T.Group();g.add(b);const legs=[],arms=[],wings=[],P={b,legs,arms,wings,gen:k};
  if(k==='quad'){mk(box,c,[0.85,0.65,1.4],[0,0.95,0],b,true);mk(box,c2,[0.6,0.55,0.62],[0,1.15,0.95],b,true);for(const x of [-0.18,0.18])mk(SP,0xffd23a,[0.09,0.09,0.06],[x,1.25,1.27],b);
