@@ -624,7 +624,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v344</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v345</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -3534,7 +3534,7 @@ function movePlayer(dt){let jx=SOAK||PLACE&&false?0:joy.x,jy=SOAK?0:joy.y;
  if(fly){const J=drive.jet;if(hUp||keys.KeyQ)drive.alt=Math.min(J?140:80,drive.alt+dt*(J?22:12));if(hDown||keys.KeyZ)drive.alt=Math.max(J?5:0,drive.alt-dt*(J?22:12))}
  const mag=Math.min(1,Math.hypot(jx,jy)),exertion=swim&&!SOAK?1.3:0;
  let sp=0;if(mag>0.08&&!(fly&&drive.alt<0.4)){const fx=Math.sin(camYaw),fz=Math.cos(camYaw),rx=-Math.cos(camYaw),rz=Math.sin(camYaw);let dx=fx*-jy+rx*jx,dz=fz*-jy+rz*jx;const l=Math.hypot(dx,dz);dx/=l;dz/=l;
-  sp=riding?V.sp*mag:swim?2.8:7.4;if(!riding&&!swim&&window.__g3spd)sp*=window.__g3spd();if(!riding&&!swim&&window.__kspd)sp*=window.__kspd();if(!riding&&!swim&&window.__peco&&window.__peco.on)sp*=2;if(!riding&&!swim&&window.__mnt&&window.__mnt.on)sp*=window.__mnt.mul;if(!riding&&(AUTO.on||TAPR)&&AUTO.left>0)sp=Math.min(sp,AUTO.left/Math.max(dt,.001));P.yaw=angLerp(P.yaw,Math.atan2(dx,dz),Math.min(1,dt*(riding?V.turn:12)));
+  sp=riding?V.sp*mag:swim?2.8:7.4;if(!riding&&!swim&&window.__g3spd)sp*=window.__g3spd();if(!riding&&!swim&&window.__kspd)sp*=window.__kspd();if(!riding&&!swim&&window.__bspd)sp*=window.__bspd();if(!riding&&!swim&&window.__peco&&window.__peco.on)sp*=2;if(!riding&&!swim&&window.__mnt&&window.__mnt.on)sp*=window.__mnt.mul;if(!riding&&(AUTO.on||TAPR)&&AUTO.left>0)sp=Math.min(sp,AUTO.left/Math.max(dt,.001));P.yaw=angLerp(P.yaw,Math.atan2(dx,dz),Math.min(1,dt*(riding?V.turn:12)));
   const mvx=riding?Math.sin(P.yaw):dx,mvz=riding?Math.cos(P.yaw):dz,ox=P.pos.x,oz=P.pos.z;P.pos.x+=mvx*sp*dt;P.pos.z+=mvz*sp*dt;
   if(inRoom)(inRoom.home?collideHome:collideRoom)(P.pos,0.5);else if(fly){const bx=P.pos.x,bz=P.pos.z;flyCollide(V.r);if(Math.hypot(P.pos.x-bx,P.pos.z-bz)>0.001){const nx=P.pos.x,nz=P.pos.z;P.pos.x=ox;P.pos.z=oz;flyCollide(V.r);if(Math.hypot(P.pos.x-ox,P.pos.z-oz)>0.001){/* sudah terlanjur di dalam: biarkan terdorong keluar */}else{sp=0}}}else if(P.roof&&!riding)roofWalk();else collide(P.pos,riding?V.r:(window.__peco&&window.__peco.on?0.75:0.55),!riding);
   const moved=Math.hypot(P.pos.x-ox,P.pos.z-oz);if(!riding&&!inRoom){walkAcc+=moved;if(walkAcc>=10){ev('jalan',walkAcc);walkAcc=0}}
@@ -7526,7 +7526,7 @@ function paintCard(cv,t){const c=CARDMAP[cv.dataset.k];if(!c)return;const g=cv.g
 let KAF=0,KLT=0;
 function kaKick(){if(KAF)return;const f=ts=>{if(ts-KLT>=33){KLT=ts;let n=0;for(const cv of document.querySelectorAll('canvas.kcv')){if(cv.offsetParent===null)continue;n++;try{paintCard(cv,ts/1000)}catch(e){}}if(!n){KAF=0;return}}KAF=requestAnimationFrame(f)};KAF=requestAnimationFrame(f)}
 /* ---------- daftar toko per kategori ---------- */
-function shopList(){const sc=UI.sc||'ramuan',catOf=it=>it.t==='card'?'kartu':SLOTOF.includes(it.t)?'equip':'ramuan';if(sc==='tempa')return [['m_bijihw',REFBUY],['m_bijiha',REFBUY],['m_bijihp',REFBUY],['m_batup',MVBUY]];const l=SHOP.filter(x=>catOf(ITEMS[x[0]])===sc);
+function shopList(){const sc=UI.sc||'ramuan',catOf=it=>it.t==='card'?'kartu':SLOTOF.includes(it.t)?'equip':'ramuan';if(sc==='panah')return [['ar_emas',AR_PRICE]];if(sc==='tempa')return [['m_bijihw',REFBUY],['m_bijiha',REFBUY],['m_bijihp',REFBUY],['m_batup',MVBUY]];const l=SHOP.filter(x=>catOf(ITEMS[x[0]])===sc);
  if(sc==='equip')l.sort((x,y)=>{const a=ITEMS[x[0]],b=ITEMS[y[0]];return SLOTOF.indexOf(a.t)*1000+a.lv-(SLOTOF.indexOf(b.t)*1000+b.lv)});if(sc==='kartu')l.sort((x,y)=>x[1]-y[1]);return l}
 function shopTabs(){const sc=UI.sc||'ramuan';return '<div class="hwtabs">'+[['ramuan','Ramuan'],['equip','Equip'],['kartu','Kartu']].map(c=>'<button data-a="scat" data-t="'+c[0]+'"'+(sc===c[0]?' class="on"':'')+'>'+c[1]+'</button>').join('')+'</div>'}
 const shopIc=it=>it.t==='card'?kThumb(it,'',1):'<b>'+it.ic+'</b>';
@@ -8607,8 +8607,8 @@ function usePotion(kind){if(busy||C.dead||!HW.on||C.potT>0)return;const D=Dv();l
  if(kind==='hp'){const miss=D.maxhp-H.hp;if(miss<=0){toast('HP sudah penuh.');return}id=potPick('hp',miss)}
  else{if(H.sp>=D.maxsp){toast('SP sudah penuh.');return}id=potPick('sp',D.maxsp-H.sp)}
  if(!id){toast(kind==='sp'?'Tidak punya Ramuan Biru.':'Tidak punya ramuan. Beli di Pedagang Rimba.','bad');return}useItem(id)}
-function useItem(id){const it=ITEMS[id],D=Dv();if(!it||!(it.heal||it.sp||it.need))return false;if(!takeItem(id,1))return false;C.potT=0.5;
- if(it.heal){H.hp=Math.min(D.maxhp,H.hp+it.heal);ftxt('+'+it.heal,P.pos.x,3.2,P.pos.z,'heal')}if(it.sp){H.sp=Math.min(D.maxsp,H.sp+it.sp);ftxt('+'+it.sp+' SP',P.pos.x,3.2,P.pos.z,'spg')}
+function useItem(id){const it=ITEMS[id],D=Dv(),pk=1+bufV('potp')/100;if(!it||!(it.heal||it.sp||it.need))return false;if(!takeItem(id,1))return false;C.potT=0.5;
+ if(it.heal){const hl=Math.round(it.heal*pk);H.hp=Math.min(D.maxhp,H.hp+hl);ftxt('+'+hl,P.pos.x,3.2,P.pos.z,'heal')}if(it.sp){const sg=Math.round(it.sp*pk);H.sp=Math.min(D.maxsp,H.sp+sg);ftxt('+'+sg+' SP',P.pos.x,3.2,P.pos.z,'spg')}
  if(it.need)for(const k in it.need)addN(k,it.need[k]);fxBurst(P.pos.x,1.5,P.pos.z,it.sp?0x6bb7ff:0x7dffa0,6,3);snd('heal');return true}
 function steer(dx,dz){const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;const fx=Math.sin(camYaw),fz=Math.cos(camYaw),rx=-Math.cos(camYaw),rz=Math.sin(camYaw);joy.x=dx*rx+dz*rz;joy.y=-(dx*fx+dz*fz)}
 /* ---------- v253: JALAN PINTAR ----------
@@ -9216,7 +9216,7 @@ function buildHud(){const st=document.createElement('style');st.textContent=CSS;
  root.innerHTML='<div id="hwFloat"></div><div id="hwBars"></div><div id="hwFlash"></div>'+
  '<div id="hwStat"><div class="r1"><span id="hwLv"></span><span id="hwGd"></span></div><div class="hb h"><i id="hwHpB"></i><span id="hwHpT"></span></div><div class="hb s"><i id="hwSpB"></i><span id="hwSpT"></span></div><div class="hb e"><i id="hwExB"></i></div><div id="hwPois">☠ Terkena racun</div><div id="hwFull"></div></div><div id="hwFullP">🎒 Tas penuh · HP dan SP berhenti pulih</div>'+
  '<div id="hwQ"></div><div id="hwTgt"><span id="hwTn"></span><div class="hb"><i id="hwTb"></i></div><small id="hwTh">Ketuk untuk melepas kunci</small></div>'+
- '<button id="hwAtk" class="hwb">⚔️<small>SERANG</small><small id="hwAtkN" class="an"></small></button>'+[0,1,2,3,4].map(i=>'<button class="hwb sk" data-k="'+i+'">'+(SK[i]?SK[i].ic:'⭐')+'<small>'+(i+1)+'</small></button>').join('')+
+ '<button id="hwAtk" class="hwb">⚔️<small>SERANG</small><small id="hwAtkN" class="an"></small></button>'+[0,1,2,3,4,5].map(i=>'<button class="hwb sk" data-k="'+i+'">'+(SK[i]?SK[i].ic:'⭐')+'<small>'+(i+1)+'</small></button>').join('')+
  '<button id="hwP1" class="hwb pt"><span id="hwP1i">🧪</span><small id="hwP1n"></small></button><button id="hwP2" class="hwb pt sp"><span id="hwP2i">💧</span><small id="hwP2n"></small></button><div id="hwPick"></div><button id="hwLook" type="button"></button><button id="hwJob" type="button"></button>';
  document.body.append(root);WIN=document.createElement('div');WIN.id='hwWin';document.body.append(WIN);WIN.addEventListener('click',e=>{if(performance.now()-(window.__miniAt||0)<650){e.stopPropagation();e.preventDefault();return}const b=e.target.closest('[data-a]');if(b&&!b.disabled)onAct(b.dataset.a,b)});WIN.addEventListener('pointerdown',e=>e.stopPropagation());FL=$('#hwFloat');BARS=$('#hwBars');FLASH=$('#hwFlash');
  for(const id of ['hwFull','hwFullP','hwLv','hwGd','hwHpB','hwHpT','hwSpB','hwSpT','hwExB','hwPois','hwQ','hwTgt','hwTn','hwTb','hwTh','hwPick','hwAtk','hwAtkN','hwP1n','hwP2n','hwP1i','hwP2i'])EL[id]=document.getElementById(id);EL.sk=[...root.querySelectorAll('.sk')];
@@ -9381,7 +9381,7 @@ function hudUpdate(){if(!H)return;hudLook();const D=Dv();EL.hwLv.textContent='Lv
  EL.hwHpB.style.width=clamp(H.hp/D.maxhp*100,0,100)+'%';EL.hwHpT.textContent=Math.ceil(H.hp)+' / '+D.maxhp;EL.hwSpB.style.width=clamp(H.sp/D.maxsp*100,0,100)+'%';EL.hwSpT.textContent=Math.floor(H.sp)+' / '+D.maxsp;
  EL.hwExB.style.width=(H.lv>=MAXLV?100:clamp(H.exp/need(H.lv)*100,0,100))+'%';EL.hwPois.style.display=C.pois>0?'block':'none';{const ov=H.inv.length>BAG;EL.hwFull.style.display=ov?'block':'none';if(ov)EL.hwFull.textContent='🎒 Tas '+H.inv.length+' / \u221e';EL.hwFullP.style.display=ov?'block':'none'}
  EL.hwAtk.classList.toggle('auto',!!(C.auto&&C.tgt));
- for(let q=SK.length;q<EL.sk.length;q++)EL.sk[q].style.display='none';SK.forEach((s,i)=>{const b=EL.sk[i],lock=H.lv<s.lv;b.style.display='';b.classList.toggle('ult',!!s.ult);b.classList.toggle('lock',lock);b.classList.toggle('nosp',!lock&&H.sp<s.sp);b.style.setProperty('--cd',C.cd[s.id]>0?(C.cd[s.id]/s.cd).toFixed(2):0);b.lastChild.textContent=lock?s.req?'Job '+s.req:'Lv'+s.lv:(H.job&&s.slv?'Lv'+s.slv:(i+1))});
+ for(let q=SK.length;q<EL.sk.length;q++)EL.sk[q].style.display='none';SK.forEach((s,i)=>{const b=EL.sk[i],lock=H.lv<s.lv;b.style.display='';b.classList.toggle('ult',!!s.ult);b.classList.toggle('bf',!!s.bf);b.classList.toggle('bfon',!!(C.sbf&&C.sbf[s.id]&&C.sbf[s.id].t>0));b.classList.toggle('lock',lock);b.classList.toggle('nosp',!lock&&H.sp<s.sp);b.style.setProperty('--cd',C.cd[s.id]>0?(C.cd[s.id]/s.cd).toFixed(2):0);b.lastChild.textContent=lock?s.req?'Job '+s.req:'Lv'+s.lv:(C.sbf&&C.sbf[s.id]&&C.sbf[s.id].t>0?Math.ceil(C.sbf[s.id].t)+'s':(H.job&&s.slv?'Lv'+s.slv:(i+1)))});
  const hp=['p_merah','p_apel','p_besar','p_roti','p_super'].reduce((n,k)=>n+countItem(k),0),sp=countItem('p_biru')+countItem('p_biru2');EL.hwP1n.textContent=hp;EL.hwP2n.textContent=sp;
  {const on=H.pts>0,rb=EL.rowSt||(EL.rowSt=document.querySelector('#hwRow [data-t="st"]')),wt=WIN&&WIN.querySelector('[data-t="st"]');if(rb)rb.classList.toggle('rd',on);if(wt)wt.classList.toggle('rd',on)}
  const aq=qActive()[0];if(aq){EL.hwQ.style.display='block';const t=qProg(aq),n=qNeed(aq);EL.hwQ.textContent='📜 '+aq.n+(qReady(aq)?' · siap diserahkan':' · '+t+'/'+n)}else EL.hwQ.style.display='none';
@@ -9531,7 +9531,7 @@ function rsPager(n,pg){const tp=Math.max(1,Math.ceil(n/RPP));return '<div class=
 function rsHead(it,own){const tn=it.t==='card'?'Kartu':(TYN[it.t]||'Item');return '<div class="rs-dh">'+(it.t==='card'?kThumb(it,'',1):'<span class="rs-bi">'+it.ic+'</span>')+'<div><div class="rs-dn" style="color:'+RARD[it.r]+'">'+esc(it.n)+'</div><small>'+RARN[it.r]+' \u00b7 '+tn+(it.lv>1?' \u00b7 Lv '+it.lv:'')+'</small>'+(own>=0?'<span class="rs-own2">Punya '+own+' di tas</span>':'')+'</div></div>'}
 function renderShop(){
  const buy=UI.stab!=='sell';let items=[],h='<div class="rs'+(buy&&UI.sc==='tempa'?' tp':'')+'"><div class="rs-top"><b>'+esc(UI.shopT||'Pedagang Rimba')+'</b><button class="fgtop" data-a="openforge" data-r="">Tempa equip</button><span>\uD83D\uDCB0 '+fmtG(H.gold)+' G</span><span>Tas '+H.inv.length+' / \u221e'+'</span></div><div class="rs-tabs"><button data-a="stab" data-t="buy"'+(buy?' class="on"':'')+'>Beli</button><button data-a="stab" data-t="sell"'+(!buy?' class="on"':'')+'>Jual</button><i></i>';
- if(buy){const sc=UI.sc||'ramuan';h+=[['ramuan','Ramuan'],['equip','Equip'],['kartu','Kartu'],['tempa','Bahan tempa'],['kostum','Kostum 🛒'],['mount','Tunggangan']].map(c=>'<button data-a="scat" data-t="'+c[0]+'"'+(sc===c[0]?' class="on"':'')+'>'+c[1]+'</button>').join('');if(sc==='kostum'){SH.firstChild.innerHTML=HWX+h+'</div><div class="ct-shop">'+winCart()+'</div></div>';kaKick();return}if(sc==='mount'&&window.__mntPanel){SH.firstChild.innerHTML=HWX+h+'</div>'+window.__mntPanel()+'</div>';kaKick();return}
+ if(buy){const sc=UI.sc||'ramuan';h+=[['ramuan','Ramuan'],['equip','Equip'],['kartu','Kartu'],['tempa','Bahan tempa']].concat(H.job==='archer'?[['panah','Panah']]:[]).concat([['kostum','Kostum 🛒'],['mount','Tunggangan']]).map(c=>'<button data-a="scat" data-t="'+c[0]+'"'+(sc===c[0]?' class="on"':'')+'>'+c[1]+'</button>').join('');if(sc==='kostum'){SH.firstChild.innerHTML=HWX+h+'</div><div class="ct-shop">'+winCart()+'</div></div>';kaKick();return}if(sc==='mount'&&window.__mntPanel){SH.firstChild.innerHTML=HWX+h+'</div>'+window.__mntPanel()+'</div>';kaKick();return}
   items=shopList().map(([id,pr0])=>({id,it:ITEMS[id],pr:Math.max(1,Math.round(pr0*(1-clamp(pv('disc'),0,50)/100)))}))}
  else{const sc=UI.ssc||'semua';h+=[['semua','Semua'],['ramuan','Ramuan'],['equip','Equip'],['kartu','Kartu'],['bahan','Bahan']].map(c=>'<button data-a="rcat" data-t="'+c[0]+'"'+(sc===c[0]?' class="on"':'')+'>'+c[1]+'</button>').join('')+'<button class="rs-mat" data-a="sellmat">Jual semua bahan</button>';
   H.inv.forEach((s,i)=>{const it=ITEMS[s.id];if(!it||!it.p||it.t==='quest')return;if(sc!=='semua'&&rsCat(it)!==sc)return;items.push({id:s.id,it,i,s,pr:Math.round(it.p*(1+pv('sellp')/100))})})}
@@ -9760,10 +9760,10 @@ function onAct(a,b){const i=+b.dataset.i;
  case 'unequip':{const id=H.eq[b.dataset.i];if(!id)break;if(bagFree()<1){toast('Tas penuh.','bad');return}const oc=H.ek[b.dataset.i],orf=(H.er&&H.er[b.dataset.i])|0;delete H.eq[b.dataset.i];delete H.ek[b.dataset.i];if(H.er)delete H.er[b.dataset.i];UI.esel='';addItem(id,1,null,false,oc,orf);dirty();H.hp=Math.min(H.hp,Dv().maxhp);H.sp=Math.min(H.sp,Dv().maxsp);break}
  case 'rapi':{const sto=b.dataset.w==='sto';sortInv(sto?H.sto:H.inv);UI.sel=-1;UI.ssel=-1;UI.esel='';toast(sto?'Gudang dirapikan.':'Tas dirapikan.');break}
   case 'sq':{const s=H.inv[i];if(!s)break;const key=s.id+':'+i;if(UI.sqk!==key){UI.sq=1;UI.sqk=key}const d=b.dataset.d;UI.sq=clamp(d==='max'?s.q:(UI.sq||1)+ +d,1,s.q);break}
- case 'bq':{const id=b.dataset.id,pr=+b.dataset.p,m=bmax(id,pr);if(m<1){toast(H.gold<pr?'Gold kurang.':'Tas penuh.','bad');return}const d=b.dataset.d;UI.bq=UI.bq||{};UI.bq[id]=clamp(d==='max'?m:bqty(id,pr)+ +d,1,m);break}
+ case 'bq':{const id=b.dataset.id,pr=+b.dataset.p,m=bmax(id,pr);if(m<1){toast(H.gold<pr?'Gold kurang.':'Tas penuh.','bad');return}const d=b.dataset.d;UI.bq=UI.bq||{};UI.bq[id]=clamp(d==='max'?m:bqty(id,pr)+ +d*(id==='ar_emas'?10:1),1,m);break}
  case 'sell':case 'sellall':{const s=H.inv[i];if(!s)break;const it=ITEMS[s.id],q=a==='sellall'?s.q:clamp(UI.sqk===s.id+':'+i?(UI.sq||1):1,1,s.q);if(!it.p||it.t==='quest')return;const tot=Math.round(it.p*q*(1+pv('sellp')/100));hwConfirm('Yakin jual barang ini?','<b>'+it.ic+' '+esc(it.n)+' ×'+q+'</b><br>Harga '+it.p+' G × '+q+'<br>Kamu mendapat <b class="up">+'+tot+' Gold</b><br>Gold: '+H.gold+' → '+(H.gold+tot)+(it.r>=2?'<br><span class="dn">⚠ Barang '+RARN[it.r]+', harganya mahal kalau dijual ke pemain lain nanti. Yakin?</span>':'')+(SLOTOF.includes(it.t)?'<br><small>Perlengkapan ini tidak sedang dipakai.</small>':'')+(s.c&&s.c.length?'<br><span class="dn">⚠ Kartu di dalam equip ini ikut hilang. Lepas dulu kalau mau disimpan.</span>':''),'Ya, jual'+(q>1?' ×'+q:''),()=>{const s2=H.inv[i];if(!s2||s2.id!==s.id||s2.q<q){toast('Barang berubah, coba lagi.');rerender();return}H.gold+=tot;s2.q-=q;UI.sq=1;if(s2.q<=0){H.inv.splice(i,1);UI.sel=-1}sfxCoin();toast('Terjual +'+tot+' Gold','gold');rerender();save()});return}
- case 'sellmat':{let g=0,n=0;for(const s of H.inv){const it=ITEMS[s.id];if(it.t==='mat'){g+=Math.round(it.p*s.q*(1+pv('sellp')/100));n++}}if(!g){toast('Tidak ada bahan untuk dijual.');return}
-  hwConfirm('Jual semua bahan?',n+' jenis bahan akan terjual.<br>Kamu mendapat <b class="up">+'+g+' Gold</b><br>Gold: '+H.gold+' → '+(H.gold+g),'Ya, jual semua',()=>{let g2=0;for(let k=H.inv.length-1;k>=0;k--){const s=H.inv[k],it=ITEMS[s.id];if(it.t==='mat'){g2+=Math.round(it.p*s.q*(1+pv('sellp')/100));H.inv.splice(k,1)}}UI.sel=-1;H.gold+=g2;toast('Semua bahan terjual · +'+g2+' Gold','gold');sfxCoin();rerender();save()});return}
+ case 'sellmat':{let g=0,n=0;for(const s of H.inv){const it=ITEMS[s.id];if(it.t==='mat'&&s.id!=='ar_emas'){g+=Math.round(it.p*s.q*(1+pv('sellp')/100));n++}}if(!g){toast('Tidak ada bahan untuk dijual.');return}
+  hwConfirm('Jual semua bahan?',n+' jenis bahan akan terjual.<br>Kamu mendapat <b class="up">+'+g+' Gold</b><br>Gold: '+H.gold+' → '+(H.gold+g),'Ya, jual semua',()=>{let g2=0;for(let k=H.inv.length-1;k>=0;k--){const s=H.inv[k],it=ITEMS[s.id];if(it.t==='mat'&&s.id!=='ar_emas'){g2+=Math.round(it.p*s.q*(1+pv('sellp')/100));H.inv.splice(k,1)}}UI.sel=-1;H.gold+=g2;toast('Semua bahan terjual · +'+g2+' Gold','gold');sfxCoin();rerender();save()});return}
  case 'buy':{const id=b.dataset.id,pr=+b.dataset.p,it=ITEMS[id],m=bmax(id,pr);if(H.gold<pr){toast('Gold kurang.','bad');return}if(m<1){toast('Tas penuh.','bad');return}const q=bqty(id,pr),tot=pr*q;UI.bq=UI.bq||{};
   hwConfirm('Yakin beli barang ini?','<b>'+it.ic+' '+esc(it.n)+' ×'+q+'</b><br>Harga '+pr+' G × '+q+' = <b>'+tot+' Gold</b><br>Gold: '+H.gold+' → <b class="'+(H.gold-tot<50?'dn':'')+'">'+(H.gold-tot)+'</b>'+(itemStats(it)?'<br><small>'+itemStats(it)+'</small>':'')+cmpHtml(it,id)+(it.stack&&countItem(id)?'<div class="cmp">Kamu punya '+countItem(id)+' di tas.</div>':''),'Ya, beli'+(q>1?' ×'+q:''),()=>{if(H.gold<tot){toast('Gold kurang.','bad');return}if(!canFit(id,q)){toast('Tas penuh.','bad');return}H.gold-=tot;addItem(id,q);UI.bq[id]=1;toast('Membeli '+it.n+(q>1?' ×'+q:''));sfxCoin();rerender();try{kvRefresh()}catch(e){}save()});return}
  case 'put':case 'putall':{const s=H.inv[i];if(!s)break;const q=a==='putall'?s.q:1,left=addItem(s.id,q,'sto',false,s.c,s.r);if(left===q){toast('Gudang penuh.','bad');return}const moved=q-left;s.q-=moved;if(s.q<=0){H.inv.splice(i,1);UI.sel=-1}break}
@@ -10315,6 +10315,60 @@ PAS.merchant.push(['Mammon\'s Blessing','mammon',3,'Batas bonus ATK (+1% per 10.
 PAS.gunner.push(['Ricochet','ricochet',1,'Peluang peluru memantul ke musuh lain (60% damage)','%']);
 PAS.alchemist.push(['Homunculus Spirit','homun',2,'Peliharaan ikut menyerang tiap 2 dtk (% ATK)','%']);
 
+/* ================= v345: PANAH EMAS (Archer) + SKILL AKTIF BARU SLOT KE-6 UNTUK 12 JOB ================= */
+const AR_PRICE=50;
+I('ar_emas','Panah Emas','🏹','mat',2,10,{d:'Panah khusus Archer: tiap tembakan damage +100%. Dibeli di Toko tab Panah. Terpakai 1 butir per tembakan selama mode Panah Emas aktif.'});
+const ARX={t:0};
+{const _dd=dealDamage;dealDamage=function(m,kind,mult,o){let b=1;try{if(H&&H.job==='archer'&&kind==='phys'&&H.arrOn!==false&&HW&&HW.on){const now=performance.now();if(now-ARX.t<95)b=2;else if(countItem('ar_emas')>0){takeItem('ar_emas',1);ARX.t=now;b=2;if(countItem('ar_emas')===0)toast('Panah Emas habis. Kembali ke panah biasa.','bad')}}}catch(e){console.error('v345 panah',e)}return _dd(m,kind,mult*b,o)}}
+const BUFS={
+ berserk:{n:'Amuk Berserk',fx:[['atkp',40,5],['aspdp',20,1],['defp',-30,0]],dur:[15,1]},
+ arcane:{n:'Arcane Surge',fx:[['matkp',35,4],['spcost',25,1],['skillp',10,1]],dur:[20,1]},
+ hawk:{n:'Hawk Focus',fx:[['crit',25,2],['critd',30,3],['hit',20,2]],dur:[18,1]},
+ shadow:{n:'Shadow Haste',fx:[['agi',20,2],['flee',25,2],['spd',20,1],['aspdp',15,1]],dur:[20,1]},
+ bless:{n:'Holy Blessing',fx:[['dmg',15,2],['defp',20,2],['hpsec',1,0.2]],dur:[25,1]},
+ midas:{n:'Midas Touch',fx:[['goldp',60,5],['dropp',20,2],['atkp',10,1]],dur:[30,2]},
+ fury:{n:'Inner Fury',fx:[['aspdp',25,1.5],['dmg',30,3],['crit',15,1]],dur:[15,1]},
+ clone:{n:'Shadow Clone',fx:[['flee',40,3],['parry',15,1],['dbl',25,2]],dur:[15,1]},
+ overclock:{n:'Overclock',fx:[['aspdp',30,1.5],['crit',20,1.5],['dmg',15,2]],dur:[12,1]},
+ resolve:{n:'Iron Resolve',fx:[['defp',40,3],['mshield',20,1.5],['atkp',20,2]],dur:[15,1]},
+ song:{n:'Battle Song',fx:[['atkp',20,2],['aspdp',12,1],['spsec',2,0.3]],dur:[30,2]},
+ brew:{n:'Vitality Brew',fx:[['potp',100,10],['vit',15,1],['atkp',15,1.5]],dur:[25,1]}
+};
+const BFL={atkp:['ATK','%'],matkp:['MATK','%'],dmg:['Damage','%'],aspdp:['Kec. serang','%'],defp:['DEF','%'],crit:['Krit','%'],critd:['Krit dmg','%'],hit:['HIT',''],flee:['Flee',''],agi:['AGI',''],spd:['Jalan','%'],dbl:['Serangan ganda','%'],parry:['Hindari','%'],mshield:['Damage masuk','%',-1],goldp:['Gold','%'],dropp:['Drop','%'],skillp:['Damage skill','%'],spcost:['Biaya SP','%',-1],potp:['Efek ramuan','%'],vit:['VIT',''],hpsec:['HP/dtk','%'],spsec:['SP/dtk','']};
+const bfNum=v=>String(Math.round(v*10)/10).replace('.',',');
+const bfVal=(f,L)=>f[1]+f[2]*(L-1);
+const bfDur=(b,L)=>BUFS[b].dur[0]+BUFS[b].dur[1]*(L-1);
+function bfTxt(b,L){return BUFS[b].fx.map(f=>{const l=BFL[f[0]],sv=bfVal(f,L)*(l[2]||1);return l[0]+' '+(sv>0?'+':'')+bfNum(sv)+l[1]}).join(' · ')+' · '+bfNum(bfDur(b,L))+' dtk'}
+function bufV(k){const B=C&&C.sbf;if(!B)return 0;let v=0;for(const id in B){const e=B[id];if(!e||!(e.t>0))continue;const d=BUFS[e.b];if(!d)continue;for(const f of d.fx){if(f[0]===k||(f[0]==='dmg'&&(k==='atkp'||k==='matkp')))v+=bfVal(f,e.L)}}return v}
+{const _pv=pv;pv=function(k){return _pv(k)+bufV(k)}}
+{const _dvB=Dv;Dv=function(){const had=DC,D=_dvB();if(!had&&C.sbf){const a=bufV('agi'),vt=bufV('vit');if(a){D.agi+=a;D.flee+=a}if(vt){D.vit+=vt;D.maxhp+=Math.round(vt*10)}}return D}}
+window.__bspd=()=>1+bufV('spd')/100;
+function bfStart(s){const b=s.b,L=s.slv||1;C.sbf=C.sbf||{};C.sbf[s.id]={b,L,t:bfDur(b,L)+pv('buffdur'),job:H.job};dirty();if(BUFS[b].fx.some(f=>f[0]==='spcost'))applyJob()}
+[['sword','Amuk Berserk','😤','berserk',45,50,'Mengamuk: ATK dan kecepatan serang naik tinggi, tapi DEF turun.'],
+ ['mage','Arcane Surge','🔮','arcane',55,55,'Sihir meluap: MATK naik dan skill jadi lebih hemat SP.'],
+ ['archer','Hawk Focus','👁️','hawk',40,40,'Mata elang: tembakan lebih akurat dan sering kritikal.'],
+ ['thief','Shadow Haste','💨','shadow',45,45,'Bergerak secepat bayangan: lincah, cepat, dan sulit dipukul.'],
+ ['acolyte','Holy Blessing','✨','bless',60,60,'Berkat suci: serangan dan DEF naik, HP pulih terus.'],
+ ['merchant','Midas Touch','🪙','midas',50,90,'Sentuhan emas: koin dan drop melimpah.'],
+ ['monk','Inner Fury','🧘','fury',50,50,'Amarah batin: pukulan beruntun makin buas.'],
+ ['ninja','Shadow Clone','👥','clone',45,45,'Bayangan tiruan membingungkan musuh.'],
+ ['gunner','Overclock','⚙️','overclock',55,50,'Senjata dipacu melewati batas.'],
+ ['samurai','Iron Resolve','🏯','resolve',55,55,'Tekad baja: tebasan kuat dan tubuh kokoh.'],
+ ['bard','Battle Song','🎶','song',65,70,'Lagu perang yang menyemangati diri sendiri.'],
+ ['alchemist','Vitality Brew','⚗️','brew',55,60,'Ramuan racikan: efek ramuan berlipat.']
+].forEach(([j,n,ic,b,sp,cd,dd])=>JOBS[j].sk.push(S4(n,ic,'buff',0,sp,cd,{rq:100,x:'sbuf',b,bf:1,dd,eff:L=>bfTxt(b,L),effl:'Efek'})));
+{const st=document.createElement('style');st.textContent='.hwb.sk:nth-of-type(7){right:calc(var(--sr) + 362px);bottom:calc(var(--sb) + 72px)}.hwb.sk.bf{background:linear-gradient(145deg,#37d6b0,#0f8f78)}.hwb.sk.bfon{box-shadow:0 0 0 3px #fff,0 0 14px 5px rgba(80,255,210,.85);animation:bfp 1s ease-in-out infinite}@keyframes bfp{50%{filter:brightness(1.3)}}.hwb.hwarr{width:auto;height:34px;border-radius:17px;padding:0 12px;flex-direction:row;gap:6px;font-size:13px;right:calc(var(--sr) + 106px);bottom:calc(var(--sb) + 72px);background:linear-gradient(145deg,#ffd54a,#e0a010);color:#4a3200;border-color:#fff3b0;white-space:nowrap}.hwb.hwarr.off{filter:grayscale(1) brightness(.8)}.hwb.hwarr.zero{background:linear-gradient(145deg,#c9c3b0,#9a947f);color:#3a3626}@media (max-height:430px){.hwb.sk:nth-of-type(7){right:calc(var(--sr) + 330px);bottom:calc(var(--sb) + 68px)}.hwb.hwarr{right:calc(var(--sr) + 98px);bottom:calc(var(--sb) + 68px)}}';document.head.appendChild(st)}
+function arrChip(){const root=document.getElementById('hw');if(!root)return null;let b=document.getElementById('hwArr');if(!b){b=document.createElement('button');b.id='hwArr';b.type='button';b.className='hwb hwarr';root.appendChild(b);press(b,()=>{if(busy||C.dead)return;H.arrOn=H.arrOn===false;toast(H.arrOn?'Panah Emas aktif.':'Panah Emas dimatikan.');sfxTick()})}return b}
+let BFA={h:0,s:0};
+ANIM.push(dt=>{try{if(!H||!C)return;dt=Math.min(dt,0.25);
+ const chip=arrChip();if(chip){const on=!!(HW.on&&H.job==='archer');chip.style.display=on?'':'none';if(on){const n=countItem('ar_emas');chip.className='hwb hwarr'+(H.arrOn===false?' off':n<=0?' zero':'');const t='Panah Emas x'+n+(H.arrOn===false?' · OFF':n>0?' · ON':'');if(chip.textContent!==t)chip.textContent=t}}
+ const B=C.sbf;if(!B)return;let ch=false,sp=false;
+ for(const id in B){const e=B[id];if(e.job!==H.job||C.dead){delete B[id];ch=true;continue}e.t-=dt;if(e.t<=0){if(BUFS[e.b].fx.some(f=>f[0]==='spcost'))sp=true;delete B[id];ch=true;toast(BUFS[e.b].n+' berakhir.')}}
+ if(ch){dirty();if(sp)applyJob();const D=Dv();H.hp=Math.min(H.hp,D.maxhp);H.sp=Math.min(H.sp,D.maxsp)}
+ if(!HW.on||C.dead)return;const hs=bufV('hpsec'),ss=bufV('spsec');
+ if(hs>0||ss>0){const D=Dv();BFA.h+=D.maxhp*hs/100*dt;BFA.s+=ss*dt;if(BFA.h>=1){const n=Math.floor(BFA.h);BFA.h-=n;H.hp=Math.min(D.maxhp,H.hp+n)}if(BFA.s>=1){const n=Math.floor(BFA.s);BFA.s-=n;H.sp=Math.min(D.maxsp,H.sp+n)}}
+}catch(e){console.error('v345 tick',e)}});
+
 /* ---- bantu ---- */
 const x5Hit=(m,c,mult,o,stun)=>{if(!m||m.dead||m.inv)return false;fxBurst(m.x,1.4,m.z,c.J.c,10,6);const ok=dealDamage(m,c.kind,mult,Object.assign({skill:1,sure:true},o||{}));
  if(!m.dead&&pv('echo')>0&&chance(pv('echo')))setTimeout(()=>{if(!m.dead){ftxt('Echo!',m.x,hy(m)+0.5,m.z,'skill');dealDamage(m,c.kind,mult,{skill:1,sure:true})}},200);
@@ -10372,7 +10426,9 @@ const X5S={
    m.odn=s.cnt||6;m.odt=0;m.odM=c.mult;m.slow=Math.max(m.slow||0,(s.cnt||6));ftxt('Overdose!',m.x,hy(m)+0.6,m.z,'skill')})}
 };
 
-/* ---- penyambung ke castSkill, hurtPlayer, updMon, killMon, dealDamage, pasBasic ---- */
+/* v345: handler skill buff baru */
+ X5S.sbuf=function(s,c){c.pay();bfStart(s);const J=c.J;fxRing(c.x,c.z,J.c,0.5,3.2,0.7);fxPillar(c.x,c.z,J.c,5,0.8);snd('cast');ftxt(BUFS[s.b].n.toUpperCase()+'!',c.x,3.8,c.z,'big skill');toast(BUFS[s.b].n+' aktif '+bfNum(bfDur(s.b,s.slv||1))+' detik','gold')}
+ /* ---- penyambung ke castSkill, hurtPlayer, updMon, killMon, dealDamage, pasBasic ---- */
 {const _hpl=hurtPlayer;hurtPlayer=function(raw,m,sure){if(C.dead||!HW.on)return _hpl(raw,m,sure);
   if(C.invT>0){ftxt('Kebal!',P.pos.x,3.2,P.pos.z,'skill');fxRing(P.pos.x,P.pos.z,0xfff2a8,0.5,2.2,0.35);return}
   if(C.ctrT>0&&m&&!m.dead&&!(C.ctrCd>0)){C.ctrCd=0.3;const a=Math.atan2(m.x-P.pos.x,m.z-P.pos.z);fxSlash(P.pos.x+Math.sin(a)*1.2,1.3,P.pos.z+Math.cos(a)*1.2,a,0xff5a5a,3.4);fxRing(P.pos.x,P.pos.z,0xff5a5a,0.4,3,0.4);ftxt('COUNTER!',P.pos.x,3.7,P.pos.z,'big skill');snd('swing');dealDamage(m,'phys',C.ctrM||3,{sure:true,skill:1,counter:true})}
