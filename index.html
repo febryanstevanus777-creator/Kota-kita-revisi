@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v363</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v364</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -9767,6 +9767,7 @@ function rbInfo(auto){const h=H||S.hunt;if(!h||!h.st)return;if(auto&&(h.rbHide||
 window.kkRbInfo=rbInfo;
 /* v358: Berita Update (daftar pembaruan di menu Status + muncul sebagai berita di TV saluran 1) */
 window.KK_UPD=[
+ {v:'v364',d:'21 Des 2026',t:'Perbaikan tombol Reinkarnasi',s:'Tombol Reinkarnasi dan Berita Update di tab Status kini bisa diklik.',b:['Sebelumnya ketukan pada tombol ✨ REINKARNASI SIAP! tidak melakukan apa-apa.','Sekarang tombol membuka konfirmasi Reinkarnasi (atau layar info jika belum siap).']},
  {v:'v363',d:'21 Des 2026',t:'Aura Reinkarnasi',s:'Setelah reinkarnasi karaktermu dikelilingi aura, makin tinggi bintang makin megah.',b:['Bintang 1-4: cincin, partikel, dan pusaran. Bintang 5-6: pilar cahaya dan lingkaran rune.','Bintang 7-8: sayap api. Bintang 9: warna pelangi dan bintang mengorbit. Bintang 10: halo mahkota, sayap emas, dan gelombang cahaya.','Matikan lewat tab Aksesori di cermin. Aura Koin Menara menggantikan aura ini selama dipakai.']},
  {v:'v362',d:'21 Des 2026',t:'Suara potion dikecilkan',s:'Suara minum potion kini jauh lebih pelan dan tidak berisik.',b:['Hanya suara potion yang dikecilkan; suara skill heal dan efek lain tetap.']},
  {v:'v361',d:'21 Des 2026',t:'Tombol Reinkarnasi lebih jelas, ada konfirmasi',s:'Tombol Reinkarnasi kini berubah sesuai status dan ada kotak Apakah kamu yakin.',b:['Belum siap: tombol abu-abu dengan gembok. Siap: tombol emas berdenyut dan langsung membuka konfirmasi.','Kalau Gold kurang, teks merah di layar Info menyebut berapa kekurangannya.','Kotak konfirmasi menampilkan benefit, yang berubah, biaya, dan sisa Gold.']},
@@ -11747,6 +11748,8 @@ function pzClick(d){switch(d.pb){
  case 'sub':UI.sksub=d.v;return;
   case 'psel':{const i=+d.i;UI.psel=i;if(H.job&&H.jlv<UL[i])toast('Skill pasif ini terbuka di Job '+UL[i],'bad');else sfxTick();return}
  case 'reset':if(d.w==='st')UI.stp=null;else UI.pk=null;sfxTick();return;
+ case 'rb':{const z=rbState(H);if(z.k==='rdy'||z.k==='pick'){rbOpen()}else if(window.kkRbInfo)window.kkRbInfo(false);return}
+ case 'upd':if(window.kkUpdNews)window.kkUpdNews();return
  case 'ok':if(d.w==='st')pzStCommit();else pzSkCommit();return}}
 winSk=function(){return pzWinSk()};
 winSt=function(){return pzWinSt()};
