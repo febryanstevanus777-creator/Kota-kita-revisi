@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v364</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v365</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -7714,6 +7714,7 @@ function Dv(){if(DC)return DC;const lv=H.lv,j=H.jlv,str=bs('str'),agi=bs('agi'),
   def:Math.round(vit*0.6+lv*0.4+eqS('def')),hit:lv+dex+20+j,flee:lv+agi+j+eqS('flee'),crit:Math.min(60,1+luk*0.3+eqS('crit')),
   aspd:aspdCurve(agi,dex)}}
 const STMAX=1000;
+const SKMAX=20;
 const statCost=v=>1+Math.floor(v/10);
 
 /* ---------- INVENTORY ---------- */
@@ -9767,6 +9768,7 @@ function rbInfo(auto){const h=H||S.hunt;if(!h||!h.st)return;if(auto&&(h.rbHide||
 window.kkRbInfo=rbInfo;
 /* v358: Berita Update (daftar pembaruan di menu Status + muncul sebagai berita di TV saluran 1) */
 window.KK_UPD=[
+ {v:'v365',d:'22 Des 2026',t:'Level skill maksimal 20, Monk dan Merchant lebih kuat',s:'Skill aktif dan pasif sekarang bisa dinaikkan sampai Lv 20 (dulu Lv 10).',b:['Poin Job yang tersisa kini bisa dipakai untuk memperkuat skill sampai Lv 20.','Monk: Dragon Fist Combo terbuka di Job 50 (dulu Job 250), 5 pukulan x 200% = 1000% di Lv 1 dan makin kuat tiap level.','Merchant: Mammonite jauh lebih kuat dari awal, damage 600% (dulu 320%).']},
  {v:'v364',d:'21 Des 2026',t:'Perbaikan tombol Reinkarnasi',s:'Tombol Reinkarnasi dan Berita Update di tab Status kini bisa diklik.',b:['Sebelumnya ketukan pada tombol ✨ REINKARNASI SIAP! tidak melakukan apa-apa.','Sekarang tombol membuka konfirmasi Reinkarnasi (atau layar info jika belum siap).']},
  {v:'v363',d:'21 Des 2026',t:'Aura Reinkarnasi',s:'Setelah reinkarnasi karaktermu dikelilingi aura, makin tinggi bintang makin megah.',b:['Bintang 1-4: cincin, partikel, dan pusaran. Bintang 5-6: pilar cahaya dan lingkaran rune.','Bintang 7-8: sayap api. Bintang 9: warna pelangi dan bintang mengorbit. Bintang 10: halo mahkota, sayap emas, dan gelombang cahaya.','Matikan lewat tab Aksesori di cermin. Aura Koin Menara menggantikan aura ini selama dipakai.']},
  {v:'v362',d:'21 Des 2026',t:'Suara potion dikecilkan',s:'Suara minum potion kini jauh lebih pelan dan tidak berisik.',b:['Hanya suara potion yang dikecilkan; suara skill heal dan efek lain tetap.']},
@@ -10340,7 +10342,7 @@ const JOBS={
  archer:{n:['Archer','Hunter','Ranger'],c:0x4a9a55,w:'bow',r:9,sk:[S4('Double Strafe','🏹','one',2.6,10,1.6),S4('Arrow Shower','🎯','aim',1.9,18,4),S4('Ankle Snare','🪤','one',2,20,6,{stun:5}),S4('Blitz Beat','🦅','aim',4.5,36,7)]},
  thief:{n:['Thief','Assassin','Guillotine Cross'],c:0x4d4763,w:'dagger',sk:[S4('Twin Slash','🗡️','one',2.2,7,1.2),S4('Envenom','☠️','one',3,14,3),S4('Sonic Blow','💢','one',5.5,30,5,{stun:2}),S4('Meteor Assault','🌀','area',4.5,45,9)]},
  acolyte:{n:['Acolyte','Priest','Arch Bishop'],c:0xf2e6c4,w:'cross',sk:[S4('Heal','✨','heal',1,14,4),S4('Holy Light','🌟','one',2.6,14,2,{mag:1}),S4('Blessing','🙏','buff',0,35,30),S4('Magnus Exorcismus','✝️','area',4.5,60,10,{mag:1})]},
- merchant:{n:['Merchant','Blacksmith','Mechanic'],c:0xc47a35,w:'hammer',sk:[S4('Mammonite','💰','one',3.2,6,2,{gold:20}),S4('Hammer Fall','🔨','area',1.8,22,6,{stun:3}),S4('Adrenaline Rush','💪','buff',0,35,30),S4('Cart Termination','🛒','one',6.5,40,8,{gold:100})]},
+ merchant:{n:['Merchant','Blacksmith','Mechanic'],c:0xc47a35,w:'hammer',sk:[S4('Mammonite','💰','one',6,12,3,{gold:20}),S4('Hammer Fall','🔨','area',1.8,22,6,{stun:3}),S4('Adrenaline Rush','💪','buff',0,35,30),S4('Cart Termination','🛒','one',6.5,40,8,{gold:100})]},
  monk:{n:['Monk','Champion','Asura'],c:0xf08a24,w:'fist',sk:[S4('Triple Strike','👊','one',2.5,9,1.6),S4('Chain Combo','🥋','one',3.3,18,3,{stun:2}),S4('Ki Burst','🔆','area',2.3,30,6),S4('Asura Strike','🐉','one',8,65,12)]},
  ninja:{n:['Ninja','Kagerou','Shinkiro'],c:0x7aa2ff,w:'shuriken',r:9,sk:[S4('Throw Shuriken','🌟','one',2.3,8,1.4),S4('Kunai Splash','🗡️','aim',2.0,18,4,{stun:2}),S4('Crimson Lotus','🌸','area',2.4,30,6),S4('Shadow Clone','👥','buff',0,40,30)]},
  gunner:{n:['Gunslinger','Rebellion','Night Watch'],c:0xffc24a,w:'revolver',r:11,sk:[S4('Rapid Shot','🔫','one',2.6,10,1.5),S4('Crackshot','🎯','one',3.0,16,3,{stun:3}),S4('Desperado','🌪️','area',2.2,32,6),S4('Full Blast','💥','aim',5.5,55,9)]},
@@ -10552,13 +10554,13 @@ function pasBasic(m,kind){const ok=dealDamage(m,kind,1);if(!ok)return;
  const shp=agiShadowP();if(shp>0&&chance(shp))setTimeout(()=>{if(m.dead)return;fxGhost(m);ftxt('Bayangan!',m.x,hy(m)+0.5,m.z,'skill');dealDamage(m,kind,1,{sure:true})},170);
  const fc=pv('falcon');if(fc>0&&chance(fc))fxFalcon({x:P.pos.x,z:P.pos.z},{m,x:m.x,z:m.z},()=>{if(m.dead)return;fxBurst(m.x,2.2,m.z,0xf2e6c4,10,6);ftxt('Elang!',m.x,hy(m)+0.5,m.z,'skill');dealDamage(m,'phys',0.8,{sure:true,skill:1})})}
 function PASHTML(){const jj=H.jobs[H.job];jj.ps=jj.ps||new Array(14).fill(0);let h='<div class="hwsec">Skill pasif (aktif otomatis)</div>';
- pasOrder().forEach(i=>{const p=PAS[H.job][i],L=jj.ps[i]||0,lock=H.jlv<UL[i];h+='<button class="jbtn" data-pup="'+i+'" style="display:block;width:calc(100% - 6px);text-align:left'+(lock?';opacity:.55':'')+'">+ '+p[0]+' ('+L+'/10'+(lock?', Job '+UL[i]:'')+')<br><small>'+p[3]+': +'+fmtN(p[2]*L)+p[4]+' · tiap Lv +'+fmtN(p[2])+p[4]+'</small></button>'});return h}
-function upPas(i){const j=H.jobs[H.job];j.ps=j.ps||new Array(14).fill(0);if(H.jlv<UL[i]){toast('Skill pasif ini terbuka di Job '+UL[i],'bad');return}if(j.ps[i]>=10)return;if(spent()>=H.jlv){toast('Poin skill habis.','bad');return}j.ps[i]=(j.ps[i]|0)+1;applyJob();save()}
+ pasOrder().forEach(i=>{const p=PAS[H.job][i],L=jj.ps[i]||0,lock=H.jlv<UL[i];h+='<button class="jbtn" data-pup="'+i+'" style="display:block;width:calc(100% - 6px);text-align:left'+(lock?';opacity:.55':'')+'">+ '+p[0]+' ('+L+'/'+SKMAX+(lock?', Job '+UL[i]:'')+')<br><small>'+p[3]+': +'+fmtN(p[2]*L)+p[4]+' · tiap Lv +'+fmtN(p[2])+p[4]+'</small></button>'});return h}
+function upPas(i){const j=H.jobs[H.job];j.ps=j.ps||new Array(14).fill(0);if(H.jlv<UL[i]){toast('Skill pasif ini terbuka di Job '+UL[i],'bad');return}if(j.ps[i]>=SKMAX)return;if(spent()>=H.jlv){toast('Poin skill habis.','bad');return}j.ps[i]=(j.ps[i]|0)+1;applyJob();save()}
 let LJ=0;
 const REQ=[10,10,100,400];
 const jobName=()=>{const J=JOBS[H.job];return J?J.n[H.jlv>=400?2:H.jlv>=100?1:0]:'Novice'};
 function applyJob(){const J=JOBS[H.job];H.jobs=H.jobs||{};if(J){const jj=H.jobs[H.job]=H.jobs[H.job]||{jlv:H.jlv,jexp:H.jexp,sk:[1,1,0,0]};jj.ps=jj.ps||[];while(jj.ps.length<PAS[H.job].length)jj.ps.push(0);jj.sk=jj.sk||[1,1,0,0];while(jj.sk.length<J.sk.length)jj.sk.push(0)}window.__jr=J&&J.r?J.r*(1+pv('range')/100):0;
- const list=J?J.sk.map((s,i)=>{const id=H.job+i,L=(H.jobs[H.job].sk||[1,1,0,0])[i],ok=H.jlv>=(s.rq||REQ[i]);return Object.assign({},s,{id,i,slv:L,req:(s.rq||REQ[i]),sp:Math.max(1,Math.round(s.sp*(1-clamp(pv('spcost'),0,50)/100))),cd:Math.round(s.cd*(1-clamp(pv('cdr'),0,50)/100)*100)/100,gold:s.gold?Math.round(s.gold*(1-clamp(pv('goldcost'),0,60)/100)):undefined,lv:ok?1:9999,d:(s.k==='heal'?'Memulihkan HP':s.k==='buff'?'ATK naik dan serang lebih cepat':s.k==='one'?'Serang satu musuh':'Serangan area')+' · Skill Lv '+L+'/10'})}):SK0.map(s=>Object.assign({},s));
+ const list=J?J.sk.map((s,i)=>{const id=H.job+i,L=(H.jobs[H.job].sk||[1,1,0,0])[i],ok=H.jlv>=(s.rq||REQ[i]);return Object.assign({},s,{id,i,slv:L,req:(s.rq||REQ[i]),sp:Math.max(1,Math.round(s.sp*(1-clamp(pv('spcost'),0,50)/100))),cd:Math.round(s.cd*(1-clamp(pv('cdr'),0,50)/100)*100)/100,gold:s.gold?Math.round(s.gold*(1-clamp(pv('goldcost'),0,60)/100)):undefined,lv:ok?1:9999,d:(s.k==='heal'?'Memulihkan HP':s.k==='buff'?'ATK naik dan serang lebih cepat':s.k==='one'?'Serang satu musuh':'Serangan area')+' · Skill Lv '+L+'/'+SKMAX})}):SK0.map(s=>Object.assign({},s));
  SK.splice(0,SK.length,...list);for(const s of SK)if(C.cd[s.id]===undefined)C.cd[s.id]=0;
  if(EL.sk)EL.sk.forEach((b,i)=>{const s=SK[i];b.style.display=s?'':'none';if(s&&b.firstChild)b.firstChild.nodeValue=s.ic});dirty();buildGear()}
 function setJob(k){if(k===H.job)return;if(!H.job&&H.jlv<10){toast('Ganti job butuh Job Lv 10.','bad');return}
@@ -10567,7 +10569,7 @@ function setJob(k){if(k===H.job)return;if(!H.job&&H.jlv<10){toast('Ganti job but
  if(k!=='novice'&&n.jlv<10)n.jlv=10;H.job=k==='novice'?'':k;H.jlv=n.jlv;H.jexp=n.jexp;C.buff=0;applyJob();save();toast('Sekarang kamu '+jobName()+'!','gold')}
 const spent=()=>H.jobs[H.job].sk.reduce((a,b)=>a+b,0)+(H.jobs[H.job].ps||[]).reduce((a,b)=>a+b,0);
 const reqOf=i=>SK[i]?SK[i].req:REQ[i];
-function upSkill(i){const a=H.jobs[H.job].sk;if(H.jlv<reqOf(i)||a[i]>=10||spent()>=H.jlv)return;a[i]++;applyJob();save()}
+function upSkill(i){const a=H.jobs[H.job].sk;if(H.jlv<reqOf(i)||a[i]>=SKMAX||spent()>=H.jlv)return;a[i]++;applyJob();save()}
 const _cast=castSkill;castSkill=function(i){const s=SK[i];if(!H.job)return _cast(i);if(!s||busy||C.dead||!HW.on)return;
  if(s.lv>1){toast(s.n+' terbuka di Job '+s.req,'bad');return}if(!s.slv){toast('Naikkan dulu skill ini di tab Job.','bad');return}
  if(C.cd[s.id]>0)return;if(H.sp<(C.enc>0&&s.x!=='encore'?0:s.sp)){toast('SP tidak cukup.','bad');return}if(s.gold&&H.gold<s.gold){toast('Butuh '+s.gold+' koin.','bad');return}
@@ -10600,7 +10602,7 @@ JOBS.archer.sk.push(x5N('Hundred Arrows','🏹','aim',1,90,20,{x:'arrows',cnt:10
 JOBS.thief.sk.push(x5N('Shadow Execution','🗡️','one',3,70,15,{x:'exec'},'Target HP di bawah 30% dihabisi 1000%, selain itu 300% (boss: di bawah 15%)'));
 JOBS.acolyte.sk.push(x5N('Sanctuary Barrier','⛪','buff',0,80,40,{x:'barrier'},'Kebal beberapa detik dan memulihkan HP',L=>'Kebal '+(3.7+.3*L).toFixed(1)+' dtk · Heal '+(47+3*L)+'%','Efek'));
 JOBS.merchant.sk.push(x5N('Lucky Dice','🎲','one',1,50,10,{x:'dice',gold:50},'Judi: damage acak 100% sampai 1000%',L=>'Acak 1-10 x '+(1+.15*(L-1)).toFixed(2)+'x','Kekuatan'));
-JOBS.monk.sk.push(x5N('Dragon Fist Combo','🐲','one',1.5,60,12,{x:'dragonfist',cnt:5,stun:2},'5 pukulan beruntun · 5 x 150% = 750% · stun 2 dtk'));
+JOBS.monk.sk.push(x5N('Dragon Fist Combo','🐲','one',2,60,12,{x:'dragonfist',cnt:5,stun:2,rq:50},'5 pukulan beruntun · 5 x 200% = 1000% di Lv 1 dan makin kuat tiap level · stun 2 dtk',L=>'Total '+Math.round(1000*(1+.15*(L-1)))+'%','Damage'));
 JOBS.ninja.sk.push(x5N('Vanishing Strike','🌑','one',5,45,9,{x:'vanish'},'Menghilang ke belakang target, pasti krit 500%'));
 JOBS.gunner.sk.push(x5N('Bullet Time','⏳','buff',0,60,30,{x:'btime'},'Musuh sekitar melambat 50% dan seranganmu +40% lebih cepat',L=>(8+.5*(L-1)).toFixed(1)+' dtk','Durasi'));
 JOBS.samurai.sk.push(x5N('Mortal Edge','🛡️','buff',3,55,25,{x:'mortal'},'Sikap counter: tiap serangan masuk dibalas 300%',L=>(8+.5*(L-1)).toFixed(1)+' dtk · balas '+Math.round(300*(1+.15*(L-1)))+'%','Efek'));
@@ -11658,11 +11660,11 @@ let JT=0;ANIM.push(dt=>{if(!started||!HW.on||!H)return;
 });
 ANIM.push(dt=>{try{jobTick(dt)}catch(e){window.__jerr=String(e&&e.stack||e).slice(0,300)}});
 function skCard(){const i=UI.skup,pi=UI.pupc;
- if(i>=0){const s=SK[i];if(!s){UI.skup=-1;return ''}const a=H.jobs[H.job].sk,L=a[i];if(H.jlv<s.req||L>=10||spent()>=H.jlv){UI.skup=-1;return ''}
+ if(i>=0){const s=SK[i];if(!s){UI.skup=-1;return ''}const a=H.jobs[H.job].sk,L=a[i];if(H.jlv<s.req||L>=SKMAX||spent()>=H.jlv){UI.skup=-1;return ''}
   const eff=l=>s.eff?s.eff(l):s.k==='heal'?'Pemulihan x'+(1+0.2*(l-1)).toFixed(1):s.k==='buff'?'Durasi '+(10+l)+' dtk':'Kekuatan '+(s.m*(1+0.15*(l-1))).toFixed(2)+'x';
   return '<div class="stc"><b>Naikkan '+s.ic+' '+s.n+'?</b><div>Skill Lv '+L+' → <b class="up">'+(L+1)+'</b> · pakai 1 poin (sisa '+(H.jlv-spent()-1)+')</div><div class="stch"><span>'+eff(L)+' → <b class="up">'+eff(L+1)+'</b></span></div><small>Poin skill yang dipakai tidak bisa dikembalikan.</small><div class="stq">Sudah yakin menaikkan ini?</div><div class="stcb"><button class="jbtn" data-upok="'+i+'">Ya, naikkan</button><button class="jbtn r" data-upno="1">Batal</button></div></div>'}
  return ''}
-function pasCard(){const i=UI.pupc;if(!(i>=0))return '';const jj=H.jobs[H.job];if(!jj||!PAS[H.job]||!PAS[H.job][i]){UI.pupc=-1;return ''}jj.ps=jj.ps||new Array(14).fill(0);const L=jj.ps[i]||0,p=PAS[H.job][i];if(H.jlv<UL[i]||L>=10||spent()>=H.jlv){UI.pupc=-1;return ''}
+function pasCard(){const i=UI.pupc;if(!(i>=0))return '';const jj=H.jobs[H.job];if(!jj||!PAS[H.job]||!PAS[H.job][i]){UI.pupc=-1;return ''}jj.ps=jj.ps||new Array(14).fill(0);const L=jj.ps[i]||0,p=PAS[H.job][i];if(H.jlv<UL[i]||L>=SKMAX||spent()>=H.jlv){UI.pupc=-1;return ''}
  return '<div class="stc"><b>Naikkan '+p[0]+'?</b><div>Skill pasif Lv '+L+' → <b class="up">'+(L+1)+'</b> · pakai 1 poin (sisa '+(H.jlv-spent()-1)+')</div><div class="stch"><span>'+p[3]+': +'+fmtN(p[2]*L)+p[4]+' → <b class="up">+'+fmtN(p[2]*(L+1))+p[4]+'</b></span></div><small>Poin skill yang dipakai tidak bisa dikembalikan.</small><div class="stq">Sudah yakin menaikkan ini?</div><div class="stcb"><button class="jbtn" data-pupok="'+i+'">Ya, naikkan</button><button class="jbtn r" data-upno="1">Batal</button></div></div>'}
 /* v236: Skill & Status tanpa scroll. Poin ditumpuk dulu (+ / - / Maks, tahan untuk cepat), lalu satu tombol Yakin. Penjelasan tampil di samping tombolnya. */
 const pzPk=()=>{if(!UI.pk||UI.pk.job!==H.job)UI.pk={job:H.job,sk:new Array(8).fill(0),ps:new Array(20).fill(0)};return UI.pk};
@@ -11685,14 +11687,14 @@ const pzJobTg=()=>'<button type="button" class="pb jc jtg" data-pb="jopen">⚔<s
 function pzSkCard(s,i,jj,pk,left){const L=jj.sk[i]|0,add=pk.sk[i],N=L+add,lock=H.jlv<s.req,sel=!lock&&UI.sksj===H.job&&UI.sksel===i,
  desc=pzType(s)+(s.stun?' · stun '+s.stun+' dtk':'')+(s.gold?' · biaya '+s.gold+' koin':''),
  eff=pzEffL(s)+' '+pzEff(s,L)+(add?' → <b>'+pzEff(s,N)+'</b>':''),
- canInc=!lock&&N<10&&left>0,
+ canInc=!lock&&N<SKMAX&&left>0,
  foot=sel?'<div class="pk-f"><span class="pk-b">'+pzBtns('data-pb="sk" data-i="'+i+'"',add>0,canInc)+'</span><button type="button" class="pb ok kn'+(add?'':' dis')+'" data-pb="ok" data-w="sk">Naikkan</button></div>'
   :'<div class="pk-f"><small>Tombol '+(i+1)+' · SP '+s.sp+' · jeda '+s.cd+'s</small>'+(lock?'':'<span class="pk-sel">Pilih</span>')+'</div>';
- return '<div class="pk-c'+(add?' chg':'')+(lock?' lk':'')+(sel?' sel':'')+(s.ult&&SK.length>4?' ult5':'')+'" data-sksel="'+i+'"><div class="pk-h"><b>'+s.ic+' '+esc(s.n)+'</b><span class="pk-lv">'+(lock?'🔒 Job '+s.req:'Lv '+L+(add?'<u>+'+add+'</u>':'')+'/10')+'</span></div>'
+ return '<div class="pk-c'+(add?' chg':'')+(lock?' lk':'')+(sel?' sel':'')+(s.ult&&SK.length>4?' ult5':'')+'" data-sksel="'+i+'"><div class="pk-h"><b>'+s.ic+' '+esc(s.n)+'</b><span class="pk-lv">'+(lock?'🔒 Job '+s.req:'Lv '+L+(add?'<u>+'+add+'</u>':'')+'/'+SKMAX)+'</span></div>'
   +'<div class="pk-d">'+desc+'<br>'+(lock?'Terbuka di Job '+s.req:eff)+'</div>'+foot+'</div>'}
 function pzPasRow(p0,i,jj,pk,left){const L=jj.ps[i]|0,add=pk.ps[i],N=L+add,lock=H.jlv<UL[i],u=p0[4],f=l=>'+'+fmtN(p0[2]*l)+u,
- eff=p0[3]+': '+f(L)+(add?' → <b>'+f(N)+'</b>':'')+' (+'+fmtN(p0[2])+u+'/Lv)',canInc=!lock&&N<10&&left>0;
- return '<div class="pk-p'+(add?' chg':'')+(lock?' lk':'')+'"><div class="pk-pt"><div class="l1"><b>'+esc(p0[0])+'</b><span class="pk-lv">'+(lock?'🔒 Job '+UL[i]:'Lv '+L+(add?'<u>+'+add+'</u>':'')+'/10')+'</span></div><small>'+eff+'</small></div>'
+ eff=p0[3]+': '+f(L)+(add?' → <b>'+f(N)+'</b>':'')+' (+'+fmtN(p0[2])+u+'/Lv)',canInc=!lock&&N<SKMAX&&left>0;
+ return '<div class="pk-p'+(add?' chg':'')+(lock?' lk':'')+'"><div class="pk-pt"><div class="l1"><b>'+esc(p0[0])+'</b><span class="pk-lv">'+(lock?'🔒 Job '+UL[i]:'Lv '+L+(add?'<u>+'+add+'</u>':'')+'/'+SKMAX)+'</span></div><small>'+eff+'</small></div>'
   +'<span class="pk-b">'+pzBtns('data-pb="ps" data-i="'+i+'"',add>0,canInc)+'</span></div>'}
 function pzWinSk(){const open=!H.job?true:!!UI.jopen,jp=open?pzJobPanel():'';
  if(!H.job){return '<div class="pbar">'+pzJobTg()+'<span class="pinfo"><em>Butuh Job Lv 10 untuk memilih job</em></span></div>'+jp+'<div class="pbody"><div class="pk-note">Skill Novice:</div><div class="pk-g">'
@@ -11702,9 +11704,9 @@ function pzWinSk(){const open=!H.job?true:!!UI.jopen,jp=open?pzJobPanel():'';
  return pzBar('sk',used,left,used,subH,false)+jp+(sub==='a'?'<div class="pbody" style="--ja:'+(JCOL[H.job]||'#888')+'">'+jobHdr()+'<div class="pk-g">'+SK.map((s,i)=>pzSkCard(s,i,jj,pk,left)).join('')+'</div></div>':pzPasGrid(jj,pk,left))}
 function pzPasGrid(jj,pk,left){const ord=pasOrder();let sel=UI.psel;if(!(sel>=0&&sel<ord.length))sel=ord[0];UI.psel=sel;
  const tile=i=>{const p0=PAS[H.job][i],L=jj.ps[i]|0,add=pk.ps[i],N=L+add,lock=H.jlv<UL[i];
-  return '<button type="button" class="pb pk-t'+(lock?' lk':'')+(add?' chg':'')+(N>=10?' mx':'')+(i===sel?' on':'')+'" data-pb="psel" data-i="'+i+'"><b>'+esc(p0[0])+'</b><span>'+(lock?'🔒 Job '+UL[i]:'Lv '+N+'/10'+(add?' <u>+'+add+'</u>':''))+'</span></button>'};
- const p0=PAS[H.job][sel],L=jj.ps[sel]|0,add=pk.ps[sel],N=L+add,lock=H.jlv<UL[sel],u=p0[4],f=l=>'+'+fmtN(p0[2]*l)+u,canInc=!lock&&N<10&&left>0;
- return '<div class="pbody" style="--ja:'+(JCOL[H.job]||'#888')+'">'+jobHdr()+'<div class="pk-tg">'+ord.map(tile).join('')+'</div></div><div class="pk-sp"><div class="pk-spt"><span><b>'+esc(p0[0])+'</b> <span class="pk-lv">'+(lock?'🔒 Terbuka di Job '+UL[sel]:'Lv '+N+'/10')+'</span></span><small>'+esc(p0[3])+': '+f(L)+(add?' → <b class="up">'+f(N)+'</b>':'')+' (+'+fmtN(p0[2])+u+'/Lv). Pilih skill, tekan + lalu Naikkan.</small></div><span class="pk-b">'+pzBtns('data-pb="ps" data-i="'+sel+'"',add>0,canInc)+'</span><button type="button" class="pb ok kn'+(add?'':' dis')+'" data-pb="ok" data-w="sk">Naikkan</button></div>'}
+  return '<button type="button" class="pb pk-t'+(lock?' lk':'')+(add?' chg':'')+(N>=SKMAX?' mx':'')+(i===sel?' on':'')+'" data-pb="psel" data-i="'+i+'"><b>'+esc(p0[0])+'</b><span>'+(lock?'🔒 Job '+UL[i]:'Lv '+N+'/'+SKMAX+(add?' <u>+'+add+'</u>':''))+'</span></button>'};
+ const p0=PAS[H.job][sel],L=jj.ps[sel]|0,add=pk.ps[sel],N=L+add,lock=H.jlv<UL[sel],u=p0[4],f=l=>'+'+fmtN(p0[2]*l)+u,canInc=!lock&&N<SKMAX&&left>0;
+ return '<div class="pbody" style="--ja:'+(JCOL[H.job]||'#888')+'">'+jobHdr()+'<div class="pk-tg">'+ord.map(tile).join('')+'</div></div><div class="pk-sp"><div class="pk-spt"><span><b>'+esc(p0[0])+'</b> <span class="pk-lv">'+(lock?'🔒 Terbuka di Job '+UL[sel]:'Lv '+N+'/'+SKMAX)+'</span></span><small>'+esc(p0[3])+': '+f(L)+(add?' → <b class="up">'+f(N)+'</b>':'')+' (+'+fmtN(p0[2])+u+'/Lv). Pilih skill, tekan + lalu Naikkan.</small></div><span class="pk-b">'+pzBtns('data-pb="ps" data-i="'+sel+'"',add>0,canInc)+'</span><button type="button" class="pb ok kn'+(add?'':' dis')+'" data-pb="ok" data-w="sk">Naikkan</button></div>'}
 function pzWinSt(){pzStNorm();const p=pzSt(),used=pzStUsed(),left=H.pts-used,cnt=STD.reduce((a,x)=>a+(p[x[0]]|0),0);
  dirty();const D0=Dv();const sv={};for(const x of STD){sv[x[0]]=H.st[x[0]];H.st[x[0]]+=p[x[0]]}dirty();const D1=cnt?Dv():D0;for(const x of STD)H.st[x[0]]=sv[x[0]];dirty();
  const items=[['ATK','atk',0,''],['MATK','matk',0,''],['DEF','def',0,''],['HP','maxhp',0,''],['SP','maxsp',0,''],['HIT','hit',0,''],['FLEE','flee',0,''],['Kritis','crit',1,'%'],['Jeda','aspd',2,'s']];
@@ -11719,9 +11721,9 @@ function pzAct(d){
  if(d.pb==='sk'||d.pb==='ps'){if(!H.job)return false;const kind=d.pb,i=+d.i,jj=H.jobs[H.job],arr=pzPk()[kind],base=((kind==='sk'?jj.sk:jj.ps)[i])|0,cur=base+arr[i];
   if(d.d==='-1'){if(arr[i]<=0)return false;arr[i]--;return true}
   const at=kind==='sk'?reqOf(i):UL[i];if(H.jlv<at){toast('Terbuka di Job '+at,'bad');return false}
-  if(cur>=10){toast('Sudah maksimal (10/10).');return false}
+  if(cur>=SKMAX){toast('Sudah maksimal ('+SKMAX+'/'+SKMAX+').');return false}
   const left=pzLeft();if(left<=0){toast('Poin skill habis.','bad');return false}
-  arr[i]+=d.d==='max'?Math.min(10-cur,left):1;return true}
+  arr[i]+=d.d==='max'?Math.min(SKMAX-cur,left):1;return true}
  if(d.pb==='st'){const k=d.k,p=pzSt(),base=H.st[k],n=p[k]|0;UI.stsel=k;
   if(d.d==='-1'){if(n<=0)return false;p[k]--;return true}
   if(base+n>=STMAX){toast('Status sudah maksimal ('+STMAX+').');return false}
@@ -11732,8 +11734,8 @@ function pzSkCommit(){if(!H.job)return;const p=pzPk(),jj=H.jobs[H.job],tot=pzTot
  if(tot<=0){toast('Belum ada poin yang dipilih.');return}
  if(tot>H.jlv-spent()){UI.pk=null;toast('Poin skill tidak cukup. Pilihan direset.','bad');return}
  const names=[];
- p.sk.forEach((n,i)=>{if(n>0&&H.jlv>=reqOf(i)&&jj.sk[i]+n<=10){jj.sk[i]+=n;names.push(SK[i].n+' +'+n)}});
- p.ps.forEach((n,i)=>{if(n>0&&H.jlv>=UL[i]&&(jj.ps[i]|0)+n<=10){jj.ps[i]=(jj.ps[i]|0)+n;names.push(PAS[H.job][i][0]+' +'+n)}});
+ p.sk.forEach((n,i)=>{if(n>0&&H.jlv>=reqOf(i)&&jj.sk[i]+n<=SKMAX){jj.sk[i]+=n;names.push(SK[i].n+' +'+n)}});
+ p.ps.forEach((n,i)=>{if(n>0&&H.jlv>=UL[i]&&(jj.ps[i]|0)+n<=SKMAX){jj.ps[i]=(jj.ps[i]|0)+n;names.push(PAS[H.job][i][0]+' +'+n)}});
  UI.pk=null;applyJob();sfxCoin();toast('Tersimpan: '+names.join(', '),'gold');save()}
 function pzStCommit(){pzStNorm();const p=pzSt();let n=0;const parts=[];
  for(const x of STD){const k=x[0];let c=p[k]|0,got=0;while(c>0&&H.st[k]<STMAX){const cost=statCost(H.st[k]);if(H.pts<cost)break;H.pts-=cost;H.st[k]++;c--;got++}if(got){n+=got;parts.push(x[1]+' +'+got)}}
