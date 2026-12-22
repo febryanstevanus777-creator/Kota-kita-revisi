@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v367</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v368</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1390,6 +1390,7 @@ const TOR=new T.TorusGeometry(1,.05,6,30);
 const SPS=new T.SphereGeometry(1,6,4);
 
 const BM=new T.MeshPhongMaterial({vertexColors:true,shininess:28,specular:0x333333});BM.userData.outlineParameters={visible:false};BM.userData.kkFill=1;
+const BMS=new T.MeshPhongMaterial({vertexColors:true,shininess:70,specular:0x8c8c8c});BMS.userData.outlineParameters={visible:false};BMS.userData.kkFill=1; /* v368: kilau Ksatria Topeng */
 function bake(group){group.updateMatrixWorld(true);const inv=new T.Matrix4().copy(group.matrixWorld).invert(),list=[];
  (function col(o){for(const ch of o.children){if(ch.isMesh&&ch.userData.col)list.push(ch);col(ch)}})(group);
  const pos=[],nor=[],cl=[],idx=[],v=new T.Vector3(),w=new T.Vector3(),mat=new T.Matrix4(),nm=new T.Matrix3();let off=0;
@@ -2148,18 +2149,18 @@ function BOTS_(){return typeof BOTS!=='undefined'?BOTS:{}}
 function TOPS_(){return typeof TOPS!=='undefined'?TOPS:{}}
 function build(look){const r=resolve(look||{}),k=key(r);let G=CACHE.get(k);if(!G){G=makeGeoms(r);if(CACHE.size>90)CACHE.clear();CACHE.set(k,G)}
  const root=new T.Group(),model=new T.Group(),body=new T.Group();model.scale.setScalar(S0*(r.bs||1));root.add(model);model.add(body);const J={},ms=[];
- const add=(name,x,y,z,par)=>{const p=new T.Group();p.position.set(x,y,z);(par||body).add(p);const m=new T.Mesh(G[name],BM);m.frustumCulled=true;p.add(m);ms.push(m);J[name]=p;return p};
+ const add=(name,x,y,z,par)=>{const p=new T.Group();p.position.set(x,y,z);(par||body).add(p);const m=new T.Mesh(G[name],r.rider?BMS:BM);m.frustumCulled=true;p.add(m);ms.push(m);J[name]=p;return p};
  add('torso',0,0,0);const hd=add('head',0,2.0,0);if(r.kit&&N50[r.kit]&&N50[r.kit].sleek){hd.scale.setScalar(N50[r.kit].rh?.6:.72);if(N50[r.kit].rh)hd.position.y=2.12}
  const SW=(r.kit&&N50[r.kit]&&N50[r.kit].a==='hero')?.14:0;add('armL',-.64-SW,1.78,0);add('armR',.64+SW,1.78,0);if(G.flap)add('flap',FLAPJ[0],FLAPJ[1],FLAPJ[2]);add('legL',-.24,.92,0);add('legR',.24,.92,0);
  const fm=new T.Mesh(new T.PlaneGeometry(1.1,.86),faceTex(r.eye,r.girl));fm.position.set(0,.72-.06,.692);hd.add(fm);{const NN=r.kit&&N50[r.kit]&&N50[r.kit].neon;if(NN){for(const sd of [-1,1]){for(const [w,h,c,z] of [[.58,.22,NN,.905],[.4,.1,'#e6ffff',.912]]){const nm=new T.MeshBasicMaterial({color:c});nm.userData.outlineParameters={visible:false};const ne=new T.Mesh(new T.PlaneGeometry(w,h),nm);ne.position.set(sd*.34,.72-.04,z+.03+(N50[r.kit].rh?.08:0));ne.rotation.z=sd*.28;hd.add(ne)}}}}
  if(r.kit&&N50[r.kit]&&N50[r.kit].h==='rider'){const S=N50[r.kit];for(const sd of [-1,1]){for(const [w,h,c,z] of [[.74,.48,'#0c0c10',.945],[.64,.37,sd<0?(S.G||'#ffd23c'):(S.G2||S.G||'#ffd23c'),.956],[.3,.07,'#ffffff',.962]]){const nm=new T.MeshBasicMaterial({color:c});nm.userData.outlineParameters={visible:false};const ne=new T.Mesh(new T.PlaneGeometry(w,h),nm);ne.position.set(sd*(w<.4?.44:.41),.72+(w<.4?.16:.08),z);ne.rotation.z=sd*.3;hd.add(ne)}}}
  if(r.cs&&r.cs.head==='helmet'){const hm=new T.MeshPhongMaterial({color:0xcfe8ff,transparent:true,opacity:.28,shininess:90});hm.userData.outlineParameters={visible:false};const hmm=new T.Mesh(new T.SphereGeometry(1.0,16,12),hm);hmm.position.set(0,.72,0);hd.add(hmm)}
  if(window.LEG)window.LEG.attach(r.cos,root,J,body,hd);
- root.userData.p3={J,body,ms,rider:r.rider,ph:Math.random()*6,sp:Math.max(r.sp||0,G.flap?.14:0),la:r.la||1,aa:G.flap?.5:1,cur:{ll:0,lr:0,al:0,ar:0,by:0,tw:0,hy:0,hz:0,hx:0,az:0,fl:0},act:null,tm:null,tint:1,key:k};
+ root.userData.p3={J,body,ms,rider:r.rider,bm:r.rider?BMS:BM,ph:Math.random()*6,sp:Math.max(r.sp||0,G.flap?.14:0),la:r.la||1,aa:G.flap?.5:1,cur:{ll:0,lr:0,al:0,ar:0,by:0,tw:0,hy:0,hz:0,hx:0,az:0,fl:0},act:null,tm:null,tint:1,key:k};
  return root}
 /* ---- animasi ---- */
-function setTint(p,mc){const w=mc.r>.995&&mc.g>.995&&mc.b>.995;if(w&&p.tint===1)return;if(w){for(const m of p.ms)m.material=BM;p.tint=1;return}
- if(!p.tm){p.tm=BM.clone();p.tm.userData.outlineParameters={visible:false}}p.tm.color.copy(mc);if(p.tint===1){for(const m of p.ms)m.material=p.tm;p.tint=0}}
+function setTint(p,mc){const w=mc.r>.995&&mc.g>.995&&mc.b>.995;if(w&&p.tint===1)return;if(w){for(const m of p.ms)m.material=p.bm||BM;p.tint=1;return}
+ if(!p.tm){p.tm=(p.bm||BM).clone();p.tm.userData.outlineParameters={visible:false}}p.tm.color.copy(mc);if(p.tint===1){for(const m of p.ms)m.material=p.tm;p.tint=0}}
 function pose(g,speed,dt,sit){const u=g.userData,card=u.card,p=card&&card.userData.p3;if(!p)return;if(card.userData.leg)window.LEG.anim(card,performance.now()/1000);dt=Math.min(dt||.016,.05);const t=performance.now()/1000,J=p.J,c=p.cur;
  let tg;const A=p.act;
  if(sit==='ride'){tg={ll:-.4,lr:-.4,al:-1,ar:-1,by:-.92,tw:0,hy:Math.sin(t*.7+u.ph)*.06,hz:0,hx:.03,az:.1,fl:.3}}
@@ -8953,7 +8954,9 @@ function updPlayer(dt){const D=Dv(),pp=P.pos;C.hurt+=dt;cardTick(dt);C.atkT-=dt;
  else if(!C.tgt&&!manual&&!C.dead&&((C.auto&&!(HUNT&&safe))||(HUNT&&!safe&&!C.dest))){let n=nextTarget()||(C.auto&&!SELT.size?nearestMon(9):null);if(n&&STAY&&!stayOk(n))n=null;if(n){C.tgt=n;C.listT=(HUNT||SELT.size)?n:null;C.auto=true}else if(!HUNT&&!STAY){C.auto=false;if(C.steer){joy.x=joy.y=0;C.steer=false}}else if(C.steer&&!C.dest){joy.x=joy.y=0;C.steer=false}}
  if(HUNT&&C.tgt&&C.listT===C.tgt&&!C.lock&&!manual&&!C.dead){if(safe){C.tgt=null;C.listT=null;C.auto=false;if(C.steer){joy.x=joy.y=0;C.steer=false}}
   else if(!STAY){C.reT=(C.reT||0)-dt;if(C.reT<=0){C.reT=1;const c=C.tgt,dc=Math.hypot(c.x-pp.x,c.z-pp.z);if(dc>c.d.r+2.05){const n=nextTarget();if(n&&n!==c&&Math.hypot(n.x-pp.x,n.z-pp.z)<dc-5){C.tgt=n;C.listT=n}}}}}
- if(C.lunge>0){C.lunge=Math.max(0,C.lunge-dt*5);const o=P.obj;o.position.x+=Math.sin(P.yaw)*C.lunge*0.7;o.position.z+=Math.cos(P.yaw)*C.lunge*0.7}
+ /* v368: ksatria topeng memukul/menendang saat menyerang monster */
+ if(C.lunge>(C.lprev||0)+.05&&P.obj&&P.obj.userData.card){const u=P.obj.userData,q=u.card.userData.p3;if(q&&q.rider&&!(q.act&&q.act.kick&&performance.now()-q.act.t0<750)){C.hitN=(C.hitN||0)+1;P3.act(u,C.hitN%3===0,[Math.sin(P.yaw),Math.cos(P.yaw)])}}C.lprev=C.lunge;
+ if(C.lunge>0){C.lunge=Math.max(0,C.lunge-dt*5);C.lprev=C.lunge;const o=P.obj;o.position.x+=Math.sin(P.yaw)*C.lunge*0.7;o.position.z+=Math.cos(P.yaw)*C.lunge*0.7}
  if(C.tgt){if(!TRING.m){TRING.mt=bmat(0xff4a4a,0.9);TRING.m=new T.Mesh(RINGG,TRING.mt);DY.add(TRING.m)}const m=C.tgt,r=m.d.r+0.6+Math.sin(performance.now()/160)*0.08;if(TRING.mt&&TRING.mt.color)TRING.mt.color.setHex(C.lock&&C.lock===C.tgt?0xffd23f:0xff4a4a);TRING.m.visible=true;TRING.m.position.set(m.x,0.13,m.z);TRING.m.scale.set(r,1,r)}else if(TRING.m)TRING.m.visible=false;
  if(C.dest){if(!DST.m){DST.mt=bmat(0x4cd964,0.9);DST.m=new T.Mesh(RINGG,DST.mt);DY.add(DST.m)}const r=0.9+Math.sin(performance.now()/180)*0.12;DST.m.visible=true;DST.m.position.set(C.dest.x,0.13,C.dest.z);DST.m.scale.set(r,1,r)}else if(DST.m)DST.m.visible=false}
 
