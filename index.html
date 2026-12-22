@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v366</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v367</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1414,7 +1414,7 @@ const SKIN0='#e8b892';
 const OLDC={seragam:{pat:'sailor',ac:'#2b3a55'},idol:{pat:'idol'},yukata:{pat:'yukata',ac:'#ffc233'},penyihir:{pat:'witch',head:'witch',ac:'#ffd166'},ninja:{pat:'ninja',head:'ninja',ac:'#4a4e69'}};
 function resolve(o){const cs=o.cos&&typeof COS!=='undefined'&&COS[o.cos]||(o.cos&&OLDC[o.cos]?Object.assign({n:o.cos,s:o.shirt||'#cfcfd6',pn:o.pants||'#2b3a55',sk:(o.skirt||(typeof o.bot==='string'&&/^rok/.test(o.bot)))?1:0},OLDC[o.cos]):null);
  const r={skin:o.skin||SKIN0,hair:o.hair||'short',hc:o.hc||'#2b2b33',eye:o.eye||'#5b3a29',top:o.top||'tee',bot:o.bot||'jeans',shirt:o.shirt||'#cfcfd6',pants:o.pants||'#2b3a55',skirt:!!(o.skirt||(typeof o.bot==='string'&&/^rok/.test(o.bot))),batik:!!o.batik,daster:!!o.daster,cap:o.cap||'#e63946',capOn:!!(o.capOn||o.hair==='cap'),glasses:!!o.glasses,ear:o.ear||null,watch:o.watch||null,acc:o.acc||null,cs,cos:o.cos||null,girl:/long|bob|pony|bun|twin|hijab/.test(o.hair||'')||!!o.skirt};
- if(cs){r.shirt=cs.s;r.pants=cs.pn;r.skirt=!!cs.sk;r.top='jaket';if(cs.gl)r.glasses=true;if(r.hair!=='hijab'){if(cs.hr)r.hc=cs.hr;if(cs.hs)r.hair=cs.hs}if(cs.g)r.girl=true;if(cs.hskin)r.skin=cs.hskin;if(cs.bs)r.bs=cs.bs;if(cs.leg){r.capOn=false;r.glasses=false;r.ear=null}}
+ if(cs){r.shirt=cs.s;r.pants=cs.pn;r.skirt=!!cs.sk;r.top='jaket';if(cs.gl)r.glasses=true;if(r.hair!=='hijab'){if(cs.hr)r.hc=cs.hr;if(cs.hs)r.hair=cs.hs}if(cs.g)r.girl=true;if(cs.hskin)r.skin=cs.hskin;if(cs.rider)r.rider=1;if(cs.bs)r.bs=cs.bs;if(cs.leg){r.capOn=false;r.glasses=false;r.ear=null}}
  if(r.top==='gaun'){r.skirt=true;r.pants=r.shirt}
  r.kit=cs?String(o.cos||'').replace(/_\d$/,''):'';{const m=metaOf(r.kit);r.sp=m.sp;r.la=m.la}r.flap=!!flapGeo(r);if(r.flap&&r.hair==='long')r.hair='bob';
  return r}
@@ -1800,6 +1800,15 @@ function wings50(g,c1,c2,kind,sz){sz=sz||1;BX(g,.5,.5,.12,shade(c1,-.1),0,-.25,.
    else{mesh(tpr(.34,.12,L,.07,.05),i%2?c1:c2,fg,0,L/2,0);if(i<6)mesh(tpr(.3,.1,L*.55,.07,.05),shade(c2,-.05),fg,0,L*.32,-.05)}}}}
 function cape50(g,c1,c2,w,h,fl){grad(mesh(bend(w||1.3,h||1.8,.07,6,8,.34,fl||.3,.05),c1,g,0,-(h||1.8)/2,-.02),c2);BX(g,(w||1.3)-.1,.14,.2,shade(c1,-.3),0,0,0)}
 function head50(H,S){const M=S.M,D=S.D,A=S.A,G=S.G||A;switch(S.h){
+ case'rider':{const HC=S.HC||A,HC2=S.HC2||HC,ha=S.ha||M,hb=S.hb;
+ {const ROT=Math.PI/8,part=(rt,rb,h,y,c)=>grad(mesh(new T.CylinderGeometry(rt,rb,h,8),c,H,0,y,0,1,1,1,0,ROT,0),shade(c,-.42));
+ part(.6,1.0,.34,.66,ha);part(1.0,.99,.86,.06,ha);part(.99,.9,.44,-.59,ha);
+ if(hb){mesh(rbox(.42,.34,.3,.03),hb,H,.3,.56,.72,1,1,1,-.45);mesh(rbox(.5,.3,.2,.03),hb,H,.38,-.22,.86)}
+ BX(H,.09,.6,.1,HC,0,.58,.84,-.3,0,0);for(const sd of [-1,1]){BX(H,.12,.5,.46,shade(ha,-.3),sd*.95,-.06,0);BX(H,.34,.05,.05,shade(ha,.45),sd*.4,.42,.88,0,0,sd*.3)}}
+ mesh(rbox(.66,.28,.14,.06),'#8d95a3',H,0,-.45,.87);for(const y of [-.39,-.48])BX(H,.46,.035,.04,'#3b414c',0,y,.945);
+ const HN={1:[[.3,.9,.07,.5,.07,-.15]],2:[[.5,1.12,.2,.95,.2,-.55]],3:[[.5,1.05,.15,.8,.15,-.7],[0,1.1,.14,.9,.14,0]],4:[[.36,.93,.12,.55,.12,-.4],[0,1.15,.14,1.0,.14,0]],5:[[.45,1.0,.18,1.1,.18,-1.0]],6:[[.34,1.12,.14,.95,.14,-.25]],8:[[.5,1.12,.15,.95,.15,-.95],[0,1.05,.12,.8,.12,0]]}[S.hn||0]||[];
+ for(const [x,y,sx,sy,sz,rz] of HN){if(!x)CN(H,HC,0,y,0,sx,sy,sz,0,0,0);else for(const sd of [-1,1])CN(H,sd<0?HC:HC2,sd*x,y,0,sx,sy,sz,0,0,sd*rz)}
+ break}
  case'cowl':if(S.rh)grad(mesh(SPH,M,H,0,.02,0,1.22,1.12,1.03),shade(M,-.4));else grad(mesh(rbox(1.86,1.04,1.8,.14),M,H,0,.28,-.02),shade(M,-.4));for(const s of [-1,1]){if(!S.rh)mesh(rbox(.22,1.25,1.7,.08),M,H,s*.86,-.04,-.04);if(!S.nc)CN(H,M,s*.5,1.08,0,.26,.7,.22,0,0,s*-.12);BX(H,.52,.1,.1,D,s*.34,.17,.92+(S.rh?.08:0),0,0,s*-.32)}BX(H,.7,.1,.1,D,0,.4,.9+(S.rh?.08:0));break;
  case'iron':helm(H,M,A,G);mesh(rbox(1.04,.9,.12,.08),A,H,0,-.12,.9);for(const s of [-1,1])mesh(rbox(.3,.1,.06,.02),G,H,s*.3,.1,.97);break;
  case'mask':BX(H,1.58,.34,.14,D,0,.12,.72);for(const s of [-1,1]){BX(H,.3,.12,.05,G,s*.34,.12,.8);CN(H,A,s*.82,.34,.2,.2,.4,.1,0,0,s*-1.2)}break;
@@ -1946,7 +1955,38 @@ function emblem3(g,S,FZ){const A=S.A,G=S.G||A,Z=FZ+.38,Y=1.66;switch(S.em){
  case'spider':BX(g,.46,.1,.05,S.D,0,Y,Z,0,0,.8);BX(g,.46,.1,.05,S.D,0,Y,Z,0,0,-.8);SP(g,S.D,0,Y,Z,.09,.09,.04);break;
  case'leaf':for(let i=0;i<3;i++)CN(g,i%2?'#4fbf4f':'#2f8f3f',(i-1)*.12,Y,Z,.14,.34,.05,0,0,(i-1)*.5);break;
  }}
-function torsoHero(g,S){const M=S.M,D=S.D,A=S.A,G=S.G||A,FZ=.31;
+/* ===== v367: tubuh bersudut & ramping: lengan/kaki menyatu, tekstur garis, bayangan bergradasi ===== */
+const FCG=new Map(),FC=(rt,rb,h)=>{const k=rt+','+rb+','+h;let g=FCG.get(k);if(!g){g=new T.CylinderGeometry(rt,rb,h,8);FCG.set(k,g)}return g};
+function fc(p,rt,rb,h,c,x,y,z,rz,sz){return grad(mesh(FC(rt,rb,h),c,p,x,y,z,1,1,sz===undefined?1:sz,0,Math.PI/8,rz||0),shade(c,-.42))}
+function torsoSleek(g,S){const M=S.M,D=S.D,A=S.A,G=S.G||A,FZ=.31,K=shade(M,-.55);
+ fc(g,.8,.46,1.04,shade(M,-.2),0,1.5,0,0,.66);
+ for(const s of [-1,1]){const C=(s>0&&S.M2)?S.M2:M;grad(BX(g,.6,.4,.18,C,s*.33,1.73,FZ+.2,.12,s*.18,s*.16),shade(C,-.45));BX(g,.5,.04,.04,shade(C,.45),s*.33,1.9,FZ+.3,0,0,s*.16);
+  for(let i=0;i<3;i++)BX(g,.04,.3,.03,K,s*(.17+i*.13),1.3,FZ+.16-i*.04,0,0,s*.6)}
+ for(let i=0;i<3;i++)BX(g,.42-i*.06,.07,.08,shade(M,.15),0,1.42-i*.14,FZ+.2);
+ BX(g,.05,.62,.04,K,0,1.36,FZ+.26);
+ grad(BX(g,1.3,.12,.62,A,0,2.0,0),shade(A,-.35));
+ fc(g,.47,.54,.34,shade(D,-.15),0,.95,0,0,.7);
+ belt(g,A,1.0,1.0,G);
+ if(S.em)emblem3(g,S,FZ)}
+function armSleek(a,sd,S){const M=(sd>0&&S.M2)?S.M2:S.M,D=S.D,A=S.A,K=shade(M,-.5),ps=Math.min(S.ps||1,1.3);
+ fc(a,.17,.14,1.06,K,sd*.09,-.5,0);
+ fc(a,.16*ps,.37*ps,.32,A,sd*.13,.1,0,-sd*.35);
+ fc(a,.26*ps,.19,.52,M,sd*.09,-.24,0);
+ fc(a,.21,.21,.09,A,sd*.09,-.52,0);
+ fc(a,.2,.27,.44,D,sd*.09,-.76,0);
+ for(const y of [-.2,-.32])fc(a,.235*ps,.225*ps,.035,K,sd*.09,y,0);
+ BX(a,.06,.34,.16,A,sd*.34,-.72,0,0,0,sd*.22);
+ fc(a,.19,.16,.22,shade(D,-.3),sd*.09,-1.06,0);
+ if(S.claws)for(let i=-1;i<=1;i++)BX(a,.05,.05,.62,'#d0d6dc',i*.12,-1.06,.5)}
+function legSleek(g,sd,S){const M=(sd>0&&S.lg2)?S.lg2:(S.lg||S.M),D=S.D,A=S.A,K=shade(M,-.5);
+ fc(g,.2,.16,.9,K,0,-.42,0);
+ fc(g,.3,.21,.48,M,0,-.2,0);
+ fc(g,.2,.2,.1,shade(D,-.2),0,-.46,0);
+ BX(g,.26,.22,.14,A,0,-.46,.18,-.2,0,Math.PI/4);
+ fc(g,.2,.28,.4,M,0,-.66,0);
+ BX(g,.05,.34,.04,A,sd*.23,-.22,.08);BX(g,.07,.3,.05,shade(M,.4),0,-.66,.26);
+ boot(g,D,A,.54)}
+function torsoHero(g,S){if(S.sleek)return torsoSleek(g,S);const M=S.M,D=S.D,A=S.A,G=S.G||A,FZ=.31;
  grad(mesh(tpr(1.5,1.02,.88,.72,.6),M,g,0,1.5,0),shade(M,-.4));
  for(const s of [-1,1])SHB(g,.54,.36,.1,shade(M,.18),s*.28,1.7,FZ+.31,.2,0,s*-.06,-.2);
  for(let i=0;i<3;i++)BX(g,.7-i*.06,.05,.04,shade(M,-.45),0,1.34-i*.12,FZ+.3);
@@ -1957,7 +1997,7 @@ function torsoHero(g,S){const M=S.M,D=S.D,A=S.A,G=S.G||A,FZ=.31;
  emblem3(g,S,FZ);
  if(S.legs8)for(const s of [-1,1])for(let i=0;i<3;i++){const sp=.7+i*.16;BX(g,.09,.8,.09,A,s*(.5+i*.14),1.9+i*.06,-.5-i*.1,.3,0,s*(-1.05-i*.18));BX(g,.07,.7,.07,shade(A,-.3),s*(.5+i*.14+Math.sin(1.05+i*.18)*.7),1.9+i*.06-.55+Math.cos(1.05+i*.18)*.25,-.55-i*.1,.3,0,s*(.5-i*.1))}
 }
-function armHero(a,sd,wide,S){const M=S.M,D=S.D,A=S.A,G=S.G||A,ps=S.ps||1;
+function armHero(a,sd,wide,S){if(S.sleek)return armSleek(a,sd,S);const M=S.M,D=S.D,A=S.A,G=S.G||A,ps=S.ps||1;
  grad(mesh(SPH,M,a,sd*.1,.14,0,.46*ps,.34*ps,.46*ps),shade(M,-.42));
  mesh(CYL,A,a,sd*.1,-.04,0,.46*ps,.06,.46*ps);
  if(S.pk)CN(a,A,sd*.26,.36,0,.14*ps,.42*ps,.14*ps,0,0,sd*-.45);
@@ -1968,7 +2008,7 @@ function armHero(a,sd,wide,S){const M=S.M,D=S.D,A=S.A,G=S.G||A,ps=S.ps||1;
  if(S.claws)for(let i=-1;i<=1;i++)BX(a,.05,.05,.62,'#d0d6dc',i*.12,-1.02,.5);
  if(S.shield&&sd<0){const q=new T.Group();q.position.set(0,-.62,.36);a.add(q);mesh(CYL,'#c42030',q,0,0,0,.66,.07,.66,Math.PI/2,0,0);mesh(CYL,'#f4f6fa',q,0,0,.02,.5,.07,.5,Math.PI/2,0,0);mesh(CYL,'#c42030',q,0,0,.04,.36,.07,.36,Math.PI/2,0,0);mesh(CYL,'#2457b8',q,0,0,.06,.22,.07,.22,Math.PI/2,0,0);SP(q,'#f2c230',0,0,.12,.08,.08,.04)}
 }
-function legHero(g,sd,S){const M=S.M,D=S.D,A=S.A;
+function legHero(g,sd,S){if(S.sleek)return legSleek(g,sd,S);const M=S.M,D=S.D,A=S.A;
  SHB(g,.5,.8,.5,S.lg||M,0,-.36,0,0,0,0,-.3);
  SHB(g,.42,.24,.12,A,0,-.5,.27,0,0,0,-.3);
  BX(g,.54,.1,.54,A,0,-.1,0);
@@ -2020,8 +2060,23 @@ const H4=[
 ['h4_cakar','Cakar Liar',135,'#e8892b','#1b1b1b','#1b1b1b','#d0d6dc',{h:'cowl',neon:'#ffffff',claws:1,lg:'#e8892b'}],
 ['h4_putri','Putri Perkasa',145,'#c0392b','#c0392b','#d4a017','#5adbff',{h:'tiara',em:'star',g:1,hs:'long',hr:'#1b1b24',lg:'#2457a6'}]
 ];
-for(const [k,n,pr,M,D,A,G,x] of H4){const x2=Object.assign({},x);if(x2.lg)x2.lg=shade(x2.lg,-.14);N50[k]=Object.assign({a:'hero',M:shade(M,-.14),D:shade(D,-.14),A:shade(A,-.1),G},x2)}
+for(const [k,n,pr,M,D,A,G,x] of H4){const x2=Object.assign({},x);if(x2.lg)x2.lg=shade(x2.lg,-.14);N50[k]=Object.assign({a:'hero',sleek:1,M:shade(M,-.14),D:shade(D,-.14),A:shade(A,-.1),G},x2)}
 window.HERO4=H4.map(([k,n,pr,M,D,A,G,x])=>[k,n,pr,M,D,x.hr||0,x.hs||'buzz',x.g||0,x.hskin||0,x.bs||0]);
+/* ===== v367: 10 kostum Ksatria Topeng (set 5): helm bermata besar + rahang + tanduk, warna dua sisi; desain orisinal terinspirasi figur ksatria bertopeng ===== */
+const H5=[
+['kr_dwi','Ksatria Dwi',150,'#1b1b1b','#d4a017','#9aa0a8','#ff3b3b',{h:'rider',M2:'#f0f0f0',ha:'#1b1b1b',hb:'#f2f2f2',G2:'#5ad8ff',hn:1,HC:'#cfd3d8',lg:'#1b1b1b',lg2:'#f0f0f0',hr:'#1b1b1b'}],
+['kr_kelelawar','Ksatria Kelelawar',160,'#3b2a6b','#241a45','#5a3fa8','#ff4fd8',{h:'rider',M2:'#2f2255',ha:'#3b2a6b',hb:'#2f2255',hn:2,HC:'#2a1e50',lg:'#241a45',hr:'#3b2a6b'}],
+['kr_tank','Ksatria Tank Biru',155,'#2f6fd1','#e0b43a','#1b1b24','#ffd23c',{h:'rider',M2:'#1b1b24',ha:'#2f6fd1',hn:6,HC:'#e0b43a',lg:'#2f6fd1',hr:'#2f6fd1'}],
+['kr_naga','Ksatria Naga Putih',170,'#f2f2f2','#d4a017','#e0b43a','#6fd37a',{h:'rider',M2:'#e8b24a',ha:'#f2f2f2',hn:4,HC:'#e0b43a',lg:'#e8e8e8',hr:'#f2f2f2'}],
+['kr_badai','Ksatria Badai Merah',165,'#d9254a','#7a1a3a','#ff3dbb','#d6ff3a',{h:'rider',M2:'#1b9a5a',ha:'#d9254a',hn:2,HC:'#ff3dbb',HC2:'#3ddc84',lg:'#7a1a3a',hr:'#d9254a'}],
+['kr_cakar','Ksatria Cakar Biru',175,'#243a88','#e0b43a','#e0b43a','#ffd23c',{h:'rider',M2:'#1b2457',ha:'#243a88',hb:'#1b2457',hn:3,HC:'#e0b43a',lg:'#1b2457',hr:'#243a88'}],
+['kr_dwi2','Ksatria Dwi Merah',160,'#d9254a','#f4f4f8','#c9ccd4','#ffd23c',{h:'rider',M2:'#2f6fd1',ha:'#d9254a',hb:'#2f6fd1',G2:'#ffffff',hn:1,HC:'#d9254a',HC2:'#2f6fd1',lg:'#d9254a',lg2:'#2f6fd1',hr:'#d9254a'}],
+['kr_bintang','Ksatria Bintang',180,'#f4f4f8','#e6e8ee','#ffd23c','#ff4a4a',{h:'rider',ha:'#f4f4f8',G2:'#4a8bff',hn:5,HC:'#d9254a',HC2:'#2f6fd1',lg:'#e6e8ee',hr:'#f4f4f8'}],
+['kr_tanduk','Ksatria Tanduk Emas',185,'#1b1b24','#e0b43a','#e0b43a','#ff4a4a',{h:'rider',M2:'#2a63c9',ha:'#2a63c9',hn:8,HC:'#e0b43a',lg:'#1b1b24',hr:'#2a63c9'}],
+['kr_emas','Ksatria Emas Hitam',190,'#111111','#c9a227','#c9a227','#ffd23c',{h:'rider',ha:'#111111',hn:6,HC:'#c9a227',lg:'#1b1b1b',hr:'#111111'}]
+];
+for(const [k,n,pr,M,D,A,G,x] of H5){const x2=Object.assign({},x);for(const f of ['lg','lg2','M2','ha','hb'])if(x2[f])x2[f]=shade(x2[f],-.12);N50[k]=Object.assign({a:'hero',sleek:1,M:shade(M,-.12),D:shade(D,-.12),A:shade(A,-.1),G},x2)}
+window.HERO5=H5.map(([k,n,pr,M,D,A,G,x])=>[k,n,pr,M,D,x.hr||0,x.hs||'buzz']);
 
 /* ===== v235: pakaian sehari-hari lebih detail (semua atasan, bawahan, sepatu, rambut) ===== */
 function wearTorso(r,g,w){const t=r.top,T0=(TOPS_()[t])||{},s=r.shirt,dk=shade(s,-.2),lt=shade(s,.2),FZ=.31,wh='#f4f4f6',bt=r.bot;
@@ -2094,12 +2149,13 @@ function TOPS_(){return typeof TOPS!=='undefined'?TOPS:{}}
 function build(look){const r=resolve(look||{}),k=key(r);let G=CACHE.get(k);if(!G){G=makeGeoms(r);if(CACHE.size>90)CACHE.clear();CACHE.set(k,G)}
  const root=new T.Group(),model=new T.Group(),body=new T.Group();model.scale.setScalar(S0*(r.bs||1));root.add(model);model.add(body);const J={},ms=[];
  const add=(name,x,y,z,par)=>{const p=new T.Group();p.position.set(x,y,z);(par||body).add(p);const m=new T.Mesh(G[name],BM);m.frustumCulled=true;p.add(m);ms.push(m);J[name]=p;return p};
- add('torso',0,0,0);const hd=add('head',0,2.0,0);
+ add('torso',0,0,0);const hd=add('head',0,2.0,0);if(r.kit&&N50[r.kit]&&N50[r.kit].sleek){hd.scale.setScalar(N50[r.kit].rh?.6:.72);if(N50[r.kit].rh)hd.position.y=2.12}
  const SW=(r.kit&&N50[r.kit]&&N50[r.kit].a==='hero')?.14:0;add('armL',-.64-SW,1.78,0);add('armR',.64+SW,1.78,0);if(G.flap)add('flap',FLAPJ[0],FLAPJ[1],FLAPJ[2]);add('legL',-.24,.92,0);add('legR',.24,.92,0);
  const fm=new T.Mesh(new T.PlaneGeometry(1.1,.86),faceTex(r.eye,r.girl));fm.position.set(0,.72-.06,.692);hd.add(fm);{const NN=r.kit&&N50[r.kit]&&N50[r.kit].neon;if(NN){for(const sd of [-1,1]){for(const [w,h,c,z] of [[.58,.22,NN,.905],[.4,.1,'#e6ffff',.912]]){const nm=new T.MeshBasicMaterial({color:c});nm.userData.outlineParameters={visible:false};const ne=new T.Mesh(new T.PlaneGeometry(w,h),nm);ne.position.set(sd*.34,.72-.04,z+.03+(N50[r.kit].rh?.08:0));ne.rotation.z=sd*.28;hd.add(ne)}}}}
+ if(r.kit&&N50[r.kit]&&N50[r.kit].h==='rider'){const S=N50[r.kit];for(const sd of [-1,1]){for(const [w,h,c,z] of [[.74,.48,'#0c0c10',.945],[.64,.37,sd<0?(S.G||'#ffd23c'):(S.G2||S.G||'#ffd23c'),.956],[.3,.07,'#ffffff',.962]]){const nm=new T.MeshBasicMaterial({color:c});nm.userData.outlineParameters={visible:false};const ne=new T.Mesh(new T.PlaneGeometry(w,h),nm);ne.position.set(sd*(w<.4?.44:.41),.72+(w<.4?.16:.08),z);ne.rotation.z=sd*.3;hd.add(ne)}}}
  if(r.cs&&r.cs.head==='helmet'){const hm=new T.MeshPhongMaterial({color:0xcfe8ff,transparent:true,opacity:.28,shininess:90});hm.userData.outlineParameters={visible:false};const hmm=new T.Mesh(new T.SphereGeometry(1.0,16,12),hm);hmm.position.set(0,.72,0);hd.add(hmm)}
  if(window.LEG)window.LEG.attach(r.cos,root,J,body,hd);
- root.userData.p3={J,body,ms,ph:Math.random()*6,sp:Math.max(r.sp||0,G.flap?.14:0),la:r.la||1,aa:G.flap?.5:1,cur:{ll:0,lr:0,al:0,ar:0,by:0,tw:0,hy:0,hz:0,hx:0,az:0,fl:0},act:null,tm:null,tint:1,key:k};
+ root.userData.p3={J,body,ms,rider:r.rider,ph:Math.random()*6,sp:Math.max(r.sp||0,G.flap?.14:0),la:r.la||1,aa:G.flap?.5:1,cur:{ll:0,lr:0,al:0,ar:0,by:0,tw:0,hy:0,hz:0,hx:0,az:0,fl:0},act:null,tm:null,tint:1,key:k};
  return root}
 /* ---- animasi ---- */
 function setTint(p,mc){const w=mc.r>.995&&mc.g>.995&&mc.b>.995;if(w&&p.tint===1)return;if(w){for(const m of p.ms)m.material=BM;p.tint=1;return}
@@ -2111,11 +2167,11 @@ function pose(g,speed,dt,sit){const u=g.userData,card=u.card,p=card&&card.userDa
  else if(speed>.3){p.ph+=dt*(4.4+Math.min(speed,9)*.55);const s=Math.sin(p.ph),am=Math.min(1.1,.55+speed*.1);tg={ll:s*.85*am,lr:-s*.85*am,al:-s*.75*am,ar:s*.75*am,by:Math.abs(Math.cos(p.ph))*.07*am,tw:s*.14*am,hy:-s*.07,hz:s*.04,hx:.03,az:.06,fl:.16+Math.min(speed,9)*.05+s*.06}}
  else{const b=Math.sin(t*1.8+u.ph);tg={ll:0,lr:0,al:b*.05,ar:-b*.05,by:b*.012,tw:0,hy:Math.sin(t*.55+u.ph*3)*.22,hz:Math.sin(t*.8+u.ph)*.03,hx:0,az:.05+b*.01,fl:.05+b*.02}}
  let lx=0,lz=0,armBoost=null,legBoost=null;
- if(A){const el=(performance.now()-A.t0)/1000,D=A.kick?.42:.32;if(el>=D)p.act=null;else{const k=el/D,bell=Math.sin(Math.PI*Math.min(1,k)),sw=k<.45?k/.45:1-(k-.45)/.55;if(A.kick){legBoost=-1.7*bell;tg.tw=-.25*bell}else{armBoost=-2.0*Math.max(0,sw);tg.tw=.3*sw}lx=A.dx*.28*bell;lz=A.dz*.28*bell}}
- if(p.la<1){tg.ll*=p.la;tg.lr*=p.la}if(p.aa<1){tg.al*=p.aa;tg.ar*=p.aa}tg.az+=p.sp||0;const e=1-Math.exp(-dt*16);for(const k in tg)c[k]+=(tg[k]-c[k])*e;
+ if(A){const el=(performance.now()-A.t0)/1000,D=A.kick?.42:.32;if(el>=(p.rider?(A.kick?.75:.38):D))p.act=null;else{const k=el/D,bell=Math.sin(Math.PI*Math.min(1,k)),sw=k<.45?k/.45:1-(k-.45)/.55;if(A.kick){legBoost=-1.7*bell;tg.tw=-.25*bell}else{armBoost=-2.0*Math.max(0,sw);tg.tw=.3*sw}lx=A.dx*.28*bell;lz=A.dz*.28*bell}}
+ if(p.la<1){tg.ll*=p.la;tg.lr*=p.la}if(p.aa<1){tg.al*=p.aa;tg.ar*=p.aa}tg.az+=p.sp||0;let jy=0,jt=0,rk=null,pk=null;if(p.rider&&A&&p.act){const k=Math.min(1,(performance.now()-A.t0)/(A.kick?750:380));if(A.kick){const up=Math.sin(Math.PI*k),ex=Math.min(1,k/.3)*(k>.82?(1-k)/.18:1);jy=1.5*up;jt=-.42*ex;rk={r:-1.65*ex,l:.7*ex};legBoost=null;tg.al=-.9*ex;tg.ar=.9*ex;tg.az=.05+.85*ex;lx=A.dx*.9*up;lz=A.dz*.9*up}else{const sw=k<.35?k/.35:1-(k-.35)/.65;armBoost=-1.65*sw;tg.al=-.9*sw;tg.tw=.5*sw;jt=.14*sw;lx=A.dx*.5*sw;lz=A.dz*.5*sw}}const e=1-Math.exp(-dt*16);for(const k in tg)c[k]+=(tg[k]-c[k])*e;
  J.legL.rotation.x=c.ll;J.legR.rotation.x=c.lr;if(sit==='ride'){J.legL.rotation.z=-.95;J.legR.rotation.z=.95}J.armL.rotation.x=c.al;J.armR.rotation.x=armBoost!==null?armBoost:c.ar;if(legBoost!==null)J.legR.rotation.x=legBoost;
  if(J.flap)J.flap.rotation.x=c.fl;J.armL.rotation.z=-c.az;J.armR.rotation.z=c.az;p.body.position.y=c.by;J.torso.rotation.y=c.tw;J.armL.rotation.y=c.tw;J.armR.rotation.y=c.tw;J.head.rotation.set(c.hx,c.hy-c.tw*.5,c.hz);
- card.rotation.y=u.yaw||0;card.position.x=lx;card.position.z=lz;
+ if(rk){J.legR.rotation.x=rk.r;J.legL.rotation.x=rk.l}if(p.rider){p.body.position.y=c.by+jy;p.body.rotation.x=jt}card.rotation.y=u.yaw||0;card.position.x=lx;card.position.z=lz;
  if(u.mat)setTint(p,u.mat.color)}
 function act(u,kick,d){const p=u.card&&u.card.userData.p3;if(!p)return;p.act={t0:performance.now(),kick:!!kick,dx:d[0],dz:d[1]}}
 function dispose(card){if(!card)return;}
@@ -5372,6 +5428,7 @@ COS.k_gundam={n:'Kostum Gundam lengkap',p:1000000000,s:'#f4f6fa',pn:'#f4f6fa',pa
  N.forEach(([k,n,s,pn,hr,hs,g],i)=>{const o={n:'Anime Hero: '+n,p:PR50[k],s,pn,pat:'none',hs};if(hr)o.hr=hr;if(g)o.g=1;COS[k]=o;COS[k].i=i})}
 {for(const [k,n,pr,M,D,hr,hs,g] of (window.HERO3||[])){const o={n:'Pahlawan: '+n,p:pr*1000000,s:M,pn:D,pat:'none',hs};if(hr)o.hr=hr;if(g)o.g=1;COS[k]=o}}
 {for(const [k,n,pr,M,D,hr,hs,g,hk,bs] of (window.HERO4||[])){const o={n:'Pahlawan: '+n,p:pr*1000000,s:M,pn:D,pat:'none',hs,dim:1};if(hr)o.hr=hr;if(g)o.g=1;if(hk)o.hskin=hk;if(bs)o.bs=bs;COS[k]=o}}
+{for(const [k,n,pr,M,D,hr,hs] of (window.HERO5||[])){const o={n:'Ksatria: '+n.replace(/^Ksatria /,''),p:pr*1000000,s:M,pn:D,pat:'none',hs,dim:1,rider:1};if(hr)o.hr=hr;COS[k]=o}}
 const GW={wh:'#f4f6fa',bl:'#2b5fb5',bd:'#1f4488',rd:'#b3122f',yl:'#f2c230',gr:'#3ddc57',gy:'#cdd3de',dk:'#26335a'};
 let _gf=0;
 function uArmor(g,view,f,cx,hy){const SV='#cfd5de',SD='#9aa5b5',BL='#2f62d6',ty=hy+28;g.lineWidth=3;g.strokeStyle='#2b2238';
