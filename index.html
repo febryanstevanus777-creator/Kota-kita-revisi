@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v369</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v370</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -7856,8 +7856,8 @@ function buildWorld(){
   const oc=[[6,0.5],[14,0.3],[30,0.2]],gr=oc.map(([n])=>Array.from({length:n*n},rn)),sm=t=>t*t*(3-2*t);
   const sp=(a,n,u,v)=>{const x=u*n,y=v*n,fx=sm(x-Math.floor(x)),fy=sm(y-Math.floor(y)),x0=Math.floor(x)%n,y0=Math.floor(y)%n,x1=(x0+1)%n,y1=(y0+1)%n;return(a[y0*n+x0]*(1-fx)+a[y0*n+x1]*fx)*(1-fy)+(a[y1*n+x0]*(1-fx)+a[y1*n+x1]*fx)*fy};
   const snow=kind==='salju',tn=kind==='salju'?[0.975,0.99,1]:kind==='tebing'?[1,0.985,0.96]:[1,1,1];
-  for(let y=0;y<SZ;y++)for(let x=0;x<SZ;x++){let v=0;for(let i=0;i<3;i++)v+=sp(gr[i],oc[i][0],x/SZ,y/SZ)*oc[i][1];v+=(rn()-0.5)*0.1;const b=Math.max(0.74,Math.min(1,0.93+(v-0.5)*0.42)),wm=snow?0:sp(gr[0],3,x/SZ,y/SZ)-0.5,o=(y*SZ+x)*4;im.data[o]=Math.min(255,Math.round(255*b*tn[0]*(1+wm*.22)));im.data[o+1]=Math.round(255*b*tn[1]);im.data[o+2]=Math.min(255,Math.round(255*b*tn[2]*(1-wm*.28)));im.data[o+3]=255}
-  g2.putImageData(im,0,0);g2.lineWidth=SZ/128;const grass=/padang|hutan|rawa|camp/.test(kind);for(let i=0;i<(snow?60:260);i++){const x=4+rn()*(SZ-8),y=8+rn()*(SZ-12),lt=rn()<.5;g2.strokeStyle=g2.fillStyle=snow?'rgba(150,185,230,.5)':lt?'rgba(255,255,225,.55)':'rgba(30,45,20,.32)';if(grass){g2.beginPath();g2.moveTo(x-2,y-4);g2.lineTo(x,y);g2.lineTo(x+2,y-5);g2.stroke()}else{g2.beginPath();g2.ellipse(x,y,1+rn()*2.5,1+rn()*1.5,0,0,7);g2.fill()}}if(grass)for(let i=0;i<14;i++){g2.fillStyle=['#fff6a0','#ffc4dc','#ffffff'][i%3];g2.beginPath();g2.arc(4+rn()*(SZ-8),4+rn()*(SZ-8),SZ/128*1.3,0,7);g2.fill()}const t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(w/14,d/14);t.anisotropy=Math.min(4,ren.capabilities.getMaxAnisotropy());return t};
+  for(let y=0;y<SZ;y++)for(let x=0;x<SZ;x++){let v=0;for(let i=0;i<3;i++)v+=sp(gr[i],oc[i][0],x/SZ,y/SZ)*oc[i][1];v+=(rn()-0.5)*0.02;const b=Math.max(0.82,Math.min(1,0.94+(v-0.5)*0.3)),wm=snow?0:sp(gr[0],3,x/SZ,y/SZ)-0.5,o=(y*SZ+x)*4;im.data[o]=Math.min(255,Math.round(255*b*tn[0]*(1+wm*.22)));im.data[o+1]=Math.round(255*b*tn[1]);im.data[o+2]=Math.min(255,Math.round(255*b*tn[2]*(1-wm*.28)));im.data[o+3]=255}
+  g2.putImageData(im,0,0);const t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(w/14,d/14);t.anisotropy=Math.min(4,ren.capabilities.getMaxAnisotropy());return t};
  const GT=(kind,w,h,d,c,x,y,z)=>{const m=toon({color:c,map:gTex(kind,w,d)});m.userData.outlineParameters=NOL;return B(w,h,d,c,x,y,z,{p:WG,flat:true,m})};
  F(340,0.4,640,0x66b546,0,-0.2,-160);GT('padang',284,0.05,57,0x78c452,0,0.02,38.5);GT('hutan',284,0.05,73,0x3e8645,0,0.02,-26.5);GT('sarang',284,0.05,46,0x5d6140,0,0.02,-86);
  GT('rawa',284,0.05,91,0x4d6b4a,0,0.02,-154.5);GT('tebing',284,0.05,100,0xc9a063,0,0.02,-250);GT('salju',284,0.05,170,0xb4c4d4,0,0.02,-385);/* v213: Rawa, Tebing, Salju *//* v200: zona tidak lagi tumpang tindih (kedip/z-fighting) */
@@ -11772,6 +11772,8 @@ function jobTick(dt){if(JSL&&JSL.el.classList.contains('on'))return;agiFx();cons
  let e=0,o=null,q=0;
  if(ACT){if(ACT.fr===undefined)ACT.t+=dt;q=ACT.fr!==undefined?ACT.fr:ACT.t/ACT.dur;if(q>=1)ACT=null;else{o={};D.atk(ACT.k,q,o);e=jsm(Math.min(1,q/.1)*Math.min(1,(1-q)/.12));if(D.fx)D.fx(ACT,q)}}
  const vis=!C.dead&&!FPV.on;for(const g of GL)g.visible=vis;
+ /* v370: saat Ksatria Topeng memukul/menendang, pose job tidak menimpa */
+ if(RIG.rider&&RIG.act){if(FJ.L)FJ.L.rotation.x=0;if(FJ.R)FJ.R.rotation.x=0;for(const h of[JH.HL,JH.HR])if(h)h.rotation.x=h.userData.a0;if(D.upd)D.upd(dt,e,o);return}
  const W=o?jA(.85,1,e):.85,ax=(k,d)=>o&&o[k]!==undefined?jA(d,o[k],e):d;
  J.armL.rotation.x=jA(J.armL.rotation.x,ax('alx',rd.alx),W);J.armL.rotation.z=jA(J.armL.rotation.z,ax('alz',rd.alz),W);
  J.armR.rotation.x=jA(J.armR.rotation.x,ax('arx',rd.arx),W);J.armR.rotation.z=jA(J.armR.rotation.z,ax('arz',rd.arz),W);
