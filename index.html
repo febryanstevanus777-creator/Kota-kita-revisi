@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v372</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v370</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -710,7 +710,6 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <script src="three.min.js"></script>
 <script src="OutlineEffect.js"></script>
-<script src="anime-kk.js"></script>
 <script>
 /* v369: gaya pukul/tendang tiap kostum Ksatria */
 function krAnim(p,J,A,c){const k=Math.min(1,(performance.now()-A.t0)/(A.kick?750:380)),u=Math.sin(Math.PI*k),s=k<.35?k/.35:1-(k-.35)/.65,ex=Math.min(1,k/.3)*(k>.82?(1-k)/.18:1),h=Math.min(1,k*2),P2=6.2832;
@@ -8567,7 +8566,7 @@ const KIND={slime:'gel',rabbit:'fur',beetle:'shell',goblin:'skin',chief:'skin',w
 Object.assign(KIND,{serigalakristal:'fur',peribeku:'cloth',beruanghitam:'hair',ratukristal:'cloth',zombikabut:'cloth',penyihirtulang:'stone',gargoyle:'stone',rajalich:'cloth',prajuritbesi:'stone',meriamhidup:'stone',minotaur:'stone',titan:'stone',bayanganhampa:'cloth',matagelap:'skin',malaikatjatuh:'cloth',nagahampa:'shell'});
 let BLOBG=null,BLOBM=null;
 function dress(g,type,rad){const kind=KIND[type]||'fur',list=[];
- g.traverse(o=>{if(!o.isMesh||o.userData.blob||o.userData.an||!o.visible||o.material.isMeshToonMaterial)return;const s=Math.max(o.scale.x,o.scale.y,o.scale.z);if(s<0.18)return;const om=o.material,h=om.color?om.color.getHex():0;if(h===0x1b1a22||h===0xffffff||om.isMeshBasicMaterial)return;
+ g.traverse(o=>{if(!o.isMesh||o.userData.blob)return;const s=Math.max(o.scale.x,o.scale.y,o.scale.z);if(s<0.18)return;const om=o.material,h=om.color?om.color.getHex():0;if(h===0x1b1a22||h===0xffffff||om.isMeshBasicMaterial)return;
   const key=om.uuid+kind;let nm=DMAT[key];if(!nm){nm=om.clone();nm.map=monTex(kind);if(om.userData&&om.userData.outlineParameters)nm.userData.outlineParameters=om.userData.outlineParameters;nm.needsUpdate=true;DMAT[key]=nm}
   list.push([o,om,o.castShadow,nm]);o.material=nm;if(s>=0.3)o.castShadow=true});
  if(!BLOBG){BLOBG=new T.CircleGeometry(1,28);BLOBM=NOLM(new T.MeshBasicMaterial({color:0x0b1a0b,transparent:true,opacity:0.34,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}))}
@@ -10324,7 +10323,6 @@ const _begin=begin;begin=function(fromSave){if(HW.on)leave(true);let at0=null;tr
 const _faint=faint;faint=function(){if(HW.on)leave(true);return _faint.apply(this,arguments)};
 const _tick=tick;tick=function(d,sl){return _tick(HW.on&&!sl?d*0.25:d,sl)};
 
-try{window.kkAnime.monsters(BUILD)}catch(e){console.error('v371',e)}
 /* ---------- INPUT: ketuk monster, keyboard ---------- */
 {const cv2=ren.domElement;let tp=null;
  cv2.addEventListener('pointerdown',e=>{if(!HW.on||busy)return;if(performance.now()<(window.__tapBlk||0))return;tp=tp?null:{id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}},true);
@@ -12023,7 +12021,7 @@ function kkBuildPeco(T,LQ){
 
  /* ---- sayap ---- */
  const wings=[];
- for(const s of[-1,1]){const w=new T.Group();w.position.set(s*.84,1.9,.08);body.add(w);w.userData.wing=s;
+ for(const s of[-1,1]){const w=new T.Group();w.position.set(s*.84,1.9,.08);body.add(w);
   S(w,mFm,1,s*.04,-.06,-.1,.15,.5,.95,1);
   for(let i=0;i<5;i++){const L=1.05-i*.08;FLT(w,i%2?mFd:mFb,s*(.1+i*.01),-.02-i*.1,-.3+i*.02,.16,L,.05,-1.55-i*.1,-s*(.05+i*.03),0)}
   B(w,mGold,.08,.06,.7,s*.14,.4,-.05,0,0,s*.2);
@@ -12120,7 +12118,7 @@ function kkBuildPeco(T,LQ){
   B(ankle,mSteel,.44,.13,.7,0,-.05,.22);
   for(const x of[-.16,0,.16])SP(ankle,mClaw,x,-.06,.56,.1,.4,PI/2+.2,0);
   SP(ankle,mClaw,0,-.02,-.1,.07,.26,-PI/2+.3,0);
-  hip.userData.leg=1;knee.userData.leg=2;ankle.userData.leg=2;legs.push({hip,knee,ankle,s});
+  legs.push({hip,knee,ankle,s});
  }
 
  /* ---- bake: gabungkan mesh sewarna supaya draw call sedikit ---- */
@@ -12176,7 +12174,7 @@ try{(function(){
  function flameTex(){const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);
   gr.addColorStop(0,'rgba(255,255,235,1)');gr.addColorStop(.3,'rgba(255,214,110,.85)');gr.addColorStop(.62,'rgba(255,110,30,.4)');gr.addColorStop(1,'rgba(255,40,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new T.CanvasTexture(cv)}
  function ensure(){if(PCO)return;
-  PCO=window.kkAnime.mount(kkBuildPeco(T,LQ),'peco');PCO.root.visible=false;scene.add(PCO.root);
+  PCO=kkBuildPeco(T,LQ);PCO.root.visible=false;scene.add(PCO.root);
   const sm=new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.32,depthWrite:false});sm.userData.outlineParameters={visible:false};
   SH=new T.Mesh(new T.CircleGeometry(1,20),sm);SH.rotation.order='YXZ';SH.scale.set(1.5,2.1,1);SH.visible=false;scene.add(SH);
   FT=flameTex();const n=(LQ?24:48)+1;
@@ -12261,7 +12259,7 @@ try{(function(){
     pos.push(tmp.x,tmp.y,tmp.z)}}
   for(let i=0;i<N;i++)for(let j=0;j<Mr;j++){const a=i*Mr+j,b=i*Mr+(j+1)%Mr,c=(i+1)*Mr+j,d=(i+1)*Mr+(j+1)%Mr;idx.push(a,c,b,b,c,d)}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(cl,3));g.setIndex(idx);g.computeVertexNormals();
-  const me=new T.Mesh(g,mat(o.mat));if(!LQ)me.castShadow=true;(o.par||body).add(me);if(!(o.mat&&o.mat.d))me.userData.loft={pts,col:(t,p)=>pat?pat.c(p.clone(),t*len,-.4,.4).clone():new T.Color('#999')};return me}
+  const me=new T.Mesh(g,mat(o.mat));if(!LQ)me.castShadow=true;(o.par||body).add(me);return me}
  const sol=(c,o)=>({c:()=>C(c).clone(),d:o&&o.d});
  const fur=(a,b,o)=>{o=o||{};const A=C(a),B=C(b),D=C(o.dk||'#14101c'),E=o.hi?C(o.hi):null;return{c:(p,t,th)=>{const s=Math.sin(th),bl=Math.max(0,-s),n=fbm(p.x*3.2,p.y*3.2,p.z*1.1),st=vn(p.x*26,p.y*26,p.z*6);let c=mixc(A,B,bl*1.2+(n-.5)*(o.v||.5));c=mixc(c,D,Math.max(0,st-.6)*(o.fl||1)+Math.max(0,s)*(o.dor||.15)*n);if(E)c=mixc(c,E,Math.max(0,vn(p.x*9,p.y*9,p.z*3)-.7)*1.4);return c},d:p=>(vn(p.x*28,p.y*28,p.z*7)-.5)*(o.bump||.03)}};
  const scl=(a,b,o)=>{o=o||{};const A=C(a),B=C(b),K=C(o.edge||'#10081c'),sz=o.size||.18,k=1/sz;const cell=(t,th,rr)=>{const cols=Math.max(5,Math.round(2*PI*(rr||.5)/sz)),u=t*k,r=Math.floor(u),v=th/(PI*2)*cols+(r&1)*.5,uf=u-r,vf=v-Math.floor(v);return Math.sin(uf*PI)*Math.sin(vf*PI)};
@@ -12279,7 +12277,7 @@ try{(function(){
   loft([[0,0,.0,.17*r,.18*r],[0,-.35*L2,-.05,.125*r,.135*r],[0,-.7*L2,0,.11*r,.12*r],[0,-.92*L2,.04,.125*r,.115*r]],{par:lo,n:10,m:16,pat:o.pat2||pat,sq:2.4});
   if(o.paw){loft([[0,-L2*.8,.04,.15*r,.14*r],[0,-L2*.97,.1,.22*r,.16*r],[0,-L2*1.0,.22,.15*r,.08*r],[0,-L2*1.0,.3,.02,.02]],{par:lo,n:6,m:12,pat:o.pat2||pat,sq:2.6});for(const k of[-1,0,1])loft([[k*.075*r,-L2*.99,.26,.035*r,.035*r],[k*.075*r,-L2*1.01,.36*r,.025*r,.025*r],[k*.075*r,-L2*1.03,.45*r,.004,.004]],{par:lo,n:4,m:6,pat:sol(o.claw||'#e8e0cc')})}
   else loft([[0,-L2*.78,.03,.14*r,.13*r],[0,-L2*.93,.07,.19*r,.16*r],[0,-L2*1.0,.09,.21*r,.18*r],[0,-L2*1.015,.09,.02,.02]],{par:lo,n:6,m:14,pat:sol(m.cd||'#1c1c24'),sq:3,mat:{s:70,sp:0x666666}});
-  up.userData.leg=1;lo.userData.leg=2;const L={up,lo,off:legs.length%2?0:PI,fr:front};L.off=(legs.length===0||legs.length===3)?0:PI;legs.push(L);return L}
+  const L={up,lo,off:legs.length%2?0:PI,fr:front};L.off=(legs.length===0||legs.length===3)?0:PI;legs.push(L);return L}
  function feather(par,x,y,z,len,w,c1,c2,ry,rz){const A=C(c1),B=C(c2);const pat={c:(p,t,th)=>{const ra=Math.abs(Math.cos(th))<.12?.55:1,n=vn(p.x*40+p.z*40,p.y*10,t*30)*.25;return mixc(A,B,t+n-.1).multiplyScalar(ra*(.88+n*.3))}};
   const me=loft([[0,0,0,.02,.012],[len*.3,0,0,w*.45,.014],[len*.62,0,0,w*.5,.012],[len*.88,0,0,w*.3,.01],[len,0,0,.004,.004]],{par,n:7,m:6,pat,sq:2,mat:{d:1,s:45}});me.position.set(x,y,z);me.rotation.set(0,ry,rz||0);return me}
  function wingF(s,x,y,z,sz,c1,c2,c3){const g=new T.Group();g.position.set(s*x,y,z);body.add(g);const P=fur(c1,c2,{v:.4,bump:.02});
@@ -12287,7 +12285,7 @@ try{(function(){
   const ang=a=>s>0?a:PI-a;for(let i=0;i<9;i++)feather(g,s*sz*(.46+i*.012),0,i*.004,sz*(.95-i*.045),sz*.13,c2,c3,ang(.08+i*.1),(s>0?1:-1)*.05);
   for(let i=0;i<7;i++)feather(g,s*sz*(.1+i*.055),-.01,-.02,sz*(.55-i*.01),sz*.12,c2,c3,ang(1.3+i*.03),(s>0?1:-1)*.03);
   for(let i=0;i<8;i++)feather(g,s*sz*(.12+i*.06),.04,0,sz*.34,sz*.1,c1,c2,ang(.9+i*.07),(s>0?1:-1)*.1);
-  g.userData.wing=s;g.rotation.y=s*.32;wings.push({g,s});return g}
+  g.rotation.y=s*.32;wings.push({g,s});return g}
  const tr=(g,a,b,c,sub,fn,pos,cl)=>{if(sub===0){for(const q of[a,b,c]){pos.push(q.x,q.y,q.z);const cc=fn(q);cl.push(cc.r,cc.g,cc.b)}return}const ab=a.clone().lerp(b,.5),bc=b.clone().lerp(c,.5),ca=c.clone().lerp(a,.5);tr(g,a,ab,ca,sub-1,fn,pos,cl);tr(g,ab,b,bc,sub-1,fn,pos,cl);tr(g,ca,bc,c,sub-1,fn,pos,cl);tr(g,ab,bc,ca,sub-1,fn,pos,cl)};
  function wingM(s,x,y,z,sz,cA,cB,bone){const g=new T.Group();g.position.set(s*x,y,z);body.add(g);const A=C(cA),B=C(cB),P=(a,b,c)=>V3(s*a*sz,b*sz,c*sz);
   const Sh=P(0,0,0),E=P(.38,.25,.0),Wr=P(.8,.15,-.12),F=[P(1.25,0,.3),P(1.5,.03,-.2),P(1.25,0,-.7),P(.85,-.02,-1.05)],R=P(.05,-.05,-.8);
@@ -12300,7 +12298,7 @@ try{(function(){
   const bp=sol(bone),L=(a,b,r0,r1)=>loft([[a.x,a.y,a.z,r0,r0],[(a.x+b.x)/2,(a.y+b.y)/2+.03,(a.z+b.z)/2,(r0+r1)/2,(r0+r1)/2],[b.x,b.y,b.z,r1,r1]],{par:g,n:6,m:8,pat:bp});
   L(Sh,E,.065*sz*.9,.045*sz*.9);L(E,Wr,.045*sz*.9,.035*sz*.9);for(const f of F)L(Wr,f,.03*sz*.8,.008*sz);
   loft([[F[0].x,F[0].y,F[0].z,.03,.03],[F[0].x+s*.1*sz,.04,F[0].z+.16*sz,.02,.02],[F[0].x+s*.16*sz,.06,F[0].z+.3*sz,.004,.004]],{par:g,n:4,m:6,pat:sol('#e8e0cc')});
-  g.userData.wing=s;g.rotation.y=s*.28;wings.push({g,s});return g}
+  g.rotation.y=s*.28;wings.push({g,s});return g}
  const dkc=m.cd||'#1c1c24',spin=[],tails=[];
  if(m.k==='bird'){seat=2.65;
   const P=scl(m.c,m.c2,{size:.15,bump:.04,edge:m.ce||'#3a0e0a'}),PL=scl('#e6b020','#f4cc48',{size:.1,edge:'#6a4a10',bump:.02});
@@ -12314,7 +12312,7 @@ try{(function(){
    const g=new T.Group();g.position.set(s*.34,1.9,.08);body.add(g);loft([[0,0,0,.3,.34],[0,-.4,.05,.2,.26],[0,-.85,.02,.07,.07],[0,-1.4,.04,.06,.06],[0,-1.75,.1,.07,.05]],{par:g,n:14,m:12,pat:PL});
    loft([[0,0,0,.3,.34],[0,-.4,.05,.2,.26]],{par:g,n:6,m:12,pat:P});
    for(const k of[-1,0,1])loft([[k*.1,-1.7,.1,.04,.04],[k*.12,-1.78,.35,.035,.035],[k*.14,-1.82,.55,.01,.01]],{par:g,n:5,m:6,pat:PL});loft([[0,-1.7,.08,.04,.04],[0,-1.78,-.18,.035,.035],[0,-1.8,-.3,.01,.01]],{par:g,n:4,m:6,pat:PL});
-   g.userData.leg=1;legs.push({up:g,lo:null,off:s>0?0:PI,fr:true,rigid:1})}
+   legs.push({up:g,lo:null,off:s>0?0:PI,fr:true,rigid:1})}
   part(BOX,m.cs||'#2b6cb0',0,2.62,-.05,.62,.12,.8);
  }else if(m.k==='drake'){seat=2.75;
   const metal=!!m.metal,P=metal?met(m.c,m.c2,{k:2.2,cols:10}):scl(m.c,m.c2,{size:.2,bump:.05,edge:m.ce||'#12082a'});
@@ -12439,7 +12437,7 @@ try{(function(){
  const PI=Math.PI;
  const blocked=()=>!!(swim||inRoom||riding||FALL.on||FPV.on);
  const eligible=()=>!!(started&&HW.on&&H&&!C.dead&&H.mnt&&okM(MM[H.mnt]));
- function setModel(id){if(MR&&curId===id)return;if(MR)scene.remove(MR.root);MR=window.kkAnime.mount(kkBuildMount(T,LQ,MM[id].sp),id);MR.root.visible=false;scene.add(MR.root);curId=id;
+ function setModel(id){if(MR&&curId===id)return;if(MR)scene.remove(MR.root);MR=kkBuildMount(T,LQ,MM[id].sp);MR.root.visible=false;scene.add(MR.root);curId=id;
   if(!SHD){const sm=new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.32,depthWrite:false});sm.userData.outlineParameters={visible:false};SHD=new T.Mesh(new T.CircleGeometry(1,20),sm);SHD.rotation.order='YXZ';SHD.visible=false;scene.add(SHD)}}
  function mount(){setModel(H.mnt);MN.on=true;MN.id=H.mnt;MN.mul=MM[H.mnt].mul;MN.lift=0;pop=0;spd=0;lx=P.pos.x;lz=P.pos.z;lastYaw=P.yaw;MR.root.visible=true;SHD.visible=true;try{sfxTick()}catch(e){}}
  function dismount(){MN.on=false;MN.lift=0;MN.mul=1;MN.id='';if(MR)MR.root.visible=false;if(SHD)SHD.visible=false}
