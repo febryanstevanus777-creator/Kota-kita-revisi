@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v372</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v373</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -12176,7 +12176,7 @@ try{(function(){
  function flameTex(){const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);
   gr.addColorStop(0,'rgba(255,255,235,1)');gr.addColorStop(.3,'rgba(255,214,110,.85)');gr.addColorStop(.62,'rgba(255,110,30,.4)');gr.addColorStop(1,'rgba(255,40,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new T.CanvasTexture(cv)}
  function ensure(){if(PCO)return;
-  PCO=window.kkAnime.mount(kkBuildPeco(T,LQ),'peco');PCO.root.visible=false;scene.add(PCO.root);
+  PCO=kkBuildPeco(T,LQ);if(window.kkAnime)window.kkAnime.mount(PCO,'peco');PCO.root.visible=false;scene.add(PCO.root);
   const sm=new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.32,depthWrite:false});sm.userData.outlineParameters={visible:false};
   SH=new T.Mesh(new T.CircleGeometry(1,20),sm);SH.rotation.order='YXZ';SH.scale.set(1.5,2.1,1);SH.visible=false;scene.add(SH);
   FT=flameTex();const n=(LQ?24:48)+1;
@@ -12439,7 +12439,7 @@ try{(function(){
  const PI=Math.PI;
  const blocked=()=>!!(swim||inRoom||riding||FALL.on||FPV.on);
  const eligible=()=>!!(started&&HW.on&&H&&!C.dead&&H.mnt&&okM(MM[H.mnt]));
- function setModel(id){if(MR&&curId===id)return;if(MR)scene.remove(MR.root);MR=window.kkAnime.mount(kkBuildMount(T,LQ,MM[id].sp),id);MR.root.visible=false;scene.add(MR.root);curId=id;
+ function setModel(id){if(MR&&curId===id)return;if(MR)scene.remove(MR.root);MR=kkBuildMount(T,LQ,MM[id].sp);if(window.kkAnime)window.kkAnime.mount(MR,id);MR.root.visible=false;scene.add(MR.root);curId=id;
   if(!SHD){const sm=new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.32,depthWrite:false});sm.userData.outlineParameters={visible:false};SHD=new T.Mesh(new T.CircleGeometry(1,20),sm);SHD.rotation.order='YXZ';SHD.visible=false;scene.add(SHD)}}
  function mount(){setModel(H.mnt);MN.on=true;MN.id=H.mnt;MN.mul=MM[H.mnt].mul;MN.lift=0;pop=0;spd=0;lx=P.pos.x;lz=P.pos.z;lastYaw=P.yaw;MR.root.visible=true;SHD.visible=true;try{sfxTick()}catch(e){}}
  function dismount(){MN.on=false;MN.lift=0;MN.mul=1;MN.id='';if(MR)MR.root.visible=false;if(SHD)SHD.visible=false}
