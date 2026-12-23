@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v375</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v373</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -8567,7 +8567,7 @@ const KIND={slime:'gel',rabbit:'fur',beetle:'shell',goblin:'skin',chief:'skin',w
 Object.assign(KIND,{serigalakristal:'fur',peribeku:'cloth',beruanghitam:'hair',ratukristal:'cloth',zombikabut:'cloth',penyihirtulang:'stone',gargoyle:'stone',rajalich:'cloth',prajuritbesi:'stone',meriamhidup:'stone',minotaur:'stone',titan:'stone',bayanganhampa:'cloth',matagelap:'skin',malaikatjatuh:'cloth',nagahampa:'shell'});
 let BLOBG=null,BLOBM=null;
 function dress(g,type,rad){const kind=KIND[type]||'fur',list=[];
- g.traverse(o=>{if(!o.isMesh||o.userData.blob||o.userData.an||!o.visible||o.material.userData.kk)return;const s=Math.max(o.scale.x,o.scale.y,o.scale.z);if(s<0.18)return;const om=o.material,h=om.color?om.color.getHex():0;if(h===0x1b1a22||h===0xffffff||om.isMeshBasicMaterial)return;
+ g.traverse(o=>{if(!o.isMesh||o.userData.blob||o.userData.an||!o.visible||o.material.isMeshToonMaterial)return;const s=Math.max(o.scale.x,o.scale.y,o.scale.z);if(s<0.18)return;const om=o.material,h=om.color?om.color.getHex():0;if(h===0x1b1a22||h===0xffffff||om.isMeshBasicMaterial)return;
   const key=om.uuid+kind;let nm=DMAT[key];if(!nm){nm=om.clone();nm.map=monTex(kind);if(om.userData&&om.userData.outlineParameters)nm.userData.outlineParameters=om.userData.outlineParameters;nm.needsUpdate=true;DMAT[key]=nm}
   list.push([o,om,o.castShadow,nm]);o.material=nm;if(s>=0.3)o.castShadow=true});
  if(!BLOBG){BLOBG=new T.CircleGeometry(1,28);BLOBM=NOLM(new T.MeshBasicMaterial({color:0x0b1a0b,transparent:true,opacity:0.34,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}))}
