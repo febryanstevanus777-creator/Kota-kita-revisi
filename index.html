@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v373</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v374</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -10259,6 +10259,14 @@ function canEnter(){if(busy||HW.on)return false;if(riding){toast('Turun dari ken
  if(inRoom||P.roof||FALL.on||swim||RIDE||SHOW||VIEW||PLACE||W||(SC&&SC.on)){toast('Selesaikan dulu yang sedang kamu lakukan.','bad');return false}
  if(S.wanted){toast('Polisi sedang mencarimu. Portal menolak buronan!','bad');return false}if(FPV.on){toast('Matikan mode orang pertama dulu.','bad');return false}return true}
 function enter(){if(!canEnter()){HW.resume=false;return}
+ /* v374: rakit model monster satu per satu di balik layar loading supaya HP tidak membeku */
+ if(!HW.ready&&!HW.warm){if(HW.warming)return;HW.warming=true;const res=HW.resume,o=document.createElement('div');
+  o.style.cssText='position:fixed;inset:0;z-index:9999;background:#171233;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 18px "Baloo 2",sans-serif';
+  o.innerHTML='<div>Menyiapkan Eldoria…</div><div style="width:70%;max-width:280px;height:14px;border-radius:7px;background:#ffffff22;overflow:hidden"><div style="width:0;height:100%;background:#ffc233"></div></div><div>0%</div>';document.body.appendChild(o);
+  const L=Object.keys(BUILD),bar=o.children[1].firstChild,pc=o.children[2];let i=0;
+  const step=()=>{if(i<L.length){try{BUILD[L[i]]()}catch(e){console.error('v374',L[i],e)}i++;const p=Math.round(i/L.length*100)+'%';bar.style.width=p;pc.textContent=p;setTimeout(step,30);return}
+   HW.warm=true;HW.warming=false;HW.resume=res;try{enter()}finally{setTimeout(()=>o.remove(),250)}};
+  setTimeout(step,60);return}
  if(!HW.ready){try{buildWorld();try{window.kkEldMask&&window.kkEldMask()}catch(e2){console.error('v208 mask',e2)}spawnNpcs();spawnMonsters();HW.ready=true}catch(e){console.error('Eldoria gagal dibangun',e);toast('Dunia Eldoria gagal dimuat.','bad');return}}
  loadHunt();if(S.gmode==='giant'){S.gmode='normal';toast('Mode Giant dimatikan selama di Eldoria.')}save();
  fade('Memasuki Portal Eldoria…',()=>{try{window.__g3fix&&window.__g3fix()}catch(e){}HW.ret={x:P.pos.x,z:P.pos.z,yaw:P.yaw,cy:camYaw};HW.on=true;WG.visible=DY.visible=true;for(const n of NPCS){n.g.visible=true;n.el.style.display='none'}
