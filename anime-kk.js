@@ -389,49 +389,6 @@ function swap(g,name){g.updateMatrixWorld(true);const inv=g.matrixWorld.clone().
   else if(e.m)skin(g,e.G,bones,e.m);else{const b=new T.Mesh(e.G,e.basic);b.userData.blob=true;e.basic.userData.outlineParameters={visible:false};g.add(b)}}
  return g}
 const E1={kepiting:1,manusiaikan:1,ubur:1,kepitingraja:1,kerangka:1,mumi:1,kobra:1,firaun:1,kelelawar:1,hantu:1,ksatria:1,ratu:1,anjing:1,salamander:1,iblis:1,nagam:1,slime:1,rabbit:1,beetle:1,goblin:1,spider:1,chief:1,katak:1,jamur:1,buaya:1,rajakatak:1,hyena:1,kalajengking:1,serigalaes:1,rohes:1};const OWN={kepiting:"kepiting",manusiaikan:"manusiaikan",ubur:"ubur",kepitingraja:"kepitingraja",kerangka:"kerangka",mumi:"mumi",kobra:"kobra",firaun:"firaun",kelelawar:"kelelawar",hantu:"hantu",ksatria:"ksatria",ratu:"ratu",anjing:"anjing",salamander:"salamander",iblis:"iblis",naga:"nagam",slime:"slime",rabbit:"rabbit",beetle:"beetle",goblin:"goblin",spider:"spider",chief:"chief",katak:"katak",jamur:"jamur",buaya:"buaya",rajakatak:"rajakatak",hyena:"hyena",kalajengking:"kalajengking",serigalaes:"serigalaes",rohes:"rohes",wolf:"wolf",golem:"golem",golemraksasa:"golem",yeti:"yeti",rajayeti:"yeti",prajuritbesi:"prajuritbesi"};
-/* v376: karakter & kostum, pewarnaan anime (bentuk tetap) */
-const CM=new WeakMap();
-const conv=(s,sk)=>{if(!s||Array.isArray(s)||s.transparent||!s.visible||!(s.isMeshToonMaterial||s.isMeshLambertMaterial||s.isMeshPhongMaterial||s.isMeshStandardMaterial))return null;
- let e=CM.get(s);if(!e)CM.set(s,e=[]);if(e[+sk])return e[+sk];const mp=s.map,vc=!!s.vertexColors;
- const m=new T.ShaderMaterial({vertexColors:vc,skinning:sk,side:s.side,fog:true,alphaTest:s.alphaTest,defines:mp?{HASMAP:1}:{},uniforms:T.UniformsUtils.merge([T.UniformsLib.fog,{gl:{value:0}}]),
-vertexShader:`varying vec3 n,c,v;varying vec2 q;
-#include <common>
-#include <skinning_pars_vertex>
-#include <fog_pars_vertex>
-void main(){q=uv;
-#include <skinbase_vertex>
-vec3 objectNormal=normal;
-#include <skinnormal_vertex>
-vec3 transformed=position;
-#include <skinning_vertex>
-n=normalize(normalMatrix*objectNormal);
-#ifdef USE_COLOR
-c=color;
-#else
-c=vec3(1.);
-#endif
-vec4 mvPosition=modelViewMatrix*vec4(transformed,1.);v=-mvPosition.xyz;gl_Position=projectionMatrix*mvPosition;
-#include <fog_vertex>
-}`,
-fragmentShader:`uniform vec3 u;uniform float gl,lum;uniform vec3 em;varying vec3 n,c,v;varying vec2 q;
-#ifdef HASMAP
-uniform sampler2D tx;
-#endif
-
-#include <common>
-#include <fog_pars_fragment>
-void main(){vec3 N=normalize(n);if(!gl_FrontFacing)N=-N;vec3 L=normalize(vec3(.35,.7,.6)),E=normalize(v),b=c*u;float al=1.;
-#ifdef HASMAP
-vec4 t=texture2D(tx,q);if(t.a<.4)discard;b*=t.rgb;al=t.a;
-#endif
-float d=dot(N,L);vec3 s=b*vec3(.72,.6,.8);vec3 o=mix(s,b,smoothstep(.02,.08,d));o=mix(o,b*1.07+.02,smoothstep(.72,.76,d));float r=smoothstep(.62,.68,1.-max(dot(N,E),0.))*step(-.1,N.x+N.y);o+=r*vec3(.2,.24,.32);o+=step(.965,dot(N,normalize(L+E)))*.16;o=mix(o,b*1.15+.1,gl);gl_FragColor=vec4(o*max(lum,.62)+em,al);
-#include <fog_fragment>
-}`});m.uniforms.lum=LUM;m.uniforms.u={value:s.color};m.uniforms.em={value:s.emissive||new T.Color(0)};if(mp)m.uniforms.tx={value:mp};
- m.color=s.color;m.emissive=m.uniforms.em.value;m.map=mp;m.userData={kk:1,src:s,outlineParameters:s.userData.outlineParameters||{thickness:.0042,color:[.09,.05,.17]}};m.clone=()=>{const c=s.clone();return conv(c,sk)||c};return e[+sk]=m};
-let last=0;
-window.KKCHAR=scene=>{const n=performance.now();if(n-last<700||!scene)return;last=n;lampu(null,scene);
- const fix=o=>{if(!o.isMesh)return;const s=o.material;if(!s)return;if(s.userData&&s.userData.src){const src=s.userData.src;if(src.map&&s.uniforms.tx)s.uniforms.tx.value=src.map;return}const m=conv(s,!!o.isSkinnedMesh);if(m)o.material=m};
- const walk=o=>{const u=o.userData;if(u.g3||u.sh||u.parts){o.traverse(fix);return}for(const c of o.children)walk(c)};walk(scene)};
 window.kkAnime={monsters(B){for(const k of Object.keys(B)){const mk=B[k];B[k]=()=>{const g=mk();try{return OWN[k]?swap(g,OWN[k]):meld(g,k)}catch(e){console.error('anime',k,e);return g}}}},
  mount(o,key){try{ride(o.root,key,o.seat||2.68)}catch(e){console.error('anime mount',key,e)}return o}};
 })();
