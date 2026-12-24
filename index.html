@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v376</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v379</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -8577,6 +8577,10 @@ function dress(g,type,rad){const kind=KIND[type]||'fur',list=[];
 function setDress(g,mode){const d=g.userData.dr;if(!d||d.on===mode)return;d.on=mode;for(const e of d.list){e[0].material=mode===2?e[3]:e[1];e[0].castShadow=mode===2?(Math.max(e[0].scale.x,e[0].scale.y,e[0].scale.z)>=0.3):e[2]}d.bl.visible=mode>=1}
 let MFX=2;try{const v=localStorage.getItem('kotakita-monfx');if(v!==null)MFX=Math.max(0,Math.min(2,+v||0))}catch(e){}
 HW.dressAll=mode=>{MFX=mode;for(const m of MONS)setDress(m.g,mode);try{localStorage.setItem('kotakita-monfx',String(mode))}catch(e){}};HW.monfx=()=>MFX;
+/* v378: ganti model sederhana dengan model anime sedikit demi sedikit, yang terdekat dulu */
+setInterval(()=>{if(!HW.on||window.TVON)return;const t0=performance.now();
+ while(performance.now()-t0<8){let best=null,bd=1e9;for(const m of MONS){if(!m.raw||m.dead||m.raid)continue;const q=(m.x-P.pos.x)**2+(m.z-P.pos.z)**2-(WARM.has(m.type)?1e8:0);if(q<bd){bd=q;best=m}}
+  if(!best)return;const m=best,old=m.g;m.raw=false;try{WARM.add(m.type);const g=BUILD[m.type]();g.position.copy(old.position);g.rotation.copy(old.rotation);g.scale.copy(old.scale);g.visible=old.visible;g.userData.yaw=old.userData.yaw;DY.remove(old);DY.add(g);dress(g,m.type,(m.d.r||0.8)*1.15);m.g=g;m.p=g.userData.p;if(m.p&&m.p.b)m.body=m.p.b}catch(e){console.error('v378',m.type,e)}}},250);
 /* v243: penjaga + info monster Eldoria Timur */
 let SPAWN=null,G2=0,GD=0,GREP=0;
 const ZN2=[[-86,-14,['kepiting','manusiaikan','ubur']],[-186,-94,['kerangka','mumi','kobra']],[-286,-194,['kelelawar','hantu','ksatria']],[-386,-294,['anjing','salamander','iblis']]];
@@ -8593,9 +8597,9 @@ function m2Guard(dt){if(!HW.on||!SPAWN||C.dead)return;const pp=P.pos;
   if(Math.abs(x-XC)>120||Math.abs(x-XC)<3.5||z<zn[0]-4||z>zn[1]+4)continue;if(!SPAWN.ok(x,z,8))continue;SPAWN.add(zn[2][k%3],x,z);k++}
  if(k){GREP+=k;toast('Monster '+MNAMA[sd]+' dimuat di sekitarmu.','gold')}}
 function spawnMonsters(){const used=[],ok=(x,z,d)=>{for(const u of used)if((u[0]-x)**2+(u[1]-z)**2<d*d)return false;return !(Math.hypot(x+58,z-42)<11||Math.hypot(x-84,z-38)<16||CPT.some(c=>Math.hypot(x-c.x,z-c.z)<c.r+8)||POOLS.some(p=>Math.hypot(x-p[0],z-p[1])<p[2]+2))};
- const R2=(a,b)=>rnd(a,b),add=(type,x,z)=>{const d=MON[type],g=BUILD[type]();g.position.set(x+HX,0.03,z+HZ);g.rotation.y=Math.random()*6.28;DY.add(g);dress(g,type,(d.r||0.8)*1.15);
+ const R2=(a,b)=>rnd(a,b),add=(type,x,z)=>{const d=MON[type],sp=(HW.resume&&S.hunt&&S.hunt.pos)||CAMP,now=WARM.has(type)||Math.hypot(x-sp.x,z-sp.z)<45;if(now)WARM.add(type);const g=(now?BUILD:RAWB)[type]();g.position.set(x+HX,0.03,z+HZ);g.rotation.y=Math.random()*6.28;DY.add(g);dress(g,type,(d.r||0.8)*1.15);
   const m={type,d,g,p:g.userData.p,x:x+HX,z:z+HZ,hx:x+HX,hz:z+HZ,yaw:g.rotation.y,hp:d.hp,st:'idle',t:Math.random()*3,wt:rnd(1,4),wp:null,cd:0,atk:0,warnT:0,dead:false,dieT:0,resp:0,aggro:false,dmgT:0,anim:Math.random()*6,mv:0,hurt:0,kb:0,slam:0,slamT:rnd(4,8),enr:false,inv:false,knx:0,knz:0};
-  for(const k in g.userData.p)if(k==='b')m.body=g.userData.p.b;MONS.push(m);used.push([x,z]);return m};
+  for(const k in g.userData.p)if(k==='b')m.body=g.userData.p.b;m.raw=!now;MONS.push(m);used.push([x,z]);return m};
  const fill=(type,n,x0,x1,z0,z1,md)=>{let k=0,tries=0;while(k<n&&tries++<3000){const x=R2(x0,x1),z=R2(z0,z1);if(!ok(x,z,md||7)||Math.abs(x)<3.5&&z>-ZN&&z<80)continue;add(type,x,z);k++}};
  const WX=128;
  fill('slime',MON_SPAWN.slime,-WX,WX,42,66);fill('rabbit',MON_SPAWN.rabbit,-WX,WX,30,56);fill('beetle',MON_SPAWN.beetle,-WX,WX,16,38);
@@ -10267,14 +10271,11 @@ function canEnter(){if(busy||HW.on)return false;if(riding){toast('Turun dari ken
  if(inRoom||P.roof||FALL.on||swim||RIDE||SHOW||VIEW||PLACE||W||(SC&&SC.on)){toast('Selesaikan dulu yang sedang kamu lakukan.','bad');return false}
  if(S.wanted){toast('Polisi sedang mencarimu. Portal menolak buronan!','bad');return false}if(FPV.on){toast('Matikan mode orang pertama dulu.','bad');return false}return true}
 function enter(){if(!canEnter()){HW.resume=false;return}
- /* v374: rakit model monster satu per satu di balik layar loading supaya HP tidak membeku */
+ /* v378: layar singkat saja; hanya monster di sekitar yang dirakit sekarang, sisanya menyusul sambil bermain */
  if(!HW.ready&&!HW.warm){if(HW.warming)return;HW.warming=true;const res=HW.resume,o=document.createElement('div');
-  o.style.cssText='position:fixed;inset:0;z-index:9999;background:#171233;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 18px "Baloo 2",sans-serif';
-  o.innerHTML='<div>Menyiapkan Eldoria…</div><div style="width:70%;max-width:280px;height:14px;border-radius:7px;background:#ffffff22;overflow:hidden"><div style="width:0;height:100%;background:#ffc233"></div></div><div>0%</div>';document.body.appendChild(o);
-  const L=Object.keys(BUILD),bar=o.children[1].firstChild,pc=o.children[2];let i=0;
-  const step=()=>{if(i<L.length){try{BUILD[L[i]]()}catch(e){console.error('v374',L[i],e)}i++;const p=Math.round(i/L.length*100)+'%';bar.style.width=p;pc.textContent=p;setTimeout(step,30);return}
-   HW.warm=true;HW.warming=false;HW.resume=res;try{enter()}finally{setTimeout(()=>o.remove(),250)}};
-  setTimeout(step,60);return}
+  o.style.cssText='position:fixed;inset:0;z-index:9999;background:#171233;color:#fff;display:flex;align-items:center;justify-content:center;font:700 18px "Baloo 2",sans-serif';
+  o.textContent='Memasuki Eldoria…';document.body.appendChild(o);const tv=window.TVON;window.TVON=true;
+  setTimeout(()=>{window.TVON=tv;HW.warm=true;HW.warming=false;HW.resume=res;try{enter()}finally{setTimeout(()=>o.remove(),250)}},60);return}
  if(!HW.ready){try{buildWorld();try{window.kkEldMask&&window.kkEldMask()}catch(e2){console.error('v208 mask',e2)}spawnNpcs();spawnMonsters();HW.ready=true}catch(e){console.error('Eldoria gagal dibangun',e);toast('Dunia Eldoria gagal dimuat.','bad');return}}
  loadHunt();if(S.gmode==='giant'){S.gmode='normal';toast('Mode Giant dimatikan selama di Eldoria.')}save();
  fade('Memasuki Portal Eldoria…',()=>{try{window.__g3fix&&window.__g3fix()}catch(e){}HW.ret={x:P.pos.x,z:P.pos.z,yaw:P.yaw,cy:camYaw};HW.on=true;WG.visible=DY.visible=true;for(const n of NPCS){n.g.visible=true;n.el.style.display='none'}
@@ -10332,7 +10333,7 @@ function campTp(){if(!HW.on||busy)return;if(TW.on){toast('Keluar dulu dari menar
 $('#travGo').onclick=()=>{closePanels();setTimeout(()=>{if(HW.on)leave(false);else enter()},60)};
 $('#travHome').onclick=()=>{closePanels();setTimeout(()=>{if(HW.on)campTp();else goHome()},60)};
 function resumeAt(a){a=a||(S&&S.at);if(!a)return;
- if(a.w==='hw'){setTimeout(()=>{if(HW.on||busy)return;try{HW.resume=true;enter();toast('Melanjutkan dari dunia portal Eldoria.')}catch(e){console.error('resume hw',e)}},900);return}
+ if(a.w==='hw'){setTimeout(()=>{if(HW.on||busy)return;try{HW.resume=true;enter();toast('Melanjutkan dari dunia portal Eldoria.')}catch(e){console.error('resume hw',e)}},200);return}
  if(a.w==='room'){const e=a.ext?ENTER.find(x=>x.name===a.ext):null,lot=a.lot?LOTS.find(l=>l.id===a.lot):null;
   if(a.ext&&!e)return;if(a.lot&&!(lot&&S.lots&&S.lots[lot.id]))return;if(!ROOMS[a.key])return;
   setTimeout(()=>{if(inRoom||HW.on||busy)return;try{enterRoom(a.key,lot,e)}catch(er){console.error('resume room',er)}},900)}}
@@ -10340,6 +10341,7 @@ const _begin=begin;begin=function(fromSave){if(HW.on)leave(true);let at0=null;tr
 const _faint=faint;faint=function(){if(HW.on)leave(true);return _faint.apply(this,arguments)};
 const _tick=tick;tick=function(d,sl){return _tick(HW.on&&!sl?d*0.25:d,sl)};
 
+const RAWB=Object.assign({},BUILD),WARM=new Set(); /* v378 */
 try{window.kkAnime.monsters(BUILD)}catch(e){console.error('v371',e)}
 /* ---------- INPUT: ketuk monster, keyboard ---------- */
 {const cv2=ren.domElement;let tp=null;
@@ -10816,7 +10818,7 @@ function bfStart(s){const b=s.b,L=s.slv||1;C.sbf=C.sbf||{};C.sbf[s.id]={b,L,t:bf
  for(const k in JOBS){const f=BOOST[k]||1.7;for(const sk of JOBS[k].sk){if(sk.x||sk.bf)continue;if(sk.k==='one'||sk.k==='aim'||sk.k==='area')sk.m=Math.round(sk.m*f*10)/10}}
  const cm=JOBS.mage.sk.find(q=>q.x==='comet');if(cm){cm.m=35;cm.dd='Charge 1,5 dtk, komet jatuh ke satu target 3500%'}}
 {const st=document.createElement('style');st.textContent='.hwb.sk:nth-of-type(7){right:calc(var(--sr) + 362px);bottom:calc(var(--sb) + 72px)}.hwb.sk.bf{background:linear-gradient(145deg,#37d6b0,#0f8f78)}.hwb.sk.bfon{box-shadow:0 0 0 3px #fff,0 0 14px 5px rgba(80,255,210,.85);animation:bfp 1s ease-in-out infinite}@keyframes bfp{50%{filter:brightness(1.3)}}.hwb.hwarr{width:auto;height:34px;border-radius:17px;padding:0 12px;flex-direction:row;gap:6px;font-size:13px;right:calc(var(--sr) + 106px);bottom:calc(var(--sb) + 72px);background:linear-gradient(145deg,#ffd54a,#e0a010);color:#4a3200;border-color:#fff3b0;white-space:nowrap}.hwb.hwarr.off{filter:grayscale(1) brightness(.8)}.hwb.hwarr.zero{background:linear-gradient(145deg,#c9c3b0,#9a947f);color:#3a3626}@media (max-height:430px){.hwb.sk:nth-of-type(7){right:calc(var(--sr) + 330px);bottom:calc(var(--sb) + 68px)}.hwb.hwarr{right:calc(var(--sr) + 98px);bottom:calc(var(--sb) + 68px)}}';document.head.appendChild(st)}
-function arrChip(){const root=document.getElementById('hw');if(!root)return null;let b=document.getElementById('hwArr');if(!b){b=document.createElement('button');b.id='hwArr';b.type='button';b.className='hwb hwarr';root.appendChild(b);press(b,()=>{if(busy||C.dead)return;H.arrOn=H.arrOn===false;toast(H.arrOn?'Panah Emas aktif.':'Panah Emas dimatikan.');sfxTick()})}return b}
+function arrChip(){const root=document.getElementById('hw');if(!root)return null;let b=document.getElementById('hwArr');if(!b){b=document.createElement('button');b.id='hwArr';b.type='button';b.className='hwb hwarr';root.appendChild(b);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(busy||C.dead)return;H.arrOn=H.arrOn===false;toast(H.arrOn?'Panah Emas aktif.':'Panah Emas dimatikan.');sfxTick();save()}) /* v379 */}return b}
 let BFA={h:0,s:0};
 ANIM.push(dt=>{try{if(!H||!C)return;dt=Math.min(dt,0.25);
  const chip=arrChip();if(chip){const on=!!(HW.on&&H.job==='archer');chip.style.display=on?'':'none';if(on){const n=countItem('ar_emas');chip.className='hwb hwarr'+(H.arrOn===false?' off':n<=0?' zero':'');const t='Panah Emas x'+n+(H.arrOn===false?' · OFF':n>0?' · ON':'');if(chip.textContent!==t)chip.textContent=t}}
