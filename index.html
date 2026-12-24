@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v381</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v382</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -11844,7 +11844,7 @@ function skCard(){const i=UI.skup,pi=UI.pupc;
 function pasCard(){const i=UI.pupc;if(!(i>=0))return '';const jj=H.jobs[H.job];if(!jj||!PAS[H.job]||!PAS[H.job][i]){UI.pupc=-1;return ''}jj.ps=jj.ps||new Array(14).fill(0);const L=jj.ps[i]||0,p=PAS[H.job][i];if(H.jlv<UL[i]||L>=SKMAX||spent()>=H.jlv){UI.pupc=-1;return ''}
  return '<div class="stc"><b>Naikkan '+p[0]+'?</b><div>Skill pasif Lv '+L+' → <b class="up">'+(L+1)+'</b> · pakai 1 poin (sisa '+(H.jlv-spent()-1)+')</div><div class="stch"><span>'+p[3]+': +'+fmtN(p[2]*L)+p[4]+' → <b class="up">+'+fmtN(p[2]*(L+1))+p[4]+'</b></span></div><small>Poin skill yang dipakai tidak bisa dikembalikan.</small><div class="stq">Sudah yakin menaikkan ini?</div><div class="stcb"><button class="jbtn" data-pupok="'+i+'">Ya, naikkan</button><button class="jbtn r" data-upno="1">Batal</button></div></div>'}
 /* v236: Skill & Status tanpa scroll. Poin ditumpuk dulu (+ / - / Maks, tahan untuk cepat), lalu satu tombol Yakin. Penjelasan tampil di samping tombolnya. */
-const pzPk=()=>{if(!UI.pk||UI.pk.job!==H.job)UI.pk={job:H.job,sk:new Array(8).fill(0),ps:new Array(20).fill(0)};return UI.pk};
+const pzPk=()=>{if(!UI.pk||UI.pk.job!==H.job)UI.pk={job:H.job,sk:new Array(20).fill(0),ps:new Array(20).fill(0)};return UI.pk};
 const pzTot=()=>{const p=pzPk();return p.sk.reduce((a,b)=>a+b,0)+p.ps.reduce((a,b)=>a+b,0)};
 const pzLeft=()=>H.job?Math.max(0,H.jlv-spent()-pzTot()):0;
 const pzSt=()=>{if(!UI.stp)UI.stp={str:0,agi:0,vit:0,int:0,dex:0,luk:0};return UI.stp};
