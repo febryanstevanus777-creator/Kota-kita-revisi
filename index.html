@@ -588,7 +588,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
     <small id="travNote"></small>
     <button class="close" data-close="trav">Tutup</button>
   </div>
-  <div id="snd" class="card p panel"><h3>Pengaturan</h3>
+  <div id="snd" class="card p panel"><h3>Pengaturan</h3><button type="button" id="botTg" style="display:block;width:100%;margin:0 0 8px;padding:8px;border-radius:10px;border:2px solid #1b2433;font-weight:800" onclick="if(window.__botTg)this.textContent='Petualang bot: '+(window.__botTg()?'HIDUP':'MATI')">Petualang bot: HIDUP / MATI (ketuk)</button>
     <label class="sl">Musik <input type="range" id="vMus" min="0" max="100"><output id="oMus"></output></label>
     <label class="sl">Suasana kota <input type="range" id="vSfx" min="0" max="100"><output id="oSfx"></output></label>
     <label class="sl">Kendaraan <input type="range" id="vVeh" min="0" max="100"><output id="oVeh"></output></label>
@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v382</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v384</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -8781,7 +8781,7 @@ function dealDamage(m,kind,mult,o){o=o||{};if(m.dead||m.inv)return false;
  if(kind==='mag')dmg=D.matk*mult*rnd(0.92,1.08)*100/(100+m.d.def*2)+rnd(0,5);
  else{if(!o.sure&&Math.random()*100>clamp(75+(D.hit-m.d.flee),55,100)){ftxt('Meleset',m.x,hy(m),m.z,'miss');return false}
   crit=o.crit||Math.random()*100<D.crit;dmg=D.atk*mult*rnd(0.9,1.1)*100/(100+m.d.def*3);if(crit)dmg*=1.5+pv('critd')/100}
- dmg*=pmul(m);dmg*=cardMul(m,crit);dmg=Math.max(1,Math.round(dmg));m.hp-=dmg;m.hurt=0.14;m.dmgT=6;cardHit(m);pasHit(m,dmg,o);
+ dmg*=pmul(m);dmg*=cardMul(m,crit);dmg=Math.max(1,Math.round(dmg));m.hp-=dmg;m.hurt=0.14;m.dmgT=6;m.mine=performance.now();cardHit(m);pasHit(m,dmg,o);
  ftxt((crit?'KRITIS ':'')+dmg,m.x+rnd(-0.3,0.3),hy(m)-0.3,m.z,crit?'crit':(o.skill?'skill':'dmg'));fxBurst(m.x,1.2*(m.d.boss?2:1),m.z,crit?0xffd54a:0xffffff,crit?9:5,5);snd(crit?'crit':(o.skill?'hitS':'hit'),kind);
  /* v298: monster tidak lagi terpukul mundur (HP musuh bisa reset kalau terdorong keluar jangkauan) */
  if(m.st==='idle'||m.st==='return'){m.st='chase';m.aggro=true}if(m.hp<=0)killMon(m);return true}
@@ -10839,8 +10839,34 @@ function skPageBtn(){const root=document.getElementById('hw');if(!root)return;le
  const P={one:[7,45,9],area:[5,60,12],aim:[6,70,14]},RQ=[150,300,500,700,850];
  for(const j in M)M[j].forEach(([n,ic,k],i)=>{const p=P[k],up=1+0.2*i;JOBS[j].sk.push(S4(n,ic,k,Math.round(p[0]*up*(j==='mage'?1.5:1)*10)/10,Math.round(p[1]*up),Math.round(p[2]*up),{rq:RQ[i]}))});
  const nj=JOBS.ninja.sk.find(q=>q.x==='sbuf');if(nj)nj.n='Phantom Clones';BUFS.clone.n='Phantom Clones'}
-{const st=document.createElement('style');st.textContent='.hwb.sk:nth-of-type(7){right:calc(var(--sr) + 362px);bottom:calc(var(--sb) + 72px)}.hwb.sk.bf{background:linear-gradient(145deg,#37d6b0,#0f8f78)}.hwb.sk.bfon{box-shadow:0 0 0 3px #fff,0 0 14px 5px rgba(80,255,210,.85);animation:bfp 1s ease-in-out infinite}@keyframes bfp{50%{filter:brightness(1.3)}}.hwb.hwarr{width:auto;height:34px;border-radius:17px;padding:0 12px;flex-direction:row;gap:6px;font-size:13px;right:calc(var(--sr) + 106px);bottom:calc(var(--sb) + 72px);background:linear-gradient(145deg,#ffd54a,#e0a010);color:#4a3200;border-color:#fff3b0;white-space:nowrap}.hwb.hwarr.off{filter:grayscale(1) brightness(.8)}.hwb.hwarr.zero{background:linear-gradient(145deg,#c9c3b0,#9a947f);color:#3a3626}@media (max-height:430px){.hwb.sk:nth-of-type(7){right:calc(var(--sr) + 330px);bottom:calc(var(--sb) + 68px)}.hwb.hwarr{right:calc(var(--sr) + 98px);bottom:calc(var(--sb) + 68px)}}';document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent='.hwb.sk:nth-of-type(7){right:calc(var(--sr) + 362px);bottom:calc(var(--sb) + 72px)}.hwb.sk.bf{background:linear-gradient(145deg,#37d6b0,#0f8f78)}.hwb.sk.bfon{box-shadow:0 0 0 3px #fff,0 0 14px 5px rgba(80,255,210,.85);animation:bfp 1s ease-in-out infinite}@keyframes bfp{50%{filter:brightness(1.3)}}.hwb.hwarr{width:auto;height:34px;border-radius:17px;padding:0 12px;flex-direction:row;gap:6px;font-size:13px;right:calc(var(--sr) + 106px);bottom:calc(var(--sb) + 72px);background:linear-gradient(145deg,#ffd54a,#e0a010);color:#4a3200;border-color:#fff3b0;white-space:nowrap}.hwb.hwarr.off{filter:grayscale(1) brightness(.8)}.hwb.hwarr.zero{background:linear-gradient(145deg,#c9c3b0,#9a947f);color:#3a3626}@media (max-height:430px){.hwb.sk:nth-of-type(7){right:calc(var(--sr) + 330px);bottom:calc(var(--sb) + 68px)}.hwb.hwarr{right:calc(var(--sr) + 98px);bottom:calc(var(--sb) + 104px)}}';document.head.appendChild(st)}
 function arrChip(){const root=document.getElementById('hw');if(!root)return null;let b=document.getElementById('hwArr');if(!b){b=document.createElement('button');b.id='hwArr';b.type='button';b.className='hwb hwarr';root.appendChild(b);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(busy||C.dead)return;H.arrOn=H.arrOn===false;toast(H.arrOn?'Panah Emas aktif.':'Panah Emas dimatikan.');sfxTick();save()}) /* v379 */}return b}
+/* v384: petualang bot + obrolan */
+const BOTS=[],BNAME=[['Rani',998],['Bimo',1000],['Sari',990]];
+const BSAY=['Semangat farming!','Wah, dapat kartu!','Monsternya banyak nih','Ada yang lihat bos?','Halo, ikut berburu ya','Potion-ku tinggal dikit','GG!'];
+const botOn=()=>{try{return localStorage.getItem('kkBot')!=='0'}catch(e){return true}};
+function botDrop(){for(const b of BOTS){scene.remove(b.g);const k=sprites.indexOf(b.g);if(k>=0)sprites.splice(k,1);b.el.remove()}BOTS.length=0}
+function botPlace(b,i){const a=i*2.1+Math.random(),x=P.pos.x+Math.sin(a)*6,z=P.pos.z+Math.cos(a)*6;b.g.position.set(x,floorAt(x,z),z)}
+function botMake(i){const g=person(randLook(137+i*211));const bl=new T.Mesh(new T.BoxGeometry(0.09,0.09,1.1),new T.MeshBasicMaterial({color:[0xe8eef5,0xffd54a,0x8fd8f0][i]}));bl.position.set(0.45,1,0.5);g.add(bl);
+ const el=document.createElement('div');el.className='hwd';el.style.cssText='font-size:12px;text-align:center';FL.append(el);const b={g,el,bl,m:null,cd:1+i*0.4,say:'',st:0,next:4+i*7,sw:0};botPlace(b,i);return b}
+function botHit(b,m){b.sw=0.25;let n=Math.max(1,Math.round(m.d.hp*(m.d.boss?0.005:0.06)*(0.8+Math.random()*0.4)));
+ const keep=m.d.boss||performance.now()-(m.mine||-1e9)<30000;if(keep)n=Math.min(n,Math.max(0,Math.ceil(m.hp)-1));
+ fxBurst(m.x,1.2,m.z,0xffffff,5,4);if(!n)return;m.hp-=n;m.hurt=0.14;m.dmgT=4;ftxt(n,m.x+rnd(-0.5,0.5),hy(m)-0.6,m.z,'miss');
+ if(m.hp<=0){m.dead=true;m.dieT=0;m.st='dead';m.resp=m.d.resp/2;m.aggro=false;m.swing=false;m.slam=0;if(m.ring){DY.remove(m.ring);m.ring=null}if(C.tgt===m)C.tgt=null;b.m=null}}
+ANIM.push(dt=>{try{if(!HW.on||!H||!botOn()){if(BOTS.length)botDrop();return}dt=Math.min(dt,0.1);
+ if(!BOTS.length)for(let i=0;i<3;i++)BOTS.push(botMake(i));
+ BOTS.forEach((b,i)=>{const g=b.g,p=g.position;if(Math.hypot(p.x-P.pos.x,p.z-P.pos.z)>35){botPlace(b,i);b.m=null}
+  let m=b.m;if(!m||m.dead||m.inv||Math.hypot(m.x-P.pos.x,m.z-P.pos.z)>26){let bd=1e9;m=null;for(const q of MONS){if(q.dead||q.inv||(q===C.tgt&&!q.d.boss)||Math.hypot(q.x-P.pos.x,q.z-P.pos.z)>22)continue;const taken=BOTS.some(o=>o!==b&&o.m===q&&!q.d.boss),d=Math.hypot(q.x-p.x,q.z-p.z)+(taken?30:0);if(d<bd){bd=d;m=q}}b.m=m}
+  const tx=m?m.x:P.pos.x+(i-1)*3,tz=m?m.z:P.pos.z-3,dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz),stop=m?m.d.r+1.4:0.8;let sp=0;
+  if(d>stop){sp=5;const s=Math.min(d-stop,sp*dt)/d;p.x+=dx*s;p.z+=dz*s;p.y=floorAt(p.x,p.z)}
+  if(d>0.1)g.userData.yaw=Math.atan2(dx,dz);animChar(g,sp,dt,false);
+  b.cd-=dt;if(m&&d<=stop+0.3&&b.cd<=0){b.cd=1+Math.random()*0.5;botHit(b,m)}
+  b.sw=Math.max(0,b.sw-dt);const y=g.userData.yaw,r=b.sw*5;b.bl.position.set(Math.sin(y)*0.5+Math.cos(y)*0.3,1+r*0.5,Math.cos(y)*0.5-Math.sin(y)*0.3);b.bl.rotation.set(-r,y,0,'YXZ');
+  b.next-=dt;if(b.next<=0){b.next=18+Math.random()*25;b.say=pick2(BSAY);b.st=4}b.st-=dt;
+  const s=scr(p.x,p.y+2.6,p.z);if(!s||Math.hypot(p.x-P.pos.x,p.z-P.pos.z)>30){b.el.style.display='none';return}
+  b.el.style.display='block';const t=(b.st>0?'“'+b.say+'”\n':'')+BNAME[i][0]+' · Lv '+BNAME[i][1];if(b.el.textContent!==t){b.el.textContent=t;b.el.style.whiteSpace='pre'}
+  b.el.style.transform='translate('+s[0]+'px,'+s[1]+'px) translate(-50%,-100%)'})}catch(e){console.error('bot',e)}});
+window.__botTg=()=>{const v=botOn();try{localStorage.setItem('kkBot',v?'0':'1')}catch(e){}return !v};
 let BFA={h:0,s:0};
 ANIM.push(dt=>{try{if(!H||!C)return;dt=Math.min(dt,0.25);
  const chip=arrChip();if(chip){const on=!!(HW.on&&H.job==='archer');chip.style.display=on?'':'none';if(on){const n=countItem('ar_emas');chip.className='hwb hwarr'+(H.arrOn===false?' off':n<=0?' zero':'');const t='Panah Emas x'+n+(H.arrOn===false?' · OFF':n>0?' · ON':'');if(chip.textContent!==t)chip.textContent=t}}
