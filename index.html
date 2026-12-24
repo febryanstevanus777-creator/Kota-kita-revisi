@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v375</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v376</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -7779,7 +7779,9 @@ function aspdCurve(agi,dex){const s=Math.max(0,agi*0.007+dex*0.004);return ASPD_
 function aspdNum(d){return Math.round(200-50*Math.max(ASPD_MIN,d))}
 /* v327: REFINE / TEMPA EQUIP gaya Ragnarok (+1 sampai +10), bijih, dan Pandai Besi */
 const REFT=['weapon','armor','helm','boots'],REFMAX=15,REFBUY=600,REFCH=[100,100,100,100,60,50,40,30,20,10,8,6,4,3,2];
-const refChance=L=>REFCH[L-1]||0;
+/* v376: armor, helm, sepatu +2 batas tempa per reinkarnasi (maks +35); senjata tetap +15 */
+const refMax=it=>(it&&it.t!=='weapon'&&H&&H.rb)?REFMAX+2*Math.min(10,H.rb|0):REFMAX;
+const refChance=L=>REFCH[L-1]||(L>15&&L<=35?2:0);
 const refFail=(lv,nx)=>nx>=11?Math.max(10,lv-1):Math.max(0,lv-1),refFailTxt=(lv,nx)=>{const n=refFail(lv,nx);return n===lv?'tetap di +'+n:'turun ke +'+n};
 function refB(it,k,r){if(!it||!(r>0))return 0;if(it.t==='weapon'){if((k==='atk'||k==='matk')&&it.st&&it.st[k])return Math.max(2*r,Math.round(it.st[k]*(0.10*Math.min(r,10)+0.15*Math.max(0,r-10))));return 0}
  if(REFT.includes(it.t)&&k==='def')return Math.max(2*r,Math.round(((it.st&&it.st.def)||0)*(0.12*Math.min(r,10)+0.18*Math.max(0,r-10))));return 0}
@@ -9000,16 +9002,20 @@ function hwFrame(dt){
   const p=Math.hypot(dx,dz)<30?scr(n.gx,3.6,n.gz):null;if(p){n.el.style.display='block';n.el.style.transform='translate('+p[0]+'px,'+p[1]+'px) translate(-50%,-100%)'}else n.el.style.display='none'}
  if(MVPX){MVPX.t+=dt;const k=MVPX.t/3.2;if(k>=1){MVPX.el.remove();MVPX=null}else{const p=scr(P.pos.x,3.9,P.pos.z);if(!p)MVPX.el.style.display='none';else{MVPX.el.style.display='block';MVPX.el.style.opacity=k<0.8?1:1-(k-0.8)/0.2;const sc=MVPX.t<0.18?0.5+MVPX.t/0.18*0.75:MVPX.t<0.35?1.25-(MVPX.t-0.18)/0.17*0.25:1;MVPX.el.style.transform='translate('+p[0]+'px,'+p[1]+'px) translate(-50%,-100%) scale('+sc+')'}}}
  for(let i=DT.length-1;i>=0;i--){const d=DT[i];d.t+=dt;if(d.t>=d.dur){d.el.remove();DT.splice(i,1);continue}const p=scr(d.x,d.y,d.z);if(!p){d.el.style.display='none';continue}d.el.style.display='block';const k=d.t/d.dur;d.el.style.opacity=k<0.6?1:1-(k-0.6)/0.4;d.el.style.transform='translate('+p[0]+'px,'+(p[1]-k*52)+'px) translate(-50%,-100%) scale('+(k<0.12?0.6+k*3.3:1)+')'}
+ {const R=[];for(let i=DT.length-1;i>=0;i--){const el=DT[i].el;if(el.style.display==='none')continue;const r=el.getBoundingClientRect();let up=0,n=0;for(;n<4;n++){const hit=R.find(q=>r.left<q.right&&r.right>q.left&&r.top-up<q.bottom&&r.bottom-up>q.top);if(!hit)break;up=r.bottom-hit.top+2}
+  if(n>=4||R.length>=4||r.top-up<64){el.style.display='none';continue}if(up)el.style.transform='translateY('+(-up)+'px) '+el.style.transform;R.push({left:r.left,right:r.right,top:r.top-up,bottom:r.bottom-up})}}
  updBars();hudT-=dt;if(hudT<=0){hudT=0.1;hudUpdate()}
  zoneT-=dt;if(zoneT<=0){zoneT=0.5;const z=zoneAt(P.pos.x-HX,P.pos.z-HZ);if(z[0]!==curZone){curZone=z[0];toast(z[0]+' · '+z[1],/BAHAYA/.test(z[1])?'bad':'gold')}
   const ci=cpIdx(P.pos.x,P.pos.z);if(ci>=0&&ci!==H.cp){H.cp=ci;if(ci>0){toast('Titik bangkit tersimpan: '+CPT[ci].n,'gold');save()}else H.cp=0}
   if(!C.dead)for(const m of MONS)if(m.d.boss&&!m.dead&&performance.now()>m.warnT&&Math.hypot(m.x-P.pos.x,m.z-P.pos.z)<50){m.warnT=performance.now()+120000;bossAlert(m,'near');break}}}
 const barPool=[];
-function updBars(){const cand=[];for(const m of MONS){if(m.dead||!m.g.visible)continue;const dist=Math.hypot(m.x-P.pos.x,m.z-P.pos.z);if(dist>36)continue;if(m===C.tgt||m.dmgT>0||m.st==='chase'||m.st==='attack'||(m.d.boss&&dist<45))cand.push([dist,m])}
+function updBars(){const cand=[];for(const m of MONS){if(m.dead||!m.g.visible)continue;const dist=Math.hypot(m.x-P.pos.x,m.z-P.pos.z);if(dist>36)continue;if(m===C.tgt&&!PKOPEN)continue;if(m.dmgT>0||m.st==='chase'||m.st==='attack'||(m.d.boss&&dist<45))cand.push([dist,m])}
  cand.sort((a,b)=>a[0]-b[0]);
  for(let i=0;i<8;i++){let el=barPool[i];if(!el){el=barPool[i]=document.createElement('div');el.className='mb';el.innerHTML='<span></span><div class="bar"><i></i></div>';BARS.append(el)}
   if(i>=cand.length){el.style.display='none';continue}const m=cand[i][1],p=scr(m.x,hy(m)+0.2,m.z);if(!p){el.style.display='none';continue}
-  el.style.display='block';el.style.transform='translate('+p[0]+'px,'+p[1]+'px) translate(-50%,-100%)';const nm='Lv'+m.d.lv+' '+m.d.n;if(el.firstChild.textContent!==nm)el.firstChild.textContent=nm;el.lastChild.firstChild.style.width=Math.max(0,m.hp/m.d.hp*100)+'%'}}
+  el.style.display='block';el.style.transform='translate('+p[0]+'px,'+p[1]+'px) translate(-50%,-100%)';const nm='Lv'+m.d.lv+' '+m.d.n;if(el.firstChild.textContent!==nm)el.firstChild.textContent=nm;el.lastChild.firstChild.style.width=Math.max(0,m.hp/m.d.hp*100)+'%'}
+ /* v376: label yang bertabrakan disembunyikan */
+ const R=DT.filter(d=>d.el.style.display!=='none').map(d=>d.el.getBoundingClientRect());for(const el of barPool){if(el.style.display==='none')continue;const r=el.getBoundingClientRect();if(R.some(q=>r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top))el.style.display='none';else R.push(r)}}
 
 /* ---------- TAMPILAN (HUD, tas, status, misi, toko, gudang, NPC) ---------- */
 const RARD=['#6b7686','#3a9a2a','#2a7fd8','#8e44d6','#e07a10'];
@@ -9576,7 +9582,7 @@ const atkBtn=()=>{if(busy||C.dead||!HW.on)return;
  C.auto=true;sfxTick()};
 
 function hudLook(){const b=document.getElementById('hwLook');if(!b||!H)return;const o=H.look==='own',m=H.look==='mix',t='👕 '+(o?'Kostum':m?'Menumpuk':'Seragam: AKTIF');if(b.textContent!==t)b.textContent=t;b.classList.toggle('on',o);b.classList.toggle('mix',m);{const jb=document.getElementById('hwJob');if(jb){const k=H.job||'novice',jt=(JEM[k]||'⚔️')+' '+jNameOf(k);if(jb.textContent!==jt){jb.textContent=jt;jb.style.borderColor=JCOL[k]||'#fff';jb.title='Job aktif: '+jNameOf(k)}{const st=jb.style;if(st.width!=='auto'){st.width='auto';st.minWidth='56px';st.maxWidth='132px';st.padding='0 8px';st.overflow='hidden';st.textOverflow='ellipsis'}const w=Math.round(Math.max(56,jb.offsetWidth));if(w>0&&b.dataset.jw!==String(w)){b.dataset.jw=String(w);b.style.setProperty('left','calc(var(--sl) + '+(w+4)+'px)','important')}}}}}
-function hudUpdate(){if(!H)return;hudLook();const D=Dv();EL.hwLv.textContent='Lv '+H.lv+' · Job '+H.jlv;EL.hwGd.textContent='💰 '+H.gold;
+function hudUpdate(){if(!H)return;hudLook();const D=Dv();EL.hwLv.textContent=(H.rb?'★R'+H.rb+' ':'')+'Lv'+H.lv+' J'+H.jlv;EL.hwLv.style.whiteSpace='nowrap';EL.hwLv.style.fontSize='11px';EL.hwGd.style.fontSize='11px';EL.hwGd.textContent='💰'+(H.gold>=1e6?(Math.floor(H.gold/1e5)/10).toString().replace('.',',')+'jt':H.gold);
  EL.hwHpB.style.width=clamp(H.hp/D.maxhp*100,0,100)+'%';EL.hwHpT.textContent=Math.ceil(H.hp)+' / '+D.maxhp;EL.hwSpB.style.width=clamp(H.sp/D.maxsp*100,0,100)+'%';EL.hwSpT.textContent=Math.floor(H.sp)+' / '+D.maxsp;
  EL.hwExB.style.width=(H.lv>=MAXLV?100:clamp(H.exp/need(H.lv)*100,0,100))+'%';EL.hwPois.style.display=C.pois>0?'block':'none';{const ov=H.inv.length>BAG;EL.hwFull.style.display=ov?'block':'none';if(ov)EL.hwFull.textContent='🎒 Tas '+H.inv.length+' / \u221e';EL.hwFullP.style.display=ov?'block':'none'}
  EL.hwAtk.classList.toggle('auto',!!(C.auto&&C.tgt));
@@ -9946,9 +9952,11 @@ function winCos(){return '<div class="ct-bal">💰 Uang kota: <b>'+rp(S.money)+'
 function winMap(){const cur=MAPSEL<0?mapSide(true):MAPSEL;return '<div class="wmap"><canvas id="hwMapC" width="640" height="640"></canvas><div class="wmr"><div class="hwbt" id="hwMapT"><button data-a="mapsel" data-m="2"'+(cur===2?' class="cur"':'')+'>Barat</button><button data-a="mapsel" data-m="0"'+(cur===0?' class="cur"':'')+'>Tengah</button><button data-a="mapsel" data-m="1"'+(cur===1?' class="cur"':'')+'>Timur</button></div><div class="hwsec">Ketuk peta untuk berjalan ke sana</div><div class="hwleg">🟣 portal · 🔵 NPC · 🔴 monster mengejar · 🟠 monster · 🟪 bos · 🟢 tujuan</div></div></div>'}
 function mapInit(){const c=document.getElementById('hwMapC');if(!c)return;c.addEventListener('click',mapTap);hwMapDraw(c,true)}
 setInterval(()=>{if(HW.on&&UI.open==='win'&&UI.tab==='map'&&!CD){const c=document.getElementById('hwMapC');c&&hwMapDraw(c,true)}},500);
+const RBCOL=['#0f8a78','#6b4fd8','#2b6fd6','#d8503c','#c98a00'];
+function rbBadge(){const n=H&&H.rb|0;if(!n)return '';return '<div style="flex:none;align-self:center;margin:4px auto;padding:2px 14px;border-radius:12px;background:'+RBCOL[Math.ceil(n/2)-1]+';color:#fff;font-weight:800;font-size:12px;white-space:nowrap;text-align:center">★ R'+n+' · tempa armor maks +'+(15+2*n)+'</div>'}
 function renderWin(){if(!WIN||!H)return;placeWin();const tabs=WTABS.map(t=>'<button data-a="tab" data-t="'+t[0]+'" class="'+(UI.tab===t[0]?'on ':'')+(t[0]==='st'&&H.pts>0?'rd':'')+'">'+t[1]+'<span class="tl"> '+t[2]+'</span></button>').join('');
  const body=UI.tab==='bag'?winBag():UI.tab==='st'?winSt():UI.tab==='map'?winMap():UI.tab==='sk'?winSk():UI.tab==='q'?winQ():UI.tab==='mt'?winMt():UI.tab==='cart'?winCart():winCos();
- const sc=WIN.querySelector('.wb'),st=sc?sc.scrollTop:0;WIN.innerHTML='<div class="wh">'+tabs+'<button class="wcity" data-a="gotrav">🏙️<span class="tl"> Kota</span></button><button class="wx" data-a="wclose">✕</button></div><div class="wb'+(UI.tab==='bag'?' bag':UI.tab==='map'?' map':'')+'">'+body+'</div>';if(UI.tab==='map')mapInit();const nb=WIN.querySelector('.wb');if(nb&&st)nb.scrollTop=st;if(UI.stsel||UI.skup>=0||UI.pupc>=0){const c=WIN.querySelector('.stc');if(c)c.scrollIntoView({block:'nearest'})}kaKick()}
+ const sc=WIN.querySelector('.wb'),st=sc?sc.scrollTop:0;WIN.innerHTML=rbBadge()+'<div class="wh">'+tabs+'<button class="wcity" data-a="gotrav">🏙️<span class="tl"> Kota</span></button><button class="wx" data-a="wclose">✕</button></div><div class="wb'+(UI.tab==='bag'?' bag':UI.tab==='map'?' map':'')+'">'+body+'</div>';if(UI.tab==='map')mapInit();const nb=WIN.querySelector('.wb');if(nb&&st)nb.scrollTop=st;if(UI.stsel||UI.skup>=0||UI.pupc>=0){const c=WIN.querySelector('.stc');if(c)c.scrollIntoView({block:'nearest'})}kaKick()}
 function hwMenu(tab,keep){if(!HW.on||!H)return;if(tab==='cart'){ctOpenMirror();return}if(tab==='tower'){twMenu();return}if(tab==='daily'){mdMenu();return}tab=tab||'bag';if(!keep&&UI.open==='win'&&UI.tab===tab){hideWin();return}if(busy&&UI.open!=='win')return;if(UI.open==='shop')closeMods();try{if($('#snd').classList.contains('on'))closePanels()}catch(e){}
  if(tab==='bag'&&(UI.tab!=='bag'||UI.open!=='win')){sortInv(H.inv);UI.sel=-1}
  if(UI.tab!==tab){UI.pg=0;UI.sel=-1;UI.esel='';UI.stsel='';UI.skup=-1;UI.pupc=-1}if(tab==='map'&&(UI.tab!=='map'||UI.open!=='win')){MAPSEL=-1;UI.at=performance.now()}UI.tab=tab;UI.open='win';renderWin();WIN.classList.add('on');syncJz();sfxTick()}
@@ -9992,8 +10000,8 @@ function rfCards(sel){return (sel.sl?(H.ek[sel.sl]||[]):(sel.s.c||[])).filter(Bo
 function rfHtml(){const L=rfList(),sel=rfGet(UI.rf);if(!sel)UI.rf='';
  let h='<div class="rf-top"><span>💰 '+fmtG(H.gold)+' G</span><span>Bijih Tempa '+countItem('m_bijihw')+' · Bijih Zirah '+countItem('m_bijiha')+'</span></div><p class="npcl">Pilih equip yang mau ditempa (P = sedang dipakai). Mulai +5 ke atas ada risiko hancur.</p>';
  h+=L.length?'<div class="rfg">'+L.map(o=>{const it=ITEMS[o.id];return '<div class="rfc'+(o.ref===UI.rf?' sel':'')+'" data-a="rfsel" data-r="'+o.ref+'" style="--c:'+RARD[it.r]+'"><b>'+it.ic+'</b>'+(o.lv>0?'<em class="rfb">+'+o.lv+'</em>':'')+(o.eq?'<em class="rfe">P</em>':'')+'</div>'}).join('')+'</div>':'<div class="hwsec">Kamu belum punya senjata atau zirah untuk ditempa.</div>';
- if(sel){const it=sel.it,lv=sel.lv;h+='<div class="rf-sel"><div class="rf-nm"><b style="color:'+RARD[it.r]+'">'+esc(it.n)+'</b><span>+'+lv+(lv<REFMAX?' → <em>+'+(lv+1)+'</em>':' (maks)')+'</span></div>';
-  if(lv>=REFMAX)h+='<div class="rf-ok">Sudah mencapai +'+REFMAX+'.</div></div>';
+ if(sel){const it=sel.it,lv=sel.lv;h+='<div class="rf-sel"><div class="rf-nm"><b style="color:'+RARD[it.r]+'">'+esc(it.n)+'</b><span>+'+lv+(lv<refMax(it)?' → <em>+'+(lv+1)+'</em>':' (maks)')+'</span></div>';
+  if(lv>=refMax(it))h+='<div class="rf-ok">Sudah mencapai +'+refMax(it)+'.</div></div>';
   else{const nx=lv+1,ch=refChance(nx),ore=refOre(it),a0=refIt(it,lv),a1=refIt(it,nx),cost=refCost(it,nx),cs=rfCards(sel).length;
    const sd=['atk','matk','def'].filter(k=>a1.st&&a1.st[k]!==undefined&&a1.st[k]!==((a0.st||{})[k])).map(k=>STN[k]+' '+((a0.st||{})[k]||0)+' → <b class="up">'+a1.st[k]+'</b>').join(' · ');
    h+=(sd?'<div class="rf-st">'+sd+'</div>':'')+'<div class="rf-row"><span>Peluang berhasil</span><b>'+ch+'%</b></div><div class="rf-bar"><i class="'+(ch>=100?'g':ch>=40?'':'r')+'" style="width:'+ch+'%"></i></div>'
@@ -10004,7 +10012,7 @@ function rfHtml(){const L=rfList(),sel=rfGet(UI.rf);if(!sel)UI.rf='';
  return h}
 function rfBuy(t,n){const id=t==='a'?'m_bijiha':t==='p'?'m_bijihp':t==='m'?'m_batup':'m_bijihw';n=n>1?n:1;const pr=(t==='m'?MVBUY:REFBUY)*n;if(H.gold<pr){toast('Gold kurang.','bad');return}if(!canFit(id,n)){toast('Tas penuh.','bad');return}H.gold-=pr;addItem(id,n);sfxCoin();toast('+ '+ITEMS[id].n+(n>1?' x'+n:''))}
 function rfGo(){const sel=rfGet(UI.rf);if(!sel){toast('Pilih equip dulu.','bad');return}
- const it=sel.it,lv=sel.lv,nx=lv+1;if(lv>=REFMAX){toast('Sudah mencapai +'+REFMAX+'.','bad');return}
+ const it=sel.it,lv=sel.lv,nx=lv+1;if(lv>=refMax(it)){toast('Sudah mencapai +'+refMax(it)+'.','bad');return}
  const ore=refOre(it),cost=refCost(it,nx);
  if(countItem(ore)<1){toast('Butuh 1 '+ITEMS[ore].n+'. Beli di bawah.','bad');return}
  if(H.gold<cost){toast('Gold kurang.','bad');return}
@@ -10025,8 +10033,8 @@ function fgHtml(){if(UI.fgm==='mv')return fgMoveHtml();const L=fgSorted(),tp=Mat
   cells+='<div class="rfc'+(o.ref===UI.rf?' sel':'')+'" data-a="fgsel" data-r="'+o.ref+'" style="--c:'+RARD[it.r]+'"><b>'+it.ic+'</b>'+(o.lv>0?'<em class="rfb">+'+o.lv+'</em>':'')+(o.eq?'<em class="rfe">P</em>':'')+'</div>'}
  let det='';
  if(!sel)det='<div class="fg-emp">Kamu belum punya senjata atau zirah untuk ditempa.</div>';
- else{const it=sel.it,lv=sel.lv;det='<div class="fg-nm"><b style="color:'+RARD[it.r]+'">'+esc(it.n)+'</b><span>+'+lv+(lv<REFMAX?' → <em>+'+(lv+1)+'</em>':' (maks)')+'</span></div>';
-  if(lv>=REFMAX)det+='<div class="fg-w ok">Sudah mencapai +'+REFMAX+'.</div>';
+ else{const it=sel.it,lv=sel.lv;det='<div class="fg-nm"><b style="color:'+RARD[it.r]+'">'+esc(it.n)+'</b><span>+'+lv+(lv<refMax(it)?' → <em>+'+(lv+1)+'</em>':' (maks)')+'</span></div>';
+  if(lv>=refMax(it))det+='<div class="fg-w ok">Sudah mencapai +'+refMax(it)+'.</div>';
   else{const nx=lv+1,ch=refChance(nx),ore=refOre(it),a0=refIt(it,lv),a1=refIt(it,nx),cost=refCost(it,nx),cs=rfCards(sel).length;
    const sd=['atk','matk','def'].filter(k=>a1.st&&a1.st[k]!==undefined&&a1.st[k]!==((a0.st||{})[k])).map(k=>STN[k]+' '+((a0.st||{})[k]||0)+' → <b class="up">'+a1.st[k]+'</b>').join(' · ');
    const need=refNeedP(nx),q=Math.max(0,Math.min(UI.fgq|0,need));UI.fgq=q;const ch2=Math.min(100,ch+q*REFPRO),pro=countItem('m_bijihp');
@@ -10099,7 +10107,7 @@ async function fgAnim(win,ic,nm,lv0,nx,ncards,done){
  }catch(e){console.error('v328 anim',e)}
  finish()}
 function fgGo(){if(FGBUSY)return;const sel=rfGet(UI.rf);if(!sel){toast('Pilih equip dulu.','bad');return}
- const it=sel.it,lv=sel.lv,nx=lv+1;if(lv>=REFMAX){toast('Sudah mencapai +'+REFMAX+'.','bad');return}
+ const it=sel.it,lv=sel.lv,nx=lv+1;if(lv>=refMax(it)){toast('Sudah mencapai +'+refMax(it)+'.','bad');return}
  const ore=refOre(it),cost=refCost(it,nx),q=Math.max(0,Math.min(UI.fgq|0,refNeedP(nx))),chp=Math.min(100,refChance(nx)+q*REFPRO);
  if(countItem(ore)<1){toast('Butuh 1 '+ITEMS[ore].n+'. Beli di bawah.','bad');return}
  if(q>0&&countItem('m_bijihp')<q){toast('Bijih Pelindung kurang '+(q-countItem('m_bijihp'))+' butir. Beli di bawah.','bad');return}
@@ -10109,7 +10117,7 @@ function fgGo(){if(FGBUSY)return;const sel=rfGet(UI.rf);if(!sel){toast('Pilih eq
  const msg=warn+'\nTingkat: +'+lv+' \u2192 +'+nx+'\nBahan: 1 '+ITEMS[ore].n+(q>0?'\nBijih Pelindung: '+q+' butir':'')+'\nBiaya: '+fmtG(cost)+' G';
  confirmBox('Tempa '+it.n+'?',msg,'Ya, tempa',()=>fgRun())}
 function fgRun(){if(FGBUSY)return;const sel=rfGet(UI.rf);if(!sel){toast('Pilih equip dulu.','bad');return}
- const it=sel.it,lv=sel.lv,nx=lv+1;if(lv>=REFMAX){toast('Sudah mencapai +'+REFMAX+'.','bad');return}
+ const it=sel.it,lv=sel.lv,nx=lv+1;if(lv>=refMax(it)){toast('Sudah mencapai +'+refMax(it)+'.','bad');return}
  const ore=refOre(it),cost=refCost(it,nx),q=Math.max(0,Math.min(UI.fgq|0,refNeedP(nx))),chp=Math.min(100,refChance(nx)+q*REFPRO);
  if(countItem(ore)<1){toast('Butuh 1 '+ITEMS[ore].n+'. Beli di bawah.','bad');return}
  if(q>0&&countItem('m_bijihp')<q){toast('Bijih Pelindung kurang '+(q-countItem('m_bijihp'))+' butir. Beli di bawah.','bad');return}
@@ -12694,5 +12702,7 @@ wire();setTimeout(wire,1500);
  var L={mzMe:'📍 Posisiku',mzMis:'🎯 Misi',mzEldB:'✦ Portal Eldoria',mzWp:'✖ Hapus tujuan'};for(var k in L){var b=document.getElementById(k);if(b)b.textContent=L[k]}
  var h=side.querySelector('.mapHint');if(h)h.textContent='Sentuh peta atau nomor untuk menuju ke sana'}catch(e){console.error('v211 peta',e)}}
 go();setTimeout(go,1500);setTimeout(go,5000);})();</script>
+<script>/* v376: tata letak tanpa tumpukan */
+addEventListener('load',()=>{const st=document.createElement('style');st.textContent='body #hwPeco,body #hwMnt{left:calc(var(--sl) + 218px)!important}body #hwTgt{bottom:calc(var(--sb) + 92px)!important}body #m2diag{left:calc(var(--sl) + 8px)!important;transform:none!important;bottom:2px!important;font-size:10px!important}@media (orientation:landscape){body #toasts{left:auto!important;right:calc(var(--sr) + 172px)!important;transform:none!important;width:min(264px,30vw)!important}}';document.head.appendChild(st)});</script>
 </body>
 </html>
