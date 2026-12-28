@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v385</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v386</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1137,6 +1137,18 @@ function buildWorld(){
  const rpos=new Float32Array(1500*3);for(let i=0;i<1500;i++){rpos[i*3]=rnd(-35,35);rpos[i*3+1]=rnd(0,30);rpos[i*3+2]=rnd(-35,35)}
  const rg=new T.BufferGeometry();rg.setAttribute('position',new T.BufferAttribute(rpos,3));rain=new T.Points(rg,new T.PointsMaterial({color:0xcfe6ff,size:0.18,transparent:true,opacity:0.75}));rain.visible=false;scene.add(rain);
 }
+/* v386: bloom tiruan (pendar aditif), mati di mode Low */
+var BLM;
+function bloomKit(){if(BLM)return BLM;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+ g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.25,'rgba(255,255,255,0.55)');g.addColorStop(0.6,'rgba(255,255,255,0.14)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
+ return BLM={tex:new T.CanvasTexture(c),list:[],mats:{}}}
+function bloomMat(P,col,day,night,size){const K2=bloomKit(),k=[P?1:0,col,day,night,size].join();if(K2.mats[k])return K2.mats[k];
+ const o={map:K2.tex,color:col,transparent:true,opacity:day,blending:T.AdditiveBlending,depthWrite:false,fog:false};if(P)o.size=size;
+ const m=P?new T.PointsMaterial(o):new T.SpriteMaterial(o);K2.list.push({m,day,night});return K2.mats[k]=m}
+function bloomSprite(par,x,y,z,size,col,day,night){const s=new T.Sprite(bloomMat(false,col,day,night,size));s.position.set(x,y,z);s.scale.setScalar(size);par.add(s);return s}
+function bloomPoints(par,pts,size,col,day,night){const a=[];for(const q of pts)a.push(q[0],q[1],q[2]);const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));
+ const o=new T.Points(g,bloomMat(true,col,day,night,size));par.add(o);return o}
+function tickBloom(n){if(!BLM)return;for(const b of BLM.list){const v=LQ?0:b.day+(b.night-b.day)*n;b.m.opacity=v;b.m.visible=v>0.01}}
 const ANIM=[];
 function expand(house){
  house(-162,-150);house(-138,-150);lot(-102,-150);lot(-78,-150);house(-42,-150);house(-18,-150);house(18,-150);lot(42,-150);house(78,-150);house(102,-150);
@@ -7828,6 +7840,7 @@ function swirlMat(){if(SWM)return SWM;const c=document.createElement('canvas');c
  const tx=new T.CanvasTexture(c);tx.center.set(0.5,0.5);SWM=new T.MeshBasicMaterial({map:tx,transparent:true,side:T.DoubleSide,depthWrite:false});NOLM(SWM);return SWM}
 const PORTALS=[];
 function portalArch(par,x,y,z,sc,label){const g=new T.Group();g.position.set(x,y,z);g.scale.setScalar(sc);par.add(g);
+ bloomSprite(g,0,4.7,0.5,13,0x9a6cff,0.25,0.6);
  const glow=NOLM(new T.MeshBasicMaterial({color:0xb99cff}));
  for(const sx of [-4.3,4.3]){mk(box,0x7d7890,[1.7,9,1.7],[sx,4.5,0],g,true);mk(box,0x6a657d,[2.4,0.9,2.4],[sx,0.45,0],g,true);mk(box,0x6a657d,[2.2,0.7,2.2],[sx,9.2,0],g,true);for(let i=0;i<3;i++)mk(box,glow,[0.45,0.5,0.12],[sx,2.2+i*2.6,0.9],g)}
  mk(box,0x6a657d,[11.4,1.5,2],[0,9.9,0],g,true);mk(box,glow,[3,0.35,0.12],[0,9.9,1.02],g);
@@ -7841,6 +7854,7 @@ function tickPortals(dt){if(SWM)SWM.map.rotation-=dt*0.9;const now=performance.n
   p.orbs.forEach((o,i)=>{const a=p.t*0.9+i*0.628,r=4.6+Math.sin(p.t*1.7+i)*0.4;o.position.set(Math.cos(a)*r,4.7+Math.sin(a)*r,0.3);o.scale.setScalar(0.13+0.07*Math.sin(p.t*3+i))})}}
 const FIRES=[];
 function campfire(par,x,z,sc,red){const g=new T.Group();g.position.set(x,0,z);g.scale.setScalar(sc);par.add(g);
+ bloomSprite(g,0,1.1,0,6,red?0xff5a30:0xff9d2e,0.3,0.75);
  for(let i=0;i<7;i++){const a=i/7*6.283;mk(DOD,0x77736c,[0.3,0.26,0.3],[Math.cos(a)*0.95,0.2,Math.sin(a)*0.95],g,true)}
  mk(box,0x5a3b22,[1.6,0.22,0.24],[0,0.3,0],g).rotation.y=0.6;mk(box,0x5a3b22,[1.6,0.22,0.24],[0,0.3,0],g).rotation.y=-0.6;
  const f1=NOLM(new T.MeshBasicMaterial({color:red?0xff4a2a:0xff9d2e})),f2=NOLM(new T.MeshBasicMaterial({color:red?0xffa14a:0xffe066}));
@@ -7915,7 +7929,7 @@ function buildWorld(){
  {const pl=[];let tr=0;while(pl.length<46&&tr++<2000){const x=rr(-LX+4,LX-4),z=rr(-298,-202);if(!zoneOK(x,z))continue;if(pl.some(q=>Math.hypot(q[0]-x,q[1]-z)<9))continue;pl.push([x,z,rr(1.4,3.2),rr(6,16)])}
   pl.forEach(q=>{KT.mesaPillar(q[0],q[1],q[2],q[3]);addOb(q[0],q[1],q[2]*1.05)});
   const ic=[];tr=0;while(ic.length<70&&tr++<3000){const x=rr(-LX+4,LX-4),z=rr(-416,-304);if(!zoneOK(x,z))continue;ic.push([x,z,rr(1.1,2.2),rr(3,8)])}
-  ic.forEach(q=>{KT.crystal(q[0],q[1],q[2]*.9,rp([0x8fc0d8,0x9ab4e0,0x7fb4cc]));addOb(q[0],q[1],q[2]*0.7)})}
+  ic.forEach(q=>{KT.crystal(q[0],q[1],q[2]*.9,rp([0x8fc0d8,0x9ab4e0,0x7fb4cc]));addOb(q[0],q[1],q[2]*0.7)});bloomPoints(WG,ic.map(q=>[q[0],q[3]*0.45,q[1]]),9,0x6fc8ff,0.15,0.55)}
  /* tanda zona */
  const post=(t,bg,x,z)=>{Bx(0.45,4.6,0.45,0x6b4a2a,x-3,2.3,z);Bx(0.45,4.6,0.45,0x6b4a2a,x+3,2.3,z);sign(t,bg,x,3.6,z+0.03,5.6,{p:WG,double:true});addOb(x-3,z,0.6);addOb(x+3,z,0.6)};
  post('PADANG HIJAU  Lv 1-4','#3a8a3f',0,64);post('HUTAN BERBISIK  Lv 6-9','#2b5e3a',0,12);post('SARANG GOBLIN  BAHAYA','#8a2a2a',0,-58);post('RAWA BERACUN  Lv 12-18','#3b5e3f',0,-122);post('TEBING BATU  Lv 17-25','#8a6a2a',0,-204);post('PUNCAK SALJU  Lv 22-30','#3a6a96',0,-304);
@@ -8487,6 +8501,7 @@ function makeKit(){const LtM=new Map(),GwM=new Map(),cache=new Map(),gls=[],m4=n
  const limb=(x,y,z,a,l,r,d,c)=>{if(d<0||l<.25)return;const ex=x+Math.sin(a)*l,ey=y+Math.cos(a)*l*.95;add(CYL(r*.62,r,5),c,(x+ex)/2,(y+ey)/2,z,1,l,1,0,0,-a);for(let i=0;i<(d>1?2:1);i++)limb(ex,ey,z+rnd(-.5,.5),a+rnd(-.9,.9)+(i?.4:-.4),l*.72,r*.62,d-1,c)};
  K.dead=(x,z,s,c=0x2c2630)=>G(x,0,z,rnd(0,6),s,()=>limb(0,0,0,rnd(-.2,.2),2.6,.32,4,c));
  K.crystal=(x,z,s,col)=>G(x,0,z,rnd(0,6),s,()=>{const n=5+(Math.random()*4|0);for(let i=0;i<n;i++){const a=rnd(0,6.28),r=rnd(0,1.3),h=rnd(1.5,4.2)*(i?1:1.5),t=rnd(.1,.35);add(HEX,col,Math.cos(a)*r,h/2,Math.sin(a)*r,.5,h,.5,Math.sin(a)*t,0,-Math.cos(a)*t,1);add(CN(6),col,Math.cos(a)*r,h+.4,Math.sin(a)*r,.31,.9,.31,Math.sin(a)*t,0,-Math.cos(a)*t,1)}});
+ {const _c=K.crystal;K.crystal=(x,z,s,col)=>{K.glow(x,1.6*s,z,col,4.5*s,.35);_c(x,z,s,col)}}
  K.rock=(x,z,s,c)=>add(BLOB,c,x,s*.3,z,s,s*.8,s*rnd(.8,1.2),rnd(0,.4),rnd(0,6),0);
  K.hills=(mn,pal)=>{for(const m of mn){const sc=rnd(24,40),h=sc*rnd(.55,.85),z=m[1],c=pal?pal(z):(z<-300?[0x9fb2c4,0x8fa6bb,0xaabccc]:z<-200?[0x8b7656,0x7e6a4e,0x98825e]:z<-109?[0x46603f,0x3c5638]:[0x587a58,0x62845e,0x4c6e4c]);add(DOME,c[Math.floor(Math.random()*c.length)],m[0],-2,z,sc*1.5,h,sc*1.5,0,rnd(0,6),0);if(!pal&&z<-300)add(DOME,0xb4c4d4,m[0],h*.62,z,sc*.62,h*.45,sc*.62)}};
  K.mesaPillar=(x,z,r,h)=>G(x,0,z,rnd(0,6),1,()=>{let y=0;const cs=[0xa8845a,0x97774f,0xb8946a,0x8a6c48];for(let i=0;i<4;i++){const hh=h/4,rr=r*(1.15-i*.12);add(CYL(rr*.82,rr,7),cs[i],rnd(-.1,.1),y+hh/2,rnd(-.1,.1),1,hh,1);y+=hh}add(CYL(.01,r*.5,6),0xaa8a62,0,y+.4,0,1,.8,1)});
@@ -10488,7 +10503,7 @@ addEventListener('keydown',e=>{if(e.code==='Escape'&&UI.open)closeMods()});
 
 /* ---------- INIT ---------- */
 buildHud();
-ANIM.push(dt=>{tickPortals(dt);tickFires(dt);if(started&&HW.on&&H)hwFrame(dt)});
+ANIM.push(dt=>{tickBloom(clamp((nightK-0.1)*2.5,0,1));tickPortals(dt);tickFires(dt);if(started&&HW.on&&H)hwFrame(dt)});
 /* ---------- TOMBOL PETA: Ke Portal Eldoria ---------- */
 try{const bar=document.createElement('div');bar.className='mzbar';bar.id='mzEld';bar.innerHTML='<button id="mzEldB" style="background:#7b4bd8;font-size:15px">\u2726 Ke Portal Eldoria</button>';const ref=$('#mzMisBar');ref.parentNode.insertBefore(bar,ref.nextSibling);
  $('#mzEldB').onclick=()=>{if(!CP){toast('Portal belum siap.');return}S.wp={x:CP.fx,z:CP.fz,n:'Portal Eldoria'};wpUi();save();sfxCoin();$('#mapm').classList.remove('on');autoStart()}}catch(e){console.error('tombol portal',e)}
