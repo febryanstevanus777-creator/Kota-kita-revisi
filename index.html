@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v389</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v390</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -8636,12 +8636,21 @@ function monTex(kind){if(TEXC[kind])return TEXC[kind];const cv=document.createEl
 const KIND={slime:'gel',rabbit:'fur',beetle:'shell',goblin:'skin',chief:'skin',wolf:'fur',spider:'hair',katak:'skin',rajakatak:'skin',jamur:'skin',buaya:'shell',kalajengking:'shell',hyena:'fur',serigalaes:'fur',golem:'stone',golemraksasa:'stone',yeti:'hair',rajayeti:'hair',rohes:'gel'};Object.assign(KIND,{kepiting:'shell',manusiaikan:'skin',ubur:'gel',kepitingraja:'shell',kerangka:'stone',mumi:'cloth',kobra:'skin',firaun:'cloth',kelelawar:'fur',hantu:'cloth',ksatria:'stone',ratu:'cloth',anjing:'fur',salamander:'stone',iblis:'skin',naga:'shell'});
 Object.assign(KIND,{serigalakristal:'fur',peribeku:'cloth',beruanghitam:'hair',ratukristal:'cloth',zombikabut:'cloth',penyihirtulang:'stone',gargoyle:'stone',rajalich:'cloth',prajuritbesi:'stone',meriamhidup:'stone',minotaur:'stone',titan:'stone',bayanganhampa:'cloth',matagelap:'skin',malaikatjatuh:'cloth',nagahampa:'shell'});
 let BLOBG=null,BLOBM=null;
+/* v390: monster tidak datar - kontras toon, rim light, bawah badan lebih gelap (efek mati di mode Low) */
+var KKRIM={value:1},KKGR,KKSM=new Map();
+function kkShadeMat(om){if(!om||!(om.isMeshToonMaterial||om.isMeshLambertMaterial||om.isMeshPhongMaterial))return om;if(om.userData.kkRim)return om;let m=KKSM.get(om.uuid);if(m)return m;
+ if(!KKGR){KKGR=new T.DataTexture(new Uint8Array([82,172,255]),3,1,T.LuminanceFormat);KKGR.minFilter=KKGR.magFilter=T.NearestFilter;KKGR.generateMipmaps=false;KKGR.needsUpdate=true}
+ m=om.clone();m.userData.kkRim=1;if(om.userData.outlineParameters)m.userData.outlineParameters=om.userData.outlineParameters;if(m.isMeshToonMaterial)m.gradientMap=KKGR;
+ m.onBeforeCompile=function(sh,r){T.Material.prototype.onBeforeCompile.call(this,sh,r);const a='#include <dithering_fragment>';if(sh.fragmentShader.indexOf('vKkW')<0)return;sh.uniforms.kkRim=KKRIM;
+  sh.fragmentShader='uniform float kkRim;\n'+sh.fragmentShader.replace(a,'{float kkH=smoothstep(0.0,2.4,vKkW.y);gl_FragColor.rgb*=mix(1.0,mix(0.62,1.08,kkH),kkRim);float kkE=pow(1.0-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.0,1.0),2.0);gl_FragColor.rgb+=vec3(0.42,0.7,1.0)*kkE*0.55*kkRim;}\n'+a)};
+ KKSM.set(om.uuid,m);return m}
+function kkShade(g){if(window.KKNOSHADE)return;g.traverse(o=>{if(o.isMesh&&!o.userData.blob&&!Array.isArray(o.material))o.material=kkShadeMat(o.material)});const d=g.userData.dr;if(d)for(const e of d.list){e[1]=kkShadeMat(e[1]);e[3]=kkShadeMat(e[3])}}
 function dress(g,type,rad){const kind=KIND[type]||'fur',list=[];
  g.traverse(o=>{if(!o.isMesh||o.userData.blob||o.userData.an||!o.visible||o.material.isMeshToonMaterial)return;const s=Math.max(o.scale.x,o.scale.y,o.scale.z);if(s<0.18)return;const om=o.material,h=om.color?om.color.getHex():0;if(h===0x1b1a22||h===0xffffff||om.isMeshBasicMaterial)return;
   const key=om.uuid+kind;let nm=DMAT[key];if(!nm){nm=om.clone();nm.map=monTex(kind);if(om.userData&&om.userData.outlineParameters)nm.userData.outlineParameters=om.userData.outlineParameters;nm.needsUpdate=true;DMAT[key]=nm}
   list.push([o,om,o.castShadow,nm]);o.material=nm;if(s>=0.3)o.castShadow=true});
  if(!BLOBG){BLOBG=new T.CircleGeometry(1,28);BLOBM=NOLM(new T.MeshBasicMaterial({color:0x0b1a0b,transparent:true,opacity:0.34,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}))}
- const bl=new T.Mesh(BLOBG,BLOBM);bl.userData.blob=true;bl.rotation.x=-Math.PI/2;bl.position.y=0.07;const k=rad/(g.scale.x||1);bl.scale.set(k,k*1.05,k);bl.renderOrder=1;g.add(bl);g.userData.dr={list,bl,on:2};if(MFX!==2)setDress(g,MFX)}
+ const bl=new T.Mesh(BLOBG,BLOBM);bl.userData.blob=true;bl.rotation.x=-Math.PI/2;bl.position.y=0.07;const k=rad/(g.scale.x||1);bl.scale.set(k,k*1.05,k);bl.renderOrder=1;g.add(bl);g.userData.dr={list,bl,on:2};if(MFX!==2)setDress(g,MFX);kkShade(g)}
 function setDress(g,mode){const d=g.userData.dr;if(!d||d.on===mode)return;d.on=mode;for(const e of d.list){e[0].material=mode===2?e[3]:e[1];e[0].castShadow=mode===2?(Math.max(e[0].scale.x,e[0].scale.y,e[0].scale.z)>=0.3):e[2]}d.bl.visible=mode>=1}
 let MFX=2;try{const v=localStorage.getItem('kotakita-monfx');if(v!==null)MFX=Math.max(0,Math.min(2,+v||0))}catch(e){}
 HW.dressAll=mode=>{MFX=mode;for(const m of MONS)setDress(m.g,mode);try{localStorage.setItem('kotakita-monfx',String(mode))}catch(e){}};HW.monfx=()=>MFX;
@@ -10545,7 +10554,7 @@ addEventListener('keydown',e=>{if(e.code==='Escape'&&UI.open)closeMods()});
 
 /* ---------- INIT ---------- */
 buildHud();
-ANIM.push(dt=>{try{tickSfx(dt)}catch(e){if(!KKSND.err){KKSND.err=1;console.error('v388',e)}}tickWet(dt,clamp((nightK-0.1)*2.5,0,1));tickBloom(clamp((nightK-0.1)*2.5,0,1));tickPortals(dt);tickFires(dt);if(started&&HW.on&&H)hwFrame(dt)});
+ANIM.push(dt=>{KKRIM.value=LQ?0:1;try{tickSfx(dt)}catch(e){if(!KKSND.err){KKSND.err=1;console.error('v388',e)}}tickWet(dt,clamp((nightK-0.1)*2.5,0,1));tickBloom(clamp((nightK-0.1)*2.5,0,1));tickPortals(dt);tickFires(dt);if(started&&HW.on&&H)hwFrame(dt)});
 /* ---------- TOMBOL PETA: Ke Portal Eldoria ---------- */
 try{const bar=document.createElement('div');bar.className='mzbar';bar.id='mzEld';bar.innerHTML='<button id="mzEldB" style="background:#7b4bd8;font-size:15px">\u2726 Ke Portal Eldoria</button>';const ref=$('#mzMisBar');ref.parentNode.insertBefore(bar,ref.nextSibling);
  $('#mzEldB').onclick=()=>{if(!CP){toast('Portal belum siap.');return}S.wp={x:CP.fx,z:CP.fz,n:'Portal Eldoria'};wpUi();save();sfxCoin();$('#mapm').classList.remove('on');autoStart()}}catch(e){console.error('tombol portal',e)}
