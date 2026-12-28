@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v386</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v388</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1149,6 +1149,28 @@ function bloomSprite(par,x,y,z,size,col,day,night){const s=new T.Sprite(bloomMat
 function bloomPoints(par,pts,size,col,day,night){const a=[];for(const q of pts)a.push(q[0],q[1],q[2]);const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));
  const o=new T.Points(g,bloomMat(true,col,day,night,size));par.add(o);return o}
 function tickBloom(n){if(!BLM)return;for(const b of BLM.list){const v=LQ?0:b.day+(b.night-b.day)*n;b.m.opacity=v;b.m.visible=v>0.01}}
+/* v387: kilap basah tiruan di kamp portal & area salju, mati di mode Low */
+var WET;
+function wetTex(fn){const c=document.createElement('canvas');c.width=c.height=256;fn(c.getContext('2d'));return new T.CanvasTexture(c)}
+function wetBuild(W){const base=wetTex(x=>{x.beginPath();for(let i=0;i<=40;i++){const a=i/40*6.283,r=104+Math.sin(a*3)*13+Math.sin(a*5+1)*8;x.lineTo(128+Math.cos(a)*r,128+Math.sin(a)*r*0.8)}
+  const g=x.createRadialGradient(128,128,20,128,128,125);g.addColorStop(0,'rgba(255,255,255,0.34)');g.addColorStop(0.75,'rgba(255,255,255,0.26)');g.addColorStop(1,'rgba(255,255,255,0.10)');x.fillStyle=g;x.fill()});
+ const shine=wetTex(x=>{for(const [px,py,w,h,al] of [[96,100,66,11,0.75],[152,118,32,6,0.55],[126,160,48,7,0.4]]){x.fillStyle='rgba(255,255,255,'+al+')';x.beginPath();x.ellipse(px,py,w/2,h/2,-0.15,0,7);x.fill()}});
+ const mat=(map,col)=>{const m=new T.MeshBasicMaterial({map,color:col,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});m.userData.outlineParameters={visible:false};return m};
+ const sets=[{b:mat(base,0x6f86a8),s:mat(shine,0xffffff),day:0x6f86a8,night:0x4a3a42,sn:0xffd2a0},{b:mat(base,0x8fc4ea),s:mat(shine,0xffffff),day:0x8fc4ea,night:0x2c4670,sn:0xa8d4ff}];
+ const list=[],root=new T.Group(),solid=[],rc=new T.Raycaster(),down=new T.Vector3(0,-1,0),o0=new T.Vector3(),geo=new T.PlaneGeometry(1,1);
+ W.updateMatrixWorld(true);W.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh)solid.push(o)});
+ const put=(x,z,sz,rot,k)=>{rc.set(o0.set(W.position.x+x,6,W.position.z+z),down);const h=rc.intersectObjects(solid,false)[0],y=h?h.point.y-W.position.y:0;if(y>0.6)return;
+  const a=new T.Mesh(geo,sets[k].b),b=new T.Mesh(geo,sets[k].s);for(const m of [a,b]){m.rotation.set(-Math.PI/2,0,rot);m.scale.set(sz,sz,1);m.position.set(x,y+0.04,z);root.add(m)}b.position.y+=0.01;list.push({b,x,z,sz,ph:list.length*1.7})};
+ for(const [x,z,sz,r] of [[5,91,4.6,0.3],[-1,93,3,1.6],[7,85,3.4,2.4],[2.5,97,3.8,0.9],[10,93,2.6,0.1]])put(x,z,sz,r,0);
+ /* salju: cari titik yang tidak tertimpa pohon atau kristal */
+ const trees=[],M=new T.Matrix4();W.children.forEach(o=>{if(o.userData.kkPetak&&o.geometry.index&&o.geometry.attributes.position.count<60){for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);if(M.elements[13]>0.8)trees.push([M.elements[12],M.elements[14]])}}});
+ const es=W.userData.kkEs||[];let n=0;
+ for(const q of es){if(n>=10)break;const sz=3+(n%3);let done=false;for(let k=0;k<12&&!done;k++){const a=k*0.524,x=q[0]+Math.cos(a)*(q[2]+sz*0.7+1),z=q[1]+Math.sin(a)*(q[2]+sz*0.7+1);
+   if(trees.some(t=>Math.hypot(t[0]-x,t[1]-z)<sz*0.5+1.8)||es.some(e=>Math.hypot(e[0]-x,e[1]-z)<e[2]+sz*0.4))continue;const c=list.length;put(x,z,sz,n*1.3,1);done=list.length>c}if(done)n++}
+ W.add(root);return {root,sets,list,t:0,c:new T.Color()}}
+function tickWet(dt,n){const W=window.__wg,h=window.__hw;if(!W||!h||!h.ready)return;if(!WET)WET=wetBuild(W);WET.root.visible=!LQ;if(LQ)return;WET.t+=dt;
+ for(const k of WET.sets){k.b.color.setHex(k.day).lerp(WET.c.setHex(k.night),n);k.s.color.setHex(0xffffff).lerp(WET.c.setHex(k.sn),n);k.s.opacity=1-0.45*n}
+ for(const p of WET.list)p.b.position.x=p.x+Math.sin(WET.t*0.35+p.ph)*p.sz*0.04}
 const ANIM=[];
 function expand(house){
  house(-162,-150);house(-138,-150);lot(-102,-150);lot(-78,-150);house(-42,-150);house(-18,-150);house(18,-150);lot(42,-150);house(78,-150);house(102,-150);
@@ -7839,8 +7861,28 @@ function swirlMat(){if(SWM)return SWM;const c=document.createElement('canvas');c
  for(let a=0;a<5;a++){g.strokeStyle=a%2?'rgba(120,235,255,0.8)':'rgba(255,255,255,0.7)';g.beginPath();for(let t=0;t<=1;t+=0.02){const ang=t*6.5+a*1.256,rad=t*118,x=128+Math.cos(ang)*rad,y=128+Math.sin(ang)*rad;t?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
  const tx=new T.CanvasTexture(c);tx.center.set(0.5,0.5);SWM=new T.MeshBasicMaterial({map:tx,transparent:true,side:T.DoubleSide,depthWrite:false});NOLM(SWM);return SWM}
 const PORTALS=[];
+/* v388: suara portal, api unggun, langkah salju, tebasan & kena */
+const KKSND={buf:{},load:0,loop:{},acc:0,lx:0,lz:0,n:{}};
+const KKSNDF={masuk:'sfx-portal-masuk.mp3',dengung:'sfx-portal-dengung.mp3',api:'sfx-api-unggun.mp3',salju:'sfx-langkah-salju.mp3',tebas:'sfx-tebasan.mp3',kena:'sfx-kena.mp3'};
+function ksLoad(A){if(KKSND.load)return;KKSND.load=1;for(const k in KKSNDF)fetch(KKSNDF[k]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>A.ctx.decodeAudioData(b,d=>{KKSND.buf[k]=(k==='dengung'||k==='api')?ksSeam(A.ctx,d):d},()=>{})).catch(()=>{})}
+/* ekor dilebur ke awal supaya putaran tidak terdengar putus */
+function ksSeam(c,d){const x=Math.floor(Math.min(1.5,d.duration*0.2)*d.sampleRate),n=d.length-x,o=c.createBuffer(d.numberOfChannels,n,d.sampleRate);for(let ch=0;ch<d.numberOfChannels;ch++){const a=d.getChannelData(ch),b=o.getChannelData(ch);b.set(a.subarray(0,n));for(let i=0;i<x;i++){const t=i/x*Math.PI/2;b[i]=a[i]*Math.sin(t)+a[n+i]*Math.cos(t)}}return o}
+function ksPlay(k,vol,rate){const A=window.KK&&window.KK.AU;if(!A||!A.on)return false;ksLoad(A);const b=KKSND.buf[k];if(!b)return false;const s=A.ctx.createBufferSource(),g=A.ctx.createGain();s.buffer=b;s.playbackRate.value=rate||1;g.gain.value=vol;s.connect(g);g.connect(A.sfx);s.start();KKSND.n[k]=(KKSND.n[k]||0)+1;return true}
+function ksLoop(k,vol){const A=window.KK.AU;let L=KKSND.loop[k];if(!L){if(vol<=0||!KKSND.buf[k])return;const s=A.ctx.createBufferSource(),g=A.ctx.createGain();s.buffer=KKSND.buf[k];s.loop=true;g.gain.value=0;s.connect(g);g.connect(A.sfx);s.start();L=KKSND.loop[k]={s,g,off:0}}
+ L.g.gain.setTargetAtTime(vol,A.ctx.currentTime,0.25);L.v=vol}
+function ksSwingHit(k){if(!H)return false;const J=JOBS[H.job];
+ if(k==='swing'){if(J&&J.r)return false;return ksPlay('tebas',0.45,0.94+Math.random()*0.12)}
+ if(k==='hit'||k==='crit'){if(J&&J.r)return false;return ksPlay('kena',k==='crit'?0.55:0.38,k==='crit'?0.9:0.95+Math.random()*0.1)}
+ return false}
+const KKSNDV=new T.Vector3();
+function ksNear(list,get,R){let best=0;for(const q of list){const o=get(q);let v=true;for(let a=o;a;a=a.parent)if(!a.visible){v=false;break}if(!v)continue;o.getWorldPosition(KKSNDV);const d=Math.hypot(KKSNDV.x-P.pos.x,KKSNDV.z-P.pos.z);if(d<R)best=Math.max(best,1-d/R)}return best}
+function tickSfx(dt){const A=window.KK&&window.KK.AU;if(!A||!A.on)return;ksLoad(A);
+ ksLoop('dengung',0.6*ksNear(PORTALS,p=>p.g,16));ksLoop('api',0.75*ksNear(FIRES,f=>f.a,13));
+ const lx=P.pos.x-HX,lz=P.pos.z-HZ,d=Math.hypot(P.pos.x-KKSND.lx,P.pos.z-KKSND.lz);KKSND.lx=P.pos.x;KKSND.lz=P.pos.z;
+ if(HW.on&&!riding&&d<3&&d>0.005&&lz<-300&&zoneAt(lx,lz)[0]==='Puncak Salju'){KKSND.acc+=d;if(KKSND.acc>1.9){KKSND.acc=0;ksPlay('salju',0.32,0.92+Math.random()*0.16)}}else if(d<0.005)KKSND.acc=1.2}
 function portalArch(par,x,y,z,sc,label){const g=new T.Group();g.position.set(x,y,z);g.scale.setScalar(sc);par.add(g);
  bloomSprite(g,0,4.7,0.5,13,0x9a6cff,0.25,0.6);
+ {const rn=[];for(const sx of [-4.3,4.3])for(let i=0;i<3;i++)rn.push([sx,2.2+i*2.6,1.15]);bloomPoints(g,rn,4.8*sc,0xb99cff,0.6,0.95);bloomSprite(g,0,9.9,2.1,4.2,0xb99cff,0.4,0.75)}
  const glow=NOLM(new T.MeshBasicMaterial({color:0xb99cff}));
  for(const sx of [-4.3,4.3]){mk(box,0x7d7890,[1.7,9,1.7],[sx,4.5,0],g,true);mk(box,0x6a657d,[2.4,0.9,2.4],[sx,0.45,0],g,true);mk(box,0x6a657d,[2.2,0.7,2.2],[sx,9.2,0],g,true);for(let i=0;i<3;i++)mk(box,glow,[0.45,0.5,0.12],[sx,2.2+i*2.6,0.9],g)}
  mk(box,0x6a657d,[11.4,1.5,2],[0,9.9,0],g,true);mk(box,glow,[3,0.35,0.12],[0,9.9,1.02],g);
@@ -7929,7 +7971,7 @@ function buildWorld(){
  {const pl=[];let tr=0;while(pl.length<46&&tr++<2000){const x=rr(-LX+4,LX-4),z=rr(-298,-202);if(!zoneOK(x,z))continue;if(pl.some(q=>Math.hypot(q[0]-x,q[1]-z)<9))continue;pl.push([x,z,rr(1.4,3.2),rr(6,16)])}
   pl.forEach(q=>{KT.mesaPillar(q[0],q[1],q[2],q[3]);addOb(q[0],q[1],q[2]*1.05)});
   const ic=[];tr=0;while(ic.length<70&&tr++<3000){const x=rr(-LX+4,LX-4),z=rr(-416,-304);if(!zoneOK(x,z))continue;ic.push([x,z,rr(1.1,2.2),rr(3,8)])}
-  ic.forEach(q=>{KT.crystal(q[0],q[1],q[2]*.9,rp([0x8fc0d8,0x9ab4e0,0x7fb4cc]));addOb(q[0],q[1],q[2]*0.7)});bloomPoints(WG,ic.map(q=>[q[0],q[3]*0.45,q[1]]),9,0x6fc8ff,0.15,0.55)}
+  ic.forEach(q=>{KT.crystal(q[0],q[1],q[2]*.9,rp([0x8fc0d8,0x9ab4e0,0x7fb4cc]));addOb(q[0],q[1],q[2]*0.7)});WG.userData.kkEs=ic.map(q=>[q[0],q[1],q[2]]);bloomPoints(WG,ic.map(q=>[q[0],q[3]*0.45,q[1]]),9,0x6fc8ff,0.15,0.55)}
  /* tanda zona */
  const post=(t,bg,x,z)=>{Bx(0.45,4.6,0.45,0x6b4a2a,x-3,2.3,z);Bx(0.45,4.6,0.45,0x6b4a2a,x+3,2.3,z);sign(t,bg,x,3.6,z+0.03,5.6,{p:WG,double:true});addOb(x-3,z,0.6);addOb(x+3,z,0.6)};
  post('PADANG HIJAU  Lv 1-4','#3a8a3f',0,64);post('HUTAN BERBISIK  Lv 6-9','#2b5e3a',0,12);post('SARANG GOBLIN  BAHAYA','#8a2a2a',0,-58);post('RAWA BERACUN  Lv 12-18','#3b5e3f',0,-122);post('TEBING BATU  Lv 17-25','#8a6a2a',0,-204);post('PUNCAK SALJU  Lv 22-30','#3a6a96',0,-304);
@@ -8479,7 +8521,7 @@ function spawnMap3(add,ok){const f=(t,n,z0,z1)=>{let k=0,tr=0;while(k<n&&tr++<30
  ZN3.forEach(q=>q[2].forEach((t,i)=>f(t,i?8:9,q[0],q[1])));
  add('ratukristal',X3,-60);add('rajalich',X3,-160);add('titan',X3,-262);add('nagahampa',X3,-362)}
 function goPortal(x,z,n){if(C.hurt<4||MONS.some(m=>!m.dead&&m.st==='attack')){toast('Tidak bisa lewat portal saat sedang bertarung.','bad');return}
- fade('Memasuki '+n+'…',()=>{P.pos.set(x,0,z);P.yaw=Math.PI;camYaw=Math.PI;C.tgt=null;C.auto=false;resetTargetPick();for(const m of MONS)if(!m.dead&&m.st!=='idle'){m.st='return';m.aggro=false}curZone='';zoneT=0;toast('Selamat datang di '+n+'!','gold')})}
+ ksPlay('masuk',0.7);fade('Memasuki '+n+'…',()=>{P.pos.set(x,0,z);P.yaw=Math.PI;camYaw=Math.PI;C.tgt=null;C.auto=false;resetTargetPick();for(const m of MONS)if(!m.dead&&m.st!=='idle'){m.st='return';m.aggro=false}curZone='';zoneT=0;toast('Selamat datang di '+n+'!','gold')})}
 function portalTgt(px,pz,bd){for(const [fx,fz,dx,lbl,msg] of [[HX+36,HZ+88,HX+X2-26,'Portal Timur','Eldoria Timur'],[HX+X2-36,HZ+88,HX+26,'Portal Barat','Eldoria'],[HX-36,HZ+88,HX+X3+26,'Portal Barat','Eldoria Barat'],[HX+X3+36,HZ+88,HX-26,'Portal Timur','Eldoria']]){const d=Math.hypot(fx-px,fz-pz);
   if(d<6&&d<bd){const req=msg==='Eldoria Barat'?120:70,txt=msg==='Eldoria'?'Kembali ke Eldoria 1.':(msg==='Eldoria Barat'?'Monster Lv 51-75, JAUH lebih berbahaya dari Timur. ':'Monster Lv 31-50, sangat berbahaya. ')+'Disarankan Lv '+req+'+'+(H.lv<req?' (levelmu '+H.lv+').':'.');return{type:'hw',run:()=>confirmBox('Masuk '+msg+'?',txt,'Masuk',()=>goPortal(dx,HZ+88,msg)),a:'Masuk',b:lbl,x:fx,y:5,z:fz,label:lbl}}}return null}
 /* v323: kit pemandangan lembut (prop digabung jadi sedikit mesh, warna per-vertex, tanpa kotak) */
@@ -8785,7 +8827,7 @@ function sxMain(k,x){const c=sxCat(x);
  if(k==='swing'){const sh={arrow:'shot_arrow',bullet:'shot_bullet',shuriken:'shot_shuriken',magic:'shot_magic',note:'shot_note',glass:'shot_glass',blade:'swing_blade',blunt:'swing_blunt',stab:'swing_stab'};sxPlay(sh[c]||'swing_blunt');return true}
  if(k==='cast'){sxPlay('shot_magic');return true}
  return false}
-function snd(k,x){if(!GA().on)return;try{const t=GA().ctx.currentTime;
+function snd(k,x){if(!GA().on)return;try{if(ksSwingHit(k))return;const t=GA().ctx.currentTime;
  if(sxMain(k,x)){}
  else if(k==='lvl')[523,659,784,1046].forEach((f,i)=>beep(f,t+i*0.09,0.16,'triangle',0.06));else if(k==='cast')beep(660,t,0.12,'sine',0.04);
  else if(k==='heal'){beep(880,t,0.1,'sine',0.05);beep(1175,t+0.08,0.16,'sine',0.05)}else if(k==='pot'){beep(880,t,0.07,'sine',0.012);beep(1175,t+0.06,0.1,'sine',0.012)}else if(k==='kill')beep(240,t,0.09,'triangle',0.05);else if(k==='pick')sfxCoin(0.5);else if(k==='slam')beep(70,t,0.3,'sawtooth',0.08);else if(k==='alarm'){beep(196,t,0.2,'sawtooth',0.03);beep(147,t+0.26,0.2,'sawtooth',0.03);beep(196,t+0.52,0.34,'sawtooth',0.03)}}catch(e){}}
@@ -10304,7 +10346,7 @@ function enter(){if(!canEnter()){HW.resume=false;return}
   setTimeout(()=>{window.TVON=tv;HW.warm=true;HW.warming=false;HW.resume=res;try{enter()}finally{setTimeout(()=>o.remove(),250)}},60);return}
  if(!HW.ready){try{buildWorld();try{window.kkEldMask&&window.kkEldMask()}catch(e2){console.error('v208 mask',e2)}spawnNpcs();spawnMonsters();HW.ready=true}catch(e){console.error('Eldoria gagal dibangun',e);toast('Dunia Eldoria gagal dimuat.','bad');return}}
  loadHunt();if(S.gmode==='giant'){S.gmode='normal';toast('Mode Giant dimatikan selama di Eldoria.')}save();
- fade('Memasuki Portal Eldoria…',()=>{try{window.__g3fix&&window.__g3fix()}catch(e){}HW.ret={x:P.pos.x,z:P.pos.z,yaw:P.yaw,cy:camYaw};HW.on=true;WG.visible=DY.visible=true;for(const n of NPCS){n.g.visible=true;n.el.style.display='none'}
+ ksPlay('masuk',0.7);fade('Memasuki Portal Eldoria…',()=>{try{window.__g3fix&&window.__g3fix()}catch(e){}HW.ret={x:P.pos.x,z:P.pos.z,yaw:P.yaw,cy:camYaw};HW.on=true;WG.visible=DY.visible=true;for(const n of NPCS){n.g.visible=true;n.el.style.display='none'}
   document.body.classList.add('hw');const tl=$('#tl');HW.tlMin=tl.classList.contains('min');tl.classList.add('min');startAt();
   C.tgt=null;C.auto=false;resetTargetPick();C.dead=false;C.hurt=99;C.pois=0;curZone='';zoneT=0;hudT=0;hudUpdate();
   toast('Selamat datang di Eldoria! Ketuk monster atau tombol SERANG untuk berburu.','gold');setTimeout(kkOffClaim,900);
@@ -10503,7 +10545,7 @@ addEventListener('keydown',e=>{if(e.code==='Escape'&&UI.open)closeMods()});
 
 /* ---------- INIT ---------- */
 buildHud();
-ANIM.push(dt=>{tickBloom(clamp((nightK-0.1)*2.5,0,1));tickPortals(dt);tickFires(dt);if(started&&HW.on&&H)hwFrame(dt)});
+ANIM.push(dt=>{try{tickSfx(dt)}catch(e){if(!KKSND.err){KKSND.err=1;console.error('v388',e)}}tickWet(dt,clamp((nightK-0.1)*2.5,0,1));tickBloom(clamp((nightK-0.1)*2.5,0,1));tickPortals(dt);tickFires(dt);if(started&&HW.on&&H)hwFrame(dt)});
 /* ---------- TOMBOL PETA: Ke Portal Eldoria ---------- */
 try{const bar=document.createElement('div');bar.className='mzbar';bar.id='mzEld';bar.innerHTML='<button id="mzEldB" style="background:#7b4bd8;font-size:15px">\u2726 Ke Portal Eldoria</button>';const ref=$('#mzMisBar');ref.parentNode.insertBefore(bar,ref.nextSibling);
  $('#mzEldB').onclick=()=>{if(!CP){toast('Portal belum siap.');return}S.wp={x:CP.fx,z:CP.fz,n:'Portal Eldoria'};wpUi();save();sfxCoin();$('#mapm').classList.remove('on');autoStart()}}catch(e){console.error('tombol portal',e)}
