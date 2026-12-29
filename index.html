@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v392</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v394</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -826,7 +826,7 @@ const PR=()=>Math.min(devicePixelRatio||1,LQ?1:1.5);
 ren.setPixelRatio(PR());ren.setSize(innerWidth,innerHeight);
 ren.domElement.id='gl';ren.shadowMap.enabled=true;ren.shadowMap.type=LQ?T.PCFShadowMap:T.PCFSoftShadowMap;
 document.body.prepend(ren.domElement);
-const outline=T.OutlineEffect?new T.OutlineEffect(ren,{defaultThickness:0.0034,defaultColor:[0.14,0.11,0.2],defaultAlpha:1}):null;
+const outline=T.OutlineEffect?new T.OutlineEffect(ren,{defaultThickness:0.0022,defaultColor:[0.14,0.11,0.2],defaultAlpha:1}):null;
 let useOutline=!!outline&&!LQ;
 const scene=new T.Scene();scene.fog=new T.Fog(0xbfe6ff,70,260);
 const cam=new T.PerspectiveCamera(58,innerWidth/innerHeight,0.4,900);
@@ -4192,7 +4192,7 @@ const FP={r:null,scene:null,cam:null,obj:null,a:0.6,dist:5,pitch:0.42,drag:null,
 function fpInit(){if(FP.r)return;const c=$('#fPrev');FP.r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true});FP.r.setPixelRatio(Math.min(2,devicePixelRatio||1));
  FP.scene=new T.Scene();FP.scene.add(new T.HemisphereLight(0xffffff,0xb0a090,0.75));const dl=new T.DirectionalLight(0xffffff,0.75);dl.position.set(3,6,4);FP.scene.add(dl);
  const fl=new T.Mesh(new T.CylinderGeometry(2.6,2.6,0.12,40),toon({color:0xf3e9dc}));fl.position.y=-0.06;fl.userData.outlineParameters=NOL;FP.scene.add(fl);
- FP.cam=new T.PerspectiveCamera(40,1,0.1,100);if(T.OutlineEffect)FP.out=new T.OutlineEffect(FP.r,{defaultThickness:0.005,defaultColor:[0.14,0.11,0.2]});
+ FP.cam=new T.PerspectiveCamera(40,1,0.1,100);if(T.OutlineEffect)FP.out=new T.OutlineEffect(FP.r,{defaultThickness:0.0033,defaultColor:[0.14,0.11,0.2]});
  const ptr=new Map();let pd=0;c.style.touchAction='none';
  c.addEventListener('pointerdown',e=>{try{c.setPointerCapture(e.pointerId)}catch(_){}ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});FP.auto=false;if(ptr.size===2){const [a,b]=[...ptr.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}});
  c.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
@@ -8480,16 +8480,16 @@ function humanoid(o){const g=new T.Group(),c=o.c,a=o.a,w=o.bulk||1;
  m(g,C6,c,[0,2.24,.02],[.27,.38,.26]);m(g,BX,DK,[0,2.23,.22],[.32,.17,.08]);eyes(g,o.glow,2.25,.275,.09);m(g,BX,GOLD,[0,2.38,.23],[.4,.05,.08]);return g}
 function beast(o){const g=new T.Group(),c=o.c,a=o.a;
  m(g,C6,c,[0,1.15,.3],[.55,.8,.5],[1.5708,0,0]);m(g,C6,a,[0,1.05,-.45],[.36,.9,.34],[1.5708,0,0]);
- let li=0;for(const z of [.55,-.7])for(const s of [-1,1])piv(g,'l'+li++,[s*.4,1.15,z],()=>{seg(g,c,[s*.4,1.15,z],[s*.55,.65,z+(z>0?.12:-.22)],.2,.11);seg(g,a,[s*.55,.65,z+(z>0?.12:-.22)],[s*.55,.1,z+.05],.11,.08);m(g,BX,a,[s*.55,.08,z+.14],[.24,.15,.34]);for(const d of [-.07,.07])m(g,C4,GOLD,[s*.55+d,.07,z+.37],[.04,.16,.04],[1.5708,0,0]);m(g,OC,GOLD,[s*.5,1.2,z],[.14,.26,.2])});
- seg(g,c,[0,1.3,.65],[0,1.65,1],.3,.22);m(g,OC,c,[0,1.75,1.1],[.34,.3,.4]);m(g,BX,a,[0,1.66,1.45],[.24,.18,.45]);m(g,BX,DK,[0,1.53,1.4],[.2,.07,.38]);for(const s of [-1,1]){m(g,C4,0xf4ead2,[s*.08,1.52,1.62],[.035,.18,.035],[Math.PI,0,0]);m(g,C4,c,[s*.22,2.1,.95],[.1,.42,.07],[-.3,0,-s*.3])}
- eyes(g,o.glow,1.82,1.45,.16);gem(g,o.glow,0,2,1.34,.07);gem(g,o.glow,0,1.25,.9,.11);
+ let li=0;for(const z of [.55,-.7])for(const s of [-1,1])piv(g,'l'+li++,[s*.4,1.15,z],()=>{seg(g,c,[s*.4,1.15,z],[s*.55,.65,z+(z>0?.12:-.22)],.2,.11);piv(g,'k'+(li-1),[s*.55,.65,z+(z>0?.12:-.22)],()=>{seg(g,a,[s*.55,.65,z+(z>0?.12:-.22)],[s*.55,.1,z+.05],.11,.08);m(g,BX,a,[s*.55,.08,z+.14],[.24,.15,.34]);for(const d of [-.07,.07])m(g,C4,GOLD,[s*.55+d,.07,z+.37],[.04,.16,.04],[1.5708,0,0])});m(g,OC,GOLD,[s*.5,1.2,z],[.14,.26,.2])});
+ const h0=g.children.length;seg(g,c,[0,1.3,.65],[0,1.65,1],.3,.22);m(g,OC,c,[0,1.75,1.1],[.34,.3,.4]);m(g,BX,a,[0,1.66,1.45],[.24,.18,.45]);m(g,BX,DK,[0,1.53,1.4],[.2,.07,.38]);for(const s of [-1,1]){m(g,C4,0xf4ead2,[s*.08,1.52,1.62],[.035,.18,.035],[Math.PI,0,0]);m(g,C4,c,[s*.22,2.1,.95],[.1,.42,.07],[-.3,0,-s*.3])}
+ eyes(g,o.glow,1.82,1.45,.16);gem(g,o.glow,0,2,1.34,.07);{const hd=new T.Group();hd.name='hd';hd.position.set(0,1.3,.65);for(const q of g.children.slice(h0)){q.position.sub(hd.position);hd.add(q)}g.add(hd)}gem(g,o.glow,0,1.25,.9,.11);
  for(let i=0;i<6;i++)m(g,C4,i%2?GOLD:o.glow,[0,1.8-i*.08,.5-i*.3],[.08,.55-i*.04,.12],[-.55,0,0]);
  let p=[0,1.1,-.9];for(let i=1;i<5;i++){const q=[Math.sin(i*.8)*.2,1.1+i*i*.07,-.9-i*.27];seg(g,a,p,q,.15-i*.025,.13-i*.025);p=q}m(g,OC,o.glow,p,[.14,.3,.14]);return g}
 function wraith(o){const g=humanoid(o);for(const k of g.children.slice())if(k.name[0]==='l'||(k.isMesh&&k.position.y<1&&Math.abs(k.position.x)<.6))g.remove(k);
  for(let i=0;i<9;i++){const x=(i-4)*.16;m(g,C4,i%2?o.a:o.c,[x,.72+Math.abs(x)*.2,i%2?.06:-.1],[.17,1.05-Math.abs(x)*.6,.1],[Math.PI,0,x*.5])}m(g,new T.TorusGeometry(.52,.028,4,12),GOLD,[0,2.4,-.25]);return g}
 function eye(o){const g=new T.Group();m(g,new T.IcosahedronGeometry(.7,0),o.c,[0,1.7,0]);m(g,new T.TorusGeometry(.5,.08,4,8),GOLD,[0,1.7,.55]);m(g,OC,0xf4ecff,[0,1.7,.55],[.42,.3,.2],null,true);m(g,OC,o.glow,[0,1.7,.74],[.16,.27,.08],null,true);m(g,BX,DK,[0,1.7,.83],[.045,.3,.03],null,true);
  for(let i=0;i<8;i++){const a=i/8*6.283+.39,x=Math.cos(a),y=Math.sin(a);seg(g,o.a,[x*.6,1.7+y*.6,0],[x*1.05,1.7+y*1.05,.15],.12,.07);seg(g,GOLD,[x*1.05,1.7+y*1.05,.15],[x*1.35,1.7+y*1.2,.5],.06,.004)}return g}
-function dragon(o){const g=beast(o);for(const s of [-1,1]){wing(g,o.a,s,1.5,1.45);horn(g,GOLD,s*.2,1.95,1,s,.9)}return g}
+function dragon(o){const g=beast(o);for(const s of [-1,1]){wing(g,o.a,s,1.5,1.45);const hd=g.getObjectByName('hd'),n=g.children.length;horn(g,GOLD,s*.2,1.95,1,s,.9);for(const q of g.children.slice(n)){q.position.sub(hd.position);hd.add(q)}}return g}
 function build(kind,o,x){const g={h:humanoid,q:beast,w:wraith,e:eye,d:dragon}[kind](o);
  if(x.wing)for(const s of [-1,1])wing(g,x.wing,s,1.8,x.wk||1);if(x.horn)for(const s of [-1,1])horn(g,x.horn,s*.2,2.4,0,s,.85);if(x.crown)crown(g,2.55,o.glow);if(x.cr)for(const s of [-1,1])crystals(g,o.glow,s*.55,2.1,-.15,x.cr);if(x.w){const r=g.getObjectByName('e1'),sh=g.getObjectByName('a1'),n=g.children.length;weapon(g,x.w,x.wc||0xcfd6e4,o.glow);const wp=new T.Group();wp.name='wp';wp.position.set(.95,.92,.27).sub(sh.position).sub(r.position);r.add(wp);for(const q of g.children.slice(n)){q.position.sub(wp.position).sub(sh.position).sub(r.position);wp.add(q)}}
  if(x.cannon){seg(g,DK,[.6,2.15,-.2],[.75,2.35,1.1],.26,.3);m(g,new T.TorusGeometry(.3,.06,5,8),GOLD,[.75,2.35,1.1]);m(g,OC,o.glow,[.75,2.35,1.12],[.18,.18,.08],null,true)}
@@ -8503,12 +8503,12 @@ const LIST=[
 
 const KEY='serigalakristal peribeku beruanghitam ratukristal zombikabut penyihirtulang gargoyle rajalich prajuritbesi meriamhidup minotaur titan bayanganhampa matagelap malaikatjatuh nagahampa'.split(' ');
 const merge=G=>{const by=new Map();for(const c of G.children.slice()){if(c.isMesh){if(!by.has(c.material))by.set(c.material,[]);by.get(c.material).push(c)}else merge(c)}
- for(const [mt,l] of by){if(l.length<2)continue;const P=[],N=[],U=[];for(const o of l){o.updateMatrix();let q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();q.applyMatrix4(o.matrix);for(const v of q.attributes.position.array)P.push(v);for(const v of q.attributes.normal.array)N.push(v);for(const v of q.attributes.uv.array)U.push(v);G.remove(o)}
+ for(const [mt,l] of by){const P=[],N=[],U=[];for(const o of l){o.updateMatrix();let q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();q.applyMatrix4(o.matrix);for(const v of q.attributes.position.array)P.push(v);for(const v of q.attributes.normal.array)N.push(v);for(const v of q.attributes.uv.array)U.push(v);G.remove(o)}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));const o=new T.Mesh(g,mt);o.castShadow=true;G.add(o)}};
 LIST.forEach(([n,kind,pal,extra],i)=>{const boss=i%4===3,sc=boss?(kind==='d'?2.5:2.8):(kind==='q'?1.55:1.6);let tpl=null;
  BUILD[KEY[i]]=()=>{if(!tpl){const b=build(kind,pal,extra);b.name='b';merge(b);tpl=new T.Group();const w=new T.Group();w.scale.setScalar(sc);w.add(b);tpl.add(w)}
   const g=tpl.clone(true),f=p=>[0,1,2,3].map(j=>g.getObjectByName(p+j)).filter(Boolean),gen=kind==='h'?'hum':(kind==='q'||kind==='d')?'quad':'fly';
-  g.userData.p={b:g.getObjectByName('b'),legs:f('l'),arms:f('a'),elbows:f('e'),wrist:g.getObjectByName('wp'),knees:f('k'),spine:g.getObjectByName('sp'),wings:f('w'),gen};return g}});
+  g.userData.p={b:g.getObjectByName('b'),legs:f('l'),arms:f('a'),elbows:f('e'),wrist:g.getObjectByName('wp'),head:g.getObjectByName('hd'),knees:f('k'),spine:g.getObjectByName('sp'),wings:f('w'),gen};return g}});
 }
 /* v392: serangan bertulang - ancang-ancang, pukul, kembali */
 function kkStrike(p,m,sw){if(!p.spine||p.arms.length<2)return;const A=p.arms[1],E=p.elbows[1],A0=p.arms[0],E0=p.elbows[0],S=p.spine;
@@ -8519,7 +8519,8 @@ function kkStrike(p,m,sw){if(!p.spine||p.arms.length<2)return;const A=p.arms[1],
  E.rotation.x=el;E0.rotation.x=-0.15;S.rotation.y=tw;S.rotation.x=ln;
  if(m.slam>0){A.rotation.x=A0.rotation.x=-2.6;E.rotation.x=E0.rotation.x=-0.9;S.rotation.y=0;S.rotation.x=-0.25}}
 function gAnim(p,m,t,mv,lean,sw){const b=p.b;
- if(p.gen==='quad'){const s=Math.sin(t*12)*(mv?0.7:0.03);p.legs.forEach((l,i)=>{l.rotation.x=i%2?-s:s});b.position.z=lean*0.6;b.rotation.x=lean*0.25}
+ if(p.gen==='quad'){const s=Math.sin(t*12)*(mv?0.7:0.03);p.legs.forEach((l,i)=>{l.rotation.x=i%2?-s:s});if(p.knees&&p.knees.length>3)p.knees.forEach((k,i)=>{k.rotation.x=mv?Math.max(0,Math.cos(t*12+(i%2)*Math.PI))*0.8:0});
+  if(p.head){let hx=0,bz=0,br=0,fl=0;if(m.swing){[hx,bz,br,fl]=kkPhase(sw,[-0.55,-0.25,-0.18,0.45],[0.5,0.55,0.15,-0.6]);p.legs[2].rotation.x=p.legs[3].rotation.x=-fl*0.3;p.legs[0].rotation.x=p.legs[1].rotation.x=fl;p.knees[0].rotation.x=p.knees[1].rotation.x=Math.abs(fl)*1.1}p.head.rotation.x=hx;b.position.z=bz;b.rotation.x=br}else{b.position.z=lean*0.6;b.rotation.x=lean*0.25}}
  else if(p.gen==='hum'){const s=Math.sin(t*8)*(mv?0.7:0.05);p.legs[0].rotation.x=s;p.legs[1].rotation.x=-s;p.arms[0].rotation.x=-s*0.8;p.arms[1].rotation.x=s*0.8;b.rotation.x=lean*0.08;if(p.knees&&p.knees.length>1){const c=Math.cos(t*8);p.knees[0].rotation.x=mv?Math.max(0,c)*0.9:(m.swing?lean*0.35:0);p.knees[1].rotation.x=mv?Math.max(0,-c)*0.9:(m.swing?lean*0.35:0)}kkStrike(p,m,sw)}
  else{b.position.y=0.4+Math.sin(t*2)*0.2;p.wings.forEach((w,i)=>{w.rotation.z=(i?-1:1)*Math.sin(t*(mv?12:6))*0.6});b.rotation.x=lean*0.15;b.position.z=lean*0.5;if(p.arms.length>1){p.arms[0].rotation.x=p.arms[1].rotation.x=0;kkStrike(p,m,sw)}}}
 function spawnMap2(add,ok){const f=(t,n,z0,z1)=>{let k=0,tr=0;while(k<n&&tr++<3000){const x=X2+rnd(-120,120),z=rnd(z0,z1);if(!ok(x,z,8)||Math.abs(x-X2)<3.5)continue;add(t,x,z);k++}};
@@ -9021,7 +9022,29 @@ function bossAlertOff(){if(BA){BA.classList.remove('on');BV.classList.remove('on
 
 /* ---------- AI MONSTER ---------- */
 const hbs=m=>m.d.bs||(m.d.boss?2.3:1);
-function animMon(m,dt,mv){const p=m.p,b=p.b;m.anim+=dt*(mv?1:0.35);const t=m.anim,sw=m.swing?Math.min(1,m.swingT/0.5):0,lean=m.swing?Math.sin(sw*Math.PI):0,ty=m.type;
+/* v393: serangan tiga tahap untuk semua monster + bentuk membulat (hanya yang dekat & bos, mati di mode Low) */
+function kkPhase(sw,W,H){const [a,b,k]=sw<0.45?[null,W,sw/0.45]:sw<0.65?[W,H,(sw-0.45)/0.2]:[H,null,(sw-0.65)/0.35],e=k*k*(3-2*k);return W.map((_,i)=>{const x=a?a[i]:0,y=b?b[i]:0;return x+(y-x)*e})}
+function animMon(m,dt,mv){kkAnim0(m,dt,mv);const p=m.p;if(!p||!p.b||p.spine||p.head)return;const b=p.b;
+ if(m.swing){const sw=Math.min(1,m.swingT/0.5),[z,rx,sy,arm]=kkPhase(sw,[-0.2,-0.22,0.08,-2.5],[0.45,0.32,-0.1,-0.6]);b.position.z=z;b.rotation.x=rx;b.scale.y*=1+sy;b.scale.x*=1-sy*0.6;b.scale.z*=1-sy*0.6;if(p.arms&&p.arms[1])p.arms[1].rotation.x=arm;m.kkA=1}
+ else if(m.kkA){m.kkA=0;b.position.z=0;b.rotation.x=0}}
+var KKBV=new WeakMap();
+function kkRound(geo){let r=KKBV.get(geo);if(r)return r;const P=geo.attributes.position,I=geo.index,n=I?I.count:P.count;if(n>4500||geo.groups.length>1){KKBV.set(geo,geo);return geo}
+ const extra=['uv','color'].filter(k=>geo.attributes[k]),V=[],map=new Map(),F=[];
+ const id=(x,y,z)=>{const k=Math.round(x*500)+','+Math.round(y*500)+','+Math.round(z*500);let j=map.get(k);if(j===undefined){j=V.length;V.push(new T.Vector3(x,y,z));map.set(k,j)}return j};
+ const corner=i=>{const c={v:id(P.getX(i),P.getY(i),P.getZ(i))};for(const k of extra){const a=geo.attributes[k];c[k]=[];for(let q=0;q<a.itemSize;q++)c[k].push(a.array[i*a.itemSize+q])}return c};
+ const mid=(a,b)=>{const u=V[a.v],w=V[b.v],c={v:id((u.x+w.x)/2,(u.y+w.y)/2,(u.z+w.z)/2)};for(const k of extra)c[k]=a[k].map((x,q)=>(x+b[k][q])/2);return c};
+ for(let i=0;i+2<n;i+=3){const [a,b,c]=[0,1,2].map(j=>corner(I?I.getX(i+j):i+j)),x=mid(a,b),y=mid(b,c),z=mid(c,a);F.push([a,x,z],[x,b,y],[z,y,c],[x,y,z])}
+ const nb=V.map(()=>new Set());for(const f of F){const [a,b,c]=f.map(q=>q.v);nb[a].add(b).add(c);nb[b].add(a).add(c);nb[c].add(a).add(b)}
+ let W=V;for(const l of [0.3,-0.2]){W=W.map((v,i)=>{if(!nb[i].size)return v;const s=new T.Vector3();for(const j of nb[i])s.add(W[j]);return v.clone().lerp(s.divideScalar(nb[i].size),l)})}
+ /* tepi tajam (>50 derajat) tetap tegas supaya tidak menggembung seperti bola */
+ const ab=new T.Vector3(),ac=new T.Vector3(),FN=[],adj=V.map(()=>[]);F.forEach((f,fi)=>{const [a,b,c]=f.map(q=>q.v);ab.subVectors(W[b],W[a]);ac.subVectors(W[c],W[a]);FN.push(new T.Vector3().crossVectors(ab,ac).normalize());adj[a].push(fi);adj[b].push(fi);adj[c].push(fi)});
+ const out={position:[],normal:[]};for(const k of extra)out[k]=[];const m=new T.Vector3();F.forEach((f,fi)=>{for(const q of f){const w=W[q.v];m.set(0,0,0);for(const j of adj[q.v])if(FN[j].dot(FN[fi])>0.64)m.add(FN[j]);m.normalize();out.position.push(w.x,w.y,w.z);out.normal.push(m.x,m.y,m.z);for(const k of extra)out[k].push(...q[k])}});
+ r=new T.BufferGeometry();r.setAttribute('position',new T.Float32BufferAttribute(out.position,3));r.setAttribute('normal',new T.Float32BufferAttribute(out.normal,3));for(const k of extra)r.setAttribute(k,new T.BufferAttribute(new geo.attributes[k].array.constructor(out[k]),geo.attributes[k].itemSize,geo.attributes[k].normalized));KKBV.set(geo,r);return r}
+function kkBevel(g,on){if(!!g.userData.kkBv===on)return;let list=g.userData.kkLod;if(!list){if(!on)return;list=g.userData.kkLod=[];const walk=o=>{if(o.name==='wp')return;if(o.isMesh&&!o.userData.blob&&!Array.isArray(o.material)&&!o.material.isMeshBasicMaterial){const ge=o.geometry;if(!ge.boundingSphere)ge.computeBoundingSphere();if(ge.boundingSphere.radius*Math.max(o.scale.x,o.scale.y,o.scale.z)>0.3){const hi=kkRound(ge);if(hi!==ge){const lm=o.material,hm=lm.clone();hm.flatShading=false;hm.onBeforeCompile=lm.onBeforeCompile;hm.userData=lm.userData;list.push({o,lo:ge,hi,hm})}}}for(const c of o.children)walk(c)};walk(g)}
+ for(const e of list){if(on){e.lm=e.o.material;e.o.geometry=e.hi;if(e.lm.flatShading){e.o.material=e.hm}}else{e.o.geometry=e.lo;if(e.o.material===e.hm)e.o.material=e.lm}}g.userData.kkBv=on}
+var kkLodT=0;
+function tickBevel(dt){kkLodT-=dt;if(kkLodT>0)return;kkLodT=0.4;let made=0;for(const m of MONS){const g=m.g;if(!g||!g.visible||!g.userData.dr)continue;const near=!LQ&&(!!(m.d&&m.d.boss)||Math.hypot(m.x-P.pos.x,m.z-P.pos.z)<(g.userData.kkBv?22:18));if(near&&!g.userData.kkLod){if(made>=2)continue;made++}kkBevel(g,near)}}
+function kkAnim0(m,dt,mv){const p=m.p,b=p.b;m.anim+=dt*(mv?1:0.35);const t=m.anim,sw=m.swing?Math.min(1,m.swingT/0.5):0,lean=m.swing?Math.sin(sw*Math.PI):0,ty=m.type;
  if(ty!=='slime')b.scale.set(1,1,1);
  if(ty==='slime'){const k=mv?Math.abs(Math.sin(t*7)):0,s=1+0.09*Math.sin(t*5)-0.1*k;b.position.y=k*0.45;b.position.z=lean*0.5;b.scale.set(1/Math.sqrt(s),s,1/Math.sqrt(s))}
  else if(ty==='rabbit'){const k=mv?Math.abs(Math.sin(t*9)):0;b.position.y=k*0.55;b.rotation.x=-k*0.25+lean*0.5;p.ears.forEach((e,i)=>{e.rotation.x=Math.sin(t*4+i)*0.12-k*0.4})}
@@ -10578,7 +10601,7 @@ addEventListener('keydown',e=>{if(e.code==='Escape'&&UI.open)closeMods()});
 
 /* ---------- INIT ---------- */
 buildHud();
-ANIM.push(dt=>{KKRIM.value=LQ?0:1;kkEmTick(clamp((nightK-0.1)*2.5,0,1));try{tickSfx(dt)}catch(e){if(!KKSND.err){KKSND.err=1;console.error('v388',e)}}tickWet(dt,clamp((nightK-0.1)*2.5,0,1));tickBloom(clamp((nightK-0.1)*2.5,0,1));tickPortals(dt);tickFires(dt);if(started&&HW.on&&H)hwFrame(dt)});
+ANIM.push(dt=>{try{tickBevel(dt)}catch(e){if(!window.__bvErr){window.__bvErr=1;console.error('v393',e)}}KKRIM.value=LQ?0:1;kkEmTick(clamp((nightK-0.1)*2.5,0,1));try{tickSfx(dt)}catch(e){if(!KKSND.err){KKSND.err=1;console.error('v388',e)}}tickWet(dt,clamp((nightK-0.1)*2.5,0,1));tickBloom(clamp((nightK-0.1)*2.5,0,1));tickPortals(dt);tickFires(dt);if(started&&HW.on&&H)hwFrame(dt)});
 /* ---------- TOMBOL PETA: Ke Portal Eldoria ---------- */
 try{const bar=document.createElement('div');bar.className='mzbar';bar.id='mzEld';bar.innerHTML='<button id="mzEldB" style="background:#7b4bd8;font-size:15px">\u2726 Ke Portal Eldoria</button>';const ref=$('#mzMisBar');ref.parentNode.insertBefore(bar,ref.nextSibling);
  $('#mzEldB').onclick=()=>{if(!CP){toast('Portal belum siap.');return}S.wp={x:CP.fx,z:CP.fz,n:'Portal Eldoria'};wpUi();save();sfxCoin();$('#mapm').classList.remove('on');autoStart()}}catch(e){console.error('tombol portal',e)}
@@ -10716,7 +10739,7 @@ function jsel3Init(){try{const S=JSL;if(typeof person!=='function'||!P.obj)retur
  const sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x9a93c0,.55));const dl=new T.DirectionalLight(0xfff3dd,.5);dl.position.set(-3,6,5);sc.add(dl);sc.add(g);
  const cam=new T.PerspectiveCamera(30,W/Hh,.1,80),bb=new T.Box3().setFromObject(g),hh=Math.max(1.5,bb.max.y-bb.min.y);
  const dist=(hh*0.76)/Math.tan(15*Math.PI/180),ty=bb.min.y+hh*0.57;cam.position.set(0,ty,dist);cam.lookAt(0,ty,0);
- S.hero=g;S.r=r;S.sc=sc;S.cam=cam;S.cv=cv;S.out=T.OutlineEffect?new T.OutlineEffect(r,{defaultThickness:.005,defaultColor:[.14,.11,.2]}):null;S.base=0;
+ S.hero=g;S.r=r;S.sc=sc;S.cam=cam;S.cv=cv;S.out=T.OutlineEffect?new T.OutlineEffect(r,{defaultThickness:.0033,defaultColor:[.14,.11,.2]}):null;S.base=0;
  S.stg.appendChild(cv);return true}catch(e){console.error('jsel3Init',e);return false}}
 function jsel3Dress(k){const S=JSL,live=P.obj,oj=H.job,ol=H.jlv,lv=Math.max(jLvOf(k),10);
  try{jclear();kkHeroSync();P.obj=S.hero;if(k!=='novice'&&JOBS[k]){H.job=k;H.jlv=lv;buildGear()}}catch(e){console.error('jsel3Dress',e)}finally{H.job=oj;H.jlv=ol;P.obj=live}}
