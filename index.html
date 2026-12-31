@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v396</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v397</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -8686,6 +8686,80 @@ function kkGlowParts(g){if(window.KKNOGLOW||g.userData.kkEm)return;g.userData.kk
  const all=[];for(const o of list){o.getWorldScale(ws);const k=Math.max(Math.abs(ws.x),Math.abs(ws.y),Math.abs(ws.z))||1;for(const q of kkEmSpots(o.geometry)){const world=q.r*k;if(world>=0.02&&world<=0.55)all.push({o,q,k,world})}}
  all.sort((a,b)=>b.world-a.world);for(const e of all.slice(0,8)){const sp=new T.Sprite(kkEmMat(e.o.material.color.getHex()));sp.position.copy(e.q.c);sp.scale.setScalar(Math.min(1.5,e.world*3+0.28)/e.k);e.o.add(sp)}}
 function kkEmTick(n){if(!KKEM)return;for(const m of KKEM.mats.values()){m.visible=!LQ;m.opacity=0.55+0.35*n}}
+/* v397: Naga Api berkulit menyambung + tulang (skinned mesh) */
+var KKNG=null;
+function kkNagaData(){if(KKNG)return KKNG;const V=a=>new T.Vector3(...a),prim=[];
+ const BP={body:[0,2.2,0]},PAR={body:null};const bone=(n,par,at)=>{BP[n]=at;PAR[n]=par};
+ const chain=(pts,rs,k,bn)=>{for(let i=0;i<pts.length-1;i++)prim.push({a:V(pts[i]),b:V(pts[i+1]),r1:Math.max(.075,rs[i]),r2:Math.max(.075,rs[i+1]),k,bn:Array.isArray(bn)?bn[i]:bn})};
+ chain([[0,2.0,-1.15],[0,2.0,-.35],[0,2.25,.45],[0,2.5,.95]],[.5,.72,.95,.6],.3,'body');
+ const nk=[[0,2.5,.85],[0,3.4,1.35],[0,4.15,1.3],[0,4.62,1.62]];bone('n1','body',nk[0]);bone('n2','n1',nk[1]);bone('n3','n2',nk[2]);bone('head','n3',nk[3]);
+ chain(nk,[.6,.4,.29,.27],.3,['n1','n2','n3']);
+ const H=V(nk[3]),fw=V([0,-.16,1]).normalize(),at=(f,u,s=0)=>{const p=H.clone().addScaledVector(fw,f);p.y+=u;p.x+=s;return p.toArray()};
+ bone('jaw','head',at(.05,-.17));
+ chain([at(-.05,.06),at(.34,.1),at(.8,-.05),at(1.08,-.07)],[.36,.31,.18,.15],.12,'head');chain([at(.05,-.2),at(.45,-.27),at(.94,-.28)],[.22,.14,.09],.04,'jaw');
+ for(const s of[-1,1])chain([at(.08,.29,s*.2),at(.46,.24,s*.23)],[.14,.08],.09,'head');
+ const tl=[[0,2.0,-1.1],[0,1.65,-1.85],[0,1.35,-2.5],[0,1.18,-3.1],[0,1.2,-3.65],[0,1.42,-4.1],[0,1.78,-4.4]];
+ for(let i=0;i<5;i++)bone('t'+i,i?'t'+(i-1):'body',tl[i]);chain(tl,[.46,.32,.23,.17,.12,.08,.06],.2,['t0','t1','t2','t3','t4','t4']);
+ const legs=[];const leg=(n,a,b,c,d,r0)=>{bone(n+'h','body',a);bone(n+'k',n+'h',b);bone(n+'a',n+'k',c);chain([a,b],[r0,.17],.22,n+'h');chain([b,c],[.19,.11],.1,n+'k');chain([c,d],[.11,.13],.1,n+'a');legs.push({n,d})};
+ leg('fl',[-.5,2.05,.55],[-1.0,1.25,.75],[-.95,.48,1.3],[-.95,.19,1.6],.38);leg('fr',[.5,2.05,.55],[1.0,1.25,.75],[.95,.48,1.3],[.95,.19,1.6],.38);
+ leg('rl',[-.45,1.95,-.8],[-.93,1.38,-.4],[-.91,.65,-1.3],[-.91,.17,-1.0],.46);leg('rr',[.45,1.95,-.8],[.93,1.38,-.4],[.91,.65,-1.3],[.91,.17,-1.0],.46);
+ const wings=[];for(const s of[-1,1]){const n=s<0?'wl':'wr',r=[s*.4,2.75,.3],el=[s*1.5,3.75,-.1],wr=[s*2.5,4.15,-.45],tips=[[s*4.1,4.0,-.9],[s*3.55,2.9,-1.35],[s*2.5,2.4,-1.45],[s*1.2,2.2,-1.15]];
+  bone(n,'body',r);chain([r,el,wr],[.25,.11,.085],.18,n);wings.push({n,r,el,wr,tips})}
+ /* kulit: SDF halus -> satu permukaan */
+ const pa=new T.Vector3(),ba=new T.Vector3(),dist=(q,x,y,z)=>{pa.set(x-q.a.x,y-q.a.y,z-q.a.z);ba.subVectors(q.b,q.a);const h=Math.max(0,Math.min(1,pa.dot(ba)/ba.lengthSq()));return pa.addScaledVector(ba,-h).length()-(q.r1+(q.r2-q.r1)*h)};
+ const blend=(d,e,k)=>{const m=Math.max(k-Math.abs(d-e),0)/k;return Math.min(d,e)-m*m*k*.25},sdf=(x,y,z)=>{let d=9;for(const q of prim)d=blend(d,dist(q,x,y,z),q.k);return d};
+ const s=.1,mn=[-2.9,0,-4.7],mx=[2.9,5.4,3.4],N=mn.map((v,i)=>Math.ceil((mx[i]-v)/s)+1),[nx,ny,nz]=N,F=new Float32Array(nx*ny*nz).fill(9),id=(i,j,k)=>i+nx*(j+ny*k);
+ for(const q of prim){const R=Math.max(q.r1,q.r2)+q.k+2*s,lo=[0,1,2].map(c=>Math.max(0,Math.floor((Math.min(q.a.getComponent(c),q.b.getComponent(c))-R-mn[c])/s))),hi=[0,1,2].map(c=>Math.min(N[c]-1,Math.ceil((Math.max(q.a.getComponent(c),q.b.getComponent(c))+R-mn[c])/s)));
+  for(let z=lo[2];z<=hi[2];z++)for(let y=lo[1];y<=hi[1];y++)for(let x=lo[0];x<=hi[0];x++){const i=id(x,y,z);F[i]=blend(F[i],dist(q,mn[0]+x*s,mn[1]+y*s,mn[2]+z*s),q.k)}}
+ const P=[],cell=new Map(),C=[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]],E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],v=new Float32Array(8);
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){let neg=0;for(let c=0;c<8;c++){v[c]=F[id(i+C[c][0],j+C[c][1],k+C[c][2])];if(v[c]<0)neg++}if(!neg||neg===8)continue;let n=0,x=0,y=0,z=0;for(const [a,b] of E)if((v[a]<0)!==(v[b]<0)){const t=v[a]/(v[a]-v[b]);x+=C[a][0]+(C[b][0]-C[a][0])*t;y+=C[a][1]+(C[b][1]-C[a][1])*t;z+=C[a][2]+(C[b][2]-C[a][2])*t;n++}
+  cell.set(id(i,j,k),P.length/3);P.push(mn[0]+(i+x/n)*s,mn[1]+(j+y/n)*s,mn[2]+(k+z/n)*s)}
+ const I=[];for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const a=F[id(i,j,k)]<0;for(let ax=0;ax<3;ax++){const q=[i,j,k];q[ax]++;if((F[id(q[0],q[1],q[2])]<0)===a)continue;const u=(ax+1)%3,w=(ax+2)%3,c=[[1,1],[0,1],[0,0],[1,0]].map(([du,dw])=>{const p=[i,j,k];p[u]-=du;p[w]-=dw;return cell.get(id(p[0],p[1],p[2]))});if(c.some(t=>t===undefined))continue;const [A,B,D,G]=c;a?I.push(A,B,D,A,D,G):I.push(A,D,B,A,G,D)}}
+ const names=Object.keys(BP),nr=[],col=[],uv=[],si=[],sw=[],red=new T.Color(0xb8302a),top=new T.Color(0x5e1216),bel=new T.Color(0xd9a35c),tmp=new T.Color(),n=new T.Vector3();
+ for(let i=0;i<P.length;i+=3){const x=P[i],y=P[i+1],z=P[i+2],e=.04;n.set(sdf(x+e,y,z)-sdf(x-e,y,z),sdf(x,y+e,z)-sdf(x,y-e,z),sdf(x,y,z+e)-sdf(x,y,z-e)).normalize();nr.push(n.x,n.y,n.z);
+  tmp.copy(red).lerp(top,Math.max(0,n.y)*.75);const belly=Math.max(0,Math.min(1,(-n.y+.1)*2))*(Math.abs(x)<.55&&y>1.2&&z>-1.6?1:0),front=(Math.abs(x)<.4&&z>.8&&y>2&&y<4.4&&n.z>.35&&n.y<.45)?.9:0;tmp.lerp(bel,Math.max(belly,front));if(y<.6)tmp.lerp(top,(0.6-y)*1.4);col.push(tmp.r,tmp.g,tmp.b);uv.push((z+x*.6)*.9,(y+x*.4)*.9);
+  const best={};let dm=9;for(const q of prim){const d=dist(q,x,y,z);if(best[q.bn]===undefined||d<best[q.bn])best[q.bn]=d;if(d<dm)dm=d}
+  const two=Object.entries(best).sort((a,b)=>a[1]-b[1]).slice(0,2),wt=two.map(t=>Math.exp(-(t[1]-dm)/.09)),sum=wt[0]+(wt[1]||0);si.push(names.indexOf(two[0][0]),two[1]?names.indexOf(two[1][0]):0,0,0);sw.push(wt[0]/sum,(wt[1]||0)/sum,0,0)}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('normal',new T.Float32BufferAttribute(nr,3));geo.setAttribute('color',new T.Float32BufferAttribute(col,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+ geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));geo.setIndex(I);geo.boundingSphere=new T.Sphere(new T.Vector3(0,2.5,0),7);
+ /* bagian keras: tanduk, mata, taring, cakar, duri, selaput sayap */
+ const cv=document.createElement('canvas');cv.width=cv.height=256;const x2=cv.getContext('2d');x2.fillStyle='#fff';x2.fillRect(0,0,256,256);x2.lineWidth=4;for(let r=0;r<13;r++)for(let k=0;k<9;k++){x2.strokeStyle='rgba(40,0,0,.34)';x2.beginPath();x2.arc(k*32+(r%2)*16,r*21.33,15,.25,2.9);x2.stroke()}const tx=new T.CanvasTexture(cv);tx.wrapS=tx.wrapT=T.RepeatWrapping;
+ const toonM=o=>new T.MeshToonMaterial(o),M={skin:toonM({vertexColors:true,map:tx,skinning:true}),horn:toonM({color:0xe6d3a3}),memb:toonM({color:0x7e2028,side:T.DoubleSide}),bone:toonM({color:0x5e1216}),eye:new T.MeshBasicMaterial({color:0xffb422}),dk:new T.MeshBasicMaterial({color:0x1c0a05})};
+ const hard=new Map(),put=(bn,mt,g)=>{const k=bn+'|'+mt,h=g.index?g.toNonIndexed():g;if(!hard.has(k))hard.set(k,[]);hard.get(k).push(h)};
+ const curve=(bn,a,m,b,r,mt='horn',tp=.93)=>{const c=new T.QuadraticBezierCurve3(V(a),V(m),V(b)),gg=new T.TubeGeometry(c,8,r,6,false),p=gg.attributes.position;for(let i=0;i<=8;i++){const o=c.getPointAt(i/8);for(let j=0;j<=6;j++){const q=i*7+j,w=new T.Vector3().fromBufferAttribute(p,q).sub(o).multiplyScalar(1-i/8*tp).add(o);p.setXYZ(q,w.x,w.y,w.z)}}gg.computeVertexNormals();put(bn,mt,gg)};
+ const ball=(bn,p,r,mt,sc=[1,1,1])=>{const gg=new T.SphereGeometry(r,10,8);gg.scale(...sc);gg.translate(...p);put(bn,mt,gg)};
+ for(const sd of[-1,1]){curve('head',at(.02,.34,sd*.22),at(-.55,.75,sd*.42),at(-1.35,.78,sd*.5),.14);curve('head',at(-.05,.08,sd*.3),at(-.45,.18,sd*.55),at(-.85,.14,sd*.6),.085);curve('head',at(0,-.16,sd*.27),at(-.3,-.22,sd*.46),at(-.62,-.2,sd*.5),.06);
+  ball('head',at(.5,.17,sd*.27),.095,'eye',[.7,.75,1.3]);ball('head',at(.53,.17,sd*.335),.045,'dk',[.5,1.5,.6]);curve('head',at(.22,.3,sd*.28),at(.45,.33,sd*.34),at(.72,.2,sd*.25),.06,'horn',.6);ball('head',at(1.12,.02,sd*.09),.03,'dk');
+  curve('head',at(.86,-.12,sd*.14),at(.88,-.2,sd*.15),at(.86,-.3,sd*.14),.035,'horn',.9);curve('head',at(.66,-.12,sd*.19),at(.68,-.19,sd*.2),at(.66,-.25,sd*.19),.028,'horn',.9);curve('jaw',at(.75,-.27,sd*.1),at(.77,-.21,sd*.11),at(.76,-.13,sd*.1),.026,'horn',.9)}
+ for(const l of legs)for(let k=-1;k<=1;k++){const f=l.d;curve(l.n+'a',[f[0]+k*.1,f[1]-.02,f[2]+.1],[f[0]+k*.16,f[1]+.02,f[2]+.28],[f[0]+k*.19,f[1]-.14,f[2]+.4],.065)}
+ const ray=(x,z,y0)=>{let y=y0;while(y>0&&sdf(x,y,z)>0)y-=.03;return y};
+ [['n3',nk[2]],['n2',nk[1]],['body',[0,2.5,.6]],['body',[0,2.3,.15]],['body',[0,2.1,-.35]],['body',[0,2.0,-.8]],['t0',tl[0]],['t1',tl[1]],['t2',tl[2]],['t3',tl[3]],['t4',tl[4]]].forEach(([bn,p],i)=>{const y=ray(p[0],p[2],p[1]+1.1)-.05,h=Math.max(.14,.5-Math.abs(i-3)*.05);curve(bn,[0,y,p[2]],[0,y+h*.8,p[2]-.06],[0,y+h,p[2]-.34],.1)});
+ curve('t4',tl[6],[0,2.2,-4.55],[0,2.6,-4.4],.13);
+ for(const w of wings){const pts=[],tri=(a,b,c)=>pts.push(...a,...b,...c),mid=(a,b)=>[(a[0]+b[0])/2*.9+w.wr[0]*.1,(a[1]+b[1])/2*.9+w.wr[1]*.1,(a[2]+b[2])/2*.9+w.wr[2]*.1];for(let i=0;i<3;i++){const m=mid(w.tips[i],w.tips[i+1]);tri(w.wr,w.tips[i],m);tri(w.wr,m,w.tips[i+1])}tri(w.wr,w.tips[3],w.el);tri(w.el,w.tips[3],w.r);
+  const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(pts,3));bg.computeVertexNormals();put(w.n,'memb',bg);for(const t of w.tips.slice(0,3))curve(w.n,w.wr,[(w.wr[0]+t[0])/2,(w.wr[1]+t[1])/2+.12,(w.wr[2]+t[2])/2],t,.075,'bone',.85);curve(w.n,w.wr,[w.wr[0],w.wr[1]+.3,w.wr[2]+.05],[w.wr[0],w.wr[1]+.5,w.wr[2]+.2],.07)}
+ const parts=[];for(const [k,list] of hard){const [bn,mt]=k.split('|'),P2=[],N2=[];for(const g of list){P2.push(...g.attributes.position.array);N2.push(...g.attributes.normal.array)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P2,3));g.setAttribute('normal',new T.Float32BufferAttribute(N2,3));const o=V(BP[bn]);g.translate(-o.x,-o.y,-o.z);parts.push({bn,mt,g})}
+ const local=names.map(k=>V(BP[k]).sub(PAR[k]?V(BP[PAR[k]]):V([0,0,0])));
+ const fire=[[1.45,-.3,.0,.55],[1.85,-.36,.1,.8],[2.3,-.42,-.08,1.1]].map(q=>({p:V(at(q[0],q[1],q[2])).sub(V(BP.head)),s:q[3]}));
+ return KKNG={geo,M,parts,names,PAR,local,fire,tri:I.length/3}}
+function kkNaga(){const D=kkNagaData(),g=new T.Group(),root=new T.Group(),bones={},list=[];
+ D.names.forEach((k,i)=>{const b=new T.Bone();b.name=k;b.position.copy(D.local[i]);bones[k]=b;list.push(b)});D.names.forEach(k=>{if(D.PAR[k])bones[D.PAR[k]].add(bones[k])});
+ const skin=new T.SkinnedMesh(D.geo,D.M.skin);skin.add(bones.body);root.add(skin);skin.updateMatrixWorld(true);skin.bind(new T.Skeleton(list));skin.frustumCulled=false;skin.castShadow=true;
+ for(const q of D.parts){const m=new T.Mesh(q.g,D.M[q.mt]);m.frustumCulled=false;bones[q.bn].add(m)}
+ const fire=D.fire.map(f=>{const s=new T.Sprite(kkEmMat(0xff9a2a));s.position.copy(f.p);s.scale.setScalar(f.s);s.visible=false;bones.head.add(s);return s});
+ g.add(root);root.scale.setScalar(KKNGS/0.7);g.scale.setScalar(MON.naga.bs*0.7);
+ g.userData.noBevel=1;g.userData.p={b:root,legs:[],arms:[],wings:[],gen:'kkn',kkn:{bones,fire,cur:{},walk:0}};return g}
+var KKNGS=0.36;
+function kkNagaAnim(m,dt,mv){const u=m.p.kkn,B=u.bones,d=Math.min(.05,Math.max(dt,0));m.anim+=dt*(mv?1:.35);u.walk+=((mv?1:0)-u.walk)*Math.min(1,d*8);u.ph=(u.ph||0)+d*(mv?7:1.6);u.br=(u.br||0)+d*1.8;
+ const sw=m.swing?Math.min(1,m.swingT/0.5):0,e=k=>k*k*(3-2*k);let w=0,h=0;if(m.swing){if(sw<.45)w=e(sw/.45);else if(sw<.65){const k=e((sw-.45)/.2);w=1-k;h=k}else h=1-e((sw-.65)/.35)}
+ if(m.slam>0){w=1;h=0}
+ const br=Math.sin(u.br),ph=u.ph,W=u.walk,tg={'body.x':-.06*w+.07*h,'n1.x':br*.025-.3*w+.55*h,'n2.x':br*.02-.22*w+.42*h,'n3.x':.05*w+.12*h,'head.x':-br*.03+.3*w-.6*h,'head.y':m.swing?0:Math.sin(u.br*.35)*.16*(1-W),'jaw.x':.04+br*.02+.12*w+.55*h,
+  'wl.z':-(br*.07+.45*w+.3*h+Math.sin(ph)*.08*W),'wr.z':br*.07+.45*w+.3*h+Math.sin(ph)*.08*W};
+ for(let i=0;i<5;i++){tg['t'+i+'.y']=Math.sin(u.br*.9-i*.7)*.1*(1+W*.6);tg['t'+i+'.x']=i===0?.18*(w+h):0}
+ [['fl',0],['fr',Math.PI],['rl',Math.PI],['rr',0]].forEach(([n,o])=>{const s=Math.sin(ph+o),lift=Math.max(0,Math.cos(ph+o));tg[n+'h.x']=-s*.42*W;tg[n+'k.x']=lift*.55*W;tg[n+'a.x']=lift*.3*W});
+ tg['frh.x']+=-.55*w-.2*h;tg['frk.x']+=.7*w+.1*h;
+ const a=Math.min(1,d*16),c=u.cur;for(const key in tg){const [bn,ax]=key.split('.');c[key]=(c[key]||0)+(tg[key]-(c[key]||0))*a;B[bn].rotation[ax]=c[key]}
+ m.p.b.position.y=Math.abs(Math.sin(ph))*.09*W;const on=m.swing&&sw>.5&&sw<.85;for(const f of u.fire)f.visible=on}
+BUILD.naga=kkNaga;
 function dress(g,type,rad){const kind=KIND[type]||'fur',list=[];
  g.traverse(o=>{if(!o.isMesh||o.userData.blob||o.userData.an||!o.visible||o.material.isMeshToonMaterial)return;const s=Math.max(o.scale.x,o.scale.y,o.scale.z);if(s<0.18)return;const om=o.material,h=om.color?om.color.getHex():0;if(h===0x1b1a22||h===0xffffff||om.isMeshBasicMaterial)return;
   const key=om.uuid+kind;let nm=DMAT[key];if(!nm){nm=om.clone();nm.map=monTex(kind);if(om.userData&&om.userData.outlineParameters)nm.userData.outlineParameters=om.userData.outlineParameters;nm.needsUpdate=true;DMAT[key]=nm}
@@ -9061,7 +9135,7 @@ function kkJoints(m,dt){if(!KKLT.includes(m.type))return;const p=m.p,off=LQ?0:1,
  (p.legs||[]).forEach((l,i)=>{const r=l.rotation.x,pr=j.prev[i]===undefined?r:j.prev[i];j.prev[i]=r;const tg=Math.max(0,Math.min(1.1,(pr-r)/d*0.45))+(sw>=0&&sw<0.45?0.6*sw/0.45:0);j.k[i]=(j.k[i]||0)+(tg-(j.k[i]||0))*Math.min(1,d*14);kkLimb(l,j.k[i]*off)});
  let el=-0.25;if(sw>=0)el=sw<0.45?-0.25-1.25*(sw/0.45):sw<0.65?-1.5+1.4*((sw-0.45)/0.2):-0.1-0.15*((sw-0.65)/0.35);j.e=el;
  (p.arms||[]).forEach((a,i)=>kkLimb(a,(i===1?el:-0.25)*off))}
-function animMon(m,dt,mv){kkAnim0(m,dt,mv);if(m.p&&m.p.b&&!m.p.spine&&!m.p.head)try{kkJoints(m,dt)}catch(e){if(!window.__kjErr){window.__kjErr=1;console.error('v396',e)}}const p=m.p;if(!p||!p.b||p.spine||p.head)return;const b=p.b;
+function animMon(m,dt,mv){if(m.p&&m.p.kkn){kkNagaAnim(m,dt,mv);return}kkAnim0(m,dt,mv);if(m.p&&m.p.b&&!m.p.spine&&!m.p.head)try{kkJoints(m,dt)}catch(e){if(!window.__kjErr){window.__kjErr=1;console.error('v396',e)}}const p=m.p;if(!p||!p.b||p.spine||p.head)return;const b=p.b;
  if(m.swing){const sw=Math.min(1,m.swingT/0.5),[z,rx,sy,arm]=kkPhase(sw,[-0.2,-0.22,0.08,-2.5],[0.45,0.32,-0.1,-0.6]);b.position.z=z;b.rotation.x=rx;b.scale.y*=1+sy;b.scale.x*=1-sy*0.6;b.scale.z*=1-sy*0.6;if(p.arms&&p.arms[1])p.arms[1].rotation.x=arm;m.kkA=1}
  else if(m.kkA){m.kkA=0;b.position.z=0;b.rotation.x=0}}
 var KKBV=new WeakMap();
@@ -9077,7 +9151,7 @@ function kkRound(geo){let r=KKBV.get(geo);if(r)return r;const P=geo.attributes.p
  const ab=new T.Vector3(),ac=new T.Vector3(),FN=[],adj=V.map(()=>[]);F.forEach((f,fi)=>{const [a,b,c]=f.map(q=>q.v);ab.subVectors(W[b],W[a]);ac.subVectors(W[c],W[a]);FN.push(new T.Vector3().crossVectors(ab,ac).normalize());adj[a].push(fi);adj[b].push(fi);adj[c].push(fi)});
  const out={position:[],normal:[]};for(const k of extra)out[k]=[];const m=new T.Vector3();F.forEach((f,fi)=>{for(const q of f){const w=W[q.v];m.set(0,0,0);for(const j of adj[q.v])if(FN[j].dot(FN[fi])>0.64)m.add(FN[j]);m.normalize();out.position.push(w.x,w.y,w.z);out.normal.push(m.x,m.y,m.z);for(const k of extra)out[k].push(...q[k])}});
  r=new T.BufferGeometry();r.setAttribute('position',new T.Float32BufferAttribute(out.position,3));r.setAttribute('normal',new T.Float32BufferAttribute(out.normal,3));for(const k of extra)r.setAttribute(k,new T.BufferAttribute(new geo.attributes[k].array.constructor(out[k]),geo.attributes[k].itemSize,geo.attributes[k].normalized));KKBV.set(geo,r);return r}
-function kkBevel(g,on){if(!!g.userData.kkBv===on)return;let list=g.userData.kkLod;if(!list){if(!on)return;list=g.userData.kkLod=[];const walk=o=>{if(o.name==='wp')return;if(o.isMesh&&!o.userData.blob&&!Array.isArray(o.material)&&!o.material.isMeshBasicMaterial){const ge=o.geometry;if(!ge.boundingSphere)ge.computeBoundingSphere();if(ge.boundingSphere.radius*Math.max(o.scale.x,o.scale.y,o.scale.z)>0.3){const hi=kkRound(ge);if(hi!==ge){const lm=o.material,hm=lm.clone();hm.flatShading=false;hm.onBeforeCompile=lm.onBeforeCompile;hm.userData=lm.userData;list.push({o,lo:ge,hi,hm})}}}for(const c of o.children)walk(c)};walk(g)}
+function kkBevel(g,on){if(g.userData.noBevel||!!g.userData.kkBv===on)return;let list=g.userData.kkLod;if(!list){if(!on)return;list=g.userData.kkLod=[];const walk=o=>{if(o.name==='wp')return;if(o.isMesh&&!o.userData.blob&&!Array.isArray(o.material)&&!o.material.isMeshBasicMaterial){const ge=o.geometry;if(!ge.boundingSphere)ge.computeBoundingSphere();if(ge.boundingSphere.radius*Math.max(o.scale.x,o.scale.y,o.scale.z)>0.3){const hi=kkRound(ge);if(hi!==ge){const lm=o.material,hm=lm.clone();hm.flatShading=false;hm.onBeforeCompile=lm.onBeforeCompile;hm.userData=lm.userData;list.push({o,lo:ge,hi,hm})}}}for(const c of o.children)walk(c)};walk(g)}
  for(const e of list){if(on){e.lm=e.o.material;e.o.geometry=e.hi;if(e.lm.flatShading){e.o.material=e.hm}}else{e.o.geometry=e.lo;if(e.o.material===e.hm)e.o.material=e.lm}}g.userData.kkBv=on}
 var kkLodT=0;
 function tickBevel(dt){kkLodT-=dt;if(kkLodT>0)return;kkLodT=0.4;let made=0;for(const m of MONS){const g=m.g;if(!g||!g.visible||!g.userData.dr)continue;const near=!LQ&&(!!(m.d&&m.d.boss)||Math.hypot(m.x-P.pos.x,m.z-P.pos.z)<(g.userData.kkBv?22:18));if(near&&!g.userData.kkLod){if(made>=2)continue;made++}kkBevel(g,near)}}
