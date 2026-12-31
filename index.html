@@ -642,7 +642,7 @@ html body.hw #exitB::before{content:"\1F6AA";font-size:15px;line-height:1}
 
 <div id="kk" class="modal"><div class="sheet card kkbox"><h2>Koleksi Kartu KK48</h2><div class="sub" id="kkSub"></div><div id="kkTabs"></div><div id="kkGrid"></div><button class="close" id="kkClose">Tutup</button></div></div>
 <div id="kkv" class="modal"><div class="sheet card kkvbox"><div id="kkv3" class="k3wrap"></div><div class="khint">Geser kartu untuk memutar, ketuk untuk gerakan member</div><div id="kkvInfo"></div><button id="kkvHolo" style="display:none"></button><button class="close" id="kkvClose">Tutup</button></div></div>
-<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v397</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
+<div id="kpk"><canvas id="kpkFx"></canvas><canvas id="kpkCf"></canvas><div id="kpkCong"></div><div id="kpkVer">v398</div><button id="kpkX" aria-label="Tutup">✕</button><button id="kpkSkip">Lewati</button><div id="kpkStage"></div><div id="kpkMsg"></div><button id="kpkOpenBtn">Buka pack</button><div id="kpkNext"></div></div>
 <div id="kks" class="modal"><div class="sheet card kkbox"><h2>Photocard KK48</h2><div class="sub">Beli kartu, lalu pilih pack yang mau dibuka dengan geser kiri atau kanan.</div><div id="ksTabs"></div><div id="ksInfo"></div><div id="ksBuy"></div><div id="ksRes"></div><button class="close" id="ksClose">Tutup</button></div></div>
 <div id="confirm" class="modal"><div class="sheet card cfbox"><button id="cfX" class="cfx" type="button" aria-label="Tutup">✕</button><h2 id="cfT"></h2><div class="sub" id="cfM"></div><div class="cfB"><button class="big alt" id="cfNo">Batal</button><button class="big" id="cfYes">Ya, yakin</button></div></div></div>
 
@@ -1171,6 +1171,29 @@ function wetBuild(W){const base=wetTex(x=>{x.beginPath();for(let i=0;i<=40;i++){
 function tickWet(dt,n){const W=window.__wg,h=window.__hw;if(!W||!h||!h.ready)return;if(!WET)WET=wetBuild(W);WET.root.visible=!LQ;if(LQ)return;WET.t+=dt;
  for(const k of WET.sets){k.b.color.setHex(k.day).lerp(WET.c.setHex(k.night),n);k.s.color.setHex(0xffffff).lerp(WET.c.setHex(k.sn),n);k.s.opacity=1-0.45*n}
  for(const p of WET.list)p.b.position.x=p.x+Math.sin(WET.t*0.35+p.ph)*p.sz*0.04}
+/* v398: pantulan laut (planar reflection), hanya dekat pantai, mati di mode Low */
+var KKRF=null;
+function kkReflInit(){const sea=[];scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHex()===0x3fa9e0)sea.push(o)});if(!sea.length)return null;scene.updateMatrixWorld(true);
+ const box=new T.Box3();let big=null,area=0;for(const o of sea){const b=new T.Box3().setFromObject(o),a=(b.max.x-b.min.x)*(b.max.z-b.min.z);if(a>area){area=a;big=b}}
+ const Y=big.max.y,rt=new T.WebGLRenderTarget(256,512,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBFormat});rt.texture.encoding=ren.outputEncoding;rt.texture.generateMipmaps=false;
+ const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{map:{value:rt.texture},tm:{value:new T.Matrix4()},t:{value:0},eye:{value:new T.Vector3()}},
+  vertexShader:'uniform mat4 tm;varying vec4 vU;varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;vU=tm*w;gl_Position=projectionMatrix*viewMatrix*w;}',
+  fragmentShader:'uniform sampler2D map;uniform float t;uniform vec3 eye;varying vec4 vU;varying vec3 vW;void main(){vec2 uv=vU.xy/vU.w;uv.x+=sin(vW.z*0.9+t*0.7)*0.004;uv.y+=sin(vW.x*0.7-t*0.55)*0.003;vec3 c=texture2D(map,uv).rgb;float d=distance(eye,vW);gl_FragColor=vec4(c,0.46*(1.0-smoothstep(120.0,230.0,d)));}'});
+ mat.userData.outlineParameters={visible:false};const w=big.max.x-big.min.x,h=big.max.z-big.min.z,plane=new T.Mesh(new T.PlaneGeometry(w,h),mat);plane.rotation.x=-Math.PI/2;plane.position.set((big.min.x+big.max.x)/2,Y+0.012,(big.min.z+big.max.z)/2);plane.visible=false;scene.add(plane);
+ return {Y,box:big,rt,mat,plane,vc:new T.PerspectiveCamera(),fr:new T.Frustum(),m4:new T.Matrix4(),pl:new T.Plane(),cp:new T.Vector4(),q:new T.Vector4(),a:new T.Vector3(),b:new T.Vector3(),sz:new T.Vector2()}}
+function kkRefl(view){const c=view||cam,hw=window.__hw;if(LQ||(hw&&hw.on)){if(KKRF)KKRF.plane.visible=false;return}
+ if(!KKRF){if(KKRF===false)return;KKRF=kkReflInit()||false;if(!KKRF)return}
+ const R=KKRF;c.updateMatrixWorld();const p=R.a.setFromMatrixPosition(c.matrixWorld);R.fr.setFromProjectionMatrix(R.m4.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));
+ if(p.z<R.box.min.z-55||p.y<R.Y+0.2||!R.fr.intersectsBox(R.box)){R.plane.visible=false;return}
+ ren.getSize(R.sz);const k=Math.min(1,640/Math.max(R.sz.x,R.sz.y)),tw=Math.max(128,Math.round(R.sz.x*k*0.8)),th=Math.max(128,Math.round(R.sz.y*k*0.8));if(R.rt.width!==tw||R.rt.height!==th)R.rt.setSize(tw,th);
+ const v=R.vc,dir=R.b.set(0,0,-1).transformDirection(c.matrixWorld),tx=p.x+dir.x*10,ty=p.y+dir.y*10,tz=p.z+dir.z*10;
+ v.position.set(p.x,2*R.Y-p.y,p.z);v.up.set(0,1,0).transformDirection(c.matrixWorld);v.up.y*=-1;v.lookAt(tx,2*R.Y-ty,tz);v.near=c.near;v.far=c.far;v.updateMatrixWorld();v.projectionMatrix.copy(c.projectionMatrix);
+ R.mat.uniforms.tm.value.set(0.5,0,0,0.5, 0,0.5,0,0.5, 0,0,0.5,0.5, 0,0,0,1).multiply(v.projectionMatrix).multiply(v.matrixWorldInverse);
+ /* potong benda di bawah permukaan air lewat bidang dekat miring */
+ R.pl.set(R.b.set(0,1,0),-R.Y).applyMatrix4(v.matrixWorldInverse);const cp=R.cp.set(R.pl.normal.x,R.pl.normal.y,R.pl.normal.z,R.pl.constant),pm=v.projectionMatrix,e=pm.elements,q=R.q;
+ q.x=(Math.sign(cp.x)+e[8])/e[0];q.y=(Math.sign(cp.y)+e[9])/e[5];q.z=-1;q.w=(1+e[10])/e[14];cp.multiplyScalar(2/cp.dot(q));e[2]=cp.x;e[6]=cp.y;e[10]=cp.z+1;e[14]=cp.w;
+ R.plane.visible=false;const old=ren.getRenderTarget(),au=ren.shadowMap.autoUpdate;ren.shadowMap.autoUpdate=false;ren.setRenderTarget(R.rt);ren.clear();ren.render(scene,v);ren.setRenderTarget(old);ren.shadowMap.autoUpdate=au;
+ R.mat.uniforms.t.value=performance.now()/1000;R.mat.uniforms.eye.value.copy(p);R.plane.visible=true}
 const ANIM=[];
 function expand(house){
  house(-162,-150);house(-138,-150);lot(-102,-150);lot(-78,-150);house(-42,-150);house(-18,-150);house(18,-150);lot(42,-150);house(78,-150);house(102,-150);
@@ -3778,7 +3801,7 @@ function frame(now){requestAnimationFrame(frame);if(window.TVON)return;if(KKS.on
  for(const c of clouds){c.position.x+=c.userData.v*dt;if(c.position.x>280)c.position.x=-280}
  const rk=started&&raining()&&!inRoom;rain.visible=rk;if(rk){const a=rain.geometry.attributes.position.array;for(let i=1;i<a.length;i+=3){a[i]-=dt*32;if(a[i]<0)a[i]+=30}rain.geometry.attributes.position.needsUpdate=true;rain.position.set(P.pos.x,0,P.pos.z)}
  updLight(started?S.t:1010);if(window.__hw&&window.__hw.on)window.__hw.post();
- if(!KKS.on){if(useOutline)outline.render(scene,cam);else ren.render(scene,cam)}}
+ if(!KKS.on){try{kkRefl()}catch(e){if(!window.__rfErr){window.__rfErr=1;console.error('v398',e)}}if(useOutline)outline.render(scene,cam);else ren.render(scene,cam)}}
 function findTarget(){let best=null,bd=1e9;const px=P.pos.x,pz=P.pos.z;
  if(inRoom){for(const it of inRoom.items){if(it.fl!==undefined&&it.fl!==(P.fl||0))continue;const d=Math.hypot(it.x-px,it.z-pz);if(d<2.3&&d<bd){bd=d;best={type:'item',it,a:it.sub,b:it.label,x:it.x,y:2.8+(it.fl||0)*HH,z:it.z-0.6,label:it.label}}}
   target=best;const A=$('#act');if(best){A.classList.add('on');$('#actA').textContent=best.a;$('#actB').textContent=best.b;tagEl.textContent=best.label}else A.classList.remove('on');$('#ride').classList.remove('on');return}
